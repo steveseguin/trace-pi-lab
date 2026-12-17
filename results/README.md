@@ -53,3 +53,16 @@ The [replay script](../scripts/evidence.py) checks that every published witness 
 ### Checkout under request pacing
 
 [journey01](journey01/) reached six assignments and zero verdicts before a rate-limit break. Only clean versions were reached. We measured 24 HTTP responses across the six trials, including five HTTP 429s. One assignment stopped on repeated tool errors. A 10-second interval between model calls did not keep the service available throughout these reviews. The [follow-up plan](../docs/FOLLOWUPS.md) switches to one request per task and verifies complete source packets. Code for journey01 is at [commit 1794aaf](https://github.com/steveseguin/trace-pi-lab/tree/1794aaf).
+
+### One call per checkout
+
+[single01](single01/) finished all 40 assignments without rate interruptions, using 90-second spacing, no tools and one reply. Pi got the complete 12-class source in every packet. A second condition also supplied a table of 13 observed outputs. Each faulty version had at least one observation that contradicted the contract, a coverage check performed by the grader. The reviewer saw no expected values.
+
+| Material supplied | Verified faults | Executable examples | Correct clean controls | False alarms | Uncertain | Incomplete |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Source | 0/10 | 1 | 0/10 | 1 | 13 | 2 |
+| Source and actual outputs | 1/10 | 1 | 1/10 | 2 | 11 | 3 |
+
+[The two reproducible examples](single01/witnesses.csv) are instructive. A 500-cent order should waive the fee, but the faulty comparison charged 535. Pi cited the exact changed line when shown observations. This defect affected only 64 of 160,320 inputs. It also recognized a 35-cent residual charge after cancellation from source alone but did not supply a valid causal location. Neither method is reliable on this application.
+
+All 40 responses reported 1,023 reasoning tokens with a 1,024 budget request. Four exhausted the overall output allowance. The runner used [commit 0fe1ecc](https://github.com/steveseguin/trace-pi-lab/tree/0fe1ecc). Offline replay uses `.venv/bin/python -m scripts.evidence single01`.

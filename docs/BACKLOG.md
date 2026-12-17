@@ -14,3 +14,15 @@ Do not change more than one component during an ablation. Record the build, pair
 | 8 | One recovery attempt | Compare a single redirection or a fresh attempt with hard stop on known looping tasks. Reuse the time left, disclose each salvage and count additional false alarms. |
 | 9 | Independent replication | Test previously published functional regressions with triggering tests, licensed snapshots and explicit scope. Verify a clean twin. Keep fixes, history and tests hidden from the reviewer. Compare with the current two-stage Trace runner on a common schema before deployment. |
 | 10 | Blinded human check | Sample both misses and claimed detections. Hide model and arm. Review business meaning and severity separately from execution. Codex can assist triage when available. Never assume a named CLI model is available. |
+
+## Status after the first experiments
+
+| Item | Progress | Still open |
+| --- | --- | --- |
+| Report transport | [Measured](../results/dev02/) | Stable, selectable source identifiers. An exact quote prompt recovered zero additional hits. |
+| Runtime | [Elapsed-time and turn replay](../results/limits.md) | Replicate smaller live budgets on stateful targets. |
+| Procedural skill | [Mounted, activated and measured](../results/skills01/) | Remove rate imbalance before drawing a quality conclusion. |
+| Checkout lifecycle | [All 20 versions exhaustively checked](../results/checkout-oracle.csv), [one-call comparison](../results/single01/) | Trace state changes across individual events and quantify whether contradiction detection improves. |
+| Local knowledge base | [Route and type index](PACKETS.md), [retrieval audit](ROUTES.md) | Broader real application sample, including misleading and missing schema information. |
+| Connector | Deferred | Test only after measuring a concrete gap in local retrieval. Do not send source or reports to an unapproved service. |
+| Loop recovery | [Stopped repeated tools in a scripted Pi test](../tests/test_lab.py) | Compare one evidence-based redirection against hard stop on representative live loops. |
