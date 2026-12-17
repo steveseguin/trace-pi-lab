@@ -17,3 +17,7 @@ train-ticket-with-test-suites/
 *.pem
 *.key
 artifacts/
+
+# Private provider configuration
+/.secret
+/agent.md

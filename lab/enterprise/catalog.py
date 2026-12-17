@@ -1,0 +1,349 @@
+"""Pinned static inventory. Only the operator's explicit file list is eligible."""
+
+import hashlib
+import json
+import re
+import sqlite3
+import time
+from pathlib import Path
+
+from tree_sitter import Language, Parser
+
+from dashboard.indexer import (
+    DEFS,
+    GRAMMARS,
+    field,
+    func_name,
+    invocation,
+    nodes,
+    spring_endpoints,
+)
+from lab.v2.index import classify, digest, facts, git, require, snapshot
+from review_packet import route
+
+VERSION = 1
+DOCS = {
+    ".gradle",
+    ".md",
+    ".xml",
+    ".proto",
+    ".sql",
+    ".yaml",
+    ".yml",
+    ".json",
+    ".avsc",
+    ".graphql",
+}
+PARSERS = {
+    ext: Parser(Language(grammar.language())) for ext, grammar in GRAMMARS.items()
+}
+SCHEMA = """
+create table if not exists builds(id text primary key, manifest text, metrics text);
+create table if not exists live(singleton integer primary key check(singleton=1), gen text);
+create table if not exists files(gen text,path text,repo text,active integer,blob text,primary key(gen,path));
+create index if not exists copies on files(gen,blob);
+create table if not exists blobs(blob text primary key,source text,status text,lines int);
+create table if not exists spans(id integer primary key,blob text,start int,end int,name text,specialty text,details text);
+create index if not exists locations on spans(blob,start);
+create table if not exists terms(term text,id int,primary key(term,id)) without rowid;
+create index if not exists lookup on terms(id);
+create table if not exists attempts(run text,gen text,position int,result text,primary key(run,position));
+create table if not exists runs(run text primary key,gen text,parameters text,started real,paused int);
+"""
+
+
+def connect(db):
+    conn = sqlite3.connect(db, timeout=30)
+    conn.row_factory = sqlite3.Row
+    conn.execute("pragma journal_mode=wal")
+    conn.executescript(SCHEMA)
+    return conn
+
+
+def validate(config):
+    require(
+        set(config)
+        <= {"repos", "environment", "deployment", "profile", "root", "facts"}
+        and config.get("repos"),
+        "inventory only, no review hints",
+    )
+    for name, r in config["repos"].items():
+        require(
+            re.fullmatch(r"[A-Za-z0-9][\w.-]*", name)
+            and re.fullmatch("[0-9a-f]{40}", r["revision"]),
+            "invalid pin",
+        )
+        require(
+            set(r)
+            <= {"revision", "paths", "active", "hashes", "version", "reason", "history"}
+            and (type(r.get("active")) is bool or r.get("active") is None),
+            "invalid repository metadata",
+        )
+        paths = r["paths"]
+        require(
+            isinstance(paths, list) and paths and len(set(paths)) == len(paths),
+            "explicit unique paths required",
+        )
+        if "history" in r:
+            history = r["history"]
+            require(
+                set(history) == {"cutoff", "changes"}
+                and history["cutoff"] == r["revision"]
+                and set(history["changes"]) == set(paths)
+                and all(type(n) is int and n >= 0 for n in history["changes"].values()),
+                "history requires full pre-cutoff counts",
+            )
+        if "hashes" in r:
+            require(
+                set(r["hashes"]) == set(paths),
+                "offline digests required for every path",
+            )
+        for p in paths:
+            require(
+                re.fullmatch(r"[\w-][\w.-]*(?:/[\w-][\w.-]*)*", p)
+                and Path(p).suffix in DOCS | set(GRAMMARS)
+                and Path(p).name.lower() not in ("agent.md", "agents.md"),
+                "unapproved file path",
+            )
+    questions = config.get("facts", [])
+    require(
+        len(questions) <= 20 and sum(f["minutes"] for f in questions) <= 120,
+        "assistance limit",
+    )
+    for f in questions:
+        require(
+            set(f) == {"kind", "minutes", "statement", "path", "line"}
+            and f["kind"] in ("terminology", "journey", "deployment")
+            and 0 <= f["minutes"] <= 120
+            and len(f["statement"]) <= 500,
+            "invalid assertion",
+        )
+
+
+def analyze(path, body):
+    ext = Path(path).suffix
+    if ext not in PARSERS:
+        return "document", [
+            (
+                i + 1,
+                i + len(chunk),
+                Path(path).suffix,
+                "document",
+                {},
+                {"symbol:" + w for w in re.findall(r"\b\w{4,64}\b", "\n".join(chunk))},
+            )
+            for i, chunk in pages(body)
+        ]
+    tree = PARSERS[ext].parse(body.encode())
+    spans = []
+    for n in nodes(tree.root_node):
+        if n.type not in DEFS or not (name := func_name(n)):
+            continue
+        text = n.text.decode()
+        data = facts(text)
+        paths, verb = spring_endpoints(n)
+        data["routes"] = sorted(set(data["routes"]) | {route(x) for x in paths})
+        data["handler"] = verb
+        data["parameters"] = field(n, "parameters")
+        data["calls"] = sorted(
+            {
+                (obj, method)
+                for c in nodes(n)
+                for obj, method in [invocation(c)]
+                if method
+            }
+        )
+        data["topics"] = sorted(
+            set(data["topics"])
+            | set(re.findall(r"""topics?\s*=\s*["']([^"']+)""", text))
+        )
+        terms = {"symbol:" + name}
+        for kind in ("routes", "topics", "fields", "symbols"):
+            terms.update(
+                ("symbol" if kind == "symbols" else kind) + ":" + s
+                for s in data[kind]
+                if s and len(s) <= 160
+            )
+        terms.update("symbol:" + method for _, method in data["calls"])
+        spans.append(
+            (
+                n.start_point.row + 1,
+                n.end_point.row + 1,
+                name,
+                classify(text),
+                data,
+                terms,
+            )
+        )
+    if not spans and body.strip():
+        for i, chunk in pages(body):
+            spans.append(
+                (
+                    i + 1,
+                    i + len(chunk),
+                    ext,
+                    "declaration",
+                    {},
+                    {
+                        "symbol:" + w
+                        for w in re.findall(r"\b\w{4,64}\b", "\n".join(chunk))
+                    },
+                )
+            )
+    return ("parse-error" if tree.root_node.has_error else "parsed"), spans
+
+
+def pages(body):
+    lines = body.splitlines()
+    for i in range(0, len(lines), 40):
+        yield i, lines[i : i + 40]
+
+
+def pin(conn, gen=None):
+    if gen is None:
+        row = conn.execute("select gen from live").fetchone()
+        require(row, "no published index")
+        gen = row[0]
+    build = conn.execute("select * from builds where id=?", (gen,)).fetchone()
+    require(build, "unknown generation")
+    config = json.loads(build["manifest"])
+    require(gen == digest([VERSION, config]), "incompatible analyzer or manifest")
+    return gen, config
+
+
+def rollback(conn, gen):
+    pin(conn, gen)
+    with conn:
+        conn.execute("replace into live values(1,?)", (gen,))
+
+
+def collect(root, name, meta):
+    if "hashes" in meta:
+        repo = root / name
+        for path in meta["paths"]:
+            f = repo / path
+            require(
+                f.resolve() == f and f.is_file() and f.stat().st_size <= 1_000_000,
+                "invalid exported file",
+            )
+            raw = f.read_bytes()
+            require(
+                hashlib.sha256(raw).hexdigest() == meta["hashes"][path],
+                "export digest mismatch",
+            )
+            yield path, raw.decode()
+    else:
+        case = {"repos": {name: meta}, "target": name + "/" + meta["paths"][0]}
+        for path, body in snapshot(root, case).items():
+            yield path.split("/", 1)[1], body
+
+
+def refresh(conn, root, config):
+    validate(config)
+    t = time.monotonic()
+    manifest = {k: v for k, v in config.items() if k != "root"}
+    gen = digest([VERSION, manifest])
+    metrics = {
+        "files": 0,
+        "lines": 0,
+        "parsedBlobs": 0,
+        "reused": 0,
+        "setupTokens": 0,
+        "readSeconds": 0,
+        "parseSeconds": 0,
+        "writeSeconds": 0,
+        "excluded": {},
+        "failures": [],
+    }
+    entries = []
+    for name, meta in sorted(manifest["repos"].items()):
+        then = time.monotonic()
+        if "hashes" not in meta:
+            require(not (root / name).is_symlink(), "invalid repository root")
+            names = (
+                git(root / name, "ls-tree", "-rz", "--name-only", meta["revision"])
+                .decode()
+                .split("\0")
+            )
+            metrics["excluded"][name] = sorted(set(names) - set(meta["paths"]) - {""})
+        items = list(collect(root.resolve(), name, meta))
+        metrics["readSeconds"] += time.monotonic() - then
+        # Checkpoint successful parses independently. Only the final transaction changes visibility.
+        with conn:
+            for rel, body in items:
+                require("\0" not in body, "binary content")
+                path = name + "/" + rel
+                key = digest([VERSION, Path(rel).suffix, body])
+                row = conn.execute(
+                    "select status,lines from blobs where blob=?", (key,)
+                ).fetchone()
+                if row:
+                    metrics["reused"] += 1
+                    status, lines = row
+                else:
+                    then = time.monotonic()
+                    status, spans = analyze(rel, body)
+                    metrics["parseSeconds"] += time.monotonic() - then
+                    then = time.monotonic()
+                    lines = len(body.splitlines())
+                    conn.execute(
+                        "insert into blobs values(?,?,?,?)", (key, body, status, lines)
+                    )
+                    for start, end, symbol, specialty, data, terms in spans:
+                        uid = conn.execute(
+                            "insert into spans values(null,?,?,?,?,?,?)",
+                            (key, start, end, symbol, specialty, json.dumps(data)),
+                        ).lastrowid
+                        conn.executemany(
+                            "insert into terms values(?,?)",
+                            ((s, uid) for s in sorted(terms)),
+                        )
+                    metrics["writeSeconds"] += time.monotonic() - then
+                    metrics["parsedBlobs"] += 1
+                if status == "parse-error":
+                    metrics["failures"].append(path)
+                entries.append((gen, path, name, meta.get("active"), key))
+                metrics["files"] += 1
+                metrics["lines"] += lines
+    with conn:
+        conn.executemany("insert or ignore into files values(?,?,?,?,?)", entries)
+        for fact in manifest.get("facts", []):
+            row = conn.execute(
+                "select lines from files join blobs using(blob) where gen=? and path=?",
+                (gen, fact["path"]),
+            ).fetchone()
+            require(row and 1 <= fact["line"] <= row[0], "unresolvable assertion")
+        metrics["seconds"] = time.monotonic() - t
+        conn.execute(
+            "insert or ignore into builds values(?,?,?)",
+            (gen, json.dumps(manifest, sort_keys=True), json.dumps(metrics)),
+        )
+        conn.execute("replace into live values(1,?)", (gen,))
+    return {"generation": gen, **metrics}
+
+
+def coverage(conn, gen=None):
+    gen, c = pin(conn, gen)
+    metrics = json.loads(
+        conn.execute("select metrics from builds where id=?", (gen,)).fetchone()[0]
+    )
+    return {
+        "generation": gen,
+        "build": metrics,
+        "environment": c.get("environment"),
+        "facts": c.get("facts", []),
+        "repositories": {
+            name: {k: v for k, v in repo.items() if k not in ("paths", "hashes")}
+            for name, repo in c["repos"].items()
+        },
+        "unknown": [n for n, r in c["repos"].items() if r.get("active") is None],
+        "generations": [
+            r[0] for r in conn.execute("select id from builds order by rowid")
+        ],
+        "specialties": dict(
+            conn.execute(
+                "select specialty,count(*) from files join spans using(blob) where gen=? group by specialty",
+                (gen,),
+            )
+        ),
+    }

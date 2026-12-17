@@ -1,0 +1,132 @@
+"""Local enterprise inventory, investigation and audit CLI."""
+
+import argparse
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+import pi_harness as pi
+from lab.v2.index import require
+
+from .catalog import connect, coverage, refresh, rollback, validate
+from .runner import execute, report, verify
+from .search import packet
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def doctor(config):
+    validate(config)
+    checks = {tool: shutil.which(tool) for tool in ("git", "bwrap", "node")}
+    checks["pi"] = str(pi.PI) if (pi.PI / "dist/bundle/cli.js").is_file() else None
+    checks["fd"] = str(pi.FD) if pi.FD.is_file() else None
+    return {
+        "dependencies": checks,
+        "available": all(checks.values()),
+        "approvedFiles": sum(len(m["paths"]) for m in config["repos"].values()),
+        "repositories": len(config["repos"]),
+        "setupTokens": 0,
+        "model": config.get("profile", {}).get("model", pi.DEFAULT),
+        "provider": config.get("profile", {}).get("provider", "local"),
+        "python": sys.version.split()[0],
+    }
+
+
+def apply(conn, op, config=None, **values):
+    if op in ("init", "refresh", "doctor"):
+        data = load(config)
+        if op == "doctor":
+            return doctor(data)
+        return refresh(conn, Path(config).resolve().parent / data["root"], data)
+    if op == "coverage":
+        return {
+            **coverage(conn),
+            "runs": [
+                dict(x)
+                for x in conn.execute(
+                    "select run,gen,paused from runs order by started desc"
+                )
+            ],
+        }
+    if op == "rollback":
+        rollback(conn, values["generation"])
+        return coverage(conn)
+    if op == "query":
+        return packet(conn, values["path"], int(values["line"]))
+    if op in ("explore", "review"):
+        require(
+            (op == "review") == ("change" in values),
+            "autonomous starts cannot include a change",
+        )
+        return execute(conn, **values)
+    if op == "verify":
+        return verify(conn, values["bundle"])
+    if op == "report":
+        return report(conn, values["run"])
+    if op in ("pause", "resume"):
+        run = values["run"]
+        with conn:
+            require(
+                conn.execute(
+                    "update runs set paused=? where run=?", (op == "pause", run)
+                ).rowcount,
+                "unknown run",
+            )
+        return report(conn, run)
+    raise ValueError("unknown operation")
+
+
+def main():
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--db", type=Path, default=Path("private/enterprise/trace.sqlite")
+    )
+    sub = parser.add_subparsers(dest="op", required=True)
+    for op in ("init", "refresh", "doctor", "serve"):
+        p = sub.add_parser(op)
+        p.add_argument("--config", required=True)
+        if op == "serve":
+            p.add_argument("--port", type=int, default=8732)
+    sub.add_parser("coverage")
+    p = sub.add_parser("query")
+    p.add_argument("path")
+    p.add_argument("line", type=int)
+    for op in ("explore", "review"):
+        p = sub.add_parser(op)
+        if op == "review":
+            p.add_argument("--change", required=True, type=load)
+        else:
+            p.add_argument("--seed", type=int, default=40721)
+            p.add_argument("--count", type=int, default=1)
+            p.add_argument(
+                "--policy", choices=("targeted", "uniform"), default="targeted"
+            )
+        p.add_argument("--live", action="store_true")
+        p.add_argument("--allow-hosted", dest="hosted", action="store_true")
+        p.add_argument("--seconds", type=int, default=180)
+        p.add_argument("--tokens", type=int, default=64000)
+    for op in ("pause", "resume", "report"):
+        sub.add_parser(op).add_argument("run")
+    sub.add_parser("rollback").add_argument("generation")
+    sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
+    args = vars(parser.parse_args())
+    db = args.pop("db")
+    db.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if args["op"] == "serve":
+        from .web import serve
+
+        return serve(db, args["config"], args["port"])
+    conn = connect(db)
+    try:
+        print(json.dumps(apply(conn, **args), indent=2))
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    main()

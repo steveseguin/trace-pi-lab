@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parent
 HOME = Path.home()
 AGENT = HOME / ".pi/agent"
 PI = HOME / ".local/lib/node_modules/@earendil-works/pi-coding-agent"
+FD = HOME / ".local/bin/fd"
+if (ROOT / "runtime/pi/dist/bundle/cli.js").is_file():
+    PI = ROOT / "runtime/pi"
+    FD = ROOT / "runtime/fd"
 SECRET = HOME / ".config/nvidia/agent.env"
 API = "https://integrate.api.nvidia.com/v1"
 REPO = ROOT / "train-ticket-with-test-suites"
@@ -266,7 +270,7 @@ def command(folder, model, mode, *, sources=None):
         str(PI),
         "/pi",
         "--ro-bind",
-        str(HOME / ".local/bin/fd"),
+        str(FD),
         "/tools/fd",
         "--ro-bind",
         str(folder / "models.json"),

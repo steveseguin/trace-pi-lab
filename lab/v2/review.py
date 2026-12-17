@@ -118,11 +118,20 @@ def normalize(answer, case, files):
     return verdict, sorted(findings.values(), key=lambda item: item["priority"])
 
 
-def review(root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full"):
+def review(
+    root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full", prepared=None
+):
     require(arm in ARMS, "unknown arm")
     started = time.time()
     until = started + limit.seconds
-    files = snapshot(root, case, arm == "pr")
+    if prepared is None:
+        files = snapshot(root, case, arm == "pr")
+    else:
+        require(
+            arm == "v2" and variant == "single",
+            "prepared packets require a single read-only pass",
+        )
+        files = prepared[0]
     revisions = {
         k: r["revision"]
         for k, r in case["repos"].items()
@@ -203,12 +212,23 @@ def review(root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full"):
                     except v1.ReviewError:
                         pass
         elif arm == "v2":
-            graph = Graph(work / "index.sqlite", case, files)
-            try:
-                excerpts = graph.packet()
-                stats = graph.stats
-            finally:
-                graph.close()
+            if prepared is not None:
+                common += (
+                    "\nEstablish reachability from public inputs. Construct a concrete value at the "
+                    "active producer, apply each transformation in order and compare the result "
+                    "to the active consumer. Arbitrary intermediate values are not legal triggers "
+                    "unless a reachable path creates them. Cite the originating statement and "
+                    "the final observable failure, including both repositories for a wire mismatch. "
+                    "If the path works and no supported failure remains, return clean."
+                )
+                _, excerpts, stats = prepared
+            else:
+                graph = Graph(work / "index.sqlite", case, files)
+                try:
+                    excerpts = graph.packet()
+                    stats = graph.stats
+                finally:
+                    graph.close()
             specialty = classify(excerpts[0]["text"])
             if variant == "target":
                 excerpts = excerpts[:1]

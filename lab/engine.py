@@ -185,7 +185,7 @@ def _stream(pipe, events):
 
 
 def trial(
-    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False, observer=None
+    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False, observer=None, local_port=None
 ):
     """One real Pi process, one fixed model, fresh home, no session or model fallback."""
     start = time.monotonic()
@@ -194,8 +194,20 @@ def trial(
         raise TimeoutError
     folder = work / "pi"
     folder.mkdir(exist_ok=True)
-    pi.prepare(folder, model)
     conf = folder / "models.json"
+    if local_port is None:
+        pi.prepare(folder, model)
+    else:
+        if type(local_port) is not int or not 1 <= local_port <= 65535:
+            raise ValueError("Expected a local model port")
+        # Preserve the Pi provider alias without granting local inference a hosted credential.
+        provider = {
+            "api": "openai-completions",
+            "baseUrl": f"http://127.0.0.1:{local_port}/v1",
+            "apiKey": "${NVIDIA_API_KEY}",
+            "models": [{"id": model, "compat": {"supportsUsageInStreaming": True}}],
+        }
+        conf.write_text(json.dumps({"providers": {"nvidia": provider}}))
     config = json.loads(conf.read_text())
     selected = config["providers"]["nvidia"]["models"][0]
     selected["maxTokens"] = min(selected.get("maxTokens", budget.output), budget.output)
@@ -233,7 +245,7 @@ def trial(
         "HOME": "/home/pi",
         "PATH": "/tools:/usr/bin",
         "LANG": "C.UTF-8",
-        "NVIDIA_API_KEY": pi.load_key(),
+        "NVIDIA_API_KEY": pi.load_key() if local_port is None else "trace-local-no-credential",
     }
     if budget.interval_ms:
         env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)

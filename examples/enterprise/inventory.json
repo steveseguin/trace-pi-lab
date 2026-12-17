@@ -1,0 +1,32 @@
+{
+  "root": ".",
+  "repos": {
+    "dispatch": {
+      "active": true,
+      "paths": [
+        "Dispatch.java"
+      ],
+      "revision": "c3cba71866759b2741c50d0778bde83b5f0226ea",
+      "hashes": {
+        "Dispatch.java": "107da723f80bd5894bf2e750844983e614979b97fad60a9937450f745d7d8ff6"
+      }
+    },
+    "stock": {
+      "active": true,
+      "paths": [
+        "stock.js"
+      ],
+      "revision": "d98f33c56667d4f50d3ba7ba625e3f86b80c1628",
+      "hashes": {
+        "stock.js": "b28380f2994646cdd76c63515de2505435868f8b5214d43018313ea6acb70543"
+      }
+    }
+  },
+  "environment": "self-check",
+  "deployment": "Both services publish and consume the event unchanged.",
+  "profile": {
+    "provider": "local",
+    "port": 8000,
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  }
+}

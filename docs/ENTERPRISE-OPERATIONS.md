@@ -1,0 +1,70 @@
+# Trace enterprise development kit
+
+Use this build for local evaluation of functional regressions. Lab qualification remains **INCONCLUSIVE**. Private site performance is unassessed. See [the acceptance plan](ENTERPRISE-TRANSFER.md) for the evidence still required.
+
+## Install without contacting a provider
+
+The kit targets Linux x86-64 with Python 3.12 and venv, Git, Node 22 at /usr/bin/node, bubblewrap with user namespaces, tar and coreutils. Use a private directory on a single-user machine. It includes Pi 1.10.0, fd 9.0.0, pinned Python wheels, the license notices, an example inventory and a local test endpoint. The installer uses no package registry. Compare the archive digest with the separately delivered checksum before extracting it.
+
+```sh
+sha256sum -c trace-enterprise-*.tar.gz.sha256
+tar -xzf trace-enterprise-*.tar.gz
+cd trace-enterprise-*-linux-x86_64
+./install.sh
+./trace init --config examples/enterprise/inventory.json
+./trace coverage
+./trace query dispatch/Dispatch.java 4
+./trace explore --count 3 --seed 40721 > private/dry.json
+./trace verify --bundle private/dry.json
+./trace serve --config examples/enterprise/inventory.json
+```
+
+The installer checks its file list, creates a private venv and sends one self-check through an isolated Pi process to a short-lived loopback fixture. Expect two files, a loopback success and synthetic token accounting. No model weights are bundled. The shipping example demonstrates a unit disagreement between a Java sender working in grams and a JavaScript inventory consumer expecting kilograms. A 1,000 gram shipment should deduct one kilogram. The fixture only tests transport and replay.
+
+Open http://127.0.0.1:8732 on the same machine. Keep the console on loopback. It assumes other users on the host are trusted. It binds to one configuration selected at startup. The CLI and console share the current directory’s private/enterprise/trace.sqlite by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before any command. Run the kit from a directory under your control.
+
+## Prepare an approved inventory
+
+Copy examples/enterprise/inventory.json to a private location. The JSON must contain a root relative to the configuration file or an absolute directory. Each repository key names a direct subdirectory of that root. Include an exact 40-character lowercase Git commit, a list of approved relative paths, and active as true, false or null. Omit hashes to read the pinned commit using Git. For exported trees supply every SHA-256 in hashes and obtain the source revision from the exporter. Do not include history, future fixes, hidden expectations, incident tags, credentials or unapproved documents. The allowlist is the operator’s responsibility. Use a separate inventory for each deployment environment.
+
+Optional repository version and reason fields record operator context. Optional history must contain cutoff equal to the pinned revision and changes mapping every approved path to its nonnegative pre-cutoff change count. The history bucket samples the top quartile with positive counts and falls back to uniform if unavailable. No Git log is inspected. Top-level facts use kind (journey, terminology or deployment), minutes, statement, path including the repository name, and a 1-based line. Assertions are bounded to 20 entries and 120 minutes per inventory. They are operator input, never verified business rules.
+
+An offline run works without a model endpoint. For inference configure profile with provider local, the port of a trusted loopback OpenAI-compatible streaming endpoint and an exact model identifier. The default port is 8000. The endpoint must report total usage. A local endpoint must itself be configured to keep data on site. Verify its routing independently. The local client uses a dummy credential.
+
+```sh
+./trace --db private/site.sqlite doctor --config private/site.json
+./trace --db private/site.sqlite init --config private/site.json
+./trace --db private/site.sqlite explore --policy targeted --count 10 --tokens 640000 --seconds 900 --live > private/run.json
+./trace --db private/site.sqlite review --change private/change.json --live
+./trace --db private/site.sqlite verify --bundle private/run.json
+```
+
+For review, change JSON contains target (repo/path), line and diff. Explore accepts none of these. The default is a packet preview with zero calls. Only the CLI can enable hosted inference. This requires both provider nvidia in the pinned inventory and `--live --allow-hosted`. Use the lab’s preconfigured Pi NVIDIA profile and credential file only for approved data. The model receives the diff, deployment description, applicable operator statements, revision identifiers and selected excerpts. Never include secrets. No Luna credential is required. The private site can keep all work on loopback.
+
+## Inspect and maintain
+
+- Inspect coverage for generations, parse failures, exclusions, repository status and run identifiers. A null deployment withholds conclusions. Static route, topic, literal and symbol links are candidates. The extractor does not fully resolve dynamic proxies, overloads, dependency injection or gateway rules. Documents and schemas are indexed as text. Repeated strings can introduce unrelated neighbors. Very common terms with more than 64 matches are skipped.
+- Use `refresh --config private/site.json` after pinning a change. Only changed content is parsed. Every refresh rechecks the approved bytes. Publication is atomic and old reports lose current status. Roll back with `rollback GENERATION`. The prior generation must be compatible with the analyzer. For incompatible upgrades, initialize a new database, compare coverage, then switch the CLI and console together.
+- Use `pause RUN` to stop before the next assignment, `resume RUN` to release the pause, then repeat the exact original command. The wall clock continues across pauses. `report RUN` exports the local evidence. Completed assignments are reused. An interrupted or unmetered attempt blocks automatic retries. Preserve it and investigate the cause before scheduling any new run. The runner reserves 64,000 tokens per start, charges actual usage and stops when it cannot admit another full reservation. Limits are checked around requests. Enforce hard billing limits at the endpoint too.
+- Verify checks the evidence against the live generation and local ledger. Preserve the database and matching source pins for reproducibility. Reports include source and must remain private. Use SQLite backup or close all connections before copying. Old generations and source blobs remain on disk until the operator retires that database. Use access-controlled encrypted storage and the site’s retention policy.
+- Findings remain internal candidates. The enterprise path uses one bounded packet pass. Incomplete or conflicting evidence can produce uncertainty. No finding is independently verified by a model verdict or by quote matching. Keep the original records for refutations and independent review.
+
+## Offline evaluator
+
+Run these in a separate trusted evaluator workspace using the supplied venv. The scoring module never invokes Pi.
+
+```sh
+.venv/bin/python -m lab.enterprise.evaluate schedule design.json > assignments.json
+.venv/bin/python -m lab.enterprise.evaluate transfer adjudicated.json > numerical-report.json
+.venv/bin/python -m lab.enterprise.evaluate site shadow.json > intervals.json
+```
+
+Design JSON provides tasks (280 opaque IDs), systems (at least five independent IDs), profiles (nemotron, glm, deepseek and qwen mapped to distinct frozen model strings) and three seeds. Archive the commitment independently before assignment. This generates the run order only. It neither launches a campaign nor proves independence.
+
+Transfer input contains plan, labels and rows. Labels maps each system to globally unique cause IDs with priority, cross and historical flags. Each row supplies assignment copied from plan.transfer, metered, complete, seconds, charges split into setup, review, verification and failed, and alerts. Include each reviewed alert’s grader, minutes, confirmed, priority and cumulative token position at. Confirmed alerts also need cause, independent witness, actionable and novelPriority for previously unknown causes. Keep the external evidence and blinding record separate. Empty alert queues have undefined precision. The evaluator rejects incomplete comparisons and reports numerical gates without awarding a lab pass.
+
+Site input contains rows with unique independent cluster identifiers, graded set true and outcome correct, false or quiet. This calculates one-sided exact binomial bounds for precision and false alerts per thousand starts. Correlated units require separate cluster-aware analysis. These intervals alone cannot authorize deployment.
+
+## Rebuild
+
+In the private repository use `scripts/enterprise_bundle.sh /path/to/output` with the pinned Pi installed, fd and its matching Debian notice available via FD_BIN and FD_COPYRIGHT, and the development venv. The builder archives only specified committed paths, downloads wheels and the Pi license, and includes the installed Pi distribution. Validate the builder’s runtime sources before redistribution. The revision appears in REVISION. The kit excludes the lab’s development fixtures, live databases, evaluator labels and operator credentials.
