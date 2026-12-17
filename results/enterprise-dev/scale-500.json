@@ -1,0 +1,31 @@
+{
+  "corpus": "generated repeated Java template, zero independent qualification credit",
+  "repos": 500,
+  "productionLines": 0,
+  "cold": {
+    "generation": "9daacda0102d6f2d23e88773ad8f18853aa9ea732f45430263981779f8e6f852",
+    "files": 20000,
+    "lines": 20000000,
+    "parsedBlobs": 20000,
+    "reused": 0,
+    "setupTokens": 0,
+    "readSeconds": 1.5058777669910342,
+    "parseSeconds": 179.42088070540922,
+    "writeSeconds": 46.890616867967765,
+    "failures": [],
+    "seconds": 244.11946038200404
+  },
+  "queries": 1000,
+  "concurrency": 4,
+  "retrieved": 1000,
+  "seconds": {
+    "p50": 0.07710423901153263,
+    "p95": 0.10237681500439066,
+    "p99": 0.11396018600498792,
+    "worst": 0.1383253230014816
+  },
+  "updates": 0,
+  "refreshSeconds": null,
+  "peakRSSKiB": 84280,
+  "storageBytes": 2079031296
+}

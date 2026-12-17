@@ -1,0 +1,18 @@
+{
+  "corpus": "generated development fixtures",
+  "mutations": {
+    "consumer": 125,
+    "provider": 125,
+    "deployment": 125,
+    "schema": 125,
+    "environment": 125,
+    "profile": 125,
+    "operator": 125,
+    "retired": 125
+  },
+  "rebuilds": 1000,
+  "packetsCompared": 1751,
+  "staleDryRunsRejected": 1000,
+  "packetDifferences": 0,
+  "gradedFindings": 0
+}

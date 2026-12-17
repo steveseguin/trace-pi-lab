@@ -1,0 +1,337 @@
+{
+  "task": "3fecb49238ebfc1eb0ca8f2b",
+  "inventory": {
+    "deployment": "The relay forwards all booking responses to active subscribers before confirmation. Unknown active status means deployment is unresolved.",
+    "repos": {
+      "archive": {
+        "active": false,
+        "paths": [
+          "archive.js",
+          "package.json"
+        ],
+        "revision": "36eabf9cdb33813ccba0731489e4e236e05294d2"
+      },
+      "booking": {
+        "active": true,
+        "paths": [
+          "Booking.java",
+          "build.gradle"
+        ],
+        "revision": "522ee0d9210df165e2b35863beb7268c8f27c9e5"
+      },
+      "checkout": {
+        "active": true,
+        "paths": [
+          "checkout.js",
+          "package.json"
+        ],
+        "revision": "cb53ac771e4f80701c1a94c8304b4882d92fc66d"
+      },
+      "relay": {
+        "active": true,
+        "paths": [
+          "Relay.java",
+          "build.gradle"
+        ],
+        "revision": "9cb5f00b203f9ec4724d78402ef9b0234368fa05"
+      }
+    },
+    "profile": {
+      "provider": "nvidia"
+    }
+  },
+  "run": {
+    "run": "50c975006179a199f3dab37e2942fde855465158e27b3e9b3faf65bbf6143bab",
+    "generation": "6e26acb30524d8b3a56231d54b47c8b2e491314b8e108276144370b5059b52c2",
+    "current": true,
+    "paused": false,
+    "parameters": {
+      "seed": 40721,
+      "count": 1,
+      "policy": "targeted",
+      "tokens": 64000,
+      "seconds": 180,
+      "live": true,
+      "change": null,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "port": null
+    },
+    "attempts": [
+      {
+        "arm": "v2",
+        "caseHash": "93b5d84c3e40f5d182c2a94785989ebe0e9b5767834f61b51772bf2d8beb1780",
+        "revisions": {
+          "booking": "522ee0d9210df165e2b35863beb7268c8f27c9e5",
+          "checkout": "cb53ac771e4f80701c1a94c8304b4882d92fc66d",
+          "relay": "9cb5f00b203f9ec4724d78402ef9b0234368fa05"
+        },
+        "variant": "single",
+        "verdict": "bug",
+        "findings": [
+          {
+            "title": "message may lack holdId key",
+            "priority": "P2",
+            "trigger": "legal input with missing holdId",
+            "behavior": "expected reservationId versus observed null with sent and required values",
+            "impact": "checkout confirmation fails",
+            "test": "input message without holdId key",
+            "id": "1fbebb04dcdc7ba2dd1f19063bdcde184a4ac510e1da5d4f6b5a19330e9c85ef",
+            "evidence": [
+              {
+                "path": "relay/Relay.java",
+                "line": 3,
+                "revision": "9cb5f00b203f9ec4724d78402ef9b0234368fa05",
+                "quote": "    Map<String,String> forward(Map<String,String> message) {"
+              }
+            ],
+            "state": "candidate"
+          }
+        ],
+        "refuted": [],
+        "summary": "holdId extraction may produce null reservationId",
+        "stages": [
+          {
+            "status": "ok",
+            "format": "strict",
+            "answerCharacters": 409,
+            "seconds": 10.8,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 2497,
+            "inputTokens": 1378,
+            "outputTokens": 1119,
+            "cached": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 179,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "f311b0b0e25fe936931e7040d7597fc5215d2c7fec65ac877615a89b4066dda9",
+            "stage": "hypothesis"
+          }
+        ],
+        "excerpts": [
+          {
+            "id": "E1",
+            "path": "relay/Relay.java",
+            "revision": "9cb5f00b203f9ec4724d78402ef9b0234368fa05",
+            "start": 3,
+            "end": 6,
+            "text": "    Map<String,String> forward(Map<String,String> message) {\n        String channel = \"/v1/reserve\";\n        return Map.of(\"reservationId\", message.get(\"holdId\"));\n    }",
+            "clipped": false,
+            "active": true,
+            "reason": "start",
+            "status": "parsed",
+            "name": "forward",
+            "details": {
+              "routes": [
+                "/v1/reserve"
+              ],
+              "verbs": [
+                "get"
+              ],
+              "fields": [
+                "/v1/reserve",
+                "holdId",
+                "reservationId"
+              ],
+              "topics": [],
+              "units": [],
+              "transitions": [],
+              "schema": [
+                "v1"
+              ],
+              "symbols": [
+                "channel",
+                "forward",
+                "holdId",
+                "message",
+                "reservationId",
+                "reserve"
+              ],
+              "handler": "",
+              "parameters": "(Map<String,String> message)",
+              "calls": [
+                [
+                  "Map",
+                  "of"
+                ],
+                [
+                  "message",
+                  "get"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "E2",
+            "path": "booking/Booking.java",
+            "revision": "522ee0d9210df165e2b35863beb7268c8f27c9e5",
+            "start": 3,
+            "end": 7,
+            "text": "    // POST paid booking. The response must carry the durable reference.\n    Map<String,String> reserve(String paidId) {\n        String channel = \"/v1/reserve\";\n        return Map.of(\"holdId\", paidId);\n    }",
+            "clipped": false,
+            "active": true,
+            "reason": "routes:/v1/reserve via forward, fields:holdId via forward, fields:/v1/reserve via forward",
+            "status": "parsed",
+            "name": "reserve",
+            "details": {
+              "routes": [
+                "/v1/reserve"
+              ],
+              "verbs": [],
+              "fields": [
+                "/v1/reserve",
+                "holdId"
+              ],
+              "topics": [],
+              "units": [],
+              "transitions": [],
+              "schema": [
+                "v1"
+              ],
+              "symbols": [
+                "channel",
+                "holdId",
+                "paidId",
+                "reserve"
+              ],
+              "handler": "",
+              "parameters": "(String paidId)",
+              "calls": [
+                [
+                  "Map",
+                  "of"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "E3",
+            "path": "checkout/checkout.js",
+            "revision": "cb53ac771e4f80701c1a94c8304b4882d92fc66d",
+            "start": 1,
+            "end": 6,
+            "text": "// Every paid checkout must confirm its booking using the returned reference.\nfunction checkout(bus, confirm) {\n    const message = bus.post(\"/v1/reserve\");\n    if (!message.reservationId) return \"confirmation failed\";\n    return confirm(message.reservationId);\n}",
+            "clipped": false,
+            "active": true,
+            "reason": "routes:/v1/reserve via forward, fields:/v1/reserve via forward, symbol:reserve via forward",
+            "status": "parsed",
+            "name": "checkout",
+            "details": {
+              "routes": [
+                "/v1/reserve"
+              ],
+              "verbs": [
+                "post"
+              ],
+              "fields": [
+                "/v1/reserve",
+                "confirmation failed"
+              ],
+              "topics": [],
+              "units": [],
+              "transitions": [],
+              "schema": [
+                "v1"
+              ],
+              "symbols": [
+                "checkout",
+                "confirm",
+                "confirmation",
+                "const",
+                "failed",
+                "message",
+                "post",
+                "reservationId",
+                "reserve"
+              ],
+              "handler": "",
+              "parameters": "(bus, confirm)",
+              "calls": [
+                [
+                  "",
+                  "confirm"
+                ],
+                [
+                  "bus",
+                  "post"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "E4",
+            "path": "checkout/package.json",
+            "revision": "cb53ac771e4f80701c1a94c8304b4882d92fc66d",
+            "start": 1,
+            "end": 1,
+            "text": "{\"name\": \"checkout\", \"version\": \"1.0.0\"}",
+            "clipped": false,
+            "active": true,
+            "reason": "symbol:checkout via checkout",
+            "status": "document",
+            "name": ".json",
+            "details": {}
+          }
+        ],
+        "specialty": "contracts",
+        "index": {
+          "omitted": 0
+        },
+        "seconds": 10.801,
+        "tokens": 2497,
+        "metered": true,
+        "start": {
+          "target": "relay/Relay.java",
+          "line": 3,
+          "name": "forward",
+          "specialty": "contracts",
+          "intent": "uniform",
+          "fallback": false
+        }
+      }
+    ],
+    "tokens": 2497,
+    "accounted": true,
+    "assessment": "INCONCLUSIVE",
+    "verified": 0,
+    "stop": "exhausted"
+  },
+  "replay": {
+    "run": "50c975006179a199f3dab37e2942fde855465158e27b3e9b3faf65bbf6143bab",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": true
+  },
+  "developmentWitness": {
+    "snapshot": "ac446d98e222606a6664c8ec938b05c501fcf68b4621aee5fff88f2252609cad",
+    "channel": "/v1/reserve",
+    "input": "B-123",
+    "localShape": true,
+    "sent": {
+      "holdId": "B-123"
+    },
+    "delivered": {
+      "reservationId": "B-123"
+    },
+    "requires": "reservationId",
+    "expected": "confirmed",
+    "actual": "confirmed",
+    "verdict": "clean"
+  }
+}

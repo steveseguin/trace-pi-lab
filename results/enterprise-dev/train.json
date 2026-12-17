@@ -1,0 +1,32 @@
+{
+  "inventory": {
+    "generation": "48fb21ced1f82d0ebbbf0d13f6ba221c9641b7f0ba4a659fe07928bd168a23da",
+    "files": 544,
+    "lines": 34218,
+    "parsedBlobs": 544,
+    "reused": 0,
+    "setupTokens": 0,
+    "readSeconds": 0.02274031900742557,
+    "parseSeconds": 0.380535180811421,
+    "writeSeconds": 0.08637121778156143,
+    "failures": [],
+    "seconds": 0.5349534600100014
+  },
+  "excluded": 1691,
+  "revision": "462a80cc8a9645bdd2edf82bfb62575528726979",
+  "repository": "train-ticket-with-test-suites",
+  "knownDeployment": false,
+  "independentSystems": 0,
+  "targeted": {
+    "starts": 100,
+    "unknown": 100,
+    "totalExcerpts": 919,
+    "fallbacks": 17
+  },
+  "uniform": {
+    "starts": 100,
+    "unknown": 100,
+    "totalExcerpts": 928,
+    "fallbacks": 0
+  }
+}
