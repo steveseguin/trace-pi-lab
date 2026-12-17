@@ -1,5 +1,9 @@
 # Pi field guide for functional bug discovery
 
+## Trace v2 development observations
+
+The [booking pilot](../results/v2-pilot/README.md) exposed a speculative alert about an inactive consumer, malformed outputs and an HTTP 429. Inspect deployment bindings and transformations before escalating. Treat a PR abstention as uncertainty. Log category fallbacks and use a distinct reproducible random stream per task to avoid repeatedly selecting the same start.
+
 This is a working record. **Observed** means we reproduced the behavior under the stated conditions. **Supported elsewhere** means a linked source motivates the technique. **Proposed** means it still needs a matched trial here. The focus is business correctness across application boundaries. This guide excludes security analysis.
 
 ## Practices worth keeping

@@ -1,5 +1,9 @@
 # Measurements
 
+## Trace v2 development
+
+The [Trace v2 pilot](v2-pilot/README.md) is a separate series with eleven hosted assignments and 24 development wire replays. Its repeated cases and incomplete metering are excluded from the earlier study and the locked v2 benchmark.
+
 The tables count the whole assigned workload, including failures. Read the [decision rule](../docs/PROTOCOL.md) before interpreting rates. Instrumentation pilots are excluded from the selection sample.
 
 | Run | Scope and interpretation |

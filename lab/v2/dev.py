@@ -85,10 +85,17 @@ def benchmark(root, db, tasks):
         files = snapshot(root, c)
         graph = Graph(db, c, files)
         try:
+            import time
+
+            before = time.perf_counter()
             packet = graph.packet()
+            packet_ms = (time.perf_counter() - before) * 1000
+            seed = int(digest([40721, cid])[:15], 16)
             row = dict(
                 id=cid,
                 **graph.stats,
+                seed=seed,
+                packetMs=round(packet_ms, 3),
                 methods=sum(
                     x["symbol"] not in ("declaration", "contract") for x in graph.items
                 ),
@@ -97,9 +104,15 @@ def benchmark(root, db, tasks):
                 selection={},
             )
             for weighted in (False, True):
-                starts = sample(graph.items, 5, 40721, weighted, [c["target"]])
+                starts = sample(graph.items, 5, seed, weighted, [c["target"]])
                 row["selection"]["targeted" if weighted else "uniform"] = [
-                    (why, x["id"]) for why, x in starts
+                    (
+                        why,
+                        x["id"],
+                        x["path"] == c["target"]
+                        and x["start"] <= c["line"] <= x["end"],
+                    )
+                    for why, x in starts
                 ]
             result.append(row)
         finally:

@@ -1,5 +1,12 @@
 # Experiments awaiting evidence
 
+## Trace v2 confirmation prerequisites
+
+1. Establish an independent curator and blinded adjudicators. Seal ten unseen families before candidate tuning.
+2. Reconcile failed NVIDIA calls and validate pacing on development work before reserving the full budget.
+3. Isolate prompt shape, deployment hints, retrieval and second-pass effects. Measure inactive-path claims, severity stability and decisive clean coverage.
+4. Complete the [locked comparison](V2-OPERATIONS.md#independent-confirmation) and preserve every unsuccessful result. Keep real-project shadow validation separate.
+
 Do not change more than one component during an ablation. Record the build, paired input IDs, stopping rule, evidence, trade-offs and negative results. Keep the confirmation sample out of tuning.
 
 | Order | Idea | Comparison and decision |
