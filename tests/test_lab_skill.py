@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import pi_harness as pi
 from lab.engine import trial
-from lab.skill import MOUNT, with_skill
+from lab.skill import MOUNT
 from tests.project import SyntheticProject
 
 
@@ -58,7 +58,7 @@ class ExplicitSkillTest(SyntheticProject):
                 self.wfile.write(("data: " + json.dumps(chunk) + "\n\ndata: [DONE]\n\n").encode())
 
         with tempfile.TemporaryDirectory() as d, HTTPServer(("127.0.0.1", 0), Host) as server:
-            original, original_command = pi.prepare, pi.command
+            original = pi.prepare
 
             def prepare(folder, model):
                 original(folder, model)
@@ -68,22 +68,21 @@ class ExplicitSkillTest(SyntheticProject):
                 )
                 assert "api.nvidia.com" not in cfg.read_text()
 
-            def command(*args, **kwargs):
-                return with_skill(original_command(*args, **kwargs))
-
             work = Path(d)
             (work / "src").mkdir()
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
                 with (
                     patch.object(pi, "prepare", prepare),
-                    patch.object(pi, "command", command),
                     patch.object(pi, "load_key", return_value="offline-placeholder"),
                 ):
-                    metrics, answer = trial(work, "Review the function.", time.time() + 12)
+                    metrics, answer = trial(
+                        work, "Review the function.", time.time() + 12, mount_skill=True
+                    )
             finally:
                 server.shutdown()
         self.assertEqual(metrics["status"], "ok")
+        self.assertTrue(metrics["skillRead"])
         self.assertEqual(answer, {"verdict": "clean"})
         self.assertEqual(len(seen), 2)
         self.assertEqual(

@@ -17,16 +17,18 @@ from pathlib import Path
 
 import pi_harness as pi
 
-from . import cases
+from . import cases, journeys, skill, variants
 from .engine import Budget, JavaMap, instruction, trial
 
 PRIVATE = pi.ROOT / "private" / "lab"
 PROFILES = ("vanilla", "guide", "map", "guided")
+STAGES = {"dev": cases.DEV, "confirm": cases.HOLDOUT, "skills": cases.DEV, "journey": journeys.JOURNEYS}
+ARMS = {"dev": PROFILES, "confirm": PROFILES, "skills": variants.SKILLS, "journey": variants.CHECKOUT}
 FATAL = ("auth", "denied", "model", "invalid", "quota")
 TRANSIENT = ("rate", "network", "server", "provider", "process", "retry_blocked")
 
 
-def evaluate(answer, flow, broken, oracle, prod):
+def evaluate(answer, flow, broken, oracle, prod, *, correct=None):
     verdict = answer["verdict"] if answer else "incomplete"
     result = {
         "verdict": verdict,
@@ -44,14 +46,15 @@ def evaluate(answer, flow, broken, oracle, prod):
         if isinstance(where, str)
         else None
     )
-    correct = cases.files(flow, False)
+    if correct is None:
+        correct = cases.files(flow, False)
     changed = {
         (Path(k).name, i)
         for k, v in prod.items()
         for i, (a, b) in enumerate(zip(v.splitlines(), correct[k].splitlines(), strict=True), 1)
         if a != b
     }
-    result["localized"] = bool(loc and (loc[1], int(loc[2])) in changed)
+    result["localized"] = bool(broken and loc and (loc[1], int(loc[2])) in changed)
     xs = answer.get("input")
     if not flow.valid(xs):
         return result
@@ -98,6 +101,38 @@ def stamp():
     return dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
 
 
+def fingerprint():
+    files = [
+        *sorted(Path(__file__).parent.glob("*.py")),
+        pi.ROOT / "pi_harness.py",
+        pi.ROOT / "dashboard/reviewer.py",
+        skill.SKILL,
+        *sorted(journeys.SOURCE.glob("*/*.java")),
+    ]
+    h = hashlib.sha256()
+    for f in files:
+        h.update(hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def extra_scores(answer, flow, broken, oracle, prod, correct, result, observations):
+    citation = variants.quoted_line(answer, prod)
+    resolved = (
+        evaluate(answer | {"where": citation}, flow, broken, oracle, prod, correct=correct)
+        if citation
+        else result
+    )
+    exposed = observations is not None and any(
+        y != flow.expected(*x) for x, y in zip(variants.PROBES, observations, strict=True)
+    )
+    return {
+        "quoteFound": bool(citation),
+        "quoteVerified": resolved["verified"],
+        "probeExposes": exposed,
+        "usedProbe": observations is not None and tuple(result.get("input", [])) in variants.PROBES,
+    }
+
+
 def run(args, until):
     folder = PRIVATE / args.run
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -119,18 +154,7 @@ def run(args, until):
         "budget": asdict(budget),
         "backgroundFiles": args.background,
         "pi": subprocess.check_output(["pi", "--version"], text=True).strip(),
-        "build": hashlib.sha256(
-            b"".join(
-                p.read_bytes()
-                for p in [
-                    Path(__file__),
-                    Path(__file__).with_name("engine.py"),
-                    Path(__file__).with_name("output.py"),
-                    Path(__file__).with_name("cases.py"),
-                    pi.ROOT / "pi_harness.py",
-                ]
-            )
-        ).hexdigest(),
+        "build": fingerprint(),
     }
     if config.exists() and json.loads(config.read_text()) != config_data:
         raise ValueError("Run settings or code changed. Use a different run name.")
@@ -140,7 +164,8 @@ def run(args, until):
     if any(r["status"] in FATAL for r in past):
         return "blocked"
     transient = rates = 0
-    flows = {"dev": cases.DEV, "confirm": cases.HOLDOUT}[args.stage]
+    flows = STAGES[args.stage]
+    lifecycle = args.stage == "journey"
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
         src = work / "src"
@@ -151,11 +176,18 @@ def run(args, until):
                 continue
             if until - time.time() < 25:
                 return "deadline"
-            prod = cases.build(src, flow, broken)
-            oracle = cases.compile_case(work, flow, prod)
+            if lifecycle:
+                prod = journeys.build(src, flow, broken)
+                correct = journeys.files(flow, False)
+                oracle = journeys.compile_case(work, prod)
+            else:
+                prod = cases.build(src, flow, broken)
+                correct = cases.files(flow, False)
+                oracle = cases.compile_case(work, flow, prod)
             cases.verify(oracle, flow, broken)
             target = next(p for p in prod if p.endswith("Workflow.java"))
-            packet = JavaMap(src).packet(target)
+            packet = JavaMap(src).packet(target, limit=10000 if lifecycle else 7000)
+            probes = cases.observe(oracle, variants.PROBES) if "observations" in order else None
             for profile in order:
                 ident = block + "-" + profile
                 if ident in done:
@@ -164,10 +196,19 @@ def run(args, until):
                     return "deadline"
                 if (PRIVATE / "STOP").exists():
                     return "operator"
-                prompt = instruction(target, profile, packet)
+                observations = probes if profile == "observations" else None
+                if args.stage in ("dev", "confirm"):
+                    prompt = instruction(target, profile, packet)
+                else:
+                    prompt = variants.prompt(target, profile, packet, observations)
                 started = stamp()
-                metrics, answer = trial(work, prompt, until, budget)
-                result = evaluate(answer, flow, broken, oracle, prod)
+                metrics, answer = trial(
+                    work, prompt, until, budget, mount_skill=profile in variants.MOUNT_SKILL
+                )
+                result = evaluate(answer, flow, broken, oracle, prod, correct=correct)
+                result.update(
+                    extra_scores(answer, flow, broken, oracle, prod, correct, result, observations)
+                )
                 row = dict(
                     id=ident,
                     at=started,
@@ -215,13 +256,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--live", action="store_true", required=True)
     p.add_argument("--run", required=True)
-    p.add_argument("--stage", choices=("dev", "confirm"), default="dev")
-    p.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES))
+    p.add_argument("--stage", choices=STAGES, default="dev")
+    p.add_argument("--profiles", nargs="+")
     p.add_argument("--seed", type=int, default=9601)
     p.add_argument("--reps", type=int, default=1)
-    p.add_argument("--background", type=int, default=1800)
+    p.add_argument("--background", type=int)
     p.add_argument("--seconds", type=int, default=180)
-    p.add_argument("--turns", type=int, default=10)
+    p.add_argument("--turns", type=int, default=14)
     p.add_argument(
         "--no-thinking", action="store_true", help="Request non-reasoning mode and temperature 0.2"
     )
@@ -229,6 +270,14 @@ def main():
     p.add_argument("--tokens", type=int, default=64000)
     p.add_argument("--until", required=True, help="Absolute deadline with timezone")
     args = p.parse_args()
+    allowed = ARMS[args.stage]
+    args.profiles = args.profiles or list(allowed)
+    if len(set(args.profiles)) != len(args.profiles) or not set(args.profiles) <= set(allowed):
+        p.error("Use distinct arms from " + ", ".join(allowed))
+    if args.background is None:
+        args.background = 5000 if args.stage == "journey" else 1800
+    if min(args.reps, args.seconds, args.turns, args.tokens) < 1 or args.background < 0:
+        p.error("Use positive trial limits")
     until = dt.datetime.fromisoformat(args.until)
     if not until.tzinfo or not re.fullmatch(r"[a-z0-9-]{1,60}", args.run):
         p.error("Use a timezone and a simple run ID")

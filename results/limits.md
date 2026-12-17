@@ -42,3 +42,26 @@ This is an offline replay. Drop any verdict that arrived after the stated limit.
 | vanilla | 5 turns | 0 | 0 | 0 | 13 | — |
 | vanilla | 8 turns | 0 | 0 | 0 | 13 | — |
 | vanilla | 10 turns | 1 | 1 | 0 | 10 | — |
+
+## [confirm01](confirm01/)
+
+| Arm | Stricter limit | Hits | Controls | Alarms | Lost | Seconds saved |
+|---|---|---:|---:|---:|---:|---:|
+| guided | Recorded | 9 | 8 | 0 | 0 | — |
+| guided | 30 s | 3 | 2 | 0 | 15 | 427.3 |
+| guided | 60 s | 8 | 6 | 0 | 4 | 131.5 |
+| guided | 90 s | 8 | 8 | 0 | 1 | 31.8 |
+| guided | 120 s | 9 | 8 | 0 | 0 | 0 |
+| guided | 3 turns | 8 | 2 | 0 | 8 | — |
+| guided | 5 turns | 8 | 8 | 0 | 1 | — |
+| guided | 8 turns | 9 | 8 | 0 | 0 | — |
+| guided | 10 turns | 9 | 8 | 0 | 0 | — |
+| vanilla | Recorded | 2 | 10 | 0 | 0 | — |
+| vanilla | 30 s | 0 | 4 | 0 | 13 | 271.0 |
+| vanilla | 60 s | 1 | 9 | 0 | 3 | 55.9 |
+| vanilla | 90 s | 2 | 10 | 0 | 0 | 9.7 |
+| vanilla | 120 s | 2 | 10 | 0 | 0 | 0 |
+| vanilla | 3 turns | 0 | 0 | 0 | 20 | — |
+| vanilla | 5 turns | 1 | 0 | 0 | 19 | — |
+| vanilla | 8 turns | 1 | 0 | 0 | 19 | — |
+| vanilla | 10 turns | 1 | 2 | 0 | 15 | — |

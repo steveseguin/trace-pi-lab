@@ -9,8 +9,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from .cases import DEV, HOLDOUT
-from .run import PRIVATE, PROFILES
+from .run import ARMS, PRIVATE, STAGES
 
 FIELDS = [
     "id",
@@ -41,6 +40,7 @@ FIELDS = [
     "reasoningTokens",
     "cached",
 ]
+EXTRAS = ["skillRead", "quoteFound", "quoteVerified", "probeExposes", "usedProbe"]
 VALID_STATUS = {
     "ok",
     "quota",
@@ -73,13 +73,13 @@ def sign_test(wins, losses):
     return min(1, 2 * sum(math.comb(n, i) for i in range(min(wins, losses) + 1)) / 2**n)
 
 
-def compare(rows, profile):
+def compare(rows, profile, baseline="vanilla"):
     pairs = {}
     for row in rows:
-        if row["broken"] and row["profile"] in ("vanilla", profile):
+        if row["broken"] and row["profile"] in (baseline, profile):
             k = row["flow"], row["rep"], row["digest"]
             pairs.setdefault(k, {})[row["profile"]] = row["verified"]
-    paired = [(v[profile], v["vanilla"]) for v in pairs.values() if len(v) == 2]
+    paired = [(v[profile], v[baseline]) for v in pairs.values() if len(v) == 2]
     wins = paired.count((True, False))
     losses = paired.count((False, True))
     p = sign_test(wins, losses) if len({k[1] for k in pairs}) == 1 else None
@@ -115,7 +115,11 @@ def rank(score):
 
 
 def validate(r):
-    assert r["profile"] in PROFILES and r["flow"] in {f.name for f in DEV + HOLDOUT}
+    assert r["profile"] in {a for names in ARMS.values() for a in names}
+    assert r["flow"] in {f.name for flows in STAGES.values() for f in flows}
+    for k in EXTRAS:
+        if k in r:
+            assert type(r[k]) is bool
     assert r["id"] == f"{r['rep']}-{r['flow']}-{int(r['broken'])}-{r['profile']}"
     assert r["status"] in VALID_STATUS and r["verdict"] in {"incomplete", "uncertain", "clean", "bug"}
     assert re.fullmatch(r"[0-9T:+-]{20,30}", r["at"])
@@ -157,7 +161,20 @@ def render(run, folder, rows, config):
         validate(r)
     profiles = config["profiles"]
     table = [score(rows, a) for a in profiles]
-    total = (len(DEV) if config["stage"] == "dev" else len(HOLDOUT)) * 2 * len(profiles) * config["reps"]
+    stage = config["stage"]
+    if not set(profiles) <= set(ARMS[stage]) or len(set(profiles)) != len(profiles):
+        raise ValueError("Invalid profile set")
+    expected = {
+        f"{rep}-{flow.name}-{b}-{a}"
+        for flow in STAGES[stage]
+        for rep in range(config["reps"])
+        for b in (0, 1)
+        for a in profiles
+    }
+    if not {r["id"] for r in rows} <= expected:
+        raise ValueError("Unexpected trial ID")
+    baseline = "vanilla" if "vanilla" in profiles else profiles[0]
+    total = len(expected)
     complete = total == len(rows)
     lines = [
         f"# {run} · {config['stage']}",
@@ -185,15 +202,15 @@ def render(run, folder, rows, config):
             "",
             "## Paired faulty workflows",
             "",
-            "| Candidate vs vanilla | Wins | Losses | Ties | Unmatched | Two-sided sign p |",
+            f"| Candidate vs {baseline} | Wins | Losses | Ties | Unmatched | Two-sided sign p |",
             "|---|---:|---:|---:|---:|---:|",
         ]
     )
     for a in profiles:
-        if a == "vanilla" or "vanilla" not in profiles:
+        if a == baseline:
             continue
-        w, l, t, u, p = compare(rows, a)
-        pv = "—" if p is None or not complete else f"{p:.5f}"
+        w, l, t, u, p = compare(rows, a, baseline)
+        pv = "—" if p is None or not complete or stage not in ("dev", "confirm") else f"{p:.5f}"
         lines.append(f"| {a} | {w} | {l} | {t} | {u} | {pv} |")
     if complete and config["stage"] == "dev" and any(x["arm"] != "vanilla" for x in table):
         choice = min((x for x in table if x["arm"] != "vanilla"), key=rank)["arm"]
@@ -201,6 +218,36 @@ def render(run, folder, rows, config):
             "",
             f"Development selection under the frozen rule is **{choice}**. Confirmation requires independent cases.",
         ]
+    if stage == "skills":
+        lines += [
+            "",
+            "## Skill and quote checks",
+            "",
+            "| Arm | Skill reads / trials | Exact quotes | Hits with quote resolver | Gained | Lost |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for arm in profiles:
+            group = [r for r in rows if r["profile"] == arm]
+            reads = sum(r["skillRead"] for r in group)
+            found = sum(r["quoteFound"] for r in group)
+            verified = sum(r["quoteVerified"] for r in group)
+            gains = sum(r["quoteVerified"] and not r["verified"] for r in group)
+            losses = sum(r["verified"] and not r["quoteVerified"] for r in group)
+            lines.append(f"| {arm} | {reads}/{len(group)} | {found} | {verified} | {gains} | {losses} |")
+    if stage == "journey":
+        group = [r for r in rows if r["profile"] == "observations" and r["broken"]]
+        lines.extend(
+            [
+                "",
+                "## Fixed observations",
+                "",
+                (
+                    f"The probes exposed a discrepancy on {sum(r['probeExposes'] for r in group)}/{len(group)} faulty assignments. "
+                    f"{sum(r['usedProbe'] and r['verified'] for r in group)} of the {sum(r['verified'] for r in group)} verified observations-arm reports reused a probe. "
+                    "All treatments are variants of a single checkout. Treat differences as descriptive."
+                ),
+            ]
+        )
     lines += ["", "## Stop reasons", ""]
     for profile in profiles:
         counts = Counter(r["status"] for r in rows if r["profile"] == profile)
@@ -222,7 +269,12 @@ def render(run, folder, rows, config):
             )
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "trials.csv").open("w") as f:
-        writer = csv.DictWriter(f, FIELDS, extrasaction="ignore", lineterminator="\n")
+        writer = csv.DictWriter(
+            f,
+            FIELDS + [k for k in EXTRAS if any(k in r for r in rows)],
+            extrasaction="ignore",
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(rows)
     (folder / "README.md").write_text("\n".join(lines) + "\n")

@@ -14,6 +14,7 @@ import pi_harness as pi
 from dashboard.reviewer import ReviewStop, terminate
 
 from .output import parse
+from .skill import MOUNT, with_skill
 
 
 @dataclass(frozen=True)
@@ -181,7 +182,7 @@ def _stream(pipe, events):
         events.put(False)
 
 
-def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
+def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False):
     """One real Pi process, one fixed model, fresh home, no session or model fallback."""
     start = time.monotonic()
     deadline = min(start + budget.seconds, start + until - time.time())
@@ -209,6 +210,8 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
     }
     (folder / "settings.json").write_text(json.dumps(settings))
     cmd = pi.command(folder, model, "review", sources=work / "src")
+    if mount_skill:
+        cmd = with_skill(cmd)
     cmd[-1:] = ["--mode", "json", prompt]
     env = {
         "HOME": "/home/pi",
@@ -312,6 +315,7 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
         "turns": calls,
         "tools": dict(tools),
         "opened": len(opened),
+        "skillRead": mount_skill and MOUNT in opened,
         "errors": errors,
         "repeated": progress.repeated,
         "tokens": usage["totalTokens"],

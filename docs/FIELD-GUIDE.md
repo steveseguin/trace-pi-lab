@@ -53,3 +53,9 @@ In [dev02](../results/dev02/), the guide alone verified 2 of 8 faulty tasks, tie
 - A strict JSON-only reader would have counted neither of vanilla's two verified findings. Preserve safe single-object extraction as its own measurement. Never interpret guessed fragments or multiple verdicts as confirmed results.
 - The packet arm found seven reproducible differences. Two named the wrong line. Separate diagnosis from source localization. Measure an exact quote-based resolver and retain its original score.
 - No live cycle stop fired in this run. The loop detector is tested with controlled tool events. Its benefit in live reviews remains unknown.
+
+### Held-out result
+
+[Confirmation](../results/confirm01/) supports a gain in producing complete, correctly localized findings on small Java contracts. It also showed a cost in clean-case handling. Both arms completed the same number of assignments. Guided lost four controls and vanilla lost two. The overall decision rule was missed. Never deploy on faulty cases alone.
+
+The [replay](../results/limits.md) favors an initial 120 seconds and eight replies for a complete small packet if latency matters. The original 180 seconds and 14 replies remain a safer comparison budget for navigation-heavy work. Measure the impact again on multi-file state transitions. Preserve the 75-second idle timeout, token and tool limits in either case. No automatic retries on already completed cases.

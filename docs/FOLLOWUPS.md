@@ -27,3 +27,16 @@ Each control is a different equivalent expression. Its treatment differs in one 
 Use seed 24007. Compare vanilla, map, and observations. Give map and observations a 10,000-character limit to accommodate all reachable code. The observations arm includes a fixed set of input and output pairs produced by a host-owned observer on the assigned version. It never supplies expected values. Choose probes once for the whole workflow, independently of version and grading outcome. This arm requires trusted executable fixtures. It cannot be directly transferred to a static-only review. Track whether a reproducer reuses one of the probes and whether any probe would have exposed the fault.
 
 For both studies, report raw paired differences, errors and elapsed time. Experiments can be curtailed by the overall campaign deadline or a provider stop.
+
+## Reproduction
+
+After provisioning the separate host credentials, each command below consumes hosted inference quota. Set an explicit UTC deadline for the campaign. Run sequentially and inspect each stop before starting the next.
+
+```bash
+set +x
+.venv/bin/python -m lab.run --live --run my-skills --stage skills --seed 22003 --until "$DEADLINE"
+.venv/bin/python -m lab.report my-skills
+.venv/bin/python -m lab.run --live --run my-checkout --stage journey --seed 24007 --until "$DEADLINE"
+.venv/bin/python -m lab.report my-checkout
+.venv/bin/python -m lab.limits my-skills my-checkout
+```

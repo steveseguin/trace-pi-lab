@@ -17,3 +17,13 @@ To regenerate a table on the host, use `.venv/bin/python -m lab.report dev01`. E
 All 64 [dev02](dev02/) trials finished. The [frozen selection](dev02/selection.json) went to the map plus checklist. It verified 6/8 faults against 2/8 for vanilla and returned 6/8 correct clean decisions against 8/8. Zero false alarms for every arm does not offset incomplete controls. The map alone verified 5/8, gave correct clean decisions on 8/8, finished all 16 assignments and used 123,007 reported tokens against 568,915 for vanilla. It produced seven valid counterexamples. Two of those named a wrong line.
 
 This sample chose an approach. It cannot validate that choice. The separate confirmation sample uses only the selected approach and vanilla. The measured development configuration and scoring code are in [commit 53aa046](https://github.com/steveseguin/trace-pi-lab/tree/53aa046).
+
+### Held-out comparison
+
+The [48 confirmation assignments](confirm01/) used 12 previously untouched pairs. Guided Pi verified 9/12 faults and vanilla verified 2/12. On the paired faulty versions there were seven guided wins, no vanilla wins and five ties. The exact two-sided sign test gives p = 0.015625. Each approach completed 20/24 assignments with zero observed false alarms. **The overall promotion rule failed.** Guided Pi correctly cleared 8/12 controls to vanilla's 10/12. All four guided interruptions occurred on controls, including a provider error. None were removed or rerun.
+
+The gap in *diagnosis* was smaller than the gap in complete reports. Guided produced 11 executable examples to vanilla's eight. Six vanilla examples missed the precise causal location. Five were off by one or two lines in the correct file. One guided example missed the line by one and another had a priority outside the required schema. A localization aid might improve a report without changing diagnostic ability.
+
+Guided used 419,887 reported tokens versus 857,967 for vanilla, about 51% fewer, yet took 1,082.5 seconds versus 921.4 seconds across both classes. A drop in messages did not guarantee a faster run. The [cutoff replay](limits.md) retains all guided confirmation hits at 120 seconds and eight turns when varying the limits separately. A 90-second or five-turn cap would have lost one each. These numbers are conditional on this sample, endpoint and instrumented build.
+
+Recreate the frozen baseline with [commit 158c8dd](https://github.com/steveseguin/trace-pi-lab/tree/158c8dd). The order seed does not fix the provider's responses. The later runner adds instrumentation and separately named experiments.

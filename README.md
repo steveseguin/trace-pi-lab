@@ -52,3 +52,5 @@ The runner takes a local lock. Create `private/lab/STOP` to stop before the next
 [lab/cases.py](lab/cases.py) defines the public contracts, implementations and hidden reference functions. [lab/engine.py](lab/engine.py) contains the exact prompt components, class-reference map, bounded Pi execution and loop checks. [lab/run.py](lab/run.py) owns matched task order, lifecycle and scoring. Private trial artifacts are in `private/lab/<run>/`. No part of this repo is a production training dataset.
 
 - [Follow-up study plans](docs/FOLLOWUPS.md) include an exhaustive Java checkout benchmark and a controlled comparison of skill delivery.
+
+The [first independent comparison](results/confirm01/) verified 9 of 12 assigned faults with a compact source map and checklist, compared with 2 of 12 with vanilla Pi. The new approach cleared fewer correct versions, so it failed the full promotion rule. See the [interpretation](results/README.md) before drawing conclusions about production use.
