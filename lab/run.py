@@ -30,6 +30,7 @@ STAGES = {
     "skills": cases.DEV,
     "journey": journeys.JOURNEYS,
     "routes": routes.ROUTES,
+    "paced": routes.PACED,
 }
 ARMS = {
     "dev": PROFILES,
@@ -37,6 +38,7 @@ ARMS = {
     "skills": variants.SKILLS,
     "journey": variants.CHECKOUT,
     "routes": ("vanilla", "route"),
+    "paced": ("vanilla", "route", "packet"),
 }
 FATAL = ("auth", "denied", "model", "invalid", "quota")
 TRANSIENT = ("rate", "network", "server", "provider", "process", "retry_blocked")
@@ -121,6 +123,7 @@ def fingerprint():
         pi.ROOT / "pi_harness.py",
         pi.ROOT / "dashboard/reviewer.py",
         skill.SKILL,
+        pi.ROOT / "pi/extensions/pace.ts",
         pi.ROOT / "review_packet.py",
         pi.ROOT / "dashboard/indexer.py",
         Path(routes.__file__),
@@ -161,6 +164,7 @@ def run(args, until):
         tokens=args.tokens,
         reasoning=args.reasoning,
         thinking=not args.no_thinking,
+        interval_ms=getattr(args, "interval_ms", 0),
     )
     spacing = getattr(args, "spacing", 0)
     config_data = {
@@ -185,8 +189,13 @@ def run(args, until):
     transient = rates = 0
     flows = STAGES[args.stage]
     lifecycle = args.stage == "journey"
-    routed = args.stage == "routes"
-    ready_at = dt.datetime.fromisoformat(past[-1]["at"]).timestamp() + spacing if past else 0
+    routed = args.stage in ("routes", "paced")
+    ready_at = 0
+    if past:
+        prev = past[-1]
+        ready_at = dt.datetime.fromisoformat(prev["at"]).timestamp() + max(
+            spacing, prev["seconds"] + prev.get("retryAfter", 0) + 2
+        )
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
         src = work / "src"
@@ -232,27 +241,42 @@ def run(args, until):
                 if (PRIVATE / "STOP").exists():
                     return "operator"
                 observations = probes if profile == "observations" else None
-                if profile == "route":
+                if profile in ("route", "packet"):
                     prompt = instruction(target, "map", packet).replace(
                         "static class references.", "static class references and route strings."
                     )
-                elif args.stage in ("dev", "confirm", "routes"):
+                    if profile == "packet":
+                        prompt = prompt.replace(
+                            "Work only in /review with read-only tools.",
+                            "Work only from the supplied production packet.",
+                        ).replace(
+                            "Verify by reading more if necessary.",
+                            "If essential evidence is missing, report uncertain.",
+                        )
+                elif args.stage in ("dev", "confirm", "routes", "paced"):
                     prompt = instruction(target, profile, packet)
                 else:
                     prompt = variants.prompt(target, profile, packet, observations)
                 started = stamp()
                 ready_at = time.time() + spacing
                 metrics, answer = trial(
-                    work, prompt, until, budget, mount_skill=profile in variants.MOUNT_SKILL
+                    work,
+                    prompt,
+                    until,
+                    budget,
+                    mount_skill=profile in variants.MOUNT_SKILL,
+                    packet_only=profile == "packet",
                 )
                 result = evaluate(answer, flow, broken, oracle, prod, correct=correct)
                 result.update(
                     extra_scores(answer, flow, broken, oracle, prod, correct, result, observations)
                 )
                 if routed:
-                    result["callerInPacket"] = profile == "route" and "Endpoint.java" in packet
+                    result["callerInPacket"] = (
+                        profile in ("route", "packet") and "Endpoint.java" in packet
+                    )
                     result["handlerInPacket"] = (
-                        profile == "route" and "/EstimateController.java" in packet
+                        profile in ("route", "packet") and "/EstimateController.java" in packet
                     )
                 row = dict(
                     id=ident,
@@ -284,11 +308,15 @@ def run(args, until):
                     return status
                 rates = rates + 1 if status == "rate" else 0
                 transient = transient + 1 if status in TRANSIENT else 0
+                if metrics.get("retryAfter", 0) >= until - time.time() and status == "rate":
+                    return "rate_until_deadline"
                 if rates >= 3:
                     return "rate_limit"
                 if transient >= 4:
                     return "provider_unavailable"
                 delay = 65 * rates if rates else (15 * transient if transient else 2)
+                if status == "rate":
+                    delay = max(delay, metrics.get("retryAfter", 0) + 1)
                 time.sleep(min(delay, max(0, until - time.time())))
             # The selected task is the only active target in every isolated project.
             for p in prod:
@@ -304,6 +332,12 @@ def main():
     p.add_argument("--stage", choices=STAGES, default="dev")
     p.add_argument("--profiles", nargs="+")
     p.add_argument("--seed", type=int, default=9601)
+    p.add_argument(
+        "--interval-ms",
+        type=int,
+        default=0,
+        help="Pace Pi requests within each process by this many milliseconds",
+    )
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--background", type=int)
     p.add_argument(
@@ -321,12 +355,14 @@ def main():
     p.add_argument("--tokens", type=int, default=64000)
     p.add_argument("--until", required=True, help="Absolute deadline with timezone")
     args = p.parse_args()
+    if not 0 <= args.interval_ms <= 60000:
+        p.error("Interval must be from 0 to 60000 milliseconds")
     allowed = ARMS[args.stage]
     args.profiles = args.profiles or list(allowed)
     if len(set(args.profiles)) != len(args.profiles) or not set(args.profiles) <= set(allowed):
         p.error("Use distinct arms from " + ", ".join(allowed))
     if args.background is None:
-        args.background = 5000 if args.stage in ("journey", "routes") else 1800
+        args.background = 5000 if args.stage in ("journey", "routes", "paced") else 1800
     if (
         min(args.reps, args.seconds, args.turns, args.tokens) < 1
         or min(args.spacing, args.background) < 0

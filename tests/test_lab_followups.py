@@ -39,7 +39,7 @@ class FollowupTest(unittest.TestCase):
     def test_complete_observation_pair(self):
         seen = []
 
-        def local_trial(work, prompt, until, budget, *, mount_skill):
+        def local_trial(work, prompt, until, budget, *, mount_skill, packet_only):
             self.assertFalse(mount_skill)
             seen.append(prompt)
             return {

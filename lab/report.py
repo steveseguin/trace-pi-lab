@@ -49,6 +49,7 @@ EXTRAS = [
     "callerInPacket",
     "handlerInPacket",
 ]
+HTTP_FIELDS = ["httpResponses", "lastStatus", "retryAfter"]
 VALID_STATUS = {
     "ok",
     "quota",
@@ -125,6 +126,9 @@ def rank(score):
 def validate(r):
     assert r["profile"] in {a for names in ARMS.values() for a in names}
     assert r["flow"] in {f.name for flows in STAGES.values() for f in flows}
+    for k in HTTP_FIELDS:
+        if k in r:
+            assert type(r[k]) is int and r[k] >= 0
     for k in EXTRAS:
         if k in r:
             assert type(r[k]) is bool
@@ -244,8 +248,8 @@ def render(run, folder, rows, config):
             gains = sum(r["quoteVerified"] and not r["verified"] for r in group)
             losses = sum(r["verified"] and not r["quoteVerified"] for r in group)
             lines.append(f"| {arm} | {reads}/{len(group)} | {found} | {verified} | {gains} | {losses} |")
-    if stage == "routes":
-        group = [r for r in rows if r["profile"] == "route"]
+    if stage in ("routes", "paced"):
+        group = [r for r in rows if r["profile"] in ("route", "packet")]
         lines += [
             "",
             "## Packet coverage",
@@ -266,6 +270,21 @@ def render(run, folder, rows, config):
                 ),
             ]
         )
+    if config["budget"].get("interval_ms"):
+        lines += [
+            "",
+            "## Request pacing",
+            "",
+            f"Pi requested at least {config['budget']['interval_ms']} ms between model calls within a trial. New trial starts were spaced by at least {config['spacing']} seconds. The same wall timer ran during waits within each trial. Inter-trial spacing is excluded from model seconds.",
+            "",
+            "| Arm | HTTP responses seen | Rate interruptions | Retry instructions |",
+            "|---|---:|---:|---:|",
+        ]
+        for arm in profiles:
+            values = [r for r in rows if r["profile"] == arm]
+            lines.append(
+                f"| {arm} | {sum(r['httpResponses'] for r in values)} | {sum(r['status'] == 'rate' for r in values)} | {sum(r['retryAfter'] > 0 for r in values)} |"
+            )
     lines += ["", "## Stop reasons", ""]
     for profile in profiles:
         counts = Counter(r["status"] for r in rows if r["profile"] == profile)
@@ -289,7 +308,7 @@ def render(run, folder, rows, config):
     with (folder / "trials.csv").open("w") as f:
         writer = csv.DictWriter(
             f,
-            FIELDS + [k for k in EXTRAS if any(k in r for r in rows)],
+            FIELDS + [k for k in EXTRAS + HTTP_FIELDS if any(k in r for r in rows)],
             extrasaction="ignore",
             lineterminator="\n",
         )

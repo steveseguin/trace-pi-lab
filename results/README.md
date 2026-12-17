@@ -35,3 +35,7 @@ The [80 exploratory assignments](skills01/) finished after one rate-limit breake
 Throttling interrupted 25/80 assignments, ranging from one in the map arm to seven in the inline arm. More messages can expose an approach to more provider interruptions. Do not estimate a skill's reasoning benefit by deleting interrupted assignments or attributing every interruption to the skill. The quotation arm supplied a uniquely resolvable full line just once and recovered no additional verified hits. Keep the raw line metric. Next try source IDs chosen from displayed lines.
 
 The implementation for this run is [commit 422d75f](https://github.com/steveseguin/trace-pi-lab/tree/422d75f).
+
+### Routing and provider reliability
+
+[Offline retrieval](route-retrieval.csv) found the operating controller in all 32 route-aware packets and none of the class-only packets on this deliberately crowded transport. [Hosted comparison](routes01/) stopped after two rate-limit breaks. We attempted 18 assignments. All nine vanilla attempts were interrupted. Do not compare diagnostic quality on these rows. The [design and stop record](../docs/ROUTES.md) preserve the 46 unattempted assignments and reserve only wholly untouched workflows for a future paced experiment. The runner is at [commit ed37f57](https://github.com/steveseguin/trace-pi-lab/tree/ed37f57).

@@ -25,3 +25,9 @@ Use `--stage routes --seed 31847 --spacing 75` for this comparison. The 75-secon
 ### First interruption
 
 The [first checkpoint](../results/routes01/) after 11 assignments contained seven rate-limited attempts. At 17:37 UTC the runner paused after three consecutive rate classifications. The 75-second spacing applied to new Pi processes. It did not space out individual model calls made as tools returned. All six vanilla attempts in this checkpoint were interrupted. No quality comparison is warranted under that imbalance. Continue this run under the unchanged settings only once after at least 30 minutes, without repeating any rows. Keep changes to per-call pacing in a separate study.
+
+### Final stop and unused workflows
+
+After the one allowed restart, the breaker fired at 18:17 UTC. We closed routes01 with 18 attempts out of the planned 64. All nine vanilla assignments and three of nine route assignments were throttled. None of these assignments will be retried. The [report](../results/routes01/) cannot identify better diagnostic quality.
+
+Exactly eight workflows have neither version attempted in routes01. A [test](../tests/test_lab_routes.py) checks this against the published rows. Reserve these for a separately named exploratory comparison with pacing. Use seed 28711, the same 5,000 background files, and the original 180-second limit. Compare vanilla, route with tools, and the route packet alone using Pi's no-tools option. The latter uses one reply and must report uncertainty when evidence is incomplete. The host must not pass any expected values or fault labels. Restrict claims to descriptive counts. A late switch to paced trial delivery and the small sample preclude treating this as the original preregistered confirmation. Report provider stops in full.

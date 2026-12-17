@@ -8,6 +8,13 @@ from studies import check_routes, routes
 
 
 class RoutedWorkflows(unittest.TestCase):
+    def test_paced_study_is_disjoint(self):
+        path = Path(__file__).resolve().parents[1] / "results/routes01/trials.csv"
+        with path.open() as f:
+            seen = {r["flow"] for r in csv.DictReader(f)}
+        self.assertEqual({f.name for f in routes.ROUTES} - seen, {f.name for f in routes.PACED})
+        self.assertEqual(len(routes.PACED), 8)
+
     def test_retrieval_audit_and_single_causal_edit(self):
         path = Path(__file__).resolve().parents[1] / "results/route-retrieval.csv"
         with path.open() as f:

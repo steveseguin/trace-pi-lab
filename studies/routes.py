@@ -334,3 +334,18 @@ def compile_case(work, flow, prod):
         "shop.EstimateController\n" + "".join(f"shop.Region{i:02}Controller\n" for i in range(24))
     )
     return oracle
+
+
+# Workflows whose two versions were both absent from the 18 attempted rows in routes01.
+# Freeze before pacing changes. Tests verify that this list is exactly the unused set.
+UNUSED = {
+    "Capacity",
+    "Cooldown",
+    "Counter",
+    "Dividends",
+    "FirstMonth",
+    "Kilometres",
+    "Overnight",
+    "Stacking",
+}
+PACED = [f for f in ROUTES if f.name in UNUSED]

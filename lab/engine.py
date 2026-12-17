@@ -27,6 +27,7 @@ class Budget:
     output: int = 4096
     reasoning: int = 1024
     thinking: bool = True
+    interval_ms: int = 0
 
 
 class Progress:
@@ -172,6 +173,7 @@ def _stream(pipe, events):
             if event.get("type") == "message_update":
                 events.put(None)
             elif event.get("type") in (
+                "trace_response",
                 "tool_execution_start",
                 "tool_execution_end",
                 "message_end",
@@ -182,7 +184,9 @@ def _stream(pipe, events):
         events.put(False)
 
 
-def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False):
+def trial(
+    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False
+):
     """One real Pi process, one fixed model, fresh home, no session or model fallback."""
     start = time.monotonic()
     deadline = min(start + budget.seconds, start + until - time.time())
@@ -210,6 +214,18 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
     }
     (folder / "settings.json").write_text(json.dumps(settings))
     cmd = pi.command(folder, model, "review", sources=work / "src")
+    if packet_only:
+        if mount_skill:
+            raise ValueError("A skill requires a read tool")
+        start_tools = cmd.index("--tools")
+        cmd[start_tools : start_tools + 2] = ["--no-tools"]
+    if budget.interval_ms:
+        if type(budget.interval_ms) is not int or not 1 <= budget.interval_ms <= 60000:
+            raise ValueError("Bad request interval")
+        extension = "/trace-extensions/pace.ts"
+        node = cmd.index("/usr/bin/node")
+        cmd[node:node] = ["--ro-bind", str(pi.ROOT / "pi/extensions/pace.ts"), extension]
+        cmd[-1:-1] = ["--extension", extension]
     if mount_skill:
         cmd = with_skill(cmd)
     cmd[-1:] = ["--mode", "json", prompt]
@@ -219,6 +235,8 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
         "LANG": "C.UTF-8",
         "NVIDIA_API_KEY": pi.load_key(),
     }
+    if budget.interval_ms:
+        env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)
     control = ReviewStop()
     events = queue.Queue()
     proc = control.launch(cmd, env)
@@ -232,6 +250,7 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
     characters = 0
     reply = None
     calls = errors = 0
+    replies = retry_after = last_status = 0
     idle = start + budget.idle
     reader = threading.Thread(target=_stream, args=(proc.stdout, events), daemon=True)
     try:
@@ -251,6 +270,14 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
             if event is None:
                 continue
             kind = event["type"]
+            if kind == "trace_response":
+                if budget.interval_ms and type(event.get("status")) is int:
+                    last_status = event["status"]
+                    replies += 1
+                    seconds = event.get("retryAfter")
+                    if last_status == 429 and type(seconds) is int and seconds >= 0:
+                        retry_after = max(retry_after, seconds)
+                continue
             if kind == "auto_retry_start":
                 reason = "retry_blocked"
                 break
@@ -260,6 +287,8 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
                 usage.update({k: v for k, v in msg.get("usage", {}).items() if type(v) == int})
                 if msg.get("stopReason") in ("error", "aborted"):
                     reason = category(msg.get("errorMessage", ""))
+                    if last_status == 429 and reason != "quota":
+                        reason = "rate"
                     break
                 if msg.get("stopReason") == "stop":
                     output = "".join(b["text"] for b in msg.get("content", []) if b["type"] == "text")
@@ -270,6 +299,9 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
                     break
                 if msg.get("stopReason") == "length":
                     reason = "length"
+                    break
+                if packet_only:
+                    reason = "unexpected_tool"
                     break
                 if calls >= budget.turns or usage["totalTokens"] >= budget.tokens:
                     reason = "turn_cap" if calls >= budget.turns else "token_cap"
@@ -313,6 +345,9 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
         "answerCharacters": characters,
         "seconds": round(time.monotonic() - start, 3),
         "turns": calls,
+        "httpResponses": replies,
+        "lastStatus": last_status,
+        "retryAfter": retry_after,
         "tools": dict(tools),
         "opened": len(opened),
         "skillRead": mount_skill and MOUNT in opened,
