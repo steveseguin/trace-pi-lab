@@ -4,6 +4,7 @@ Trace is a LAN dashboard and a separate, reproducible test runner for functional
 
 - [Research notes, practices and failure modes](docs/FIELD-GUIDE.md)
 - [Experiment plan and decision rules](docs/PROTOCOL.md)
+- [Build a local review packet](docs/PACKETS.md)
 - [Next experiments](docs/BACKLOG.md)
 - [Measurements](results/README.md)
 - [Dashboard operation](PI-REVIEW.md) and [prior fixes](TRACE-CODE-REVIEW-2.md)
