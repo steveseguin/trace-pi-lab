@@ -29,6 +29,7 @@ STAGES = {
     "confirm": cases.HOLDOUT,
     "skills": cases.DEV,
     "journey": journeys.JOURNEYS,
+    "single": journeys.JOURNEYS,
     "routes": routes.ROUTES,
     "paced": routes.PACED,
 }
@@ -37,6 +38,7 @@ ARMS = {
     "confirm": PROFILES,
     "skills": variants.SKILLS,
     "journey": variants.CHECKOUT,
+    "single": ("packet", "observed"),
     "routes": ("vanilla", "route"),
     "paced": ("vanilla", "route", "packet"),
 }
@@ -153,6 +155,32 @@ def extra_scores(answer, flow, broken, oracle, prod, correct, result, observatio
     }
 
 
+def assignment(stage, profile, target, packet, observations=None):
+    if profile not in ARMS[stage]:
+        raise ValueError("This profile is not part of the study")
+    if stage == "single":
+        prompt = variants.prompt(
+            target, "observations" if profile == "observed" else "map", packet, observations
+        )
+    elif profile in ("route", "packet"):
+        prompt = instruction(target, "map", packet).replace(
+            "static class references.", "static class references and route strings."
+        )
+    elif stage in ("dev", "confirm", "routes", "paced"):
+        prompt = instruction(target, profile, packet)
+    else:
+        prompt = variants.prompt(target, profile, packet, observations)
+    if profile in ("packet", "observed"):
+        return prompt.replace(
+            "Work only in /review with read-only tools.",
+            "Work only from the supplied production packet.",
+        ).replace(
+            "Verify by reading more if necessary.",
+            "If essential evidence is missing, report uncertain.",
+        )
+    return prompt
+
+
 def run(args, until):
     folder = PRIVATE / args.run
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -188,7 +216,7 @@ def run(args, until):
         return "blocked"
     transient = rates = 0
     flows = STAGES[args.stage]
-    lifecycle = args.stage == "journey"
+    lifecycle = args.stage in ("journey", "single")
     routed = args.stage in ("routes", "paced")
     ready_at = 0
     if past:
@@ -226,7 +254,13 @@ def run(args, until):
                 packet = snapshot.packet(entry, 7000)
             else:
                 packet = JavaMap(src).packet(target, limit=10000 if lifecycle else 7000)
-            probes = cases.observe(oracle, variants.PROBES) if "observations" in order else None
+            if args.stage == "single" and ("[truncated" in packet or not all(k in packet for k in prod)):
+                raise ValueError("Missing packet evidence")
+            probes = (
+                cases.observe(oracle, variants.PROBES)
+                if {"observations", "observed"}.intersection(order)
+                else None
+            )
             for profile in order:
                 ident = block + "-" + profile
                 if ident in done:
@@ -240,23 +274,9 @@ def run(args, until):
                     return "deadline"
                 if (PRIVATE / "STOP").exists():
                     return "operator"
-                observations = probes if profile == "observations" else None
-                if profile in ("route", "packet"):
-                    prompt = instruction(target, "map", packet).replace(
-                        "static class references.", "static class references and route strings."
-                    )
-                    if profile == "packet":
-                        prompt = prompt.replace(
-                            "Work only in /review with read-only tools.",
-                            "Work only from the supplied production packet.",
-                        ).replace(
-                            "Verify by reading more if necessary.",
-                            "If essential evidence is missing, report uncertain.",
-                        )
-                elif args.stage in ("dev", "confirm", "routes", "paced"):
-                    prompt = instruction(target, profile, packet)
-                else:
-                    prompt = variants.prompt(target, profile, packet, observations)
+                observations = probes if profile in ("observations", "observed") else None
+                packet_only = profile in ("packet", "observed")
+                prompt = assignment(args.stage, profile, target, packet, observations)
                 started = stamp()
                 ready_at = time.time() + spacing
                 metrics, answer = trial(
@@ -265,7 +285,7 @@ def run(args, until):
                     until,
                     budget,
                     mount_skill=profile in variants.MOUNT_SKILL,
-                    packet_only=profile == "packet",
+                    packet_only=packet_only,
                 )
                 result = evaluate(answer, flow, broken, oracle, prod, correct=correct)
                 result.update(
@@ -361,8 +381,10 @@ def main():
     args.profiles = args.profiles or list(allowed)
     if len(set(args.profiles)) != len(args.profiles) or not set(args.profiles) <= set(allowed):
         p.error("Use distinct arms from " + ", ".join(allowed))
+    if args.stage == "single":
+        args.turns = 1
     if args.background is None:
-        args.background = 5000 if args.stage in ("journey", "routes", "paced") else 1800
+        args.background = 5000 if args.stage in ("journey", "routes", "paced", "single") else 1800
     if (
         min(args.reps, args.seconds, args.turns, args.tokens) < 1
         or min(args.spacing, args.background) < 0

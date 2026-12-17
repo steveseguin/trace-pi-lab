@@ -52,3 +52,20 @@ Pause for at least 15 minutes after the breaker, then resume the same run at the
 The [Pi extension hooks](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md#before_provider_request) let a host delay a call before sending it. The [lab extension](../pi/extensions/pace.ts) uses this hook without reading the request. It emits a numeric response status and any HTTP 429 retry delay using the response hook. No request payload, headers, provider error text or secrets enter the exported CSV. It is opt-in and intended only for the lab's headless Pi JSON transport. A [loopback test](../tests/test_lab_pace.py) uses installed Pi, two calls, a controlled 429 response with a retry delay, and a third call in an independent no-tools process.
 
 After a second rate-limit stop on routes01, leave at least 30 minutes before starting journey01. Add `--spacing 75 --interval-ms 10000` to the checkout invocation above. Start new assignments at least 75 seconds apart and request at least ten seconds between model calls within an assignment. Keep the 180-second wall timer running. A provider-delivered retry interval takes precedence over any shorter local cooldown. Per-call waiting can reduce time available for reasoning, so keep paced results separate. If the endpoint refuses new work repeatedly, stop the affected study and record the actual reason. There is no model or account fallback.
+
+### Incomplete checkout run
+
+[journey01](../results/journey01/) stopped after the first two blocks, both correct versions. The per-call delay ran inside each trial. There were 24 observed HTTP responses. Five were 429s with no positive retry delay observed. The sixth assignment outcome was a stop after three tool errors. None reached a verdict. Do not infer that the model missed a fault or cleared a control. No faulty versions had been sent. Keep this run closed.
+
+### Single-call checkout study
+
+After at least 30 minutes, compare the same [checkout versions](../fixtures/checkout/) with no tool calls, using only a bounded packet. A host check requires the complete set of 12 production files and no truncation. One Pi request receives the full packet. An independent request receives the same material plus the [fixed input and output observations](../lab/variants.py). Both still need an independent expected value, an executable counterexample, cause and location. No case labels or precomputed differences are supplied. The two controls attempted earlier are included in both new conditions. Do not pool any results with journey01.
+
+Use seed 25111 and 90 seconds between assignments. Each is limited to one response. Count every attempted trial and use descriptive comparisons because there is only one checkout application. The observation arm is a test of information from a trusted fixture. The tool-free packet arm can be used without running application code.
+
+```bash
+set +x
+.venv/bin/python -m lab.run --live --stage single --seed 25111 --run my-single \
+  --spacing 90 --interval-ms 10000 --until "$DEADLINE"
+.venv/bin/python -m lab.report my-single
+```

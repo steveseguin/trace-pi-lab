@@ -49,3 +49,7 @@ Each scored run folder includes a `witnesses.csv` file of bounded integers, a fi
 ```
 
 The [replay script](../scripts/evidence.py) checks that every published witness appears once, recompiles both versions, compares the observed integer to the recorded value and the clean result to an independent Python formula, checks the source hash, and recomputes the causal line and qualification. On the first five runs, 63/63 reported witnesses replayed and 48 met the strict grade. Repeated assignments overlap and do not represent distinct bugs. Replay cannot authenticate model provenance, subjective explanation quality or severity. It uses only the code and CSVs in this repository. The optional host-only export mode needs the private records.
+
+### Checkout under request pacing
+
+[journey01](journey01/) reached six assignments and zero verdicts before a rate-limit break. Only clean versions were reached. We measured 24 HTTP responses across the six trials, including five HTTP 429s. One assignment stopped on repeated tool errors. A 10-second interval between model calls did not keep the service available throughout these reviews. The [follow-up plan](../docs/FOLLOWUPS.md) switches to one request per task and verifies complete source packets. Code for journey01 is at [commit 1794aaf](https://github.com/steveseguin/trace-pi-lab/tree/1794aaf).

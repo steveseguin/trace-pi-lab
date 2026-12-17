@@ -256,8 +256,8 @@ def render(run, folder, rows, config):
             "",
             f"Both caller and actual handler appeared in {sum(r['callerInPacket'] and r['handlerInPacket'] for r in group)}/{len(group)} prepared route packets. This counts supplied context independently of model completion. See [the shared transport limitations](../../docs/ROUTES.md).",
         ]
-    if stage == "journey":
-        group = [r for r in rows if r["profile"] == "observations" and r["broken"]]
+    if stage in ("journey", "single"):
+        group = [r for r in rows if r["profile"] in ("observations", "observed") and r["broken"]]
         lines.extend(
             [
                 "",

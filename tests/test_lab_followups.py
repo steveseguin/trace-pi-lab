@@ -93,3 +93,20 @@ class FollowupTest(unittest.TestCase):
                 args.run, Path(d) / "out", rows, json.loads((folder / "settings.json").read_text())
             )
             self.assertIn("6 of 6", (Path(d) / "out/README.md").read_text())
+
+    def test_only_fixed_output_table_changes_in_single_call_comparison(self):
+        plain = run.assignment("single", "packet", "target", "CODE")
+        probes = run.assignment("single", "observed", "target", "CODE", [0] * len(variants.PROBES))
+        for prompt in (plain, probes):
+            self.assertIn("CODE", prompt)
+            self.assertIn("If essential evidence is missing", prompt)
+            self.assertNotIn("read-only tools", prompt)
+            self.assertNotIn("Verify by reading more", prompt)
+        self.assertNotIn("->", plain)
+        self.assertEqual(probes.count("-> 0"), len(variants.PROBES))
+        self.assertEqual(
+            run.assignment("paced", "vanilla", "target", "CODE"),
+            run.instruction("target", "vanilla", "CODE"),
+        )
+        with self.assertRaises(ValueError):
+            run.assignment("single", "route", "target", "CODE")
