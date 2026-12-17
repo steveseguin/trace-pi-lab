@@ -103,8 +103,21 @@ This supports feasibility of a single-request review on compact routed operation
 
 Ten numerical runs recorded 309 assignments. The total includes diagnostics, incomplete experiments and repeated cases across arms. Provider usage counters reported 4,691,857 tokens over 1,285 assistant messages. Interrupted streams can undercount usage. These measures exclude health checks, early transport probes and the separate general-purpose smoke test. Of 309 assignments, 220 produced parsed verdicts and 49 ended in rate limiting. The remaining 40 stopped for other reasons. Across the numerical runs, all 75 published numeric witnesses reproduced and 56 also satisfied the strict grade. These are reports across repeated versions. They cannot be read as 56 distinct bugs.
 
-Recheck every published numerical witness locally with the following command.
+Check study order, frozen selection, paired scores, workload and matched prompt digests, then recompile the two versions for each published numerical witness.
 
 ```bash
+.venv/bin/python -m scripts.ledger
 .venv/bin/python -m scripts.evidence dev01 dev02 confirm01 skills01 routes01 journey01 single01 paced01 budget01 packet01
 ```
+
+### Standalone reviewer transfer check
+
+All six [general-purpose Pi calls](scoped-smoke.csv) reached NVIDIA successfully. The [fixed smoke test](../scripts/scoped_smoke.py) reused three known workflows, each with a clean and a faulty version. It tested the packet mode of the standalone reviewer. Its schema differs from the numerical trial, so these six rows are outside the 309 assignments.
+
+| Workflow | Clean version | Faulty version |
+| --- | --- | --- |
+| Loyalty | Clean | Incomplete after report validation |
+| Checkout fee waiver | Incomplete due to answer format | Incomplete after report validation |
+| First month billing | Clean | Candidate cited a real line but missed the edited statement |
+
+The transport worked. Two clean decisions, three incomplete reports and one candidate without the seeded location provide no fully localized finding in this smoke test. The runner did not independently validate the natural-language reproduction. The candidate is unverified. The generic reviewer remains experimental. A next improvement would be to use a short list of source identifiers and a separately checked example, then repeat a blinded comparison against the production app's current reviewer.

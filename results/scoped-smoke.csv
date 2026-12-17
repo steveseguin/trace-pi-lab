@@ -1,0 +1,7 @@
+task,broken,started,outcome,status,seconds,tokens,turns,responseCode,sourceMatched,causalLine
+Loyalty,False,2026-12-17T22:07:15+00:00,clean,ok,14.293,2103,1,200,False,False
+Waiver,True,2026-12-17T22:08:45+00:00,incomplete,ok,8.53,4001,1,200,False,False
+FirstMonth,True,2026-12-17T22:10:15+00:00,candidate,ok,8.417,2608,1,200,True,False
+FirstMonth,False,2026-12-17T22:11:45+00:00,clean,ok,10.833,2723,1,200,False,False
+Loyalty,True,2026-12-17T22:13:15+00:00,incomplete,ok,11.826,2284,1,200,False,False
+Waiver,False,2026-12-17T22:14:45+00:00,incomplete,format,15.491,4223,1,200,False,False

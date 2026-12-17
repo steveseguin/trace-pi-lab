@@ -26,3 +26,7 @@ Do not change more than one component during an ablation. Record the build, pair
 | Local knowledge base | [Route and type index](PACKETS.md), [retrieval audit](ROUTES.md) | Broader real application sample, including misleading and missing schema information. |
 | Connector | Deferred | Test only after measuring a concrete gap in local retrieval. Do not send source or reports to an unapproved service. |
 | Loop recovery | [Stopped repeated tools in a scripted Pi test](../tests/test_lab.py) | Compare one evidence-based redirection against hard stop on representative live loops. |
+
+## Highest-priority follow-up after transfer
+
+The [standalone smoke check](../results/scoped-smoke.csv) exercised the real CLI review function, including the evidence filter. Add separate counters for incomplete schema, unmatched quote, unrelated but valid source line, missing expected result, and uncertain contract. Test clickable or model-selectable statement IDs in a small retrieved set. Audit the correctness of the selected statement independently. Do not relax report validation to turn a plausible finding into a verified one.

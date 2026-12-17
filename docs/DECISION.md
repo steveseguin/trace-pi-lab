@@ -38,3 +38,7 @@ The high fault fraction in the lab differs from random production sampling. Thou
 ## Where a single call may help
 
 The [eight route-only pairs](../results/README.md#route-packet-coverage) fit a complete caller, transport and receiver into one packet. This elicited six verified reports, seven clean decisions, no false alarms and two uncertain decisions. The incomplete tool-enabled controls prevent a relative quality claim. Use this as a narrower pilot when the contract and implementation both fit. If the operation depends on an omitted schema, dynamic dispatch, multiple event histories or hidden compensation, preserve uncertainty and gather more evidence.
+
+## Transfer result
+
+A fresh private clone passed all 73 tests and replayed all 75 numerical examples without the original private workspace. In [six hosted calls with the generic reviewer](../results/README.md#standalone-reviewer-transfer-check), two controls were correctly cleared, three reports were incomplete, and the one candidate matched a real source line but missed the edited statement. The transfer exercise confirms that the software runs. It provides no evidence that the numerical score carries over to general-purpose reporting.

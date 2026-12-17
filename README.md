@@ -18,7 +18,7 @@ Pi with a compact source map and checklist verified 9 of 12 assigned faults in a
 
 ## Transfer to a second Linux host
 
-Use Python 3.12, a JDK with Java 17 compatibility, Node, the Pi CLI, Bubblewrap, ripgrep and fd. The launcher uses `/usr/bin/node`, a Pi installation under `~/.local/lib/node_modules/@earendil-works/pi-coding-agent` and `~/.local/bin/fd`. The first trial used Pi 1.10.0. Review those paths in [pi_harness.py](pi_harness.py) before moving machines.
+Use Python 3.12, JDK 17, Node 22.19 or newer, the Pi CLI, Bubblewrap, ripgrep and fd. This host used Node 22.21.0 and Pi 1.10.0. The launcher uses `/usr/bin/node`, a Pi installation under `~/.local/lib/node_modules/@earendil-works/pi-coding-agent` and `~/.local/bin/fd`. Review those paths in [pi_harness.py](pi_harness.py) before moving machines.
 
 ```bash
 python3 -m venv .venv
@@ -26,7 +26,9 @@ python3 -m venv .venv
 .venv/bin/python -m unittest -v tests.test_lab
 ```
 
-The tests use synthetic code and a local scripted endpoint. The full suite runs with `.venv/bin/python -m unittest discover -s tests -v`. Install Playwright and Chrome for the browser cases. The lab does not need the TrainTicket checkout. The dashboard expects its own separate checkout. Credentials, the downloaded benchmark, private scoring material, runtime databases and raw model answers stay outside Git.
+The tests use synthetic code and a local scripted endpoint. The full suite runs with `.venv/bin/python -m unittest discover -s tests -v`. Install Playwright and Chrome for the browser cases. This host used Playwright 1.66.0. The lab does not need the TrainTicket checkout. The dashboard expects its own separate checkout. Credentials, the downloaded benchmark, private scoring material, runtime databases and raw model answers stay outside Git.
+
+For offline reproduction after installing the Python packages and JDK, use the [replay command](results/README.md#overall-workload). A fresh private clone of [38904d5](https://github.com/steveseguin/trace-pi-lab/tree/38904d5) passed 73 tests and replayed all 75 published behavior differences using this host’s installed dependencies. The working tree stayed clean.
 
 For hosted runs, provision a private `~/.config/nvidia/agent.env` file with one NVIDIA_API_KEY assignment and permissions 600. The Pi provider in `~/.pi/agent/models.json` uses an environment reference. Merge this example into the existing configuration.
 
@@ -55,7 +57,7 @@ set +x
     --turns 14 --until "$(date -u -d '+10 minutes' +%FT%TZ)"
 ```
 
-The runner takes a local lock. Create `private/lab/STOP` to stop before the next assignment. Remove it intentionally before a new campaign. To interrupt an active systemd run immediately, stop its user service. Use the same settings and run name to resume an interrupted run. Completed attempts, including failures, are preserved. A changed code fingerprint requires a new run name.
+The runner takes a local lock. For account throttling, add `--spacing 90` to space trial starts and `--interval-ms 10000` to space individual Pi requests. These settings were tested but cannot guarantee availability. Create `private/lab/STOP` to stop before the next assignment. Remove it intentionally before a new campaign. To interrupt an active systemd run immediately, stop its user service. Use the same settings and run name to resume an interrupted run. Completed attempts, including failures, are preserved. A changed code fingerprint requires a new run name.
 
 [lab/cases.py](lab/cases.py) defines the public contracts, implementations and hidden reference functions. [lab/engine.py](lab/engine.py) contains the exact prompt components, class-reference map, bounded Pi execution and loop checks. [lab/run.py](lab/run.py) owns matched task order, lifecycle and scoring. Private trial artifacts are in `private/lab/<run>/`. No part of this repo is a production training dataset.
 
