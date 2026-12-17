@@ -1,6 +1,6 @@
 # dev02 · dev
 
-Recorded 13 of 64 assignments. Partial run. Do not select a winner.
+Recorded 32 of 64 assignments. Partial run. Do not select a winner.
 
 Pi 1.10.0, nvidia/nemotron-3.5-lightning-30b-a3b, seed 9601, 1 pass(es), 1800 generated background files.
 
@@ -8,10 +8,10 @@ Build fingerprint `e04a4fdfa0a14515473b49e6a7b51126adb446e55f789ec2e2171c9dc9182
 
 | Arm | Verified / faulty | Witnesses | Clean / controls | False alarms | Incomplete | Unsure | Turns | Tokens | Median s | Total s | Hits/h |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| vanilla | 0/2 | 0 | 1/1 | 0 | 0 | 0 | 32 | 90229 | 32.1 | 88.7 | 0.0 |
-| guide | 0/2 | 0 | 0/1 | 0 | 2 | 0 | 37 | 125414 | 56.0 | 139.9 | 0.0 |
-| map | 1/3 | 2 | 1/1 | 0 | 0 | 0 | 14 | 68966 | 51.0 | 193.3 | 18.62 |
-| guided | 1/2 | 1 | 0/1 | 0 | 1 | 0 | 12 | 73072 | 31.0 | 131.5 | 27.38 |
+| vanilla | 1/4 | 1 | 4/4 | 0 | 1 | 0 | 88 | 278738 | 30.3 | 240.9 | 14.94 |
+| guide | 0/4 | 2 | 2/4 | 0 | 3 | 0 | 101 | 318299 | 30.2 | 274.8 | 0.0 |
+| map | 2/4 | 3 | 4/4 | 0 | 0 | 0 | 18 | 80856 | 15.4 | 231.0 | 31.17 |
+| guided | 2/4 | 2 | 3/4 | 0 | 2 | 0 | 29 | 192058 | 29.6 | 337.5 | 21.33 |
 
 A witness reproduces the public behavior difference. Verified also requires the exact causal line and structured finding. Hits/h uses model wall time across both classes. Provider usage can undercount interrupted streams.
 
@@ -19,22 +19,22 @@ A witness reproduces the public behavior difference. Verified also requires the 
 
 | Candidate vs vanilla | Wins | Losses | Ties | Unmatched | Two-sided sign p |
 |---|---:|---:|---:|---:|---:|
-| guide | 0 | 0 | 2 | 0 | — |
-| map | 0 | 0 | 2 | 1 | — |
-| guided | 1 | 0 | 1 | 0 | — |
+| guide | 0 | 1 | 3 | 0 | — |
+| map | 1 | 0 | 3 | 0 | — |
+| guided | 1 | 0 | 3 | 0 | — |
 
 ## Stop reasons
 
-- **vanilla** · ok 3
-- **guide** · length 1, ok 1, turn_cap 1
-- **map** · ok 4
-- **guided** · ok 2, unexpected_tool 1
+- **vanilla** · format 1, ok 7
+- **guide** · length 1, ok 5, turn_cap 2
+- **map** · ok 8
+- **guided** · ok 6, token_cap 1, unexpected_tool 1
 
 ## Final answer transport
 
 | Arm | Exact or fenced JSON | One wrapped verdict | Other or absent | Verified from strict | Verified from wrapped |
 |---|---:|---:|---:|---:|---:|
-| vanilla | 2 | 1 | 0 | 0 | 0 |
-| guide | 0 | 1 | 2 | 0 | 0 |
-| map | 1 | 3 | 0 | 0 | 1 |
-| guided | 0 | 2 | 1 | 0 | 1 |
+| vanilla | 4 | 3 | 1 | 0 | 1 |
+| guide | 2 | 3 | 3 | 0 | 0 |
+| map | 5 | 3 | 0 | 1 | 1 |
+| guided | 2 | 4 | 2 | 1 | 1 |
