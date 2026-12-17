@@ -10,6 +10,12 @@ Trace is a LAN dashboard and a separate, reproducible test runner for functional
 - [Measurements](results/README.md)
 - [Dashboard operation](PI-REVIEW.md) and [prior fixes](TRACE-CODE-REVIEW-2.md)
 
+## Findings from 17 December 2026
+
+Pi with a compact source map and checklist verified 9 of 12 assigned faults in a separate Java comparison. Vanilla Pi verified 2 of 12. The new approach correctly cleared 8 of 12 clean versions against vanilla’s 10, missing the full deployment rule. The one-call reviewer handled small routed contracts better than the stateful checkout in separate samples. No enterprise-wide improvement has been established.
+
+[309 measured assignments](results/README.md#overall-workload) include interrupted trials and diagnostics. [Replay the 75 executable examples](results/README.md#verify-reported-behavior-offline) with a JDK and no API access. See the [decision memo](docs/DECISION.md) for time limits, loop handling and a proposed next pilot.
+
 ## Transfer to a second Linux host
 
 Use Python 3.12, a JDK with Java 17 compatibility, Node, the Pi CLI, Bubblewrap, ripgrep and fd. The launcher uses `/usr/bin/node`, a Pi installation under `~/.local/lib/node_modules/@earendil-works/pi-coding-agent` and `~/.local/bin/fd`. The first trial used Pi 1.10.0. Review those paths in [pi_harness.py](pi_harness.py) before moving machines.
@@ -54,5 +60,3 @@ The runner takes a local lock. Create `private/lab/STOP` to stop before the next
 [lab/cases.py](lab/cases.py) defines the public contracts, implementations and hidden reference functions. [lab/engine.py](lab/engine.py) contains the exact prompt components, class-reference map, bounded Pi execution and loop checks. [lab/run.py](lab/run.py) owns matched task order, lifecycle and scoring. Private trial artifacts are in `private/lab/<run>/`. No part of this repo is a production training dataset.
 
 - [Follow-up study plans](docs/FOLLOWUPS.md) include an exhaustive Java checkout benchmark and a controlled comparison of skill delivery.
-
-The [first independent comparison](results/confirm01/) verified 9 of 12 assigned faults with a compact source map and checklist, compared with 2 of 12 with vanilla Pi. The new approach cleared fewer correct versions, so it failed the full promotion rule. See the [interpretation](results/README.md) before drawing conclusions about production use.

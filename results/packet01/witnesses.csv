@@ -1,0 +1,5 @@
+id,x,y,z,expected,actual,file,line,priority,hasReason
+0-Capacity-1-packet,100,50,10,5,10,EstimateController.java,9,P2,1
+0-Stacking-1-packet,10,2,3,4,10,StackingWorkflow.java,7,P2,1
+0-Counter-1-packet,50,50,100,100,0,EstimateController.java,8,P1,1
+0-Kilometres-1-packet,2500,1500,10,10,20,KilometresWorkflow.java,7,P2,1

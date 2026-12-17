@@ -81,3 +81,30 @@ The [paced study](paced01/) ended on its rate breaker with 13/48 assignments att
 | 3,072 | 0/10 | 2 | 6/10 | 2 | 4 | 4 | 123,630 | 573.7 |
 
 Longer reasoning made more decisions. It missed both causal locations despite computing two real discrepancies. The same 4,096 output ceiling left less space for the answer. Keep 1,024 as a starting configuration. A tighter intermediate state trace remains worth testing. The code and schedule are at [commit c3f5751](https://github.com/steveseguin/trace-pi-lab/tree/c3f5751).
+
+### Route packet coverage
+
+The 4 packet trials in [paced01](paced01/) and 12 remaining packet trials in [packet01](packet01/) cover the eight workflows and their clean versions exactly once. All 16 used the same packet prompt, model and single-request policy. The minimum time between assignment starts changed from 75 to 90 seconds. The [disjointness test](../tests/test_lab_routes.py) verifies no packet target was repeated. The continuation used [commit c3f5751](https://github.com/steveseguin/trace-pi-lab/tree/c3f5751).
+
+| Packet coverage | Result |
+| --- | ---: |
+| Strict hits | 6/8 |
+| Executable examples | 7/8 |
+| Correct clean decisions | 7/8 |
+| False alarms | 0/8 |
+| Uncertain verdicts | 2/16 |
+| Interrupted | 0/16 |
+| Total reported tokens | 37,623 |
+| Total model seconds | 159.6 |
+
+This supports feasibility of a single-request review on compact routed operations. The missing head-to-head data prohibit ranking this against vanilla. Do not extrapolate to checkout, where the active behavior spans many related state transitions. The continuation alone has no comparator.
+
+### Overall workload
+
+Ten numerical runs recorded 309 assignments. The total includes diagnostics, incomplete experiments and repeated cases across arms. Provider usage counters reported 4,691,857 tokens over 1,285 assistant messages. Interrupted streams can undercount usage. These measures exclude health checks, early transport probes and the separate general-purpose smoke test. Of 309 assignments, 220 produced parsed verdicts and 49 ended in rate limiting. The remaining 40 stopped for other reasons. Across the numerical runs, all 75 published numeric witnesses reproduced and 56 also satisfied the strict grade. These are reports across repeated versions. They cannot be read as 56 distinct bugs.
+
+Recheck every published numerical witness locally with the following command.
+
+```bash
+.venv/bin/python -m scripts.evidence dev01 dev02 confirm01 skills01 routes01 journey01 single01 paced01 budget01 packet01
+```

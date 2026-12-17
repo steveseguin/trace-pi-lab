@@ -74,3 +74,7 @@ The [single-call checkout trial](../results/single01/) had no HTTP 429s. Even wi
 ### Do not automatically increase thinking time after a miss
 
 The [budget replay](../results/budget01/) raised requested reasoning from 1,024 to 3,072 with the same 4,096 per-message ceiling. The 20 matched checkout tasks produced more correct control decisions, twice the model time and zero fully verified reports. There were two executable counterexamples. Both cited the wrong location. Improve the missing step before adding another pass. For example, let a deterministic checker select among quoted statements from the retrieved source, and preserve the original report as well as any correction.
+
+### Loop observations
+
+The numerical runs recorded 22 previously seen tool outcomes across 309 assignments. No live run reached the identical-cycle cutoff or six stale actions. One hit three consecutive tool failures. The scripted loop tests establish that the controller interrupts the tested cycles, while the live sample gives no estimate of the time saved by this policy. Throttling was far more frequent. Distinguish repeated evidence, tool failures and provider errors in the dashboard.

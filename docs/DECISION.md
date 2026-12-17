@@ -34,3 +34,7 @@ In a [different checkout test](../results/single01/), the host could detect ever
 An approved, representative set of historical functional regressions with blind clean twins would answer more than additional synthetic repetitions. First compare source retrieval independently of model judgment. Then test the actual deployed workflow, stock Pi and packet-assisted Pi on the same frozen sample. Include one human-blinded check of both reported findings and missed cases. Test an MCP connection only if an existing authoritative schema or route registry supplies information the source lacks. The [backlog](BACKLOG.md) records evidence still needed.
 
 The high fault fraction in the lab differs from random production sampling. Thousands of templated background files exercise navigation, while the active implementations remain small. No third-party application was reviewed in this campaign. The tests therefore cannot identify the cause of an earlier one-in-a-thousand result.
+
+## Where a single call may help
+
+The [eight route-only pairs](../results/README.md#route-packet-coverage) fit a complete caller, transport and receiver into one packet. This elicited six verified reports, seven clean decisions, no false alarms and two uncertain decisions. The incomplete tool-enabled controls prevent a relative quality claim. Use this as a narrower pilot when the contract and implementation both fit. If the operation depends on an omitted schema, dynamic dispatch, multiple event histories or hidden compensation, preserve uncertainty and gather more evidence.
