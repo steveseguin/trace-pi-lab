@@ -172,14 +172,14 @@ class Graph:
         CREATE TABLE IF NOT EXISTS links(scope TEXT,src TEXT,dst TEXT,reason TEXT,PRIMARY KEY(scope,src,dst));
         CREATE TABLE IF NOT EXISTS decisions(key TEXT PRIMARY KEY,body TEXT);
         """)
-        self.key = digest([case, files, 2])
+        self.key = digest([case, files, 3])
         self.stats = {"parsed": 0, "cached": 0}
         start = time.perf_counter()
         self.items = []
         for path, body in sorted(files.items()):
             repo = path.split("/")[0]
             rev = case["repos"][repo]["revision"]
-            key = digest([path, rev, body, 2])
+            key = digest([path, rev, body, 3])
             rows = self.get("units", key)
             if rows is None:
                 self.stats["parsed"] += 1
@@ -207,6 +207,11 @@ class Graph:
                     ]
                 for symbol, a, b in spans:
                     text = "\n".join(body.splitlines()[a - 1 : b])
+                    if symbol not in ("declaration", "contract"):
+                        lines = body.splitlines()
+                        while a > 1 and lines[a - 2].strip().startswith("//"):
+                            a -= 1
+                        text = "\n".join(lines[a - 1 : b])
                     rows.append(
                         dict(
                             id=digest([key, a, b])[:20],
@@ -219,6 +224,8 @@ class Graph:
                             **facts(text),
                         )
                     )
+                for item in rows:
+                    item["symbols"] = sorted(set(item["symbols"]) | {Path(path).stem})
                 self.put("units", key, rows)
             else:
                 self.stats["cached"] += 1

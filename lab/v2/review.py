@@ -17,8 +17,12 @@ from .index import Graph, base_index, classify, digest, mount, require, snapshot
 
 ARMS = ("pr", "vanilla", "v1", "v2")
 LIMIT = engine.Budget(turns=14, interval_ms=10000)
-FORMAT = """Return JSON only: {"verdict":"bug|clean|uncertain","summary":"reason or named missing fact","findings":[]}.
-For each distinct bug supply an object with priority P1-P4, title, trigger, behavior (cause, sent and required values, expected and actual user outcomes), impact, test and evidence (array of {path,line} at exact causal locations, both sides for contract failures). Never invent missing source."""
+FORMAT = """Answer with exactly one JSON object on a single line. Use double quotes. No markdown or code quotations.
+For clean or uncertain, use this shape with verdict clean or uncertain and a short reason:
+{"verdict":"clean","summary":"reason","findings":[]}
+For proven defects, use this shape, adding entries for distinct causes:
+{"verdict":"bug","summary":"failure","findings":[{"priority":"P2","title":"cause","trigger":"legal input","behavior":"expected versus observed with sent and required values","impact":"scope","test":"reproduction","evidence":[{"path":"repo/file","line":1}]}]}
+Use P1 only for demonstrated broad or core failure, P2 ordinary, P3 edge, P4 minor. Cite actual causal paths on both sides when available. Keep each finding under 100 words. No hypothetical alerts."""
 CHECKS = {
     "contracts": "Follow the deployed sender through translations to the final reader. Check aliases, defaults, version coexistence, dead routes and compensations.",
     "state": "Trace ordered transitions including repeat operations and final state.",
@@ -72,7 +76,11 @@ def normalize(answer, case, files):
     if verdict not in ("clean", "bug", "uncertain"):
         return "incomplete", []
     raw = answer.get("findings")
-    if not isinstance(raw, list) or bool(raw) != (verdict == "bug"):
+    if (
+        not isinstance(raw, list)
+        or bool(raw) != (verdict == "bug")
+        or not str(answer.get("summary", "")).strip()
+    ):
         return "incomplete", []
     findings = {}
     for issue in raw:
@@ -107,7 +115,7 @@ def normalize(answer, case, files):
             for k in ("title", "priority", "trigger", "behavior", "impact", "test")
         }
         findings[key].update(id=key, evidence=evidence, state="candidate")
-    return verdict, list(findings.values())
+    return verdict, sorted(findings.values(), key=lambda item: item["priority"])
 
 
 def review(root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full"):
@@ -216,7 +224,7 @@ def review(root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full"):
                 common
                 + "\n"
                 + PROMPT
-                + "\n"
+                + "\nActive false means retired. Ignore retired paths. A null binding is unknown. When a required binding is unknown, return uncertain. Check transformations before claiming a break.\n"
                 + (CHECKS[specialty] if variant != "generic" else "")
                 + "\n"
                 + text
@@ -243,6 +251,24 @@ def review(root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full"):
         else:
             answer = call(common + "\n" + FORMAT, "review")
     verdict, findings = normalize(answer, case, files)
+    refuted = []
+    if arm == "v2" and verdict == "bug":
+        retained = []
+        for finding in findings:
+            cited = {e["path"].split("/")[0] for e in finding["evidence"]}
+            if cited and all(case["repos"][r].get("active") is False for r in cited):
+                refuted.append(
+                    {
+                        **finding,
+                        "state": "refuted",
+                        "reason": "All cited locations are inactive.",
+                    }
+                )
+            else:
+                retained.append(finding)
+        findings = retained
+        if not findings:
+            verdict = "uncertain"
     return {
         "arm": arm,
         "caseHash": digest(case),
@@ -250,6 +276,7 @@ def review(root, case, arm, *, limit=LIMIT, trial=engine.trial, variant="full"):
         "variant": variant,
         "verdict": verdict,
         "findings": findings,
+        "refuted": refuted,
         "summary": str((answer or {}).get("summary", "")),
         "stages": metrics,
         "excerpts": excerpts,
