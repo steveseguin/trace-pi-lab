@@ -16,14 +16,28 @@ from dataclasses import asdict
 from pathlib import Path
 
 import pi_harness as pi
+from review_packet import JavaSnapshot
+from studies import routes
 
 from . import cases, journeys, skill, variants
 from .engine import Budget, JavaMap, instruction, trial
 
 PRIVATE = pi.ROOT / "private" / "lab"
 PROFILES = ("vanilla", "guide", "map", "guided")
-STAGES = {"dev": cases.DEV, "confirm": cases.HOLDOUT, "skills": cases.DEV, "journey": journeys.JOURNEYS}
-ARMS = {"dev": PROFILES, "confirm": PROFILES, "skills": variants.SKILLS, "journey": variants.CHECKOUT}
+STAGES = {
+    "dev": cases.DEV,
+    "confirm": cases.HOLDOUT,
+    "skills": cases.DEV,
+    "journey": journeys.JOURNEYS,
+    "routes": routes.ROUTES,
+}
+ARMS = {
+    "dev": PROFILES,
+    "confirm": PROFILES,
+    "skills": variants.SKILLS,
+    "journey": variants.CHECKOUT,
+    "routes": ("vanilla", "route"),
+}
 FATAL = ("auth", "denied", "model", "invalid", "quota")
 TRANSIENT = ("rate", "network", "server", "provider", "process", "retry_blocked")
 
@@ -107,6 +121,9 @@ def fingerprint():
         pi.ROOT / "pi_harness.py",
         pi.ROOT / "dashboard/reviewer.py",
         skill.SKILL,
+        pi.ROOT / "review_packet.py",
+        pi.ROOT / "dashboard/indexer.py",
+        Path(routes.__file__),
         *sorted(journeys.SOURCE.glob("*/*.java")),
     ]
     h = hashlib.sha256()
@@ -145,8 +162,10 @@ def run(args, until):
         reasoning=args.reasoning,
         thinking=not args.no_thinking,
     )
+    spacing = getattr(args, "spacing", 0)
     config_data = {
         "stage": args.stage,
+        "spacing": spacing,
         "profiles": args.profiles,
         "seed": args.seed,
         "reps": args.reps,
@@ -166,6 +185,8 @@ def run(args, until):
     transient = rates = 0
     flows = STAGES[args.stage]
     lifecycle = args.stage == "journey"
+    routed = args.stage == "routes"
+    ready_at = dt.datetime.fromisoformat(past[-1]["at"]).timestamp() + spacing if past else 0
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
         src = work / "src"
@@ -176,7 +197,11 @@ def run(args, until):
                 continue
             if until - time.time() < 25:
                 return "deadline"
-            if lifecycle:
+            if routed:
+                prod = routes.build(src, flow, broken)
+                correct = routes.files(flow, False)
+                oracle = routes.compile_case(work, flow, prod)
+            elif lifecycle:
                 prod = journeys.build(src, flow, broken)
                 correct = journeys.files(flow, False)
                 oracle = journeys.compile_case(work, prod)
@@ -186,22 +211,37 @@ def run(args, until):
                 oracle = cases.compile_case(work, flow, prod)
             cases.verify(oracle, flow, broken)
             target = next(p for p in prod if p.endswith("Workflow.java"))
-            packet = JavaMap(src).packet(target, limit=10000 if lifecycle else 7000)
+            if routed:
+                snapshot = JavaSnapshot(src)
+                entry = next(m for m in snapshot.methods[target] if m.name == "process")
+                packet = snapshot.packet(entry, 7000)
+            else:
+                packet = JavaMap(src).packet(target, limit=10000 if lifecycle else 7000)
             probes = cases.observe(oracle, variants.PROBES) if "observations" in order else None
             for profile in order:
                 ident = block + "-" + profile
                 if ident in done:
                     continue
+                delay = max(0, ready_at - time.time())
+                if until - time.time() < 25 + delay:
+                    return "deadline"
+                if delay:
+                    time.sleep(delay)
                 if until - time.time() < 25:
                     return "deadline"
                 if (PRIVATE / "STOP").exists():
                     return "operator"
                 observations = probes if profile == "observations" else None
-                if args.stage in ("dev", "confirm"):
+                if profile == "route":
+                    prompt = instruction(target, "map", packet).replace(
+                        "static class references.", "static class references and route strings."
+                    )
+                elif args.stage in ("dev", "confirm", "routes"):
                     prompt = instruction(target, profile, packet)
                 else:
                     prompt = variants.prompt(target, profile, packet, observations)
                 started = stamp()
+                ready_at = time.time() + spacing
                 metrics, answer = trial(
                     work, prompt, until, budget, mount_skill=profile in variants.MOUNT_SKILL
                 )
@@ -209,6 +249,11 @@ def run(args, until):
                 result.update(
                     extra_scores(answer, flow, broken, oracle, prod, correct, result, observations)
                 )
+                if routed:
+                    result["callerInPacket"] = profile == "route" and "Endpoint.java" in packet
+                    result["handlerInPacket"] = (
+                        profile == "route" and "/EstimateController.java" in packet
+                    )
                 row = dict(
                     id=ident,
                     at=started,
@@ -261,6 +306,12 @@ def main():
     p.add_argument("--seed", type=int, default=9601)
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--background", type=int)
+    p.add_argument(
+        "--spacing",
+        type=int,
+        default=0,
+        help="Minimum seconds between the starts of adjacent assignments",
+    )
     p.add_argument("--seconds", type=int, default=180)
     p.add_argument("--turns", type=int, default=14)
     p.add_argument(
@@ -275,8 +326,11 @@ def main():
     if len(set(args.profiles)) != len(args.profiles) or not set(args.profiles) <= set(allowed):
         p.error("Use distinct arms from " + ", ".join(allowed))
     if args.background is None:
-        args.background = 5000 if args.stage == "journey" else 1800
-    if min(args.reps, args.seconds, args.turns, args.tokens) < 1 or args.background < 0:
+        args.background = 5000 if args.stage in ("journey", "routes") else 1800
+    if (
+        min(args.reps, args.seconds, args.turns, args.tokens) < 1
+        or min(args.spacing, args.background) < 0
+    ):
         p.error("Use positive trial limits")
     until = dt.datetime.fromisoformat(args.until)
     if not until.tzinfo or not re.fullmatch(r"[a-z0-9-]{1,60}", args.run):

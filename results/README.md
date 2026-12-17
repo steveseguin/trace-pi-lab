@@ -27,3 +27,11 @@ The gap in *diagnosis* was smaller than the gap in complete reports. Guided prod
 Guided used 419,887 reported tokens versus 857,967 for vanilla, about 51% fewer, yet took 1,082.5 seconds versus 921.4 seconds across both classes. A drop in messages did not guarantee a faster run. The [cutoff replay](limits.md) retains all guided confirmation hits at 120 seconds and eight turns when varying the limits separately. A 90-second or five-turn cap would have lost one each. These numbers are conditional on this sample, endpoint and instrumented build.
 
 Recreate the frozen baseline with [commit 158c8dd](https://github.com/steveseguin/trace-pi-lab/tree/158c8dd). The order seed does not fix the provider's responses. The later runner adds instrumentation and separately named experiments.
+
+### Skills and citations
+
+The [80 exploratory assignments](skills01/) finished after one rate-limit breaker and a 15-minute cooldown, retaining every attempt. The instructions were read in 2/16 automatic discovery assignments and 8/16 explicit skill assignments. This measures successful reads of the mounted skill. It cannot establish that instructions were followed. The inline version verified six faulty cases but correctly cleared only three clean controls. The map alone verified four faulty cases and cleared all eight controls. Explicit skill use verified four and cleared five.
+
+Throttling interrupted 25/80 assignments, ranging from one in the map arm to seven in the inline arm. More messages can expose an approach to more provider interruptions. Do not estimate a skill's reasoning benefit by deleting interrupted assignments or attributing every interruption to the skill. The quotation arm supplied a uniquely resolvable full line just once and recovered no additional verified hits. Keep the raw line metric. Next try source IDs chosen from displayed lines.
+
+The implementation for this run is [commit 422d75f](https://github.com/steveseguin/trace-pi-lab/tree/422d75f).

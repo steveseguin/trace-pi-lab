@@ -40,7 +40,15 @@ FIELDS = [
     "reasoningTokens",
     "cached",
 ]
-EXTRAS = ["skillRead", "quoteFound", "quoteVerified", "probeExposes", "usedProbe"]
+EXTRAS = [
+    "skillRead",
+    "quoteFound",
+    "quoteVerified",
+    "probeExposes",
+    "usedProbe",
+    "callerInPacket",
+    "handlerInPacket",
+]
 VALID_STATUS = {
     "ok",
     "quota",
@@ -210,7 +218,9 @@ def render(run, folder, rows, config):
         if a == baseline:
             continue
         w, l, t, u, p = compare(rows, a, baseline)
-        pv = "—" if p is None or not complete or stage not in ("dev", "confirm") else f"{p:.5f}"
+        pv = (
+            "—" if p is None or not complete or stage not in ("dev", "confirm", "routes") else f"{p:.5f}"
+        )
         lines.append(f"| {a} | {w} | {l} | {t} | {u} | {pv} |")
     if complete and config["stage"] == "dev" and any(x["arm"] != "vanilla" for x in table):
         choice = min((x for x in table if x["arm"] != "vanilla"), key=rank)["arm"]
@@ -234,6 +244,14 @@ def render(run, folder, rows, config):
             gains = sum(r["quoteVerified"] and not r["verified"] for r in group)
             losses = sum(r["verified"] and not r["quoteVerified"] for r in group)
             lines.append(f"| {arm} | {reads}/{len(group)} | {found} | {verified} | {gains} | {losses} |")
+    if stage == "routes":
+        group = [r for r in rows if r["profile"] == "route"]
+        lines += [
+            "",
+            "## Packet coverage",
+            "",
+            f"Both caller and actual handler appeared in {sum(r['callerInPacket'] and r['handlerInPacket'] for r in group)}/{len(group)} prepared route packets. This counts supplied context independently of model completion. See [the shared transport limitations](../../docs/ROUTES.md).",
+        ]
     if stage == "journey":
         group = [r for r in rows if r["profile"] == "observations" and r["broken"]]
         lines.extend(
