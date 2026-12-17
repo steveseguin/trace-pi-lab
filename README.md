@@ -1,7 +1,8 @@
 # Trace Pi Lab
 
-Trace is a LAN dashboard and a separate, reproducible test runner for functional code review with [Pi](https://github.com/earendil-works/pi). The lab measures whether a change finds more real behavior differences under a fixed budget. The dashboard is still the reference implementation until a candidate has earned promotion.
+Trace is a LAN dashboard and a separate, reproducible test runner for functional code review with [Pi](https://github.com/earendil-works/pi). The lab measures whether a change finds more real behavior differences under a fixed budget. The dashboard still uses the existing implementation. The experimental reviewer is opt-in.
 
+- [Decision, evidence and recommended pilot](docs/DECISION.md)
 - [Research notes, practices and failure modes](docs/FIELD-GUIDE.md)
 - [Experiment plan and decision rules](docs/PROTOCOL.md)
 - [Preview a Java target or run the standalone Pi reviewer](docs/PACKETS.md#try-the-experimental-reviewer)
