@@ -3,7 +3,7 @@
 import json
 import math
 import random
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, median
 
@@ -49,6 +49,107 @@ def schedule(tasks, systems, profiles, seeds):
         "fixedCeiling": len(fixed) * 64000,
         "transferCeiling": len(transfer) * 5000000,
         "commitment": digest([fixed, transfer]),
+    }
+
+
+def diagnostic(plan, profiles, cases, labels, rows, grades, audit):
+    """Keep the original four-arm score intact. Apply the transfer gates separately."""
+    from lab.v2.score import score, tally
+
+    require(
+        plan["commitment"] == digest([plan["fixed"], plan["transfer"]]),
+        "changed design",
+    )
+    require(
+        len(set(profiles.values())) == 4 and set(profiles) == set(FAMILIES),
+        "model profiles",
+    )
+    expected = {
+        (i, profiles[m], arm)
+        for i in cases
+        for m in FAMILIES
+        for arm in (
+            ("pr", "vanilla", "v1", "v2") if m == "nemotron" else ("vanilla", "v2")
+        )
+    }
+    require(
+        len(rows) == len(grades) == len(expected) == 2800
+        and [(r["id"], r["model"], r["arm"]) for r in rows]
+        == [tuple(entry) for entry in plan["fixed"]]
+        and expected == {tuple(entry) for entry in plan["fixed"]},
+        "missing, duplicate or reordered work",
+    )
+    primary = [r for r in rows if r["model"] == profiles["nemotron"]]
+    base = score(
+        cases, labels, primary, {digest(r): grades[digest(r)] for r in primary}, audit
+    )
+    fam = base["families"]
+    wins = sum(
+        x["v2"]["behavior"] > max(x[b]["behavior"] for b in ("vanilla", "v1"))
+        for x in fam.values()
+    )
+    floor = min(x["v2"]["cross"] for x in fam.values())
+    qualified = {"nemotron": base["outcome"] == "PASS" and wins >= 7 and floor >= 2}
+    others = {}
+    for family in FAMILIES[1:]:
+        totals = {"v2": Counter(), "vanilla": Counter()}
+        for r in rows:
+            if r["model"] != profiles[family]:
+                continue
+            label = labels[r["id"]]
+            require(
+                r["caseHash"] == label["caseHash"]
+                and r["metered"] is True
+                and 0 < r["tokens"] <= 64000
+                and sum(s["tokens"] for s in r["stages"]) == r["tokens"]
+                and sum(s.get("turns", 0) for s in r["stages"]) <= 14
+                and sum(sum(s.get("tools", {}).values()) for s in r["stages"]) <= 20,
+                "unmatched evidence or accounting",
+            )
+            totals[r["arm"]].update(tally(r, label, grades[digest(r)]))
+        v, b = totals["v2"], totals["vanilla"]
+        precision = v["behavior"] / max(1, v["surfaced"])
+        rate = 1e6 * v["high"] / v["tokens"]
+        baseline = 1e6 * b["high"] / b["tokens"]
+        checks = {
+            k: v[k] >= floor_value
+            for k, floor_value in {
+                "actionable": 56,
+                "cross": 32,
+                "other": 24,
+                "http": 14,
+                "event": 14,
+                "high": 32,
+                "clean": 190,
+                "decisive": 266,
+                "retrieved": 36,
+            }.items()
+        }
+        checks.update(
+            parsed=min(v["parsed"], b["parsed"]) >= 275,
+            precision=precision >= 0.95,
+            falseP1=v["falseP1"] == 0,
+            controls=v["flagged"] <= 2,
+            crossLift=v["crossBehavior"] - b["crossBehavior"] >= 4,
+            yieldGain=rate > 0 and rate >= 1.5 * baseline,
+        )
+        qualified[family] = all(checks.values()) and base["outcome"] != "INCONCLUSIVE"
+        others[family] = {
+            "checks": checks,
+            "totals": totals,
+            "precision": precision,
+            "yield": rate,
+            "baseline": baseline,
+            "absoluteGain": rate - baseline,
+        }
+    return {
+        "primary": base,
+        "familyWins": wins,
+        "minimumFamilyCross": floor,
+        "additional": others,
+        "profileChecks": qualified,
+        "portabilityChecks": qualified["nemotron"] and sum(qualified.values()) >= 3,
+        "labDecision": "INCONCLUSIVE",
     }
 
 
@@ -272,9 +373,12 @@ if __name__ == "__main__":
     op, data = sys.argv[1:]
     print(
         json.dumps(
-            {"schedule": schedule, "site": site, "transfer": transfer}[op](
-                **json.loads(Path(data).read_text())
-            ),
+            {
+                "schedule": schedule,
+                "site": site,
+                "transfer": transfer,
+                "diagnostic": diagnostic,
+            }[op](**json.loads(Path(data).read_text())),
             indent=2,
         )
     )

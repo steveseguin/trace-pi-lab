@@ -55,11 +55,14 @@ Run these in a separate trusted evaluator workspace using the supplied venv. The
 
 ```sh
 .venv/bin/python -m lab.enterprise.evaluate schedule design.json > assignments.json
+.venv/bin/python -m lab.enterprise.evaluate diagnostic fixed-results.json > diagnostic-report.json
 .venv/bin/python -m lab.enterprise.evaluate transfer adjudicated.json > numerical-report.json
 .venv/bin/python -m lab.enterprise.evaluate site shadow.json > intervals.json
 ```
 
 Design JSON provides tasks (280 opaque IDs), systems (at least five independent IDs), profiles (nemotron, glm, deepseek and qwen mapped to distinct frozen model strings) and three seeds. Archive the commitment independently before assignment. This generates the run order only. It neither launches a campaign nor proves independence.
+
+Diagnostic input contains plan, profiles, cases, labels, rows, grades and audit. Supply the v2 case, witness, claim and audit formats with the model identifier embedded in each row before hashing. Keep rows in exact scheduled order. The evaluator preserves the original Nemotron comparison and computes the per-family minimum, win count and separate portability checks. Model calibration and role independence need their own audit.
 
 Transfer input contains plan, labels and rows. Labels maps each system to globally unique cause IDs with priority, cross and historical flags. Each row supplies assignment copied from plan.transfer, metered, complete, seconds, charges split into setup, review, verification and failed, and alerts. Include each reviewed alert’s grader, minutes, confirmed, priority and cumulative token position at. Confirmed alerts also need cause, independent witness, actionable and novelPriority for previously unknown causes. Keep the external evidence and blinding record separate. Empty alert queues have undefined precision. The evaluator rejects incomplete comparisons and reports numerical gates without awarding a lab pass.
 

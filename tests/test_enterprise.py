@@ -345,3 +345,102 @@ class EvaluatorTest(unittest.TestCase):
         row["metered"] = False
         with self.assertRaises(ValueError):
             measure(row, labels[row["assignment"][0]])
+
+    def test_diagnostic_separates_families_and_models(self):
+        from lab.enterprise.evaluate import diagnostic
+        from lab.v2.index import digest
+        from tests.test_v2 import synthetic
+
+        cases, labels, reference, original, audit = synthetic()
+        index = {(r["id"], r["arm"]): r for r in reference}
+        models = {m: m + "-pin" for m in FAMILIES}
+        plan = schedule(list(cases), list("abcde"), models, [101, 102, 103])
+        rows = []
+        grades = {}
+        for i, m, a in plan["fixed"]:
+            before = index[i, a]
+            row = {**before, "model": m}
+            rows.append(row)
+            grades[digest(row)] = {**original[digest(before)], "hash": digest(row)}
+        result = diagnostic(plan, models, cases, labels, rows, grades, audit)
+        self.assertTrue(result["portabilityChecks"])
+        self.assertEqual(result["familyWins"], 10)
+        self.assertEqual(result["labDecision"], "INCONCLUSIVE")
+        with self.assertRaisesRegex(ValueError, "reordered"):
+            diagnostic(plan, models, cases, labels, rows[::-1], grades, audit)
+        audit["independent"] = False
+        self.assertFalse(
+            diagnostic(plan, models, cases, labels, rows, grades, audit)[
+                "portabilityChecks"
+            ]
+        )
+
+
+class ConsoleTest(unittest.TestCase):
+    def test_operator_console(self):
+        import threading
+
+        from werkzeug.serving import make_server
+
+        from tests.test_model_ui import CHROME, sync_playwright
+
+        if not (CHROME and sync_playwright):
+            self.skipTest("Chrome and Playwright required")
+        with tempfile.TemporaryDirectory() as tmp:
+            server = make_server("127.0.0.1", 0, lambda e, s: [])
+            server.app = app_for(
+                Path(tmp) / "db", ROOT / "inventory.json", server.server_port
+            )
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                with sync_playwright() as pw:
+                    b = pw.chromium.launch(executable_path=CHROME)
+                    page = b.new_page()
+                    page.set_default_timeout(4500)
+                    page.goto(f"http://127.0.0.1:{server.server_port}/")
+                    page.wait_for_function(
+                        "document.querySelector('#state').textContent.startsWith('doctor')"
+                    )
+                    for op in (
+                        "init",
+                        "refresh",
+                        "coverage",
+                        "explore",
+                        "report",
+                        "verify",
+                        "pause",
+                        "resume",
+                        "rollback",
+                        "review",
+                    ):
+                        if op == "review":
+                            page.locator("#change").fill(
+                                json.dumps(
+                                    {
+                                        "target": "dispatch/Dispatch.java",
+                                        "line": 4,
+                                        "diff": "approved change",
+                                    }
+                                )
+                            )
+                        page.locator(f"[data-op={op}]").click()
+                        page.wait_for_function(
+                            f"document.querySelector('#state').textContent.startsWith('{op} ·')"
+                        )
+                        if op == "review":
+                            self.assertIn(
+                                "stock/stock.js", page.locator("#view").inner_text()
+                            )
+                            self.assertIn(
+                                "Dispatch.java", page.locator("#view").inner_text()
+                            )
+                        if op == "verify":
+                            self.assertIn(
+                                "1 attempt matched", page.locator("#view").inner_text()
+                            )
+                    b.close()
+            finally:
+                server.shutdown()
+                worker.join()
+                server.server_close()
