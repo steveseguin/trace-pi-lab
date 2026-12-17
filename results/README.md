@@ -1,3 +1,9 @@
 # Measurements
 
-Only aggregate statistics and explicitly selected, sanitized trial fields belong here. The first live run is in progress. A trial that fails to produce a usable answer counts against the assigned task budget. The [protocol](../docs/PROTOCOL.md) defines the denominator and quality gates.
+The tables count the whole assigned workload, including failures. Read the [decision rule](../docs/PROTOCOL.md) before interpreting rates. Instrumentation pilots are excluded from the selection sample.
+
+| Run | Scope and interpretation |
+| --- | --- |
+| [dev01](dev01/) | Stopped for diagnosis after two complete matched sets. Eight trials produced one valid clean answer, five format failures, a turn limit and a token limit. The case mix was one clean and one faulty workflow. Insufficient to select a candidate. The original failures remain recorded. |
+
+To regenerate a table on the host, use `.venv/bin/python -m lab.report dev01`. Each CSV contains measured fields only. Digests identify the target code and prompt. Background files are deterministic for the recorded build and count. The input code for dev01 is [commit 4e6f12d](https://github.com/steveseguin/trace-pi-lab/tree/4e6f12d).

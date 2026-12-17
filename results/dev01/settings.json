@@ -1,0 +1,24 @@
+{
+  "backgroundFiles": 1800,
+  "budget": {
+    "idle": 75,
+    "output": 4096,
+    "reasoning": 1024,
+    "seconds": 180,
+    "tokens": 64000,
+    "tools": 20,
+    "turns": 14
+  },
+  "build": "4a472533c7cfb46aa2765e622da0f79187219710ebffbcbd0bf656f76562b690",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "pi": "1.10.0",
+  "profiles": [
+    "vanilla",
+    "guide",
+    "map",
+    "guided"
+  ],
+  "reps": 1,
+  "seed": 9601,
+  "stage": "dev"
+}
