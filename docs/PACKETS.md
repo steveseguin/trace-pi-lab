@@ -23,3 +23,5 @@ A single offline timing run indexed 5,012 Java files containing 15,020 concrete 
 [RepoGraph](https://arxiv.org/abs/2410.14684) explores repository graphs for coding agents. [Agentless](https://github.com/OpenAutoCoder/Agentless) narrows localization from files to classes or functions and then edits. The lab separates source discovery, behavioral diagnosis and exact source localization so gains in one stage remain visible. [PIT's notes on equivalent mutations](https://pitest.org/quickstart/basic_concepts/#equivalent-mutations) motivate validating each injected change against observable behavior. A syntactic change alone is inadequate as a fault label.
 
 The first dev02 and confirm01 trials used the simpler [class map](../lab/engine.py), which supplied line-numbered source. The new packet builder adds route lookup, expression-level parsing and file limits. Its retrieval timings are separate from detection quality. Test those additions on the same inputs before attributing any performance change to them.
+
+[Route retrieval audit and study design](ROUTES.md) compare type-only and route-based context across late-bound Java controllers.

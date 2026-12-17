@@ -40,3 +40,9 @@ set +x
 .venv/bin/python -m lab.report my-checkout
 .venv/bin/python -m lab.limits my-skills my-checkout
 ```
+
+### Rate limit checkpoint
+
+At 16:46 UTC the skills01 runner stopped on three consecutive HTTP 429 classifications. Across 59 attempts, 16 were interrupted this way. The hosted model was still responding during the final two assignments. We had no explicit quota-exhaustion signal. [NVIDIA's hosted model troubleshooting guide](https://docs.nvidia.com/rag/latest/troubleshooting.html#rate-limit-issue-for-nvidia-hosted-models) identifies 429 as a rate limit. We cannot infer the account's exact allowance, time window or reset from this status alone.
+
+Pause for at least 15 minutes after the breaker, then resume the same run at the next unattempted case once. Retain every interrupted attempt. If limited again, pause at least 30 minutes and reduce request frequency for later experiments. Never introduce a fallback provider, parallel model process, second account or new credentials to bypass a limit. Stop on any explicit quota exhaustion or at the original deadline. Provider disruption makes this an exploratory operational measurement.

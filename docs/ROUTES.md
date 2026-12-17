@@ -1,0 +1,21 @@
+# Retrieval at a service boundary
+
+## Hypothesis
+
+A Java class map can miss the actual recipient of a request when services communicate through route strings. A caller and controller selected by their shared path may let Pi reproduce more functional defects while controlling false positives. This is a separate follow-up benchmark. It cannot change the earlier confirmation result.
+
+## Dataset
+
+[Sixteen additional Java workflows](../studies/routes.py) include amount units, different field names, swapped values, rounding order, conditional promotions, capacity, elapsed time and distribution rules. The sender calls an in-process transport that selects the receiving controller by annotation through a Java service registry. The controller is one of 25 possible consumers. These are real compiled Java calls using a lab-authored transport. There are no Spring dependencies or networked services. Each control has a single-statement faulty twin. The host provides registration metadata to Java and keeps its driver away from the reviewer.
+
+Independently execute 125 boundary combinations and 64 fixed random inputs on each of the 32 versions. Each control must agree with the reference for every sampled input. Every seeded change must give at least one observable discrepancy. For offline verification from the project root run `.venv/bin/python -m studies.check_routes`.
+
+## Offline result
+
+At the same 7,000-character allowance the [class-only map](../lab/engine.py) included the public caller in 32/32 and the actual consumer in 0/32 generated versions. The [route-aware map](../review_packet.py) included both in 32/32. The [per-version audit](../results/route-retrieval.csv) uses the 28 Java files per fixture. It counts file inclusion. It gives no evidence of correct model diagnosis or the frequency of this pattern on other projects. The competing handlers sort before the intended handler, an intentionally difficult case for alphabetical traversal. The sample shares a transport and template. Treat correlated mistakes as a limitation.
+
+## Hosted comparison plan
+
+Randomize 16 pairs of inputs in blocks with seed 31847. Add 5,000 background files to the 28 files in each version. Compare vanilla Pi to the same Pi task with the route-aware, line-numbered source packet. Keep the output schema, read-only tools, absence of skills, 180 seconds, 14 replies, 1,024 reasoning budget, 20 tool starts, 64,000 cumulative tokens and 75-second idle cutoff fixed. Keep the short output instruction common to both arms. Use only the case snapshot to select source. No source quotes, execution samples or extra checklist in either arm. Record the prepared packet's coverage separately from the verdict and do not give the coverage metric to the model.
+
+Use the same strict outcome as the initial study. Report all attempts, hits, false alarms, correct clean verdicts, interruptions, and exact paired wins and losses. Report a two-sided sign test on discordant faults only if the sample completes. Require more verified hits, p below 0.05, no additional false alarms and at least as many correct clean verdicts before a narrow positive claim. Shared transport makes inference conditional on this fixture family. Keep this separate from the first study. A claim of superiority on enterprise software needs independent real projects.

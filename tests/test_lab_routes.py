@@ -1,0 +1,44 @@
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from lab import cases
+from studies import check_routes, routes
+
+
+class RoutedWorkflows(unittest.TestCase):
+    def test_retrieval_audit_and_single_causal_edit(self):
+        path = Path(__file__).resolve().parents[1] / "results/route-retrieval.csv"
+        with path.open() as f:
+            records = {(r["flow"], bool(int(r["broken"]))): r for r in csv.DictReader(f)}
+        self.assertEqual(len(records), len(routes.ROUTES) * 2)
+        for flow in routes.ROUTES:
+            correct = routes.files(flow, False)
+            for broken in (True, False):
+                prod = routes.files(flow, broken)
+                count = sum(
+                    x != y
+                    for key in prod
+                    for x, y in zip(prod[key].splitlines(), correct[key].splitlines(), strict=True)
+                )
+                self.assertEqual(count, int(broken))
+                audit = records[flow.name, broken]
+                self.assertEqual(cases.fingerprint(prod), audit["digest"])
+                self.assertEqual(int(audit["disagreements"]) > 0, broken)
+                self.assertEqual(
+                    [audit[s] for s in ("classCaller", "classHandler", "routeCaller", "routeHandler")],
+                    ["1", "0", "1", "1"],
+                )
+
+    def test_wiring_and_discovery(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            flow = routes.ROUTES[0]
+            src = root / "src"
+            cases.distractors(src, 12)
+            prod = routes.build(src, flow, True)
+            self.assertEqual(check_routes.coverage(src, prod), [1, 0, 1, 1])
+            out = routes.compile_case(root, flow, prod)
+            self.assertEqual(cases.observe(out, [[2, 3, 10]]), [0])
+            self.assertEqual(flow.expected(2, 3, 10), 60)
