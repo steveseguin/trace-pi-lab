@@ -208,7 +208,7 @@ def routes(code):
 
 
 class Index:
-    def __init__(self, repo):
+    def __init__(self, repo, *, approved=None):
         self.repo = Path(repo)
         self.files = {}
         self.functions = []
@@ -221,11 +221,11 @@ class Index:
         digest = hashlib.sha256()
         indexed = {}
         self.clusters = {}
-        for p in source_files(self.repo):
+        for p in (source_files(self.repo) if approved is None else approved):
             path = p.relative_to(self.repo).as_posix()
             cluster = path.split("/")[0]
             metadata = self.clusters.setdefault(
-                cluster, {"name": cluster, "area": GROUP[cluster], "files": 0, "lines": 0, "ids": []}
+                cluster, {"name": cluster, "area": GROUP.get(cluster, cluster), "files": 0, "lines": 0, "ids": []}
             )
             data = p.read_bytes()
             indexed[path] = hashlib.sha256(data).digest()
@@ -268,7 +268,7 @@ class Index:
                 for term in identifiers:
                     self.postings[term].add(i)
         self.digest = digest.hexdigest()
-        self.input_digest = pi.review_inputs(self.repo, indexed=indexed)
+        self.input_digest = pi.review_inputs(self.repo, indexed=indexed) if approved is None else self.digest
         self._connect()
 
     def _connect(self):

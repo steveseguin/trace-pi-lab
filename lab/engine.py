@@ -185,7 +185,7 @@ def _stream(pipe, events):
 
 
 def trial(
-    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False
+    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False, observer=None
 ):
     """One real Pi process, one fixed model, fresh home, no session or model fallback."""
     start = time.monotonic()
@@ -243,7 +243,7 @@ def trial(
     actions = {}
     tools = Counter()
     usage = Counter()
-    progress = Progress()
+    progress = Progress() if observer is None else observer.progress
     opened = set()
     reason = "process"
     shape = "none"
@@ -269,6 +269,8 @@ def trial(
                 break
             if event is None:
                 continue
+            if observer is not None:
+                observer.event(event)
             kind = event["type"]
             if kind == "trace_response":
                 if budget.interval_ms and type(event.get("status")) is int:
@@ -293,7 +295,7 @@ def trial(
                 if msg.get("stopReason") == "stop":
                     output = "".join(b["text"] for b in msg.get("content", []) if b["type"] == "text")
                     if env["NVIDIA_API_KEY"] not in output:
-                        shape, reply = parse(output)
+                        shape, reply = parse(output) if observer is None else observer.parse(output)
                         characters = len(output)
                     reason = "ok" if reply else "format"
                     break
