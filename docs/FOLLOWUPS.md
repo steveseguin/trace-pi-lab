@@ -69,3 +69,7 @@ set +x
   --spacing 90 --interval-ms 10000 --until "$DEADLINE"
 .venv/bin/python -m lab.report my-single
 ```
+
+### Conditional budget check
+
+At 20/40 single01 assignments no calls were throttled, but six of eight faulty attempts were uncertain. Each of those eight reached 1,023 reported reasoning tokens. Reaching a limit alone does not prove that more reasoning will help. If time and service availability permit after the untouched routed comparison, test a 3,072 reasoning request in the single-call observed arm. Keep the 4,096 total output ceiling. Keep seed 25111, spacing, conditions, all cases and original scores unchanged. The larger reasoning budget may crowd out the report. Treat this as a time-separated matched diagnostic on a reused dataset. Compare verified findings, correct controls, false alarms, truncations, reported usage and uncertainty. A partial run should compare only identical attempted cases.
