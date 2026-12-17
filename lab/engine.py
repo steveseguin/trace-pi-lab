@@ -11,7 +11,9 @@ from collections import Counter, defaultdict, deque
 from dataclasses import asdict, dataclass
 
 import pi_harness as pi
-from dashboard.reviewer import ReviewStop
+from dashboard.reviewer import ReviewStop, terminate
+
+from .output import parse
 
 
 @dataclass(frozen=True)
@@ -23,6 +25,7 @@ class Budget:
     tokens: int = 64000
     output: int = 4096
     reasoning: int = 1024
+    thinking: bool = True
 
 
 class Progress:
@@ -133,6 +136,9 @@ def instruction(target, profile, packet):
     if profile not in ("vanilla", "guide", "map", "guided"):
         raise ValueError(profile)
     parts.append(FORMAT)
+    parts.append(
+        "Keep the final answer under 120 words. Output one JSON object on the last line. No other text."
+    )
     return "\n\n".join(parts)
 
 
@@ -175,15 +181,6 @@ def _stream(pipe, events):
         events.put(False)
 
 
-def _parse(s):
-    s = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", s, flags=re.IGNORECASE)
-    try:
-        d = json.loads(s)
-    except ValueError:
-        return None
-    return d if isinstance(d, dict) and d.get("verdict") in ("bug", "clean", "uncertain") else None
-
-
 def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
     """One real Pi process, one fixed model, fresh home, no session or model fallback."""
     start = time.monotonic()
@@ -197,7 +194,12 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
     config = json.loads(conf.read_text())
     selected = config["providers"]["nvidia"]["models"][0]
     selected["maxTokens"] = min(selected.get("maxTokens", budget.output), budget.output)
-    if budget.reasoning >= 0:
+    if not budget.thinking:
+        selected["samplingParams"] = {
+            "chat_template_kwargs": {"enable_thinking": False},
+            "temperature": 0.2,
+        }
+    elif budget.reasoning >= 0:
         selected["samplingParams"] = {"reasoning_budget": budget.reasoning}
     conf.write_text(json.dumps(config))
     settings = {
@@ -223,11 +225,14 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
     progress = Progress()
     opened = set()
     reason = "process"
+    shape = "none"
+    characters = 0
     reply = None
     calls = errors = 0
     idle = start + budget.idle
+    reader = threading.Thread(target=_stream, args=(proc.stdout, events), daemon=True)
     try:
-        threading.Thread(target=_stream, args=(proc.stdout, events), daemon=True).start()
+        reader.start()
         while True:
             remaining = min(deadline, idle) - time.monotonic()
             if remaining <= 0:
@@ -256,7 +261,8 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
                 if msg.get("stopReason") == "stop":
                     output = "".join(b["text"] for b in msg.get("content", []) if b["type"] == "text")
                     if env["NVIDIA_API_KEY"] not in output:
-                        reply = _parse(output)
+                        shape, reply = parse(output)
+                        characters = len(output)
                     reason = "ok" if reply else "format"
                     break
                 if msg.get("stopReason") == "length":
@@ -293,9 +299,15 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT):
                     reason = halt
                     break
     finally:
+        # Drain the event pipe before closing the buffered stream on the other thread.
+        terminate(proc)
+        if reader.ident is not None:
+            reader.join()
         control.finish()
     return {
         "status": reason,
+        "format": shape,
+        "answerCharacters": characters,
         "seconds": round(time.monotonic() - start, 3),
         "turns": calls,
         "tools": dict(tools),

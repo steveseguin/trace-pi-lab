@@ -8,6 +8,7 @@ import json
 import os
 import random
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -102,7 +103,13 @@ def run(args, until):
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     log = folder / "trials.jsonl"
     config = folder / "settings.json"
-    budget = Budget(seconds=args.seconds, turns=args.turns, tokens=args.tokens, reasoning=args.reasoning)
+    budget = Budget(
+        seconds=args.seconds,
+        turns=args.turns,
+        tokens=args.tokens,
+        reasoning=args.reasoning,
+        thinking=not args.no_thinking,
+    )
     config_data = {
         "stage": args.stage,
         "profiles": args.profiles,
@@ -118,6 +125,7 @@ def run(args, until):
                 for p in [
                     Path(__file__),
                     Path(__file__).with_name("engine.py"),
+                    Path(__file__).with_name("output.py"),
                     Path(__file__).with_name("cases.py"),
                     pi.ROOT / "pi_harness.py",
                 ]
@@ -199,8 +207,6 @@ def run(args, until):
             # The selected task is the only active target in every isolated project.
             for p in prod:
                 (src / p).unlink()
-            import shutil
-
             shutil.rmtree(oracle)
     return "complete"
 
@@ -216,6 +222,9 @@ def main():
     p.add_argument("--background", type=int, default=1800)
     p.add_argument("--seconds", type=int, default=180)
     p.add_argument("--turns", type=int, default=10)
+    p.add_argument(
+        "--no-thinking", action="store_true", help="Request non-reasoning mode and temperature 0.2"
+    )
     p.add_argument("--reasoning", type=int, default=1024)
     p.add_argument("--tokens", type=int, default=64000)
     p.add_argument("--until", required=True, help="Absolute deadline with timezone")

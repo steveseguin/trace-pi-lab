@@ -4,9 +4,15 @@ import json
 import re
 
 
+def unique_items(items):
+    if len(dict(items)) != len(items):
+        raise ValueError("Ambiguous JSON")
+    return dict(items)
+
+
 def candidate(text):
     try:
-        obj = json.loads(text)
+        obj = json.loads(text, object_pairs_hook=unique_items)
     except (ValueError, RecursionError):
         return None
     if isinstance(obj, dict) and obj.get("verdict") in ("bug", "clean", "uncertain"):

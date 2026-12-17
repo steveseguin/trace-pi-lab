@@ -45,3 +45,9 @@ Choose one candidate by development verified hits, then fewer false alarms, more
 For a positive claim on this benchmark require more strict hits, no increase in false alarms, at least as many correct control decisions, and two-sided exact paired sign-test p below 0.05 on discordant faulty workflows. Use one preregistered trial per workflow per arm for this test. With repeated trials, report stability separately. Small samples can be inconclusive. Any general claim still needs a different benchmark of documented real defects, a natural prevalence estimate, human review of false alarms and comparable end-to-end budget.
 
 One intervention may improve time or token use without a quality gain. Keep it labeled as an efficiency result. Leave Trace's live policy unchanged unless independently validated on applicable data.
+
+## Transport checkpoint before development selection
+
+The first two blocks of dev01 returned five format errors. We stopped after eight attempts to investigate the interface. The run stays published and cannot select a winner. No held-out cases have been sent.
+
+The replacement sample, **dev02**, uses the same 16 cases, seed, budgets and four arms with a common final instruction limiting the answer to 120 words in one JSON object. We record answer shape and character count without storing free-form invalid answers. All arms may extract a single JSON verdict wrapped in prose. Multiple verdicts, repeated JSON keys, hidden-channel markers, malformed JSON and missing verdicts are rejected. Report strict and recovered outcomes separately. No correction prompt, retries or code execution by Pi are allowed. Use the same parser and instruction on confirmation data. The original promotion rule stays in force.

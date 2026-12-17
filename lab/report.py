@@ -23,6 +23,8 @@ FIELDS = [
     "promptHash",
     "status",
     "verdict",
+    "format",
+    "answerCharacters",
     "witness",
     "localized",
     "verified",
@@ -119,8 +121,32 @@ def validate(r):
     assert re.fullmatch(r"[0-9T:+-]{20,30}", r["at"])
     for k in ("digest", "promptHash"):
         assert re.fullmatch("[0-9a-f]{64}", r[k])
+    if "format" in r:
+        assert r["format"] in (
+            "none",
+            "empty",
+            "strict",
+            "wrapped",
+            "invalid",
+            "ambiguous",
+            "unstructured",
+            "mixed_channels",
+            "partial",
+        )
     for k in FIELDS:
-        if k not in ("profile", "flow", "id", "status", "verdict", "at", "digest", "promptHash"):
+        if k in ("format", "answerCharacters") and k not in r:
+            continue
+        if k not in (
+            "format",
+            "profile",
+            "flow",
+            "id",
+            "status",
+            "verdict",
+            "at",
+            "digest",
+            "promptHash",
+        ):
             assert type(r[k]) in (int, float, bool)
 
 

@@ -11,6 +11,7 @@ class TestScores(unittest.TestCase):
         self.assertEqual(parse("```json\n" + txt + "\n```")[0], "strict")
         self.assertEqual(parse("Final report\n" + txt)[0], "wrapped")
         self.assertIsNone(parse(txt + txt)[1])
+        self.assertIsNone(parse('{"verdict":"bug","verdict":"clean"}')[1])
         self.assertIsNone(parse("<think>" + txt + "</think>")[1])
         self.assertIsNone(parse("could not decide")[1])
         self.assertIsNone(parse('{"verdict":"bug"')[1])
