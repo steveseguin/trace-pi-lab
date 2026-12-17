@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0e13" />
+    <title>Trace · TrainTicket</title>
+    <link rel="icon" href="/static/logo.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/vendor/highlight.min.js"></script>
+    <script defer src="/static/tips.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <a class="brand" href="#map"
+          ><img src="/static/logo.svg" width="27" height="27" alt="" />Trace</a
+        >
+        <nav>
+          <a href="#map" data-tab="map"><i data-icon="layout-grid"></i>Explorer</a>
+          <a href="#reviews" data-tab="reviews"
+            ><i data-icon="history"></i>Reviews<span id="pending" hidden></span
+          ></a>
+          <a href="#findings" data-tab="findings"
+            ><i data-icon="bug"></i>Findings<span id="total">0</span></a
+          >
+        </nav>
+        <button class="model quiet" data-do="settings">
+          <i data-icon="cpu"></i><span id="model">Loading…</span><b class="dot" id="connection"></b
+          ><i data-icon="chevron-down"></i>
+        </button>
+      </div>
+    </header>
+    <main class="shell" hidden>
+      <div class="head">
+        <div>
+          <div class="row project">
+            <h1>TrainTicket</h1>
+            <span
+              class="chip branch"
+              data-help="You’re looking at the main branch, the project’s main line of development."
+              ><i data-icon="git-branch"></i>main</span
+            ><button id="commit" data-do="copy" aria-label="Copy revision" class="quiet"></button>
+          </div>
+          <div id="stats" class="row"></div>
+        </div>
+        <div class="row actions">
+          <button data-do="shuffle" id="shuffle"><i data-icon="shuffle"></i>Random target</button>
+          <button data-do="new" class="primary" id="new"><i data-icon="play"></i>Start review</button>
+        </div>
+      </div>
+      <section id="map">
+        <div class="left">
+          <article class="card map-card" id="mapCard">
+            <div class="row title">
+              <h2
+                data-help="Each square is one function. Functions from the same app or service sit together. A white square shows your selection."
+              >
+                <i data-icon="grid-3x3"></i>Cluster map
+              </h2>
+              <div class="row tools">
+                <div class="seg" id="modes">
+                  <button class="active" data-mode="size"><span>Function </span>size</button
+                  ><button data-mode="area">Area</button
+                  ><button data-mode="status"><span>Review </span>status</button>
+                </div>
+                <button class="quiet icon" data-do="expand" aria-label="Expand map" id="expand">
+                  <i data-icon="maximize-2"></i>
+                </button>
+              </div>
+            </div>
+            <div class="map-wrap">
+              <div
+                id="grid"
+                role="group"
+                tabindex="0"
+                aria-label="Function map. Use arrows to move between functions and Enter to open the source."
+              ></div>
+              <div id="legend"></div>
+            </div>
+            <div id="live" hidden></div>
+            <div class="progress row" id="progress"></div>
+          </article>
+          <article class="card" id="directory">
+            <div class="row title">
+              <h2
+                data-help="Each cluster is one app or service. Hover over a row to see its blocks on the map."
+              >
+                <i data-icon="boxes"></i>Clusters <small id="clusterCount"></small>
+              </h2>
+              <button data-do="search" class="search">
+                <i data-icon="search"></i>Search code<kbd>/</kbd>
+              </button>
+            </div>
+            <div id="clusters"></div>
+          </article>
+        </div>
+        <aside>
+          <article class="card" id="target">
+            <div class="row title">
+              <h2
+                data-help="This shows the code you picked on the map. Picking a function doesn’t start a review."
+              >
+                <i data-icon="crosshair"></i>Function details
+              </h2>
+              <span id="targetState"></span>
+            </div>
+            <div id="inspect">
+              <div class="empty">
+                <i data-icon="square-function"></i>
+                <h3>No function selected</h3>
+                <p>Pick a block or use Random target to see its source and connections.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card" id="related" hidden></article>
+        </aside>
+      </section>
+      <section id="reviews" hidden></section>
+      <section id="findings" hidden></section>
+    </main>
+    <div class="loading" id="loading">Loading the source index…</div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="dialog"><div id="modal"></div></dialog>
+  </body>
+</html>

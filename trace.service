@@ -1,0 +1,14 @@
+[Unit]
+Description=TrainTicket source review dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code/debugger
+ExecStart=%h/code/debugger/.venv/bin/python -m dashboard.server
+Restart=on-failure
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=default.target

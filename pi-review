@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+from pi_harness import main
+
+if __name__ == "__main__":
+    main()
