@@ -17,6 +17,9 @@ def main():
     sub = p.add_subparsers(dest="op", required=True)
     for name in ("build", "index", "slice"):
         sub.add_parser(name)
+    x = sub.add_parser("prepare")
+    x.add_argument("--labels", type=Path, required=True)
+    x.add_argument("--development", type=Path, required=True)
     x = sub.add_parser("explore")
     x.add_argument("id")
     x.add_argument("--seed", type=int, default=40721)
@@ -64,6 +67,10 @@ def main():
         cp.write(tasks, cases)
         cp.write(a.data / "labels.json", labels)
         return {"development": len(cases)}
+    if op == "prepare":
+        from .audit import prepare
+
+        return prepare(root, cp.read(tasks), cp.read(a.labels), cp.read(a.development))
     if op == "slice":
         return replay(root, db)
     if op == "index":
@@ -80,7 +87,7 @@ def main():
                 selected[cid] = {
                     **case,
                     "target": item["path"],
-                    "line": item["start"],
+                    "line": item["methodStart"],
                     "diff": "",
                 }
                 log.append(
@@ -123,6 +130,7 @@ def main():
                 cp.read(a.evaluator / (name + ".json"))
                 for name in ("labels", "grades", "audit")
             ),
+            root=root,
         )
         cp.write(path / "score.json", result)
         return result

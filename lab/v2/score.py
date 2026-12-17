@@ -152,7 +152,7 @@ def tally(row, label, g):
             and outcome["cause"] == label["cause"]
             and outcome["reproduced"] is True
         )
-        root = outcome.get("group") or f["id"]
+        root = ("unsupported", outcome.get("group") or f["id"])
         if matched:
             root = label["cause"]
         if f["priority"] == "P1" and (not matched or label["priority"] != "P1"):
@@ -197,7 +197,10 @@ def score(cases, labels, rows, grades, audit):
         require(
             row["caseHash"] == labels[i]["caseHash"]
             and row["metered"] is True
-            and row["tokens"] > 0,
+            and 0 < row["tokens"] <= 64000
+            and sum(s["tokens"] for s in row["stages"]) == row["tokens"]
+            and sum(s.get("turns", 0) for s in row["stages"]) <= 14
+            and sum(sum(s.get("tools", {}).values()) for s in row["stages"]) <= 20,
             "inputs or metering",
         )
         for m in row["stages"]:
@@ -205,6 +208,18 @@ def score(cases, labels, rows, grades, audit):
                 failures[m["status"]] += 1
         t = tally(row, labels[i], grades[digest(row)])
         by_case[i][a] = t
+        if labels[i]["kind"] != "clean" and not t["actionable"]:
+            if a == "v2" and labels[i]["kind"] in CROSS and not t["retrieved"]:
+                stage = "retrieval"
+            elif row["verdict"] == "incomplete":
+                stage = "delivery"
+            elif t["behavior"]:
+                stage = "localization"
+            elif row["verdict"] == "bug":
+                stage = "validation"
+            else:
+                stage = "reasoning"
+            t["miss_" + stage] += 1
         totals[a].update(t)
         families[labels[i]["family"]][a].update(t)
     v = totals["v2"]

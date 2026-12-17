@@ -5,6 +5,7 @@ import json
 import os
 import random
 import re
+import subprocess
 import tempfile
 import time
 from dataclasses import asdict
@@ -147,8 +148,13 @@ def execute(root, path, max_tokens, seconds, worker=review):
                     "ledger order mismatch",
                 )
             else:
-                if time.time() < next_start:
-                    time.sleep(max(0, min(next_start, end) - time.time()))
+                while time.time() < min(next_start, end):
+                    if (
+                        read(path / "state.json")["action"] != "run"
+                        or (LOCK / "STOP").exists()
+                    ):
+                        return "stopped"
+                    time.sleep(max(0, min(1, min(next_start, end) - time.time())))
                 if (
                     read(path / "state.json")["action"] != "run"
                     or (LOCK / "STOP").exists()
@@ -189,6 +195,7 @@ def execute(root, path, max_tokens, seconds, worker=review):
                     KeyError,
                     TypeError,
                     RuntimeError,
+                    subprocess.CalledProcessError,
                 ) as exc:
                     row["status"] = type(exc).__name__
                 row["ended"] = time.time()
@@ -201,7 +208,8 @@ def execute(root, path, max_tokens, seconds, worker=review):
             if status in ("quota", "auth", "denied", "model"):
                 return status
             next_start = row["ended"] + max(
-                [10] + [s["retryAfter"] for s in row["stages"]]
+                [90 if status == "rate" else 10]
+                + [s["retryAfter"] for s in row["stages"]]
             )
             if rates >= 3:
                 if i >= len(attempts):
@@ -214,6 +222,9 @@ def execute(root, path, max_tokens, seconds, worker=review):
 def blind(path):
     # Random opaque identifiers do not encode the executing arm.
     data = rows(path)
+    require(
+        all(r["status"] != "interrupted" for r in data), "missing completed attempt"
+    )
     random.SystemRandom().shuffle(data)
     return {
         digest(r): {
@@ -226,7 +237,7 @@ def blind(path):
     }
 
 
-def grade(path, labels, grades, audit):
+def grade(path, labels, grades, audit, *, root=None):
     manifest = read(path / "manifest.json")
     data = rows(path)
     if (
@@ -242,13 +253,35 @@ def grade(path, labels, grades, audit):
         == manifest["order"]
         == schedule(manifest["cases"], ARMS, manifest["seed"])
     )
-    return evaluate(manifest["cases"], labels, data, grades, audit)
+    from .audit import replay
+
+    try:
+        require(
+            root is not None and manifest["code"] == fingerprint(),
+            "use locked code and snapshots",
+        )
+        dispositions = replay(root, manifest, data, grades, labels)
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        IndexError,
+        TypeError,
+        subprocess.CalledProcessError,
+    ) as exc:
+        return {"outcome": "INCONCLUSIVE", "reason": str(exc)}
+    result = evaluate(manifest["cases"], labels, data, grades, audit)
+    result["dispositions"] = dispositions
+    return result
 
 
 def summary(path, detail=False):
     manifest = read(path / "manifest.json")
     records = rows(path)
-    sealed = manifest["confirmation"] and len(records) < len(manifest["order"])
+    sealed = manifest["confirmation"] and (
+        len(records) < len(manifest["order"])
+        or any(r["status"] == "interrupted" for r in records)
+    )
     info = {
         "name": path.name,
         "lock": digest(manifest),
@@ -284,5 +317,15 @@ def summary(path, detail=False):
     if not sealed and (path / "score.json").exists():
         info["score"] = read(path / "score.json")
     if detail and not sealed:
+        if "score" in info:
+            states = {
+                (e["id"], e["arm"], e["claim"]): e["state"]
+                for e in info["score"].get("dispositions", [])
+            }
+            for row in records:
+                for f in row["findings"]:
+                    f["state"] = states.get(
+                        (row["id"], row["arm"], f["id"]), "candidate"
+                    )
         info["rows"] = records
     return info

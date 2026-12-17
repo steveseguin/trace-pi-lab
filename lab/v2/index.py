@@ -193,14 +193,14 @@ class Graph:
         CREATE TABLE IF NOT EXISTS links(scope TEXT,src TEXT,dst TEXT,reason TEXT,PRIMARY KEY(scope,src,dst));
         CREATE TABLE IF NOT EXISTS decisions(key TEXT PRIMARY KEY,body TEXT);
         """)
-        self.key = digest([case, files, 4])
+        self.key = digest([case, files, 5])
         self.stats = {"parsed": 0, "cached": 0}
         start = time.perf_counter()
         self.items = []
         for path, body in sorted(files.items()):
             repo = path.split("/")[0]
             rev = case["repos"][repo]["revision"]
-            key = digest([path, rev, body, 4])
+            key = digest([path, rev, body, 5])
             rows = self.get("units", key)
             if rows is None:
                 self.stats["parsed"] += 1
@@ -237,6 +237,7 @@ class Graph:
                         for i in range(1, len(body.splitlines()) + 1, 20)
                     ]
                 for symbol, a, b in spans:
+                    method_start = a
                     links = methods.get((a, b), {})
                     text = "\n".join(body.splitlines()[a - 1 : b])
                     if symbol not in ("declaration", "contract"):
@@ -250,6 +251,7 @@ class Graph:
                             revision=rev,
                             path=path,
                             start=a,
+                            methodStart=method_start,
                             end=b,
                             symbol=symbol,
                             text=text,
@@ -272,7 +274,9 @@ class Graph:
                 self.put("units", key, rows)
             else:
                 self.stats["cached"] += 1
-            self.items.extend(rows)
+            self.items.extend(
+                {**r, "active": case["repos"][repo].get("active")} for r in rows
+            )
         self.stats["indexMs"] = round(1000 * (time.perf_counter() - start), 3)
         self.conn.commit()
 
@@ -362,7 +366,12 @@ class Graph:
 
 def sample(items, n, seed, weighted, changed=()):
     rng = random.Random(seed)
-    pool = {x["id"]: x for x in items if x["symbol"] not in ("declaration", "contract")}
+    pool = {
+        x["id"]: x
+        for x in items
+        if x["symbol"] not in ("declaration", "contract")
+        and x.get("active") is not False
+    }
     out = []
     while pool and len(out) < n:
         category = (
@@ -384,6 +393,9 @@ def sample(items, n, seed, weighted, changed=()):
         )
         if not ids:
             category = "uniform"
-        chosen = rng.choice(ids or sorted(pool))
+        services = defaultdict(list)
+        for i in ids or sorted(pool):
+            services[pool[i]["path"].split("/")[0]].append(i)
+        chosen = rng.choice(services[rng.choice(sorted(services))])
         out.append((category, pool.pop(chosen)))
     return out
