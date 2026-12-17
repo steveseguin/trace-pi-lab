@@ -1,0 +1,5 @@
+id,x,y,z,expected,actual,file,line,priority,hasReason
+0-Overnight-1-route,10,10,50,50,0,EstimateController.java,11,P2,1
+0-Overnight-1-packet,5,5,100,100,0,EstimateController.java,11,P2,1
+0-Dividends-1-packet,500,3,100,1,2,EstimateController.java,10,P1,1
+0-FirstMonth-1-packet,1,100,50,50,100,EstimateController.java,10,P2,1

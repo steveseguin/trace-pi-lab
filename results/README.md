@@ -66,3 +66,7 @@ The [replay script](../scripts/evidence.py) checks that every published witness 
 [The two reproducible examples](single01/witnesses.csv) are instructive. A 500-cent order should waive the fee, but the faulty comparison charged 535. Pi cited the exact changed line when shown observations. This defect affected only 64 of 160,320 inputs. It also recognized a 35-cent residual charge after cancellation from source alone but did not supply a valid causal location. Neither method is reliable on this application.
 
 All 40 responses reported 1,023 reasoning tokens with a 1,024 budget request. Four exhausted the overall output allowance. The runner used [commit 0fe1ecc](https://github.com/steveseguin/trace-pi-lab/tree/0fe1ecc). Offline replay uses `.venv/bin/python -m scripts.evidence single01`.
+
+### Eight untouched routed workflows
+
+The [paced study](paced01/) ended on its rate breaker with 13/48 assignments attempted. All five vanilla attempts ended in HTTP 429s, as did two of four route-with-tools attempts. No-tools received four decisions in four calls, including three verified findings and one correct control. Those few completed cases cannot establish an advantage over a baseline with no completed cases. Check the [packet-only continuation plan](../docs/ROUTES.md) for the missing assignments. Both the paired runner and pacing extension were at [commit 0fe1ecc](https://github.com/steveseguin/trace-pi-lab/tree/0fe1ecc).

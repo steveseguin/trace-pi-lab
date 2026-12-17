@@ -349,3 +349,6 @@ UNUSED = {
     "Stacking",
 }
 PACED = [f for f in ROUTES if f.name in UNUSED]
+
+# Fixed at paced01's rate breaker. Include every attempted packet regardless of outcome.
+PRIOR_PACKETS = {("Dividends", False), ("Dividends", True), ("Overnight", True), ("FirstMonth", True)}

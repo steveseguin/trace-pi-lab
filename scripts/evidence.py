@@ -29,9 +29,13 @@ def dataset(run):
     if len({row["id"] for row in records}) != len(records):
         raise ValueError("Duplicate trial")
     flows = {f.name: f for f in STAGES[stage]}
-    module = {"journey": journeys, "single": journeys, "routes": routes, "paced": routes}.get(
-        stage, cases
-    )
+    module = {
+        "journey": journeys,
+        "single": journeys,
+        "routes": routes,
+        "paced": routes,
+        "remainder": routes,
+    }.get(stage, cases)
     return folder, module, flows, {r["id"]: r for r in records if r["witness"] == "True"}
 
 

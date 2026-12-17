@@ -32,6 +32,7 @@ STAGES = {
     "single": journeys.JOURNEYS,
     "routes": routes.ROUTES,
     "paced": routes.PACED,
+    "remainder": routes.PACED,
 }
 ARMS = {
     "dev": PROFILES,
@@ -41,6 +42,7 @@ ARMS = {
     "single": ("packet", "observed"),
     "routes": ("vanilla", "route"),
     "paced": ("vanilla", "route", "packet"),
+    "remainder": ("packet",),
 }
 FATAL = ("auth", "denied", "model", "invalid", "quota")
 TRANSIENT = ("rate", "network", "server", "provider", "process", "retry_blocked")
@@ -106,6 +108,13 @@ def schedule(flows, profiles, seed, reps):
             order = list(profiles)
             rnd.shuffle(order)
             yield rep, flow, broken, order
+
+
+def planned(stage, profiles, seed, reps):
+    for rep, flow, broken, order in schedule(STAGES[stage], profiles, seed, reps):
+        if stage == "remainder" and (flow.name, broken) in routes.PRIOR_PACKETS:
+            continue
+        yield rep, flow, broken, order
 
 
 def write(path, data):
@@ -215,9 +224,8 @@ def run(args, until):
     if any(r["status"] in FATAL for r in past):
         return "blocked"
     transient = rates = 0
-    flows = STAGES[args.stage]
     lifecycle = args.stage in ("journey", "single")
-    routed = args.stage in ("routes", "paced")
+    routed = args.stage in ("routes", "paced", "remainder")
     ready_at = 0
     if past:
         prev = past[-1]
@@ -228,7 +236,7 @@ def run(args, until):
         work = Path(d)
         src = work / "src"
         cases.distractors(src, args.background)
-        for rep, flow, broken, order in schedule(flows, args.profiles, args.seed, args.reps):
+        for rep, flow, broken, order in planned(args.stage, args.profiles, args.seed, args.reps):
             block = f"{rep}-{flow.name}-{int(broken)}"
             if all(block + "-" + profile in done for profile in order):
                 continue
@@ -384,7 +392,9 @@ def main():
     if args.stage == "single":
         args.turns = 1
     if args.background is None:
-        args.background = 5000 if args.stage in ("journey", "routes", "paced", "single") else 1800
+        args.background = (
+            5000 if args.stage in ("journey", "routes", "paced", "remainder", "single") else 1800
+        )
     if (
         min(args.reps, args.seconds, args.turns, args.tokens) < 1
         or min(args.spacing, args.background) < 0

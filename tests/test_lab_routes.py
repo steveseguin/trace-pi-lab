@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab import cases
+from lab import cases, run
 from studies import check_routes, routes
 
 
@@ -49,3 +49,22 @@ class RoutedWorkflows(unittest.TestCase):
             out = routes.compile_case(root, flow, prod)
             self.assertEqual(cases.observe(out, [[2, 3, 10]]), [0])
             self.assertEqual(flow.expected(2, 3, 10), 60)
+
+    def test_all_remaining_packets_once(self):
+        path = Path(__file__).resolve().parents[1] / "results/paced01/trials.csv"
+        with path.open() as fp:
+            done = {
+                (r["flow"], r["broken"] == "True")
+                for r in csv.DictReader(fp)
+                if r["profile"] == "packet"
+            }
+        self.assertEqual(routes.PRIOR_PACKETS, done)
+        tasks = list(run.planned("remainder", ["packet"], 28711, 1))
+        todo = {(f.name, b) for rep, f, b, arms in tasks}
+        self.assertEqual(len(todo), 12)
+        self.assertFalse(todo & done)
+        self.assertEqual(todo | done, {(f.name, b) for f in routes.PACED for b in (False, True)})
+        self.assertEqual(
+            run.assignment("paced", "packet", "path", "SOURCE"),
+            run.assignment("remainder", "packet", "path", "SOURCE"),
+        )

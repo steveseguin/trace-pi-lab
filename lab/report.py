@@ -9,7 +9,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from .run import ARMS, PRIVATE, STAGES
+from .run import ARMS, PRIVATE, STAGES, planned
 
 FIELDS = [
     "id",
@@ -177,11 +177,9 @@ def render(run, folder, rows, config):
     if not set(profiles) <= set(ARMS[stage]) or len(set(profiles)) != len(profiles):
         raise ValueError("Invalid profile set")
     expected = {
-        f"{rep}-{flow.name}-{b}-{a}"
-        for flow in STAGES[stage]
-        for rep in range(config["reps"])
-        for b in (0, 1)
-        for a in profiles
+        f"{rep}-{flow.name}-{int(broken)}-{arm}"
+        for rep, flow, broken, arms in planned(stage, profiles, config["seed"], config["reps"])
+        for arm in arms
     }
     if not {r["id"] for r in rows} <= expected:
         raise ValueError("Unexpected trial ID")
@@ -211,13 +209,18 @@ def render(run, folder, rows, config):
         [
             "",
             "A witness reproduces the public behavior difference. Verified also requires the exact causal line and structured finding. Hits/h uses model wall time across both classes. Provider usage can undercount interrupted streams.",
-            "",
-            "## Paired faulty workflows",
-            "",
-            f"| Candidate vs {baseline} | Wins | Losses | Ties | Unmatched | Two-sided sign p |",
-            "|---|---:|---:|---:|---:|---:|",
         ]
     )
+    if len(profiles) > 1:
+        lines.extend(
+            [
+                "",
+                "## Paired faulty workflows",
+                "",
+                f"| Candidate vs {baseline} | Wins | Losses | Ties | Unmatched | Two-sided sign p |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+        )
     for a in profiles:
         if a == baseline:
             continue
@@ -248,7 +251,7 @@ def render(run, folder, rows, config):
             gains = sum(r["quoteVerified"] and not r["verified"] for r in group)
             losses = sum(r["verified"] and not r["quoteVerified"] for r in group)
             lines.append(f"| {arm} | {reads}/{len(group)} | {found} | {verified} | {gains} | {losses} |")
-    if stage in ("routes", "paced"):
+    if stage in ("routes", "paced", "remainder"):
         group = [r for r in rows if r["profile"] in ("route", "packet")]
         lines += [
             "",
