@@ -44,3 +44,12 @@ This template is a candidate for larger repositories. The exact lab arms are ver
 > Begin at the assigned function. Identify the user's operation and the observable promise made by its caller. Read both sides of the nearest service boundary. Follow state changes through the downstream write and the response seen by the caller. Find another implementation or consumer of the same state. For any suspected mismatch, construct a small legal input and calculate the expected and actual result. Try to refute it using validation, retry behavior, guards and later transformations. Report the causal code lines, reproduction, reach and priority. State missing evidence explicitly. A clean result is valid. Do not invent frequency, revenue or customer harm.
 
 P1 needs a plausible failure in a core journey, broad service impact or material GMV exposure. P2 is an ordinary functional failure. P3 needs an unusual but credible trigger with consequences. P4 covers low-impact cleanup. Severity calibration needs a separate business review.
+
+## Development evidence
+
+In [dev02](../results/dev02/), the guide alone verified 2 of 8 faulty tasks, tied with vanilla, despite producing five correct numeric examples. A graph-selected packet plus guide verified six. A packet alone verified five, finished every task and used 78.4% fewer reported tokens than vanilla. The sample is small. These are leads for replication.
+
+- For the packet arms, all 11 verified reports arrived within five assistant messages. Three took more than a minute. Time and message limits constrain different behavior. A blanket 60-second cap would have lost those three reports if elapsed times had stayed the same.
+- A strict JSON-only reader would have counted neither of vanilla's two verified findings. Preserve safe single-object extraction as its own measurement. Never interpret guessed fragments or multiple verdicts as confirmed results.
+- The packet arm found seven reproducible differences. Two named the wrong line. Separate diagnosis from source localization. Measure an exact quote-based resolver and retain its original score.
+- No live cycle stop fired in this run. The loop detector is tested with controlled tool events. Its benefit in live reviews remains unknown.

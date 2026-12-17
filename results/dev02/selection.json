@@ -1,0 +1,22 @@
+{
+  "build": "e04a4fdfa0a14515473b49e6a7b51126adb446e55f789ec2e2171c9dc918224d",
+  "confirmSeed": 17041,
+  "measures": "2322ac103214187198de9a486edd88eddb425345bc10c1adba7f511aea6d3a44",
+  "selected": {
+    "arm": "guided",
+    "clean": 6,
+    "controls": 8,
+    "false_alarms": 0,
+    "faults": 8,
+    "hits": 6,
+    "hits_per_hour": 35.25,
+    "incomplete": 3,
+    "median_s": 28.9,
+    "seconds": 612.7,
+    "tokens": 328000,
+    "turns": 54,
+    "uncertain": 0,
+    "witnesses": 6
+  },
+  "source": "dev02"
+}
