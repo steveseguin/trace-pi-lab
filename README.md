@@ -4,7 +4,7 @@ Trace is a LAN dashboard and a separate, reproducible test runner for functional
 
 - [Research notes, practices and failure modes](docs/FIELD-GUIDE.md)
 - [Experiment plan and decision rules](docs/PROTOCOL.md)
-- [Build a local review packet](docs/PACKETS.md)
+- [Preview a Java target or run the standalone Pi reviewer](docs/PACKETS.md#try-the-experimental-reviewer)
 - [Next experiments](docs/BACKLOG.md)
 - [Measurements](results/README.md)
 - [Dashboard operation](PI-REVIEW.md) and [prior fixes](TRACE-CODE-REVIEW-2.md)
@@ -39,7 +39,7 @@ For hosted runs, provision a private `~/.config/nvidia/agent.env` file with one 
 }
 ```
 
-Only these commands send live requests. The first runs one health check. The second sends generated Java to NVIDIA and uses account quota. Set a short absolute deadline for a pilot and a new run name for each change.
+The commands below send live requests. The first runs one health check. The second sends generated Java to NVIDIA and uses account quota. Set a short absolute deadline for a pilot and a new run name for each change.
 
 ```bash
 set +x

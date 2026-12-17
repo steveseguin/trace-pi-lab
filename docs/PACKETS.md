@@ -25,3 +25,27 @@ A single offline timing run indexed 5,012 Java files containing 15,020 concrete 
 The first dev02 and confirm01 trials used the simpler [class map](../lab/engine.py), which supplied line-numbered source. The new packet builder adds route lookup, expression-level parsing and file limits. Its retrieval timings are separate from detection quality. Test those additions on the same inputs before attributing any performance change to them.
 
 [Route retrieval audit and study design](ROUTES.md) compare type-only and route-based context across late-bound Java controllers.
+
+## Try the experimental reviewer
+
+[scoped_review.py](../scoped_review.py) wraps the Java index, [Pi runner](../lab/engine.py), timer, loop stops and one finding schema for an ordinary method. It is a separate CLI. Trace's live dashboard still uses its existing reviewer. Preview locally first. This example selects the enclosing method and prints metadata only.
+
+```bash
+.venv/bin/python scoped_review.py fixtures/checkout --target orchestrator/CheckoutWorkflow.java:14
+```
+
+A live run consumes hosted model allowance. Use it only on code approved for NVIDIA. Supply a dedicated source snapshot, including neighboring modules if appropriate. Remove secrets, generated answers, test oracles and material outside the approved review scope before calling the harness. The filters operate on paths. They cannot detect private content embedded in Java.
+
+```bash
+set +x
+.venv/bin/python scoped_review.py fixtures/checkout --sample-seed 281 --mode guided \
+  --live --until "$(date -u -d '+3 minutes' +%FT%TZ)"
+```
+
+- **guided** supplies the source packet, a checklist and the four read-only tools. The tools can read the entire selected Java snapshot.
+- **vanilla** uses the same task and report schema without the packet or checklist. The selection and tools are identical.
+- **packet** sends one prompt with the packet and checklist, disables tools and mounts an empty source folder. This mode can miss anything outside the packet. A single request is useful if repeated calls are frequently throttled.
+
+The CLI keeps the 180-second hard limit and the other lab controls. It takes the same host lock as the experiment runner. File contents are never executed. One parsed finding can become a **candidate** only when it includes a concrete example, divergent outcomes, priority, impact, and an exact quote at a known path and line. This is a stricter citation rule than the numerical benchmark. A correct quote cannot establish the stated effect. Confirm with a trusted regression test or independent review before acting. An incomplete response, a clean verdict and an uncertain verdict remain distinct.
+
+The generic prompt and real-world schema differ from the assignments with integer oracles. Do not attach the benchmark's success rate to the generic CLI. The [offline tests](../tests/test_scoped_review.py) cover source mounting, inactive deadlines and rejecting bad evidence.
