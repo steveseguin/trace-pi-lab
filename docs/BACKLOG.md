@@ -1,0 +1,16 @@
+# Experiments awaiting evidence
+
+Do not change more than one component during an ablation. Record the build, paired input IDs, stopping rule, evidence, trade-offs and negative results. Keep the confirmation sample out of tuning.
+
+| Order | Idea | Comparison and decision |
+| --- | --- | --- |
+| 1 | Distinguish model mistakes from report parsing | Count valid JSON, extra surrounding text, empty answers, truncated streams and ambiguous multiple objects. Replay a deterministic parser against the same final answers. Never silently alter verdicts. |
+| 2 | Measure time and reasoning allocation | Compare matched vanilla at the provider default and a limited reasoning budget. Compare short and long runs under the same total workload. Require higher verified yield per hour and stable false alarms. |
+| 3 | Focused procedural skill | Compare inline checklist, automatic skill discovery and explicit skill invocation. Track activation and loaded tokens. No access to grading artifacts. |
+| 4 | Harder service boundaries | Add independently authored stateful workflows with retries, compensation, serialization, out-of-order events and multiple consumers. Keep clean controls that look suspicious. Measure witness replay and exact location separately. |
+| 5 | Target selection | On known labels, compare uniform cluster then function with a mixture of random, high fan-in and changed interface starts. Reserve a random sample for prevalence. Count distinct root causes, not repeated findings across callers. |
+| 6 | Small knowledge base | Index only statements grounded in current schemas, endpoint descriptions and call sites. Include revision, owner, source path and freshness. Compare stale, absent and current context on a sandbox. Never index expected answers. |
+| 7 | Add a connector only when warranted | Compare a bounded local route lookup with the same query via a read-only MCP server. Measure setup tokens, relevance and latency. Keep it disabled if it merely duplicates local search. |
+| 8 | One recovery attempt | Compare a single redirection or a fresh attempt with hard stop on known looping tasks. Reuse the time left, disclose each salvage and count additional false alarms. |
+| 9 | Independent replication | Test previously published functional regressions with triggering tests, licensed snapshots and explicit scope. Verify a clean twin. Keep fixes, history and tests hidden from the reviewer. Compare with the current two-stage Trace runner on a common schema before deployment. |
+| 10 | Blinded human check | Sample both misses and claimed detections. Hide model and arm. Review business meaning and severity separately from execution. Codex can assist triage when available. Never assume a named CLI model is available. |
