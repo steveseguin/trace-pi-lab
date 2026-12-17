@@ -70,3 +70,14 @@ All 40 responses reported 1,023 reasoning tokens with a 1,024 budget request. Fo
 ### Eight untouched routed workflows
 
 The [paced study](paced01/) ended on its rate breaker with 13/48 assignments attempted. All five vanilla attempts ended in HTTP 429s, as did two of four route-with-tools attempts. No-tools received four decisions in four calls, including three verified findings and one correct control. Those few completed cases cannot establish an advantage over a baseline with no completed cases. Check the [packet-only continuation plan](../docs/ROUTES.md) for the missing assignments. Both the paired runner and pacing extension were at [commit 0fe1ecc](https://github.com/steveseguin/trace-pi-lab/tree/0fe1ecc).
+
+### Reasoning budget diagnostic
+
+[budget01](budget01/) repeated the observed condition of [single01](single01/) after raising requested reasoning from 1,024 to 3,072. All 20 source and prompt hashes matched. All runs used their requested reasoning allowance to within a token. The comparison is time-separated and reuses cases.
+
+| Requested reasoning | Verified / faulty | Reproducible | Correct clean / controls | False alarms | Unsure | Length stops | Reported tokens | Model seconds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,024 | 1/10 | 1 | 1/10 | 2 | 11 | 2 | 84,520 | 275.9 |
+| 3,072 | 0/10 | 2 | 6/10 | 2 | 4 | 4 | 123,630 | 573.7 |
+
+Longer reasoning made more decisions. It missed both causal locations despite computing two real discrepancies. The same 4,096 output ceiling left less space for the answer. Keep 1,024 as a starting configuration. A tighter intermediate state trace remains worth testing. The code and schedule are at [commit c3f5751](https://github.com/steveseguin/trace-pi-lab/tree/c3f5751).

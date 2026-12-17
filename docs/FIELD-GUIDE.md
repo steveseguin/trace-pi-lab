@@ -70,3 +70,7 @@ The [replay](../results/limits.md) favors an initial 120 seconds and eight repli
 ### A complete packet can still fail
 
 The [single-call checkout trial](../results/single01/) had no HTTP 429s. Even with all production code supplied, 24/40 attempts returned uncertainty. Supplying 13 real output examples produced one verified detection and two false alarms in that arm. The host knew all ten faulty versions had an observable discrepancy in the samples. Pi had to derive the expected values. Measure whether a tool can align one state transition at a time, explicitly associating an input and a returned value with a contract clause. Keep a clean negative control for every such experiment.
+
+### Do not automatically increase thinking time after a miss
+
+The [budget replay](../results/budget01/) raised requested reasoning from 1,024 to 3,072 with the same 4,096 per-message ceiling. The 20 matched checkout tasks produced more correct control decisions, twice the model time and zero fully verified reports. There were two executable counterexamples. Both cited the wrong location. Improve the missing step before adding another pass. For example, let a deterministic checker select among quoted statements from the retrieved source, and preserve the original report as well as any correction.
