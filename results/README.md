@@ -39,3 +39,13 @@ The implementation for this run is [commit 422d75f](https://github.com/stevesegu
 ### Routing and provider reliability
 
 [Offline retrieval](route-retrieval.csv) found the operating controller in all 32 route-aware packets and none of the class-only packets on this deliberately crowded transport. [Hosted comparison](routes01/) stopped after two rate-limit breaks. We attempted 18 assignments. All nine vanilla attempts were interrupted. Do not compare diagnostic quality on these rows. The [design and stop record](../docs/ROUTES.md) preserve the 46 unattempted assignments and reserve only wholly untouched workflows for a future paced experiment. The runner is at [commit ed37f57](https://github.com/steveseguin/trace-pi-lab/tree/ed37f57).
+
+## Verify reported behavior offline
+
+Each scored run folder includes a `witnesses.csv` file of bounded integers, a fixture file name if recognized, line, allowed priority and an indicator of nonempty explanation. No narrative or model transcript is needed. From the repository root, run the following with the project's Python environment and a JDK.
+
+```bash
+.venv/bin/python -m scripts.evidence dev01 dev02 confirm01 skills01 routes01
+```
+
+The [replay script](../scripts/evidence.py) checks that every published witness appears once, recompiles both versions, compares the observed integer to the recorded value and the clean result to an independent Python formula, checks the source hash, and recomputes the causal line and qualification. On the first five runs, 63/63 reported witnesses replayed and 48 met the strict grade. Repeated assignments overlap and do not represent distinct bugs. Replay cannot authenticate model provenance, subjective explanation quality or severity. It uses only the code and CSVs in this repository. The optional host-only export mode needs the private records.
