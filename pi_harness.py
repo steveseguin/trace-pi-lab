@@ -276,12 +276,10 @@ def command(folder, model, mode, *, sources=None):
         "--chdir",
         "/review",
     ]
-    if mode == "test":
+    if mode == "test" or (folder / "settings.json").is_file():
         cmd += ["--ro-bind", str(folder / "settings.json"), "/home/pi/.pi/agent/settings.json"]
-    elif sources is not None:
-        cmd += ["--ro-bind", str(sources), "/review"]
-    else:
-        cmd += source_mounts()
+    if mode != "test":
+        cmd += ["--ro-bind", str(sources), "/review"] if sources is not None else source_mounts()
     # No /proc mount. The read tool cannot inspect the runtime environment there.
     for path in ("/etc/resolv.conf", "/etc/hosts", "/etc/nsswitch.conf", "/etc/ssl/certs"):
         cmd += ["--ro-bind", os.path.realpath(path), path]
