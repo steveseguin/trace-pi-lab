@@ -1159,6 +1159,12 @@ function listen() {
 async function init() {
   $$("[data-icon]").forEach((e) => (e.outerHTML = icon(e.dataset.icon)));
   D = await api("index");
+  if (D.experiments) {
+    const link = document.createElement("a");
+    link.href = "/experiments";
+    link.textContent = "Experiments";
+    $("nav").append(link);
+  }
   F = D.functions;
   areaByCluster = Object.fromEntries(D.clusters.map((c) => [c.name, c.area]));
   $("#commit").innerHTML = D.revision.slice(0, 7) + icon("copy");

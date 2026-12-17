@@ -1,6 +1,7 @@
 """Immutable, allowlisted Git snapshots and incremental static evidence."""
 
 import hashlib
+import io
 import json
 import os
 import random
@@ -26,9 +27,10 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def git(repo, *args):
+def git(repo, *args, payload=None):
     return subprocess.check_output(
         ["git", "--no-replace-objects", "-C", repo, *args],
+        input=payload,
         env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
     )
 
@@ -50,23 +52,42 @@ def snapshot(root, case, local=False):
             == rev,
             "expected commit",
         )
+        tree = {}
+        for record in git(repo, "ls-tree", "-rzl", rev).split(b"\0"):
+            if not record:
+                continue
+            props, path = record.split(b"\t", 1)
+            mode, kind, obj, size = props.split()
+            if (
+                mode in (b"100644", b"100755")
+                and kind == b"blob"
+                and int(size) <= 1_000_000
+            ):
+                tree[path] = (obj, int(size))
+        selected = []
         for path in meta["paths"]:
             require(
                 re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", path)
-                and all(not x.startswith(".") for x in path.split("/")),
-                "invalid allowlist",
+                and all(not x.startswith(".") for x in path.split("/"))
+                and path.encode() in tree,
+                "invalid allowlist or oversize file",
             )
-            spec = f"{rev}:{path}"
+            selected.append(tree[path.encode()])
+        data = io.BytesIO(
+            git(
+                repo,
+                "cat-file",
+                "--batch",
+                payload=b"".join(obj + b"\n" for obj, _ in selected),
+            )
+        )
+        for path, (obj, size) in zip(meta["paths"], selected, strict=True):
             require(
-                git(repo, "ls-tree", rev, "--", path).startswith(
-                    (b"100644 blob ", b"100755 blob ")
-                ),
-                "regular files only",
+                data.readline().split() == [obj, b"blob", str(size).encode()],
+                "wrong Git object",
             )
-            require(
-                int(git(repo, "cat-file", "-s", spec)) <= 1_000_000, "oversize input"
-            )
-            files[name + "/" + path] = git(repo, "cat-file", "blob", spec).decode()
+            files[name + "/" + path] = data.read(size).decode()
+            require(data.read(1) == b"\n", "truncated Git object")
     require(case["target"] in files, "no target")
     return files
 
@@ -172,24 +193,34 @@ class Graph:
         CREATE TABLE IF NOT EXISTS links(scope TEXT,src TEXT,dst TEXT,reason TEXT,PRIMARY KEY(scope,src,dst));
         CREATE TABLE IF NOT EXISTS decisions(key TEXT PRIMARY KEY,body TEXT);
         """)
-        self.key = digest([case, files, 3])
+        self.key = digest([case, files, 4])
         self.stats = {"parsed": 0, "cached": 0}
         start = time.perf_counter()
         self.items = []
         for path, body in sorted(files.items()):
             repo = path.split("/")[0]
             rev = case["repos"][repo]["revision"]
-            key = digest([path, rev, body, 3])
+            key = digest([path, rev, body, 4])
             rows = self.get("units", key)
             if rows is None:
                 self.stats["parsed"] += 1
                 rows = []
+                methods = {}
                 if Path(path).suffix in GRAMMARS:
                     import tempfile
 
                     with tempfile.TemporaryDirectory() as tmp:
                         mount({path: body}, Path(tmp))
                         idx = base_index(Path(tmp), {path: body})
+                        for f, (endpoints, verb, calls, urls) in zip(
+                            idx.functions, idx.refs, strict=True
+                        ):
+                            methods[f["start"], f["end"]] = {
+                                "endpoints": sorted(endpoints),
+                                "verb": verb,
+                                "calls": sorted([list(t) for t in calls]),
+                                "requests": sorted([list(t) for t in urls]),
+                            }
                         spans = [
                             (f["name"], f["start"], f["end"]) for f in idx.functions
                         ]
@@ -206,6 +237,7 @@ class Graph:
                         for i in range(1, len(body.splitlines()) + 1, 20)
                     ]
                 for symbol, a, b in spans:
+                    links = methods.get((a, b), {})
                     text = "\n".join(body.splitlines()[a - 1 : b])
                     if symbol not in ("declaration", "contract"):
                         lines = body.splitlines()
@@ -221,11 +253,22 @@ class Graph:
                             end=b,
                             symbol=symbol,
                             text=text,
+                            bindings=links,
                             **facts(text),
                         )
                     )
                 for item in rows:
-                    item["symbols"] = sorted(set(item["symbols"]) | {Path(path).stem})
+                    links = item["bindings"]
+                    item["symbols"] = sorted(
+                        set(item["symbols"])
+                        | {Path(path).stem}
+                        | {call[1] for call in links.get("calls", [])}
+                    )
+                    item["routes"] = sorted(
+                        set(item["routes"])
+                        | set(links.get("endpoints", []))
+                        | {pair[0] for pair in links.get("requests", [])}
+                    )
                 self.put("units", key, rows)
             else:
                 self.stats["cached"] += 1

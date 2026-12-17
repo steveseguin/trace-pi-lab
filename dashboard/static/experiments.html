@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace · Experiments</title>
+<style>
+*{box-sizing:border-box} body{margin:auto;padding:3vw;max-width:1240px;background:#101a23;color:#edf4f5;font:16px/1.55 system-ui}
+a,label,summary{color:#86e2c7}h1{letter-spacing:-.04em;margin-bottom:.25rem}h2{font-size:1.05rem}
+p,small,th{color:#b4c8d4}button,select{background:#203444;border:1px solid #476171;border-radius:6px;padding:.65rem;color:inherit;font:inherit;cursor:pointer}button:hover,button:focus{background:#335165}
+section,details{background:#162735;border:1px solid #304756;border-radius:10px;padding:1rem;margin:.8rem 0;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.55rem;text-align:right;border-bottom:1px solid #304756;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b151e;padding:1rem}summary{cursor:pointer}button{margin:.25rem}progress{width:100%;accent-color:#86e2c7}
+</style><script defer src="/static/experiments.js"></script></head>
+<body><a href="/">← Trace dashboard</a>
+<h1>Experiment history</h1><p>Compare matched reviews. Token totals include unsuccessful attempts where usage was reported.</p>
+<div id="history"></div>
+<label>Campaign <select id="choose"></select></label>
+<button id="refresh">Refresh</button><button id="pause">Pause</button><button id="run">Resume</button><button id="cancel">Cancel</button><button id="export">Export metrics</button>
+<p id="status" role="status"></p>
+<progress id="coverage" title="Assignments issued, including interruptions"></progress>
+<div id="results"></div>
+<small>Controls apply at assignment boundaries. Resume clears the pause. Restart the CLI worker with the original budgets if it exited. Cancel is final.</small>
+<div id="details"></div></body></html>

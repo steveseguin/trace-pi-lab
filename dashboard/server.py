@@ -36,8 +36,12 @@ def create_app(db=None, index=None, runner=None):
         **({"runner": runner} if runner else {}),
     )
     app.extensions["queue"] = queue
+    if os.environ.get("TRACE_EXPERIMENTS") == "1":
+        from .experiments import install
+        install(app)
     probe_lock = threading.Lock()
     metadata = {
+        "experiments": os.environ.get("TRACE_EXPERIMENTS") == "1",
         "functions": index.functions,
         "clusters": list(index.clusters.values()),
         "digest": index.digest,

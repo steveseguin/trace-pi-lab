@@ -6,6 +6,7 @@ import os
 import subprocess
 
 from .index import Graph, digest, require, snapshot
+from .witness import booking
 
 
 def commit(root, name, files, parent=None):
@@ -181,6 +182,17 @@ def replay(root, db):
         graph = Graph(db, case, files)
         try:
             p = graph.packet()
+            checked = booking(case, files)
+            require(
+                checked["verdict"] == reference(fixture),
+                "wire replay differs from reference",
+            )
+            decision = graph.get("decisions", graph.key)
+            if decision is not None:
+                require(decision == checked, "stale decision")
+            else:
+                graph.put("decisions", graph.key, checked)
+                graph.conn.commit()
             names = {x["path"].split("/")[0] for x in p}
             require(
                 "archive" not in names and "relay" in names,
@@ -192,6 +204,8 @@ def replay(root, db):
                 {
                     "case": digest(case),
                     "expected": reference(fixture),
+                    "check": checked,
+                    "reused": decision is not None,
                     "fixture": fixture,
                     "stats": graph.stats,
                     "path": [x["path"] for x in p],
