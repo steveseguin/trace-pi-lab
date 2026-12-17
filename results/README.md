@@ -9,3 +9,5 @@ The tables count the whole assigned workload, including failures. Read the [deci
 To regenerate a table on the host, use `.venv/bin/python -m lab.report dev01`. Each CSV contains measured fields only. Digests identify the target code and prompt. Background files are deterministic for the recorded build and count. The input code for dev01 is [commit 4e6f12d](https://github.com/steveseguin/trace-pi-lab/tree/4e6f12d).
 
 [Six transport diagnostics](transport.md) separated report formatting from correctness.
+
+[dev02](dev02/) repeats the four-arm development comparison with common output instructions and separate accounting for wrapped answers. Each checkpoint lists the number of attempted assignments. Use final data only for selection.

@@ -205,6 +205,21 @@ def render(run, folder, rows, config):
     for profile in profiles:
         counts = Counter(r["status"] for r in rows if r["profile"] == profile)
         lines += ["- **" + profile + "** · " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))]
+    if any("format" in r for r in rows):
+        lines += [
+            "",
+            "## Final answer transport",
+            "",
+            "| Arm | Exact or fenced JSON | One wrapped verdict | Other or absent | Verified from strict | Verified from wrapped |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for arm in profiles:
+            group = [r for r in rows if r["profile"] == arm]
+            strict = [r for r in group if r.get("format") == "strict"]
+            wrapped = [r for r in group if r.get("format") == "wrapped"]
+            lines.append(
+                f"| {arm} | {len(strict)} | {len(wrapped)} | {len(group) - len(strict) - len(wrapped)} | {sum(r['verified'] for r in strict)} | {sum(r['verified'] for r in wrapped)} |"
+            )
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "trials.csv").open("w") as f:
         writer = csv.DictWriter(f, FIELDS, extrasaction="ignore", lineterminator="\n")
