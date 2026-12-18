@@ -1,0 +1,52 @@
+{
+  "revision": "59dc73e98718739906f526cb11fad8d7909d93df",
+  "synthetic": true,
+  "checks": 15,
+  "states": {
+    "uncertain": 15
+  },
+  "batches": [
+    {
+      "rounds": [
+        {
+          "stage": "initial",
+          "outputTokens": 4096,
+          "stop": "batch exhausted",
+          "attempted": 4,
+          "tokens": 520
+        }
+      ],
+      "attempted": 4,
+      "tokens": 520,
+      "stop": "count"
+    },
+    {
+      "rounds": [
+        {
+          "stage": "initial",
+          "outputTokens": 4096,
+          "stop": "batch exhausted",
+          "attempted": 11,
+          "tokens": 1430
+        }
+      ],
+      "attempted": 11,
+      "tokens": 1430,
+      "stop": "count"
+    },
+    {
+      "rounds": [
+        {
+          "stage": "initial",
+          "outputTokens": 4096,
+          "stop": "batch exhausted",
+          "attempted": 0,
+          "tokens": 0
+        }
+      ],
+      "attempted": 0,
+      "tokens": 0,
+      "stop": "batch exhausted"
+    }
+  ]
+}

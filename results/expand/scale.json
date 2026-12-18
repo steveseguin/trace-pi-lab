@@ -1,0 +1,62 @@
+{
+  "generation": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+  "queues": [
+    {
+      "pass": "general",
+      "scope": "source",
+      "plan": "f60b69bda70d4e5d5187501e0a06213b016d7a93feb06c69a046d19c6aa50138",
+      "states": {
+        "pending": 122320
+      }
+    },
+    {
+      "pass": "general",
+      "scope": "links",
+      "plan": "edb5347c0796e80344ea7e61a6635e08f59ff9794e40327d2698407823d230cf",
+      "states": {
+        "pending": 18732
+      }
+    },
+    {
+      "pass": "connected",
+      "scope": "source",
+      "plan": "d3f9b17eaade994509489a4b2da7cdf14eed4233dab3f9272a1ac8af847f0c1f",
+      "states": {
+        "pending": 122320
+      }
+    },
+    {
+      "pass": "connected",
+      "scope": "links",
+      "plan": "0e09df0b2d83a04a51262188dcce50f78eeb3e55582160c006eb6b9ab5ebab76",
+      "states": {
+        "pending": 18732
+      }
+    },
+    {
+      "pass": "behavior",
+      "scope": "source",
+      "plan": "dcb222ffbd7c0331d4b899bfa8e2fe30588310d28e82b64070e5920ef940e4bc",
+      "states": {
+        "pending": 122320
+      }
+    },
+    {
+      "pass": "behavior",
+      "scope": "links",
+      "plan": "c5eae0c6863766ec23e6bafb993f65f8da2a87fe8762b1a94bd62362adbb9d8d",
+      "states": {
+        "pending": 18732
+      }
+    }
+  ],
+  "assignments": 423156,
+  "attemptsIncludingChallenges": 0,
+  "totalTokens": 0,
+  "unmeteredOrInFlight": 0,
+  "states": {
+    "pending": 423156
+  },
+  "outstanding": 423156,
+  "meaning": "Counts reviews across six queues. Flags still require independent verification."
+}

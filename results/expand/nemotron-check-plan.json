@@ -1,0 +1,914 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "cells": [
+    {
+      "id": 1,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    }
+  ],
+  "items": [
+    {
+      "source": 2,
+      "claims": "{\"findings\": [{\"title\": \"receive method creates new map each call, losing prior state\", \"trigger\": \"Dispatch.submit() called multiple times or Delivery.receive called with different events/parcels\", \"expected\": \"Parcel IDs should accumulate across calls or at least not be lost when same parcel appears under different event keys\", \"actual\": \"Each call to Delivery.receive creates a fresh LinkedHashMap; prior entries are discarded. With putIfAbsent, only the first (event,parcel) pair survives; subsequent calls with same or different keys lose data.\", \"impact\": \"Repeated submissions or mixed events result in missing parcel IDs; delivery tracking is non-persistent and fragile across call boundaries.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 3,
+      "claims": "{\"findings\": [{\"title\": \"putIfAbsent silently retains existing value for duplicate keys\", \"trigger\": \"calling record with same key but different value in multi-attempt scenario\", \"expected\": \"value should be recorded or an error should indicate duplication\", \"actual\": \"existing value retained silently, later attempts have no effect\", \"impact\": \"data loss or silent behavior change when same event key appears with different parcel values across retry attempts\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 6,
+      "claims": "{\"findings\": [{\"title\": \"Attempt number in key violates redelivery contract\", \"trigger\": \"Delivery.receive called with attempts>1\", \"expected\": \"Single parcel value returned even when attempts>1, per Dispatch contract 'Redelivery of same event must not add a second parcel'\", \"actual\": \"Returns 'box7,box7' when attempts=2 because event+':' + i produces unique keys 'evt42:0' and 'evt42:1', each passing putIfAbsent\", \"impact\": \"Duplicate parcel entries violate Dispatch's redelivery guarantee\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 7,
+      "claims": "{\"findings\": [{\"title\": \"Attempt-indexed keys defeat deduplication\", \"trigger\": \"Delivery.receive called with attempts>1\", \"expected\": \"Single parcel per event regardless of attempt count\", \"actual\": \"Returns comma-separated list with duplicate parcel IDs (e.g., \\\"box7,box7\\\") when attempts=2\", \"impact\": \"Redelivery of identical events produces duplicate entries, breaking the stated contract in Dispatch.submit()\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 8,
+      "claims": "{\"findings\": [{\"title\": \"putIfAbsent only checks key uniqueness not value uniqueness\", \"trigger\": \"multiple calls to record with same value but different keys\", \"expected\": \"each call should either overwrite or reject duplicate values\", \"actual\": \"duplicate parcel values accumulate in inbox and appear in final joined output\", \"impact\": \"Delivery.receive returns corrupted parcel IDs when same parcel is delivered multiple times under different events\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 9,
+      "claims": "{\"findings\": [{\"title\": \"putIfAbsent allows duplicate values with different keys\", \"trigger\": \"Delivery.receive called with attempts>1\", \"expected\": \"Each parcel value should appear at most once in the joined output\", \"actual\": \"With attempts=2, both evt42:0 and evt42:1 keys map to same parcel 'box7', producing 'box7,box7'\", \"impact\": \"Dispatch.submit() returns duplicate parcel IDs, violating the contract that redelivery of the same event must not add a second parcel\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 17,
+      "claims": "{\"findings\": [{\"title\": \"insertion-order bias loses greatest revision\", \"trigger\": \"Replication.project called from Tracking.submit with mixed-revision events\", \"expected\": \"state from revision 11 (\\\"received\\\") per Tracking comment \\\"greatest event revision, irrespective of arrival order\\\"\", \"actual\": \"state from revision 10 (\\\"transit\\\") returned because Projection.current selects last key from insertion-order map\", \"impact\": \"tracking display shows wrong state when events arrive non-sorted by revision number\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 18,
+      "claims": "{\"findings\": [{\"title\": \"wrong revision selection\", \"trigger\": \"Replication.project() calls Projection.current() with LinkedHashMap containing revisions 9,11,10 in insertion order\", \"expected\": \"states.get(11) -> \\\"received\\\" (greatest revision)\", \"actual\": \"states.get(10) -> \\\"transit\\\" (last in insertion order)\", \"impact\": \"tracking always shows transit state instead of the most recent revision state regardless of input order\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 19,
+      "claims": "{\"findings\": [{\"title\": \"Projection.current uses insertion order instead of max key\", \"trigger\": \"Tracking.submit() calls Replication.project with events ['9:shipped','11:received','10:transit']\", \"expected\": \"state from greatest revision number (11 \\u2192 'received')\", \"actual\": \"state from last-inserted revision (10 \\u2192 'transit') due to LinkedHashMap iteration order in Projection.current\", \"impact\": \"tracking page shows wrong latest state when events arrive out of numerical order\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 22,
+      "claims": "{\"findings\": [{\"title\": \"DST-aware day rollover broken in Rotations.next\", \"trigger\": \"start=\\\"2025-03-08T09:00\\\", zone=\\\"America/New_York\\\"\", \"expected\": \"UTC instant for 2025-03-09 09:00 local (after DST spring-forward to EDT)\", \"actual\": \"UTC instant for 2025-03-08 09:00+05:00 (24h added to local wall time while zone offset stays EST)\", \"impact\": \"Next-shift UTC timestamp off by 1 hour; Rosters.submit() returns wrong instant for any date within DST transition month\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 23,
+      "claims": "{\"findings\": [{\"title\": \"plusDays(1) adds wall-clock days, not fixed 24h, around DST transition\", \"trigger\": \"Rotations.next called with date near DST change\", \"expected\": \"next shift should be exactly 24 hours later in UTC\", \"actual\": \"may add/subtract offset hours around DST transition, producing wrong UTC instant\", \"impact\": \"schedule shift may be 23 or 25 hours instead of exactly 24h, causing off-by-one-day errors in UTC timing\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 24,
+      "claims": "{\"findings\": [{\"title\": \"DST boundary crossing via plusDays(1)\", \"trigger\": \"input 2025-03-08T09:00 in America/New_York\", \"expected\": \"Next shift at same local wall time (9:00 AM New York) converted to UTC\", \"actual\": \"UTC output shifts by one hour due to DST spring-forward on 2025-03-09\", \"impact\": \"Schedule reports incorrect UTC instant for the next day's shift\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 26,
+      "claims": "{\"findings\": [{\"title\": \"DST-unaware zone assignment and plusHours on ambiguous wall time\", \"trigger\": \"input string 2025-03-08T09:00 in America/New_York\", \"expected\": \"UTC instant reflecting correct 24-hour advance with proper EST/EDT offset\", \"actual\": \"Potentially incorrect offset due to LocalDateTime.parse() discarding fold/gen offset information before atZone() assignment, and plusHours() behavior during DST transition\", \"impact\": \"Returned UTC instant may be off by one hour if the 24-hour advance crosses the DST boundary, violating the shift-start contract\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 27,
+      "claims": "{\"findings\": [{\"title\": \"DST transition bug in plusHours on ZonedDateTime\", \"trigger\": \"Input string containing a date near DST transition; zone America/New_York\", \"expected\": \"Adding exactly 24 hours to a local wall time should yield the same instant regardless of DST shifts\", \"actual\": \"plusHours adds wall-clock hours which can produce incorrect instant when crossing DST boundary (e.g., spring forward)\", \"impact\": \"The returned UTC instant will be off by 1 hour during DST transition periods, causing schedule misalignment\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 28,
+      "claims": "{\"findings\": [{\"title\": \"DST ambiguity in plusHours on ZonedDateTime\", \"trigger\": \"Rotations.next called with 2025-03-08T09:00 in America/New_York\", \"expected\": \"UTC instant of the time 24 hours later at same local wall clock time\", \"actual\": \"ZonedDateTime.plusHours(24) may shift wall time across DST transition, changing the UTC instant\", \"impact\": \"Returned UTC instant does not correspond to the intended 24-hour-later local time; shifts by one hour during spring-forward DST\", \"line\": 1, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 31,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language key silently preserves saved value\", \"trigger\": \"Portal.submit() calls Patches.apply(\\\"fr\\\", Map.of(\\\"theme\\\", \\\"night\\\")) - patch lacks \\\"language\\\" key\", \"expected\": \"language extraction should either default or signal omission\", \"actual\": \"Settings.merge receives null, returns oldValue \\\"fr\\\" with no fallback or error\", \"impact\": \"Language change via patch is silently ignored when key is absent, breaking expected patch semantics\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 33,
+      "claims": "{\"findings\": [{\"title\": \"missing null guard on oldValue\", \"trigger\": \"language == null path\", \"expected\": \"return safe default or oldValue non-null\", \"actual\": \"returns oldValue which could be null\", \"impact\": \"downstream NullPointerException if caller passes null oldValue\", \"line\": 5, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 36,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language field overrides saved value with 'auto'\", \"trigger\": \"Portal.submit() calls Patches.apply('fr', Map.of('theme', 'night')) - patch lacks 'language' key\", \"expected\": \"saved language 'fr' preserved when language omitted from patch\", \"actual\": \"Settings.merge returns 'auto' because Patches.apply uses getOrDefault('language', '') producing '' which merge treats as 'auto'\", \"impact\": \"Language preference silently reset to 'auto' when patch doesn't include language field\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 37,
+      "claims": "{\"findings\": [{\"title\": \"Settings.merge drops saved language on empty string\", \"trigger\": \"Patches.apply called without 'language' key in patch map\", \"expected\": \"'fr' preserved when language omitted per Portal comment\", \"actual\": \"'auto' returned when language field absent from patch\", \"impact\": \"Display language always resets to auto instead of preserving user's saved choice\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 38,
+      "claims": "{\"findings\": [{\"title\": \"Missing language field resets to 'auto' instead of preserving saved value\", \"trigger\": \"Patches.apply called without 'language' key in patch map\", \"expected\": \"saved choice 'fr' preserved when language omitted from patch\", \"actual\": \"'auto' returned because Settings.merge('fr', '') \\u2192 language.isEmpty() true \\u2192 'auto'\", \"impact\": \"User's saved language preference lost when submitting patch without language field; contradicts Portal.java comment stating 'An omitted field preserves the saved choice'\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 39,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language field defaults to 'auto' instead of preserving saved value\", \"trigger\": \"Patches.apply('fr', Map.of('theme','night')) where 'language' key absent\", \"expected\": \"'fr' retained per Portal comment\", \"actual\": \"'auto' returned\", \"impact\": \"Language preference not preserved when field omitted from patch\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 40,
+      "claims": "{\"findings\": [{\"title\": \"language default empties saved value\", \"trigger\": \"Patches.apply(\\\"fr\\\", {\\\"theme\\\",\\\"night\\\"}) omits 'language' key\", \"expected\": \"saved language 'fr' preserved per Portal comment\", \"actual\": \"Settings.merge returns \\\"auto\\\" because empty string triggers default\", \"impact\": \"Saved display language silently replaced with system default\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 41,
+      "claims": "{\"findings\": [{\"title\": \"tailSet includes cursor instead of excluding it\", \"trigger\": \"Catalog.submit() calling Pages.fetch(\\\"B\\\",2)\", \"expected\": \"next two IDs after cursor in ascending order\", \"actual\": \"cursor included in result\", \"impact\": \"returns already-delivered item instead of only future items\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 43,
+      "claims": "{\"findings\": [{\"title\": \"tailSet inclusive behavior contradicts cursor contract\", \"trigger\": \"Pages.fetch called with cursor=\\\"B\\\" and limit=2\", \"expected\": \"elements strictly greater than cursor (cursor excluded as already delivered)\", \"actual\": \"tailSet(\\\"B\\\", false) includes B in the result set since false means 'fromElement inclusive' is false but Java tailSet semantics include the fromElement when it exists in the set\", \"impact\": \"Returns B,C instead of C,D - the already-delivered cursor item appears in the output\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 46,
+      "claims": "{\"findings\": [{\"title\": \"Incorrect ID ordering from tailSet + limit\", \"trigger\": \"Catalog.submit() calls Pages.fetch(\\\"B\\\", 2)\", \"expected\": \"Next two IDs in ascending order after B\", \"actual\": \"String.join(\\\",\\\", ids.stream().limit(2).toList()) executes after Warehouse.slice which limits a tailSet view of a TreeSet initialized with \\\"B\\\",\\\"D\\\",\\\"A\\\",\\\"C\\\"; tailSet(B,true) gives [B,C,D] sorted, limit 2 yields B,C; but the TreeSet constructor List.of(\\\"B\\\",\\\"D\\\",\\\"A\\\",\\\"C\\\") does not guarantee initial ordering; the result may be unexpected if cursor not present or ordering differs\", \"impact\": \"Catalog.submit returns wrong ID sequence, breaking downstream ID dispatch\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 47,
+      "claims": "{\"findings\": [{\"title\": \"Hardcoded set order causes incorrect tailSet results\", \"trigger\": \"fetch called with any cursor other than 'A'\", \"expected\": \"tailSet respects natural ordering of elements A,B,C,D\", \"actual\": \"TreeSet sorts as A,B,C,D regardless of List.of presentation, so tailSet('B') correctly returns B,C,D but the initialization pattern is misleading and fragile\", \"impact\": \"If future changes alter List.of order, tailSet behavior changes unexpectedly; also the set should be a static final constant for efficiency and clarity\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 48,
+      "claims": "{\"findings\": [{\"title\": \"empty result on invalid cursor\", \"trigger\": \"cursor not present in sorted set\", \"expected\": \"meaningful result or error\", \"actual\": \"empty string due to String.join on empty stream\", \"impact\": \"caller receives silent empty string instead of indication of invalid input\", \"line\": 5, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 49,
+      "claims": "{\"findings\": [{\"title\": \"tailSet includes cursor\", \"trigger\": \"Catalog.submit() calls Pages.fetch(\\\"B\\\", 2)\", \"expected\": \"Returns next two IDs after cursor \\\"B\\\" in ascending order (should be \\\"C,D\\\")\", \"actual\": \"Returns \\\"B,C\\\" because tailSet(cursor, true) includes the cursor itself\", \"impact\": \"Continuation cursor semantics broken - repeated calls will re-deliver the cursor item\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 50,
+      "claims": "{\"findings\": [{\"title\": \"tailSet inclusive vs exclusive for continuation cursor\", \"trigger\": \"Pages.fetch(\\\"B\\\", 2) called from Catalog.submit()\", \"expected\": \"promised output: next two IDs after cursor, excluding cursor itself (\\\"C,D\\\")\", \"actual\": \"observed output: cursor included in results (\\\"B,C\\\")\", \"impact\": \"continuation cursor returns already-delivered item, breaking the pagination contract where cursor = last item already delivered\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 52,
+      "claims": "{\"findings\": [{\"title\": \"staging cleared and reused after Manifest.queue copy\", \"trigger\": \"publish called with any two strings\", \"expected\": \"queued copy should remain immutable after being copied\", \"actual\": \"staging.clear() and staging.add(\\\"tape\\\") execute after Manifest.queue() but since List.copyOf creates an immutable snapshot, the subsequent mutations to staging don't affect the already-copied element in queued. However, the pattern is misleading and suggests the return value may intend to include \\\"tape\\\" or that the staging reuse is unintended logic error.\", \"impact\": \"return value always produces \\\"first,second\\\" regardless of subsequent staging mutations, but the code structure implies \\\"tape\\\" should potentially factor into the output, creating ambiguity about intended behavior\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 53,
+      "claims": "{\"findings\": [{\"title\": \"staging mutation after Manifest.queue obscures intent\", \"trigger\": \"Outbox.publish called with any strings\", \"expected\": \"queued snapshot preserved independently of subsequent staging modifications\", \"actual\": \"queued.get(0) depends on List.copyOf() snapshot behavior which, while currently correct, creates fragile coupling - if Manifest.queue were changed to store reference instead of copy, or if List.copyOf behavior changes, the returned string would reflect 'tape' instead of original inputs\", \"impact\": \"Shipment contents snapshot could be corrupted, returning wrong joined string 'tape' instead of original 'pen,pad'\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 54,
+      "claims": "{\"findings\": [{\"title\": \"staging mutation after queue snapshot\", \"trigger\": \"Outbox.publish(\\\"pen\\\", \\\"pad\\\")\", \"expected\": \"queued contents should represent only the original first+second items\", \"actual\": \"staging.clear() then staging.add(\\\"tape\\\") executes after Manifest.queue copies the list, but the returned value uses queued.get(0) which was captured before these mutations\", \"impact\": \"If the contract intends that only first+second appear in output, the clear/add pattern is suspicious but functionally harmless since queued already has a copy. If the contract intends that output always includes \\\"tape\\\" as third item, the current implementation correctly includes it via queued.get(0) from the snapshot.\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 56,
+      "claims": "{\"findings\": [{\"title\": \"reference add without copy\", \"trigger\": \"Manifest.queue called with staging list from Outbox.publish\", \"expected\": \"queued list should retain original contents after staging is cleared/modified\", \"actual\": \"queued.get(0) becomes empty list because staging.clear() mutates the same reference\", \"impact\": \"Outbox.publish returns empty string instead of expected \\\"pen,pad\\\"; Packing.submit() yields wrong shipment contents\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 57,
+      "claims": "{\"findings\": [{\"title\": \"staging list mutation after queue corrupts queued data\", \"trigger\": \"Outbox.publish called with first=\\\"pen\\\", second=\\\"pad\\\"\", \"expected\": \"queued.get(0) should contain [\\\"pen\\\", \\\"pad\\\"], returning \\\"pen,pad\\\"\", \"actual\": \"queued.get(0) contains [\\\"tape\\\"], returning \\\"tape\\\" due to staging.clear() and staging.add(\\\"tape\\\") after Manifest.queue adds reference\", \"impact\": \"Shipment contents snapshot is lost; Packing.submit() returns wrong joined string\", \"line\": 1, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 59,
+      "claims": "{\"findings\": [{\"title\": \"list reference mutation after queue\", \"trigger\": \"Outbox.publish called with any two strings\", \"expected\": \"queued.get(0) should retain the original [first, second] contents\", \"actual\": \"queued.get(0) is emptied by staging.clear(), returning empty string\", \"impact\": \"Packing.submit() returns empty string instead of 'pen,pad'\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 60,
+      "claims": "{\"findings\": [{\"title\": \"list reference mutation after queue\", \"trigger\": \"Outbox.publish(\\\"pen\\\", \\\"pad\\\") called from Packing.submit()\", \"expected\": \"Shipment contents snapshot preserved as \\\"pen,pad\\\"\", \"actual\": \"returns \\\"tape\\\" because staging.clear() mutates the list already stored in queued, then staging.add(\\\"tape\\\") populates it before return\", \"impact\": \"Shipment content snapshot is lost; every published shipment reports \\\"tape\\\" instead of original items\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 61,
+      "claims": "{\"findings\": [{\"title\": \"Ambiguous map keys '7' and '007' cause inconsistent lookup results\", \"trigger\": \"Any call to Accounts.lookup with key '7' or '007'\", \"expected\": \"Consistent code handling respecting leading zeroes as documented in Partners.java\", \"actual\": \"'7' returns 'North', '007' returns 'South' - different results for what should be the same logical code\", \"impact\": \"Callers passing '7' instead of '007' receive wrong account name; violates the exact-text-identifier contract documented in Partners.java\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 62,
+      "claims": "{\"findings\": [{\"title\": \"No input validation or normalization in Directory.resolve\", \"trigger\": \"any string passed to resolve()\", \"expected\": \"validated/normalized string code\", \"actual\": \"raw string passed to Accounts.lookup\", \"impact\": \"inconsistent lookup results based on code format, potential silent failures for unrecognized codes\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 66,
+      "claims": "{\"findings\": [{\"title\": \"leading zeroes stripped in code conversion\", \"trigger\": \"Directory.resolve called with \\\"007\\\"\", \"expected\": \"partner code preserved as exact text identifier per Partners contract, mapping to \\\"South\\\"\", \"actual\": \"code converted via Integer.parseInt/Integer.toString, stripping leading zeroes, causing lookup of \\\"7\\\" which maps to \\\"North\\\" instead of \\\"South\\\"\", \"impact\": \"Partner code \\\"007\\\" resolves to wrong account name \\\"North\\\" instead of \\\"South\\\", breaking the exact-text-identifier contract stated in Partners.submit()\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 67,
+      "claims": "{\"findings\": [{\"title\": \"Leading zeros lost in integer parsing\", \"trigger\": \"Input code '007' passed to Directory.resolve\", \"expected\": \"Account lookup for '007' should return 'South'\", \"actual\": \"Returns 'North' because Integer.parseInt('007')=7 and Accounts.lookup('7')='North'\", \"impact\": \"Partner code '007' maps to wrong account name; any code with leading zeros resolves incorrectly\", \"line\": 6, \"priority\": \"P1\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 68,
+      "claims": "{\"findings\": [{\"title\": \"Leading zeros stripped in code resolution\", \"trigger\": \"Input '007' passed to Directory.resolve\", \"expected\": \"Account 'South' (code '007' maps to South in Accounts)\", \"actual\": \"Account 'North' (code '007' resolved as '7' after Integer.parseInt)\", \"impact\": \"Partner code '007' returns wrong account name; any code with leading zeros resolves incorrectly\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 69,
+      "claims": "{\"findings\": [{\"title\": \"leading zero destruction\", \"trigger\": \"code \\\"007\\\"\", \"expected\": \"South\", \"actual\": \"North\", \"impact\": \"partner lookup returns incorrect account name\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 70,
+      "claims": "{\"findings\": [{\"title\": \"leading zero stripping in Directory.resolve\", \"trigger\": \"input code '007'\", \"expected\": \"'South' (preserving leading zero contract)\", \"actual\": \"'North' (integer conversion loses leading zeros)\", \"impact\": \"partner account lookup returns wrong name for codes with leading zeros\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 73,
+      "claims": "{\"findings\": [{\"title\": \"Third field emptiness not checked\", \"trigger\": \"input row with empty third column (e.g., '11|River|')\", \"expected\": \"should return 'missing' or 'shape' if third column empty per Exchange contract\", \"actual\": \"returns 'ok' because only fields[0] and fields[1] are checked\", \"impact\": \"invalid data may be accepted, downstream processing may assume third column non-empty\", \"line\": 5, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 76,
+      "claims": "{\"findings\": [{\"title\": \"fields[2] emptiness not validated\", \"trigger\": \"input row with fewer than 3 pipe-separated values or trailing pipe with empty final field\", \"expected\": \"'missing' when fields[2] is empty per 'all three columns are required' contract\", \"actual\": \"'ok' returned since only fields[0] and fields[1] are checked\", \"impact\": \"invalid data accepted as valid; downstream consumers may receive incomplete records\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 77,
+      "claims": "{\"findings\": [{\"title\": \"split limit discards trailing empty field\", \"trigger\": \"row.split(\\\"\\\\\\\\|\\\", 0) on '11|River|'\", \"expected\": \"fields array of length 3 with empty third element\", \"actual\": \"fields array of length 2, validate returns 'shape'\", \"impact\": \"empty nickname rejected incorrectly, violates Exchange contract that empty third column is valid\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 79,
+      "claims": "{\"findings\": [{\"title\": \"split limit discards trailing empty nickname\", \"trigger\": \"input \\\"11|River|\\\" with trailing pipe\", \"expected\": \"\\\"ok\\\" (three fields, last empty is valid per Exchange comment)\", \"actual\": \"\\\"shape\\\" (only two fields after split discards trailing empty string)\", \"impact\": \"valid records with empty nickname incorrectly rejected as malformed shape\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 81,
+      "claims": "{\"findings\": [{\"title\": \"Unstable sort of tied-rank guests\", \"trigger\": \"Waitlist.next() called with arrivals Zoe, Ana, Ray all having ranks; Zoe and Ana both rank 1\", \"expected\": \"Zoe returned first (arrival order preserved for ties)\", \"actual\": \"Ana may be returned first if sort is unstable\", \"impact\": \"Wrong guest selected as next; violates stated contract\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 82,
+      "claims": "{\"findings\": [{\"title\": \"Missing rank for queue element causes NPE\", \"trigger\": \"queue.contains(element not in ranks map)\", \"expected\": \"element compared via its integer rank without error\", \"actual\": \"ranks.get(element) returns null, Comparator.comparingInt(null) throws NPE\", \"impact\": \"sort() crashes; waitlist.Waitlist.next() and reservations.Reservations.submit() also crash since they delegate to Tickets.sort()\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 83,
+      "claims": "{\"findings\": [{\"title\": \"non-stable sort breaks tie-ordering guarantee\", \"trigger\": \"arrivals with equal ranks\", \"expected\": \"Zoe before Ana (arrival order preserved)\", \"actual\": \"Ana could appear before Zoe due to unstable sort\", \"impact\": \"wrong guest returned for tied priorities\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 86,
+      "claims": "{\"findings\": [{\"title\": \"Tie-breaking violates arrival order contract\", \"trigger\": \"Waitlist.next called with ranks where Zoe and Ana both have rank 1\", \"expected\": \"Zoe (first in arrival order among tied priority guests)\", \"actual\": \"Ana (first alphabetically among tied priority guests)\", \"impact\": \"Wrong guest selected when multiple guests share the lowest priority rank\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}, {\"title\": \"Tickets.sort uses natural order comparator for ties\", \"trigger\": \"queue.sort(byTier.thenComparing(Comparator.naturalOrder())) in Tickets.sort\", \"expected\": \"Comparator that preserves original insertion order for equal ranks\", \"actual\": \"Comparator.naturalOrder() sorts alphabetically\", \"impact\": \"Alters selection order for guests with identical ranks\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 87,
+      "claims": "{\"findings\": [{\"title\": \"tie-breaking violates arrival-order contract\", \"trigger\": \"input with equal ranks\", \"expected\": \"tied guests keep arrival order per Reservations comment\", \"actual\": \"tied guests sorted by alphabetical natural order\", \"impact\": \"Ana precedes Zoe in output even though Zoe arrived first, violating the stated contract\", \"line\": 4, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 88,
+      "claims": "{\"findings\": [{\"title\": \"Sort order violates arrival-order tie-breaking\", \"trigger\": \"arrivals list with equal ranks\", \"expected\": \"Tied guests should keep arrival order per Reservations comment\", \"actual\": \"Guests with equal ranks are sorted by alphabetical natural order instead\", \"impact\": \"Wrong next guest returned when multiple arrivals share the lowest rank\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 89,
+      "claims": "{\"findings\": [{\"title\": \"tie-breaker violates arrival order contract\", \"trigger\": \"Waitlist.next(List.of(\\\"Zoe\\\", \\\"Ana\\\", \\\"Ray\\\"), Map.of(\\\"Zoe\\\", 1, \\\"Ana\\\", 1, \\\"Ray\\\", 2)) - Zoe and Ana both rank 1\", \"expected\": \"Zoe returned first (arrived first, tied rank 1)\", \"actual\": \"Ana returned first (alphabetical tie-breaker beats Zoe)\", \"impact\": \"Wrong guest served first when ranks are tied\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 90,
+      "claims": "{\"findings\": [{\"title\": \"tie-breaking violates arrival-order contract\", \"trigger\": \"Waitlist.next called with ranks where Zoe and Ana both have rank 1 (arrive first/second)\", \"expected\": \"Zoe returned (arrival-order priority for ties)\", \"actual\": \"Ana returned (alphabetical natural order breaks tie first)\", \"impact\": \"Wrong guest selected; Ana selected instead of Zoe despite Zoe arriving first and having equal priority rank\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 91,
+      "claims": "{\"findings\": [{\"title\": \"compareTo scale sensitivity in Offers.label\", \"trigger\": \"Rates.quote called with \\\"2.00\\\" from Pricing.submit()\", \"expected\": \"\\\"bundle\\\" when amount equals threshold (2.00 == 2.0)\", \"actual\": \"\\\"standard\\\" because new BigDecimal(\\\"2.00\\\").compareTo(new BigDecimal(\\\"2.0\\\")) returns 0 due to numerical equality, but the scales differ (2 vs 1)\", \"impact\": \"When Pricing.submit() passes \\\"2.00\\\" to Rates.quote(), Offers.label incorrectly returns \\\"standard\\\" instead of \\\"bundle\\\", causing wrong pricing offers to be displayed\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 92,
+      "claims": "{\"findings\": [{\"title\": \"BigDecimal scale mismatch in compareTo\", \"trigger\": \"submit() passes '2.00' to Rates.quote\", \"expected\": \"'bundle' returned since quantity equality should ignore trailing decimal zeros per comment\", \"actual\": \"'standard' returned because BigDecimal('2.00').compareTo(BigDecimal('2.0')) != 0 due to scale difference\", \"impact\": \"Incorrect offer label for quantities with trailing decimal zeros like 2.00, 5.00, etc.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 93,
+      "claims": "{\"findings\": [{\"title\": \"Scale-sensitive BigDecimal comparison in Offers.label threshold causes incorrect offer label\", \"trigger\": \"Rates.quote called with \\\"2.00\\\" from Pricing.submit, creates BigDecimal 2.00; threshold BigDecimal 2.0 has different scale; compareTo returns non-zero due to scale difference, returning \\\"standard\\\" instead of \\\"bundle\\\"\", \"expected\": \"amount.compareTo(threshold) should return 0 when numeric values are equal regardless of scale, so \\\"2.00\\\" should produce \\\"bundle\\\"\", \"actual\": \"compareTo returns 1 (or -1) due to scale difference between 2.00 (scale 2) and 2.0 (scale 1), producing \\\"standard\\\" instead of \\\"bundle\\\"\", \"impact\": \"Pricing.submit() calling Rates.quote(\\\"2.00\\\") will always get \\\"standard\\\" offer label instead of \\\"bundle\\\", breaking the intended bundle pricing logic\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 96,
+      "claims": "{\"findings\": [{\"title\": \"equals() compares scale, not just value\", \"trigger\": \"label(BigDecimal \\\"2.00\\\", BigDecimal \\\"2.0\\\") call from Rates.quote()\", \"expected\": \"\\\"bundle\\\" when mathematical values are equal\", \"actual\": \"\\\"standard\\\" returned because new BigDecimal(\\\"2.00\\\").equals(new BigDecimal(\\\"2.0\\\")) is false (scale 2 vs 1)\", \"impact\": \"Offer label incorrectly returns \\\"standard\\\" instead of \\\"bundle\\\" for amounts like 2.00 when threshold is 2.0, violating the stated contract that quantity equality ignores trailing decimal zeros\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 97,
+      "claims": "{\"findings\": [{\"title\": \"scale-sensitive equals comparison\", \"trigger\": \"Rates.quote(\\\"2.00\\\") call with submitted quantity \\\"2.00\\\"\", \"expected\": \"\\\"bundle\\\" label since 2.00 and 2.0 have same numeric value\", \"actual\": \"\\\"standard\\\" label returned because new BigDecimal(\\\"2.00\\\").equals(new BigDecimal(\\\"2.0\\\")) evaluates to false due to scale difference (2 vs 1)\", \"impact\": \"Submitted quantities with trailing zeros (e.g., \\\"2.00\\\", \\\"1.50\\\") incorrectly receive \\\"standard\\\" instead of \\\"bundle\\\" offer label, violating the stated contract that \\\"Quantity equality ignores trailing decimal zeros\\\"\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 98,
+      "claims": "{\"findings\": [{\"title\": \"scale-sensitive BigDecimal comparison\", \"trigger\": \"Rates.quote called with \\\"2.00\\\"\", \"expected\": \"\\\"bundle\\\" when amount equals threshold value 2.0\", \"actual\": \"\\\"standard\\\" returned because new BigDecimal(\\\"2.00\\\").equals(new BigDecimal(\\\"2.0\\\")) is false due to scale mismatch (2 vs 1)\", \"impact\": \"Pricing.submit() expecting bundle offer for quantity 2.00 receives standard instead, breaking business logic that ignores trailing decimal zeros per its documented contract\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 99,
+      "claims": "{\"findings\": [{\"title\": \"BigDecimal equals compares scale\", \"trigger\": \"Rates.quote(\\\"2.00\\\") calls Offers.label with amount=new BigDecimal(\\\"2.00\\\") and threshold=new BigDecimal(\\\"2.0\\\")\", \"expected\": \"bundle (2.00 equals 2.0 numerically)\", \"actual\": \"standard (BigDecimal.equals() returns false due to scale difference: 2 vs 1)\", \"impact\": \"submitted quantity 2.00 receives 'standard' instead of 'bundle' offer label\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}, {\"title\": \"caller propagates exact string\", \"trigger\": \"Pricing.submit() line 7 passes \\\"2.00\\\" to Rates.quote()\", \"expected\": \"offer label based on numeric equivalence\", \"actual\": \"label determined by BigDecimal scale-sensitive equals()\", \"impact\": \"Pricing.submit() returns incorrect label for quoted amount\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 100,
+      "claims": "{\"findings\": [{\"title\": \"Scale\\u2011sensitive equals in BigDecimal comparison\", \"trigger\": \"Rates.quote called with \\\"2.00\\\"\", \"expected\": \"label should be \\\"bundle\\\" when amount equals threshold 2.0\", \"actual\": \"label is \\\"standard\\\" because new BigDecimal(\\\"2.00\\\").equals(new BigDecimal(\\\"2.0\\\")) is false\", \"impact\": \"Incorrect offer classification for decimal\\u2011zero\\u2011terminated quantities\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 101,
+      "claims": "{\"findings\": [{\"title\": \"Empty list overrides cache via Optional.of(), returning 0 instead of cache size\", \"trigger\": \"Sync.refresh(List.of(\\\"ink\\\",\\\"paper\\\"), List.of()) passes empty received list\", \"expected\": \"Cache should be preserved when received is empty, or null should signal 'no update'\", \"actual\": \"Shelves.size receives Optional.of([]), .orElse(cache) returns [], size() = 0, returns \\\"0\\\"\", \"impact\": \"Inventory submit always returns 0 stock count when called with empty received list, losing the cache data\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 102,
+      "claims": "{\"findings\": [{\"title\": \"update.orElse(cache) never uses cache when update is present\", \"trigger\": \"Sync.refresh always wraps received in Optional.of(), making update always present\", \"expected\": \"cache size should be fallback when update is empty or absent\", \"actual\": \"update.get().size() is returned even when update list is empty, ignoring cache entirely\", \"impact\": \"Inventory.submit() returns \\\"0\\\" instead of reflecting cache size of 2; downstream consumers receive incorrect count\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 103,
+      "claims": "{\"findings\": [{\"title\": \"Optional.of(received) swallows empty list distinction\", \"trigger\": \"Sync.refresh called with empty received list (as in Inventory.submit() with List.of())\", \"expected\": \"When received is empty, the method should fall back to cache size, returning cache.size()\", \"actual\": \"Returns \\\"0\\\" because Optional.of(List.of()) is present, so update.orElse(cache) selects the empty list\", \"impact\": \"Refresh with empty snapshot incorrectly reports 0 stocked items instead of preserving cache count\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 104,
+      "claims": "{\"findings\": [{\"title\": \"Optional always present causes cache bypass\", \"trigger\": \"Sync.refresh called with empty received list\", \"expected\": \"Count of stocked items (cache size) when no update received\", \"actual\": \"Returns 0 because Optional.of(received) is always present, so update.orElse(cache) always uses the empty received list\", \"impact\": \"Full refresh with empty snapshot returns 0 stock count instead of cache size, violating the contract that 'the latest snapshot replaces the whole cache'\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 106,
+      "claims": "{\"findings\": [{\"title\": \"empty received list silently falls back to cache size\", \"trigger\": \"Sync.refresh called with empty received list\", \"expected\": \"should report 0 items when received is empty (refresh replaces cache)\", \"actual\": \"reports cache size (2) instead of 0\", \"impact\": \"refresh operation does not properly reset cache when no new items are received\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 107,
+      "claims": "{\"findings\": [{\"title\": \"Optional.filter creates empty Optional for empty received, causing Shelves.size to fall back to cache size instead of signaling no update\", \"trigger\": \"Sync.refresh called with empty received list (as in Inventory.submit with List.of())\", \"expected\": \"size should reflect only the update when received is non-empty, or indicate no change when received is empty\", \"actual\": \"Shelves.size returns cache.size() (2) because update.orElse(cache) falls back to cache when update is empty, masking the empty received state\", \"impact\": \"downstream callers cannot distinguish between no-update and valid update scenarios; Inventory.submit always returns 2 regardless of received state, breaking the contract that the count should reflect stock after refresh\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 108,
+      "claims": "{\"findings\": [{\"title\": \"filter removes empty received, cascading to cache fallback\", \"trigger\": \"call Site: Inventory.submit() with empty received List.of()\", \"expected\": \"when received is empty, method should either use cache explicitly or return appropriate default, not silently fall through ORElse\", \"actual\": \"update becomes Optional.empty(), Shelves.size(line 6) calls update.orElse(cache) which returns cache.size()=2, masking the empty received condition\", \"impact\": \"callers cannot distinguish between 'no update received' and 'cache used as fallback'; behavior differs from intent that latest snapshot replaces whole cache\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 111,
+      "claims": "{\"findings\": [{\"title\": \"Meter.status uses char-based comparison instead of code point count\", \"trigger\": \"label containing emoji \\ud83d\\udeb2\", \"expected\": \"size should reflect actual Unicode code point count\", \"actual\": \"size calculated from char units, overcounting by 1 for each supplementary character\", \"impact\": \"labels with emoji incorrectly classified as 'long' instead of 'fits' (or vice versa) due to char vs code point mismatch\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 112,
+      "claims": "{\"findings\": [{\"title\": \"Incorrect code point count via label.length()\", \"trigger\": \"submit() called with label containing emoji \\ud83d\\udeb2\", \"expected\": \"codePointCount should use code point based length, not char based length\", \"actual\": \"label.length() returns 4 for \\\"A\\ud83d\\udeb2B\\\" (A + surrogate pair emoji + B), but codePointCount(0,4) correctly returns 3; however the methodology is fragile and error-prone\", \"impact\": \"Labels with emojis or supplementary Unicode characters may incorrectly pass or fail quota validation\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 113,
+      "claims": "{\"findings\": [{\"title\": \"codePointCount boundary mismatch\", \"trigger\": \"label with surrogate pairs or combining characters\", \"expected\": \"size should reflect actual Unicode code point count for accurate quota comparison\", \"actual\": \"codePointCount(0, label.length()) may not equal expected visual character count for all string compositions\", \"impact\": \"potential incorrect \\\"long\\\" vs \\\"fits\\\" determination for edge-case labels\", \"line\": 5, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 116,
+      "claims": "{\"findings\": [{\"title\": \"String.length() vs code point count mismatch\", \"trigger\": \"label contains emoji or multi-code-point characters\", \"expected\": \"Meter returns \\\"fits\\\" when code point count <= quota\", \"actual\": \"Meter returns \\\"long\\\" when code unit count > quota\", \"impact\": \"Labels with emojis incorrectly classified as \\\"long\\\" even when within quota\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 117,
+      "claims": "{\"findings\": [{\"title\": \"UTF-16 code unit vs Unicode code point mismatch in length counting\", \"trigger\": \"submit() called with multicodepoint string \\\"A\\ud83d\\udeb2B\\\" and quota 3\", \"expected\": \"fits (3 Unicode code points \\u2264 quota 3)\", \"actual\": \"long (4 UTF-16 code units > quota 3)\", \"impact\": \"Labels with supplementary emojis or non-BMP characters are incorrectly rejected; the function's stated contract of Unicode code point counting is violated\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 118,
+      "claims": "{\"findings\": [{\"title\": \"UTF-16 length vs Unicode code point count mismatch\", \"trigger\": \"input string containing emoji characters\", \"expected\": \"\\\"fits\\\" when Unicode code point count <= quota (limit allowed)\", \"actual\": \"\\\"long\\\" when UTF-16 code unit count > quota\", \"impact\": \"Incorrect rejection of labels with Unicode characters like emojis; quota validation is semantically wrong\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 119,
+      "claims": "{\"findings\": [{\"title\": \"Meter.status uses String.length() instead of code\\u2011point count\", \"trigger\": \"input \\\"A\\ud83d\\udeb2B\\\" with quota 3\", \"expected\": \"\\\"fits\\\" (3 Unicode code points \\u2264 quota)\", \"actual\": \"\\\"long\\\" (4 UTF\\u201116 code units > quota)\", \"impact\": \"Labels that should fit are incorrectly reported as too long\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 120,
+      "claims": "{\"findings\": [{\"title\": \"length counts code units not code points\", \"trigger\": \"Preview.check(\\\"A\\ud83d\\udeb2B\\\",3) calls Meter.status(label.length(), quota)\", \"expected\": \"fits (3 Unicode code points \\u2264 quota 3)\", \"actual\": \"long (4 UTF-16 code units > quota 3)\", \"impact\": \"Label incorrectly reported as exceeding quota due to surrogate pair counting\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 122,
+      "claims": "{\"findings\": [{\"title\": \"off-by-one error in date comparison\", \"trigger\": \"Eligibility.status passes last.plusDays(1) to Coverage.classify\", \"expected\": \"date equal to paid-through should be active (final coverage day)\", \"actual\": \"date 2028-02-29 with paidThrough 2028-02-29 returns 'active' due to plusDays(1) shifting until to 2028-03-01, but if date were 2028-03-01 it would incorrectly return 'active' instead of 'expired'\", \"impact\": \"coverage status miscalculation for dates at or near the paid-through boundary\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 126,
+      "claims": "{\"findings\": [{\"title\": \"Classification boundary condition\", \"trigger\": \"Eligibility.status called with identical date and paidThrough values from Benefits.submit()\", \"expected\": \"'active' when date equals paid-through (final day of coverage)\", \"actual\": \"'expired' because LocalDate.isBefore returns false for equal dates\", \"impact\": \"Same-date plan status queries always incorrectly return expired\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 127,
+      "claims": "{\"findings\": [{\"title\": \"Strict inequality in classify boundary\", \"trigger\": \"date equals until date in Benefits.submit() call chain\", \"expected\": \"active for last day of coverage\", \"actual\": \"expired\", \"impact\": \"coverage incorrectly marked expired on the paid-through date itself\", \"line\": 5, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 128,
+      "claims": "{\"findings\": [{\"title\": \"inclusive boundary mismatch between paidThrough and classify strict before check\", \"trigger\": \"Eligibility.status called with identical date and paidThrough values from Benefits.submit()\", \"expected\": \"equal dates should return 'active' since paidThrough represents the final covered day\", \"actual\": \"'expired' returned because isBefore returns false for equal dates\", \"impact\": \"eligibility determination wrong on the last day of coverage\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 130,
+      "claims": "{\"findings\": [{\"title\": \"inclusive vs exclusive date boundary\", \"trigger\": \"Eligibility.status called with date=paidThrough=\\\"2028-02-29\\\"\", \"expected\": \"active (coverage should include the paid\\u2011through day)\", \"actual\": \"expired (isBefore treats equal dates as expired)\", \"impact\": \"plan status incorrectly reported as expired on the last covered day\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 131,
+      "claims": "{\"findings\": [{\"title\": \"No null guard on input map\", \"trigger\": \"null passed to total()\", \"expected\": \"defensive null check or documented null rejection\", \"actual\": \"NullPointerException at lines.values()\", \"impact\": \"crash with null input, no graceful degradation\", \"line\": 1, \"priority\": \"P3\", \"state\": \"candidate\"}, {\"title\": \"Empty map returns \\\"0\\\" without indication\", \"trigger\": \"empty map passed to total()\", \"expected\": \"either throw or return meaningful signal\", \"actual\": \"returns Integer.toString(0) \\u2192 \\\"0\\\"\", \"impact\": \"caller cannot distinguish empty input from valid zero-total scenario\", \"line\": 1, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 136,
+      "claims": "{\"findings\": [{\"title\": \"Merge function incorrectly replaces rather than sums\", \"trigger\": \"items List contains duplicate SKU \\\"staples\\\" with values 3 and 2\", \"expected\": \"staples quantity should accumulate to 5 (3+2)\", \"actual\": \"staples quantity becomes 2 (value from later merge replaces earlier 3)\", \"impact\": \"Order total is underestimated; duplicate SKUs lose earlier quantity contributions\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 137,
+      "claims": "{\"findings\": [{\"title\": \"merge function replaces rather than sums duplicate SKU values\", \"trigger\": \"combine called with duplicate items like \\\"staples\\\"\", \"expected\": \"all pieces for same SKU should contribute to total (3+2=5)\", \"actual\": \"only last value retained (2), losing the first 3\", \"impact\": \"orders total underreports pieces; submit() returns \\\"3\\\" instead of \\\"5\\\" when staples appear multiple times\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 138,
+      "claims": "{\"findings\": [{\"title\": \"merge remapper overwrites rather than accumulates duplicate SKUs\", \"trigger\": \"orders.submit() called with duplicate SKU \\\"staples\\\"\", \"expected\": \"staples pieces should accumulate (3+2=5)\", \"actual\": \"staples pieces overwritten to 2\", \"impact\": \"total order pieces incorrectly reported as 3 instead of 6\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 140,
+      "claims": "{\"findings\": [{\"title\": \"merge overwrites instead of summing\", \"trigger\": \"List.of(\\\"staples\\\", \\\"clips\\\", \\\"staples\\\") with List.of(3, 1, 2)\", \"expected\": \"sum of all pieces for same SKU (3+2+1 = 6? Actually staples 3+2=5, clips 1 => total 5)\", \"actual\": \"merge returns only the last unit per SKU, giving staples=2, clips=1, total=3\", \"impact\": \"order total is underreported, causing inventory and billing errors\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 141,
+      "claims": "{\"findings\": [{\"title\": \"displayLocale parameter ignored\", \"trigger\": \"Indexing.find() called with tr-TR locale\", \"expected\": \"Locale may affect key transformation or lookup\", \"actual\": \"key uses Locale.ROOT exclusively, displayLocale discarded\", \"impact\": \"Locale argument passed by Products.submit() has no effect on behavior; if locale-sensitive lookups were intended, this is a contract violation\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 146,
+      "claims": "{\"findings\": [{\"title\": \"Turkish locale toUpperCase alters key casing\", \"trigger\": \"Products.submit() calls Indexing.find(\\\"indigo\\\", Locale.forLanguageTag(\\\"tr-TR\\\"))\", \"expected\": \"key should be \\\"INDIGO\\\" so Registry.search finds \\\"aisle3\\\"\", \"actual\": \"Turkish locale toUpperCase('i') produces 'I' (capital I with dot), but the critical issue is that Registry.search uses exact string match against \\\"INDIGO\\\" - if any locale-specific transformation diverges, the getOrDefault falls through to \\\"unknown\\\"\", \"impact\": \"Product location lookup returns \\\"unknown\\\" for Turkish locale instead of \\\"aisle3\\\"\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 147,
+      "claims": "{\"findings\": [{\"title\": \"Locale-sensitive case conversion bug\", \"trigger\": \"Products.submit() calls Indexing.find(\\\"indigo\\\", Locale.forLanguageTag(\\\"tr-TR\\\"))\", \"expected\": \"\\\"aisle3\\\" returned from Registry.search\", \"actual\": \"\\\"unknown\\\" returned from Registry.search\", \"impact\": \"Warehouse location lookup fails for Turkish locale, returning unknown instead of actual location\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 148,
+      "claims": "{\"findings\": [{\"title\": \"Locale-sensitive case conversion breaks key matching\", \"trigger\": \"Products.submit() calls Indexing.find('indigo', Locale.forLanguageTag('tr-TR'))\", \"expected\": \"aisle3\", \"actual\": \"unknown\", \"impact\": \"Warehouse location lookup returns unknown for Turkish locale users due to 'i' \\u2192 '\\u0130' conversion in Turkish uppercase mapping\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 149,
+      "claims": "{\"findings\": [{\"title\": \"locale-sensitive case conversion\", \"trigger\": \"input \\\"indigo\\\" with Locale.forLanguageTag(\\\"tr-TR\\\")\", \"expected\": \"\\\"aisle3\\\"\", \"actual\": \"\\\"unknown\\\"\", \"impact\": \"Product location lookup fails for Turkish locale users\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 150,
+      "claims": "{\"findings\": [{\"title\": \"Locale-sensitive uppercase mapping mismatch\", \"trigger\": \"Indexing.find called with tr-TR locale\", \"expected\": \"aisle3\", \"actual\": \"unknown\", \"impact\": \"Product code lookup returns unknown instead of correct warehouse location for Turkish locale users\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 152,
+      "claims": "{\"findings\": [{\"title\": \"missing null/empty check for balance array\", \"trigger\": \"call to Ledger.debit with null or zero-length balance\", \"expected\": \"method should handle invalid balance gracefully\", \"actual\": \"balance[0] access throws NullPointerException if balance is null, or ArrayIndexOutOfBoundsException if balance.length == 0\", \"impact\": \"caller may crash; no defense in Ledger layer\", \"line\": 6, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 156,
+      "claims": "{\"findings\": [{\"title\": \"balance modified on decline\", \"trigger\": \"Ledger.debit called with insufficient funds\", \"expected\": \"balance[0] should remain unchanged when payment is declined\", \"actual\": \"balance[0] set to negative next value (credit - cost)\", \"impact\": \"credit appears as negative amount in declined response, breaking contract expectation\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 157,
+      "claims": "{\"findings\": [{\"title\": \"Balance modified on declined transaction\", \"trigger\": \"cost > balance[0]\", \"expected\": \"balance[0] should remain unchanged when transaction is declined\", \"actual\": \"balance[0] set to next = balance[0] - cost (negative value)\", \"impact\": \"Downstream callers receive incorrect negative balance in settlement state\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 158,
+      "claims": "{\"findings\": [{\"title\": \"balance modified on declined payment\", \"trigger\": \"Settlement.charge(20,30) with credit=20,cost=30 calls Ledger.debit, next=-10<0\", \"expected\": \"balance[0] should remain 20 per Checkout comment\", \"actual\": \"balance[0] set to -10\", \"impact\": \"caller receives incorrect state; credit appears consumed even on decline\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 159,
+      "claims": "{\"findings\": [{\"title\": \"credit modified on decline\", \"trigger\": \"Settlement.charge(20, 30) called with credit=20, cost=30\", \"expected\": \"promised: credit unchanged per comment on line 6 of Checkout.java\", \"actual\": \"observed: balance[0] set to -10 (20-30) returning 'declined:-10'\", \"impact\": \"contract violation - caller expects unchanged credit on decline but receives modified negative value\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 160,
+      "claims": "{\"findings\": [{\"title\": \"balance mutated on declined payment\", \"trigger\": \"Settlement.charge(20,30) calls Ledger.debit which sets balance[0]=next even when next<0\", \"expected\": \"declined payment should leave credit unchanged per Checkout comment\", \"actual\": \"balance[0] becomes -10, returned state 'declined:-10'\", \"impact\": \"caller receives false negative balance, business logic assuming credit preservation breaks\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    }
+  ],
+  "jobs": [
+    [
+      1,
+      1,
+      "633ba5d29d244ae7db3b382568902bee7094efc14428e305e94bb0a6a2f86b74"
+    ],
+    [
+      1,
+      2,
+      "b563f7f71b11d0ef57dd259d24b479200c8b44d74e5924f1d38796cf0eb77e58"
+    ],
+    [
+      1,
+      3,
+      "f5153ac4d8bef21cfefdba47883d64f1d30897cb5ba727828c48d50fff034405"
+    ],
+    [
+      1,
+      4,
+      "ab5d746c0eca1ea2536fcb984b2bb2bd26b76eb95bd608ac341ddf4fe8c5d52d"
+    ],
+    [
+      1,
+      5,
+      "b5b3564bebed9e10721cae07605ed5ea8bcaf5cd6c03669ef75a6aef34d31f6d"
+    ],
+    [
+      1,
+      6,
+      "b08194e8bcc176007aa2c18087c5ce18258c9e7f2b6e620b7b9cb929b392f2cd"
+    ],
+    [
+      1,
+      7,
+      "1aa4e26215cd0e20d5e0b8b6a6aa5a295091d5e2af8ccbdf33b235b8c22de22f"
+    ],
+    [
+      1,
+      8,
+      "4c6828d8df58ad4decec3c3db80e58b059d596bb7f5e5e302235fadc79d33d18"
+    ],
+    [
+      1,
+      9,
+      "1f61336ccc0801c7aa5c9d147ed5ae82c050b51b8920b53a180a90219bc8f060"
+    ],
+    [
+      1,
+      10,
+      "d5927201e848856312f5f3b44bc51058ac3f9b963e9248f997d3a017769db516"
+    ],
+    [
+      1,
+      11,
+      "c249449374bc612d7b6a430e52fd1e9a5c3821e0e2fe726333b7695ea20230b7"
+    ],
+    [
+      1,
+      12,
+      "ffd6863b0a3f63a958a4fd83e5e1b3883bf39c3f4970d6223adccded83bc7f1a"
+    ],
+    [
+      1,
+      13,
+      "ab342db4b7f6b6c5751882f21c82620618fe1e805389a0f43f2eca4c20ba1884"
+    ],
+    [
+      1,
+      14,
+      "7bd47d12cbb614dec3a5725fedffeb1e39b12ab85dfdffb61548056f2cc83b11"
+    ],
+    [
+      1,
+      15,
+      "42ac4e4c63660dc5c9be57a186efef53b7aee9f7e8eb60565fa3556b04af493e"
+    ],
+    [
+      1,
+      16,
+      "76a1a987b43dfdb0e53b5b7766126a9d10cfbdb7c163a3ec011bf115afabaa43"
+    ],
+    [
+      1,
+      17,
+      "75a985d1fd43e6a420b669e16893f92e42e96e3a27115be39d0e744dd33f82e8"
+    ],
+    [
+      1,
+      18,
+      "0462a1287252352f6079aea40b0fc73a9073d6fbc05bc4bc0d74ed9bd5055b3d"
+    ],
+    [
+      1,
+      19,
+      "33f98eacb20fa4c1dcce163ef2951b06cac00d18abf25c5e64d5edc3f99932ff"
+    ],
+    [
+      1,
+      20,
+      "f7170f7fe648855e8cc4fd24b760b8b3c4a007fc3b82c1dbb4a4659c8c32a792"
+    ],
+    [
+      1,
+      21,
+      "978ddf922c57e6275d0f12dabf5c246385c04e76bfc70f4d071968184de15102"
+    ],
+    [
+      1,
+      22,
+      "d14854921cb0e23c4739c32a6e0485c3404ab4f8c098a08e5846020f44a05cf0"
+    ],
+    [
+      1,
+      23,
+      "347e665d81fc2838b712c00f5708add50e385fe4064caf434b50ddd903d3d714"
+    ],
+    [
+      1,
+      24,
+      "4d54542eca6967f4ad80c6fef9bbc45b4f8e14badc4af8d607488e734f75b116"
+    ],
+    [
+      1,
+      25,
+      "372bffdf7eeecfa703edd7b645cd0ebecd1cd357b546bfe870e2e661552aa143"
+    ],
+    [
+      1,
+      26,
+      "4e6074428eefdf5fcf5147accddee7824166a27a01a1e9d1cfd6f7bcbe5ab14c"
+    ],
+    [
+      1,
+      27,
+      "4bc361fefa341c8ac33283478613ee7c4623bfde54a91a7d2f66008cc92de9c8"
+    ],
+    [
+      1,
+      28,
+      "f4b5a689d1d72c0cdf813f346be1b482a043d74522cd40c0fc1e0aeaec3bdc49"
+    ],
+    [
+      1,
+      29,
+      "811780187193f447a3c0d507a575a3586f3d4319036d9b5b076112d18823580a"
+    ],
+    [
+      1,
+      30,
+      "f5ad99c713b95b7b866b73b5affee8dcc815c95337d6715b96eeb7e647adf38c"
+    ],
+    [
+      1,
+      31,
+      "39fe74e80d98acc1867f0f1210745aa60b423c31e34d296840b778d7ef2614ea"
+    ],
+    [
+      1,
+      32,
+      "84d6a47aa1df47d42e05c30cceb5e462941fddb457a38a4b15d7ec0cf22dae7e"
+    ],
+    [
+      1,
+      33,
+      "0a601b9758a793adad1b0fb3bda6770931211fc0b8dd79a38bccfecd98f80f69"
+    ],
+    [
+      1,
+      34,
+      "8cc1c080ef8a3e721163ff071a4761e9b5fa758457a7b2921348777e2cfaa80b"
+    ],
+    [
+      1,
+      35,
+      "8fa2bee0efaed9ab6ee91d69a7944618d158e36cfe53d031faa22a9d46e2c14b"
+    ],
+    [
+      1,
+      36,
+      "9707d7a0277f7ae088110d624234bcb47a33706fc946827690f7fd19bf23a0b5"
+    ],
+    [
+      1,
+      37,
+      "b9508037e866417678aa13ec56c4eb3d81ec3b2a2be9b994e7b34a1a65c53c56"
+    ],
+    [
+      1,
+      38,
+      "e27464efac209eeac3380fabae8e9affa1a1c856bdf758bea69751c81835305a"
+    ],
+    [
+      1,
+      39,
+      "64b8c24fee634dd1d23bb9bbf78582a79d907cc6b399c8ed89fd2bbb8664ccba"
+    ],
+    [
+      1,
+      40,
+      "89aa411a86f01fe6144684c238e8c0c27feb57d0e50977c725a3f3ec6343caa7"
+    ],
+    [
+      1,
+      41,
+      "2d471919b0b6c6f3dd0c948e969919d528a90843013726afe72d5a936a8810b3"
+    ],
+    [
+      1,
+      42,
+      "ac11aaa01a6beced349f1ab4c9028d4e569ec8e492e7911f529428b12aed63cc"
+    ],
+    [
+      1,
+      43,
+      "cf049137793645eb0a5f6caa72486b5abcb2e918b56323c13fc88d6c62c4c015"
+    ],
+    [
+      1,
+      44,
+      "ede1efc82ee536308c758a9c245563b651ee6dbe410b87fb54fd57a3bdddde73"
+    ],
+    [
+      1,
+      45,
+      "7fd4c366dcea68e2e3090756517ef5263225f21fc5333966ccf57e3485290bcf"
+    ],
+    [
+      1,
+      46,
+      "b53deac979d1d27211a7a3ca632fb7bfee82cc0fa1d931b245f170c38fadc52a"
+    ],
+    [
+      1,
+      47,
+      "d35b2a320992d3793b42ee53bcc842361f48bdc9ba61eb6121ebda9987c687ee"
+    ],
+    [
+      1,
+      48,
+      "a6d15d05b94cf8ec4d499a59a446664434332e0e132119a59e7698dd2add8ee1"
+    ],
+    [
+      1,
+      49,
+      "3e9a84b1639c278c3de103ad2a21b5ce0db56e4fa1943ddbd4004c8892cb1aa0"
+    ],
+    [
+      1,
+      50,
+      "72b5217591cbca50050e19bcb79ed909ea2f65c5f886902676b14a752b693cc5"
+    ],
+    [
+      1,
+      51,
+      "522cbfacac2ff9bd3c963e7a025775eee8f6711b79da439db9b18452fa62398d"
+    ],
+    [
+      1,
+      52,
+      "34d0d38605d9d02fc86177a10a2896cd606b964cf476aa4e754ec265c2555ff5"
+    ],
+    [
+      1,
+      53,
+      "04707e2381981e418069b20e64d8976b80dff721155f11123750df8abf0e298c"
+    ],
+    [
+      1,
+      54,
+      "09a9f6a09d2b7eaa273194058dbb1f52c677f9d593bb68d12141e4940d084127"
+    ],
+    [
+      1,
+      55,
+      "e2db6f50b55c78064bb656d6974d314e85536599ca7e0686fe30095df32ca55b"
+    ],
+    [
+      1,
+      56,
+      "61f1a4ecdd275d0525c26466538976e1add020e7eec8fb72c645ef86ca61480e"
+    ],
+    [
+      1,
+      57,
+      "9cf8775ea7e22e5654fa18aa9f829d2283fa4de9ce008ce56de6b82e39343ea2"
+    ],
+    [
+      1,
+      58,
+      "5481deff75e6425937eb7f1c213af5a25aa053b0a0a43f9acbc009e2719e53c6"
+    ],
+    [
+      1,
+      59,
+      "f21ed931c92f9b05ea4c8b5133278b25bdf11c7c5f079b01bdc5096762658a59"
+    ],
+    [
+      1,
+      60,
+      "fad581b6933e68fe1502b5c2e60900f9b32da7bc5f1ec48bf3d496e77b89d11d"
+    ],
+    [
+      1,
+      61,
+      "af971f572103de3f1e298194ba86803db937a7b1332a44fc0c4ff33dbfee6553"
+    ],
+    [
+      1,
+      62,
+      "6c3e5d95330c0230211323103dc3bb1c0c288a24354111b3802118e35fe9e521"
+    ],
+    [
+      1,
+      63,
+      "23872ed1a52597c9f2f3e3bd26297719be3ad9a9f29e38b3cbae7b894066cd65"
+    ],
+    [
+      1,
+      64,
+      "90888b8a685eabc5c560fe6aca7deb33ab6dad5576e305e762726b75248ac380"
+    ],
+    [
+      1,
+      65,
+      "5d63e2be3a405684beaf150d93a5abf824862a38b6fdbde349e6a72cac2bc04b"
+    ],
+    [
+      1,
+      66,
+      "d3cf3819faa3d48f1eaca7215e51f881e17915277ecd00e4fe85bb65ee9ee680"
+    ],
+    [
+      1,
+      67,
+      "27e9db87070d7cbc9f3cf8fd5bb426d8e1b093e74219df828f28e19551d13b25"
+    ],
+    [
+      1,
+      68,
+      "95d12ab4aaab897032f955f12377d2704ee96449feb1d5c927eca41c98511cf3"
+    ],
+    [
+      1,
+      69,
+      "f515d6aa02a0cab41b14db4f67620fdc1244668eaf865718d46fb1b3260e220e"
+    ],
+    [
+      1,
+      70,
+      "41f99e2dcf9986904829385ed45611c066a7e2e1e924e8f99f6e3654c34e285d"
+    ],
+    [
+      1,
+      71,
+      "36dc06a31ee205903bba741dbcc6c91f0659f15bdfaab89c98988e47a241678a"
+    ],
+    [
+      1,
+      72,
+      "e34992f34527e145b3674cce31f3ce17f631bd5b10c90473c33bea36c0bdf345"
+    ],
+    [
+      1,
+      73,
+      "08cbe1a8b9a52fa31dd86c180e478a1709e9fb0246842e33a0341618ee6d10f8"
+    ],
+    [
+      1,
+      74,
+      "ff6fee615e49506589b409d8d39b5c961a85bf6299630ae244ec705a11dfeb6d"
+    ],
+    [
+      1,
+      75,
+      "78877a8f9a58a7528ed070af9cae3f9841ba0ea253c631dce961066abe914982"
+    ],
+    [
+      1,
+      76,
+      "77cb569e0ec815de38ff746952986d9a36b2f225af71e5442401938c4370d206"
+    ],
+    [
+      1,
+      77,
+      "0eb6e50f6ead847e47a5f8e0498ef66abea1ea855f995849b86c24e0471e8794"
+    ],
+    [
+      1,
+      78,
+      "4f593f1a01cc485088cba65b028b5e603d99ec82d358d70cb698954a45ff3be6"
+    ],
+    [
+      1,
+      79,
+      "0a64b86e4dacfa49b14006b57263fedfe35be3881236bb290505e41485c6a33b"
+    ],
+    [
+      1,
+      80,
+      "41057733c3db36696ddb2ee1d8eca593c1384957b8a1fd2c6b31c90803c4e8a5"
+    ],
+    [
+      1,
+      81,
+      "d50facbb072d18587908e6eebfd62b0dca7c9b16e8b4410795041a7d57e9c165"
+    ],
+    [
+      1,
+      82,
+      "951ce237951b47b57aeb793f431fae8fa125ba912536472562569756a96b134a"
+    ],
+    [
+      1,
+      83,
+      "ba693755692084d6d9b0ff961c4cabfc44aa776530751c171227006448418a9c"
+    ],
+    [
+      1,
+      84,
+      "0aabcc184adde43beafa2e902d7e2e94ed33f4057ac764afa7c1ec0de87bc496"
+    ],
+    [
+      1,
+      85,
+      "9953899c03bcb258eb05cf99901729a41e727e07a5bd3248fcbeb0c8bfbfa7ed"
+    ],
+    [
+      1,
+      86,
+      "83feeb6bcd7424b8408fad4b98491b4d8138a095f48503859b49d6f62bb86bb3"
+    ],
+    [
+      1,
+      87,
+      "ae824ec6dbf8122deba4b6f9a9bed58776c3038295bcdf97a224a36277665ba2"
+    ],
+    [
+      1,
+      88,
+      "3a184a37f896751faa432be02d7ab4c52b347a1015fba6cb199f59bd283e6b53"
+    ],
+    [
+      1,
+      89,
+      "a0d8c0f06984b500da88b8edff07d80eeb756a1e7218851b162a14faf19f6450"
+    ],
+    [
+      1,
+      90,
+      "da493a5bd5d7a2a23e0736d731c7bf149d92374876195f26c6da55919219c229"
+    ],
+    [
+      1,
+      91,
+      "9089e4d8d1eab3004732911d9b093c8d586cf1b8d4aea6a37c3fe505b2944605"
+    ],
+    [
+      1,
+      92,
+      "06cb24b54bd11e0720ba52113598a0c0fa5464e25a6680c2facfd8f79b80d59a"
+    ],
+    [
+      1,
+      93,
+      "616edd1baeb8939d5aa200384eb7bc96e19fd5bd0e145805fa1ba10670370379"
+    ],
+    [
+      1,
+      94,
+      "07e2f85cadf2c3a2233821d034721a3d33b9a71db0d0d0ad28de023699052562"
+    ],
+    [
+      1,
+      95,
+      "fc3b8ea0a272a8cc20c5df5a59cddb287eb1910d242e9ee5d34a12fc95b7f059"
+    ],
+    [
+      1,
+      96,
+      "c7b903f6ce8af55bac01bdfbeabfdebea069d244ddb385ec61aafbc72bea810b"
+    ],
+    [
+      1,
+      97,
+      "29f853694a053070c999d8fe1add83e06476528bdb664fd0d8a507301f760399"
+    ],
+    [
+      1,
+      98,
+      "321e2fa8b21ee208bb4f662ef953acb16fa96bc8100596903f57b2682e1bf925"
+    ],
+    [
+      1,
+      99,
+      "1502fc289bc264b6bc8e4bf3535c0f0c49c28c5638f4babdc428fce9c346b2cc"
+    ],
+    [
+      1,
+      100,
+      "74dffc1b61cb4816e467d67599688e5423c3d8466ccc007bfff752b7158a3a3f"
+    ]
+  ],
+  "cap": 3000000
+}

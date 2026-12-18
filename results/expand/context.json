@@ -1,0 +1,128 @@
+{
+  "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+  "files": 367,
+  "lines": 128476,
+  "pins": {
+    "apache--commons-statistics": "7190a646b3a9662898c3e51905aca14a0981c214",
+    "apache--commons-numbers": "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+  },
+  "initialPeakMiB": 27.38,
+  "source": {
+    "plan": "0ddce15efe7cbabf75f4301ddf81a2b38f493c8f1a6af163f6a33dca47d166fa",
+    "jobs": 1271,
+    "promptDigest": "759ce415338410b76b7dcedc8cb1391c7dd8973ccde06ec46741f510ccadc1e4",
+    "counts": {
+      "matchedReceipt": 666,
+      "meteredReceipt": 639,
+      "displayedLines": 110998,
+      "repeatLines": 4330,
+      "anyEvidence": 1182,
+      "nearBudget": 310,
+      "sourceOnlyAdjacent": 223,
+      "hasCaller": 618,
+      "hasCallee": 759,
+      "bothDirections": 428,
+      "hasTest": 3,
+      "hasSchema": 63,
+      "anyOtherRepo": 141,
+      "beyondOriginalFiles": 624,
+      "noAdditionalEvidence": 89,
+      "blocks": 4649
+    },
+    "distinctEvidenceFiles": 273,
+    "mostFrequentFiles": [
+      [
+        "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+        419
+      ],
+      [
+        "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+        200
+      ],
+      [
+        "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+        185
+      ],
+      [
+        "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/SelectionPerformance.java",
+        130
+      ],
+      [
+        "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+        128
+      ]
+    ],
+    "testOrSchemaBlocks": {
+      "apache--commons-numbers/pom.xml": 61,
+      "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/FisherExactTest.java": 2,
+      "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/UnconditionedExactTest.java": 1,
+      "apache--commons-statistics/pom.xml": 2
+    },
+    "extraCharacters": {
+      "median": 4804,
+      "max": 7000,
+      "total": 5769092
+    },
+    "seconds": 2.3155,
+    "cpuSeconds": 2.0582,
+    "promptsPerSecond": 548.9,
+    "processPeakMiB": 31.99
+  },
+  "links": {
+    "plan": "518c1b53d1f77afa56ca1afea293d68eb299ec80c074b2d72456f160e9fa26e7",
+    "jobs": 144,
+    "promptDigest": "25eac0cf7d60e19a26098053824ae084d0525488a0151d8c1aeb40a5c65a1908",
+    "counts": {
+      "matchedReceipt": 0,
+      "meteredReceipt": 0,
+      "displayedLines": 19443,
+      "repeatLines": 212,
+      "anyEvidence": 144,
+      "nearBudget": 144,
+      "sourceOnlyAdjacent": 0,
+      "hasCaller": 143,
+      "hasCallee": 136,
+      "bothDirections": 135,
+      "hasTest": 0,
+      "hasSchema": 0,
+      "anyOtherRepo": 126,
+      "beyondOriginalFiles": 134,
+      "noAdditionalEvidence": 0,
+      "blocks": 943
+    },
+    "distinctEvidenceFiles": 58,
+    "mostFrequentFiles": [
+      [
+        "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+        145
+      ],
+      [
+        "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/InterpolationPerformance.java",
+        95
+      ],
+      [
+        "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostErf.java",
+        58
+      ],
+      [
+        "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/FoldedNormalDistribution.java",
+        56
+      ],
+      [
+        "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Interpolation.java",
+        50
+      ]
+    ],
+    "testOrSchemaBlocks": {},
+    "extraCharacters": {
+      "median": 6975.0,
+      "max": 7000,
+      "total": 1003756
+    },
+    "seconds": 0.3184,
+    "cpuSeconds": 0.316,
+    "promptsPerSecond": 452.3,
+    "processPeakMiB": 31.99
+  },
+  "processPeakMiB": 31.99
+}

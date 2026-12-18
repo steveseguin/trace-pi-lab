@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Trace · Connected reviews</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#20302d;font:15px/1.5 system-ui,sans-serif}main{margin:auto;max-width:1170px;padding:32px 4% 60px}header{background:#102e30;color:#ecf8f3}header main{padding-bottom:28px}small,dt,th{font:600 12px/1.5 system-ui;letter-spacing:.05em;text-transform:uppercase}header small{color:#8ee0bb}h1{font:500 clamp(32px,4.5vw,50px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:16px 0}h2{font-size:21px;letter-spacing:-.025em;margin:0}p{margin:8px 0 18px;max-width:85ch}header p{margin:0;color:#c7e3da}section{margin-bottom:30px}button,input,select{font:inherit;color:inherit;border:1px solid #becac3;border-radius:7px;background:white;padding:8px 13px;max-width:100%;min-width:0}button{cursor:pointer}button[aria-pressed=true]{background:#136858;border-color:#136858;color:white}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ea933d}nav,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin-bottom:24px}nav button{flex:auto}h2+select{margin-left:auto}.bar{margin-bottom:12px}.matrix{border:1px solid #d0d9d2;border-radius:10px;background:white;overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:11px 16px;border-bottom:1px solid #dce6e0}th{background:#edf1ec;color:#465e56}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:last-child td{border:none}.stat{display:inline-block;vertical-align:middle;width:80px;background:#e6eee9;height:7px;border-radius:4px;overflow:hidden;margin-right:12px}.stat span{display:block;height:100%;background:#19826b}.stat.bad span{background:#bf582e}#scope{font-size:14px;color:#4c6259;margin-top:12px}details{background:white;border-bottom:1px solid #d1ded6}summary{padding:13px 12px;cursor:pointer;overflow-wrap:anywhere}summary b{color:#11634e}summary small{color:#736149;margin:0 8px}dl{display:grid;grid-template-columns:minmax(80px,17%) 1fr;gap:8px;margin:0;padding:12px 18px 22px;background:#fbfdfb}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}dt{color:#4c665a}input{flex:1 1 220px}#count{font-size:14px;color:#53645f}#more{margin-top:14px}#list{border-radius:8px;overflow:hidden}footer{font-size:13px;color:#52625b} @media(max-width:540px){main{padding:22px 14px}nav button{font-size:14px}td,th{padding:10px}h2+select{margin:0}.stat{display:none}dl{display:block}dd{margin-bottom:12px}}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;margin:12px 0}.inputs input{width:100%;margin-top:5px}#capacity{padding:18px;background:#e3ede6;border-radius:10px}#estimate{display:block;font-size:19px;font-weight:650}#capacity p{font-size:14px;margin:6px 0}#capacity summary{font-weight:650;cursor:pointer;padding:0}
+</style>
+<header><main><small>Trace · Functional review lab &nbsp; / &nbsp; Transfer inconclusive</small><h1>What did each pass find?</h1><p>Explore the paired controls, historical regressions and Apache source reviews. A model alert is a candidate until someone independently verifies the behavior.</p></main></header>
+<main>
+<nav id="nav" aria-label="Studies"></nav>
+<section>
+<div class="bar"><h2 id="heading"></h2><select id="phase" aria-label="Attempt"><option value="recovered">After retries</option><option value="primary">First attempts</option></select></div>
+<p id="note"></p><div class="matrix"><table id="matrix"></table></div><p id="scope"></p>
+</section>
+<section><details id="capacity">
+<summary>Estimate a full review on your worker pool</summary>
+<p>Defaults use the 113-project job count and Luna client measurements on the smaller Apache inventory, including discovery retries. Replace with local pilot values. These are planning estimates. Local serving hardware, challenges, setup, queue delays and operator follow-up cost extra.</p>
+<div class="inputs">
+<label>Assignments<input id="jobs" type="number" min="1"></label>
+<label>Workers<input id="workers" type="number" min="1" max="32" value="8"></label>
+<label>Seconds per job<input id="seconds" type="number" step="any" min="0.01"></label>
+<label>Tokens per job<input id="tokens" type="number" min="1"></label>
+<label>MiB per client<input id="memory" type="number" step="any" min="1"></label>
+<label>Calls per minute<input id="rate" type="number" min="1" placeholder="No rate cap"></label>
+</div>
+<output id="estimate"></output><p id="estimateNote"></p>
+</details></section>
+<section>
+<div class="bar"><h2>Inspect the claims</h2><span id="count" aria-live="polite"></span></div>
+<div class="bar"><input id="filter" type="search" aria-label="Search claims" placeholder="Search by case, path or behavior"><select id="pass" aria-label="Review pass"></select><select id="grade" aria-label="Assessment"></select></div>
+<div id="list"></div><button id="more">Show 50 more</button>
+</section>
+<footer>All data embedded · No provider connection · Internal development evaluation · Click a claim to read the trigger, prediction and supporting detail.</footer>
+</main>
+<script>
+const data=/*STUDY*/;
+const el=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US');
+let tab="contracts",limit=50;
+const tabs={contracts:"Luna · Java",nemotron:"Nemotron · Java",history:"28 new pairs",relations:"88 repeated pairs",public:"Apache inventory"};
+const labels={general:'General',connected:'Connected',behavior:'Behavior',supported:'Connected + countercheck',union:'Union of reviews',repeat:'Repeat',relations:'Behavioral relations'};
+const names={contracts:'Luna on 16 integrations',nemotron:'Nemotron on 16 integrations',history:'Historical regressions',relations:'Repeated review vs equivalent operations',public:'128,476 lines across two Apache exports'};
+function capacity(){
+ const [jobs,workers,seconds,tokens,memory,rate]=['jobs','workers','seconds','tokens','memory','rate'].map(k=>Number(el(k).value));
+ const calls=data.capacity.calls;
+ const clientDays=jobs*seconds/workers/86400, rateDays=rate?jobs*calls/rate/1440:0;
+ const days=Math.max(clientDays,rateDays);
+ const ok=[jobs,workers,tokens].every(k=>Number.isInteger(k)&&k>=1)&&workers<=32&&seconds>=0.01&&memory>=1&&rate>=0&&Number.isFinite(days+jobs*tokens+memory*workers);
+ el('estimate').textContent=ok?days.toLocaleString('en-US',{maximumFractionDigits:2})+' days · '+num(jobs*tokens)+' tokens · '+num(Math.ceil(memory*workers))+' MiB in clients':'Enter positive values and 1 to 32 workers.';
+ el('estimateNote').textContent=ok?'Assumes continuous operation and '+calls.toFixed(3)+' calls per assignment. '+(rateDays>clientDays?'The rate cap limits throughput.':'The estimate assumes workers can run concurrently at the entered speed.')+' Use a budget of at least '+num(workers*64000)+' tokens to admit the selected pool.':'';
+}
+for(const k of ['jobs','seconds','tokens','memory'])el(k).value=data.capacity[k];
+el('capacity').oninput=capacity;capacity();
+function node(tag,text,parent){let n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function row(cells,head=false){
+ const tr=node('tr','',el('matrix'));
+ for(const v of cells){
+ const td=node(head?'th':'td','',tr);
+ if(Array.isArray(v)){
+ const bar=node('span','',td); bar.className='stat'+(v[2]?' bad':'');node('span','',bar).style.width=(100*v[0]/v[1])+'%';td.append(v[0]+' / '+v[1]);
+ }else td.textContent=v;
+ }}
+function draw(){
+ const d=data[tab],generated=tab==='contracts'||tab==='nemotron',actual=tab==='public',first=el('phase').value==='primary';
+ el('heading').textContent=names[tab];el('phase').hidden=actual;el('matrix').replaceChildren();
+ let note,scope;
+ if(actual){
+ note='Every selected source region and proposed external link received three reviews. There are no independent labels for this inventory.';
+ row(['Queue','Assignments','Answered by any','Answered by all','Flagged','Disagreements'],true);
+ for(const q of data.compare)row([q.scope,num(q.jobs),num(q.answeredByAny),num(q.answeredByAll),num(q.flaggedByAny),q.disagreements]);
+ scope='Answered requires clean or bug. A disagreement has both. Candidate rows include contradictory challenges. A shared line can contain several distinct problems.';
+ }else{
+ note=generated?'Each workflow has three source files and two links. A hit requires the correct cause and effect in at least one review. A control alert is any flagged assignment on the valid version. Lower is better for alerts.':'Paired whole-file inventories with original tests and patches withheld. Internal causal grading uses a three-line localization window. Other alerts on fixed versions may concern unrelated behavior.';
+ const repeat=tab==='relations';
+ row(generated?['Review','Targets','Exact outputs','Control alerts','All clear¹','Tokens']:['Review','Targets',repeat?'Added to prior 38':'Remaining','Same target on fixed','Tokens'],true);
+ for(const [k,v] of Object.entries(d[el('phase').value])){
+ if(k==='union'&&(generated||repeat))continue;
+ const denom=v.n+v.missed.length;
+ let tokens=v.tokens;
+ if(k==='supported')tokens=d.recovered.connected.tokens+d.countercheckUsage.tokens;
+ row([labels[k],[v.n,denom],...(generated?[v.exact.length,[v.alertedControls.length,denom,true],v.allClearControls]:[repeat?v.new.length:v.missed.length,v.sameTargetOnControl.length]),tokens?num(tokens):'—']);
+ }
+ scope=generated?'¹ Every assignment on that control cleared. Uncertain and incomplete answers stay unresolved. Exact credit requires both literal JVM outcomes. Counterchecks use the same model.':'Targets count once per case. The case list below also includes claims outside the scoring window. '+(repeat?'Both prompts used medium effort and the same output budget.':'Only the changed source file was supplied, without a location hint.');
+ }
+ el('note').textContent=note;el('scope').textContent=scope+' Study total including retries and challenges, '+num(d.usage.attempts+(d.countercheckUsage?.attempts||0))+' attempts and '+num(d.usage.tokens+(d.countercheckUsage?.tokens||0))+' reported tokens.';
+}
+function grade(r){return r.grade||r.challenge_verdict}
+function list(){
+ const q=el('filter').value.toLowerCase(),p=el('pass').value,g=el('grade').value;
+ const rows=data[tab].examples.filter(r=>(!p||r.pass===p)&&(!g||grade(r)===g)&&(tab==='public'||el('phase').value!=='primary'||r.attempt==='1')&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));
+ el('list').replaceChildren();el('count').textContent=num(rows.length)+' matching';el('more').hidden=rows.length<=limit;
+ for(const r of rows.slice(0,limit)){
+ const det=node('details','',el('list')),summary=node('summary','',det);
+ node('b',r.case||r.path.split('/').at(-1),summary);node('small',[r.state,r.pass,r.scope,grade(r)].filter(Boolean).join(' · '),summary);summary.append(r.title);
+ const dl=node('dl','',det);
+ for(const f of ['id','path','line','priority','trigger','expected','actual','impact','distance','challenge','challenge_reason','link_path','revision','job','attempt'])if(r[f]){
+ node('dt',f.replaceAll('_',' '),dl);node('dd',r[f],dl)}
+ }}
+function reset(){limit=50;list()}
+function pick(k){
+ tab=k;el('filter').value='';
+ for(const b of el('nav').children)b.setAttribute('aria-pressed',b.dataset.key===tab);
+ for(const id of ['pass','grade']){
+ const s=el(id);s.replaceChildren(new Option(id==='pass'?'All passes':'All assessments',''));
+ for(const key of [...new Set(data[tab].examples.map(r=>id==='grade'?grade(r):r.pass))].sort())s.add(new Option(key,key));
+ }
+ draw();reset()
+}
+for(const [k,title] of Object.entries(tabs)){
+ const button=node('button',title,el('nav'));button.dataset.key=k;button.onclick=()=>pick(k)
+}
+el('phase').onchange=()=>{draw();reset()};el('filter').oninput=reset;el('pass').onchange=reset;el('grade').onchange=reset;el('more').onclick=()=>{limit+=50;list()};pick(tab);
+</script></html>
