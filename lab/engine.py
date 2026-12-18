@@ -216,7 +216,7 @@ def trial(
             "chat_template_kwargs": {"enable_thinking": False},
             "temperature": 0.2,
         }
-    elif budget.reasoning >= 0:
+    elif budget.reasoning >= 0 and model != "qwen/qwen4-35b-a3b":
         selected["samplingParams"] = {"reasoning_budget": budget.reasoning}
     conf.write_text(json.dumps(config))
     settings = {
