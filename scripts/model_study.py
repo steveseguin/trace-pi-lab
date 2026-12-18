@@ -125,9 +125,9 @@ def select(blocks):
     return -max(scores)[-1] if scores else None
 
 
-def run(family, live, delay):
+def run(family, live, delay, repeat=False):
     require(live, "pass --live for generated inputs")
-    folder = OUT / family
+    folder = OUT / (family + ("-comparison" if repeat else ""))
     folder.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
@@ -155,20 +155,31 @@ def run(family, live, delay):
         )
         return r
 
-    blocks = [[], []]
-    stopped = set()
-    for i, case in enumerate(CALIBRATE):
-        for profile in (i % 2, 1 - i % 2):
-            if profile in stopped:
-                continue
-            r = submit(f"tune-{profile}-{i}", profile, case)
-            blocks[profile].append(r)
-            if not r["accounted"]:
-                stopped.add(profile)
-                if r["metrics"]["status"] in ("rate", "auth", "denied", "quota"):
-                    return
-    choice = select(blocks)
-    save("selection", {"profile": choice, "calibration": digest(blocks)})
+    if repeat:
+        prior = OUT / family
+        require(
+            json.loads((prior / "plan.json").read_text())["study"] == digest(plan()),
+            "design drift",
+        )
+        locked = json.loads((prior / "selection.json").read_text())
+        require(locked["profile"] in (0, 1), "no locked profile")
+        choice = locked["profile"]
+        save("selection", locked)
+    else:
+        blocks = [[], []]
+        stopped = set()
+        for i, case in enumerate(CALIBRATE):
+            for profile in (i % 2, 1 - i % 2):
+                if profile in stopped:
+                    continue
+                r = submit(f"tune-{profile}-{i}", profile, case)
+                blocks[profile].append(r)
+                if not r["accounted"]:
+                    stopped.add(profile)
+                    if r["metrics"]["status"] in ("rate", "auth", "denied", "quota"):
+                        return
+        choice = select(blocks)
+        save("selection", {"profile": choice, "calibration": digest(blocks)})
     if choice is None:
         return
     for i, case in enumerate(COMPARE):
@@ -177,9 +188,11 @@ def run(family, live, delay):
             return
     if family == "luna":
         for i, case in enumerate(COMPARE):
-            if materialize(*case)[1]:
-                if not submit(f"unaided-{i}", choice, case, False)["accounted"]:
-                    return
+            if (
+                materialize(*case)[1]
+                and not submit(f"unaided-{i}", choice, case, False)["accounted"]
+            ):
+                return
 
 
 if __name__ == "__main__":
@@ -187,5 +200,6 @@ if __name__ == "__main__":
     parser.add_argument("family", choices=MODELS)
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--delay", type=int, default=18)
+    parser.add_argument("--repeat-comparison", action="store_true")
     args = parser.parse_args()
-    run(args.family, args.live, args.delay)
+    run(args.family, args.live, args.delay, args.repeat_comparison)
