@@ -122,6 +122,9 @@ def prepare(folder, model, *, probe=False):
     if provider["baseUrl"] != API or provider["apiKey"] != "${NVIDIA_API_KEY}":
         raise SystemExit("Unexpected NVIDIA provider configuration.")
     options = {m["id"]: m for m in provider["models"]}
+    # Use the same NVIDIA OpenAI-compatible request fields for listed sparse Qwen.
+    if model == "qwen/qwen4-35b-a3b" and model not in options and DEFAULT in options:
+        options[model] = {**options[DEFAULT], "id":model}
     if model not in options:
         raise SystemExit("Select a configured NVIDIA model from " + ", ".join(options))
     # Only expose the selected model and its environment reference inside Pi.
