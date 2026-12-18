@@ -638,11 +638,12 @@ def dispatch(
     spent = 0
     finished = 0
     stop = None
-    scheduled = None
+    scheduled = prepared = None
+    admission_error = None
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while not stop or pending:
             delay = None
-            if pin(db)[0] != gen:
+            if not stop and pin(db)[0] != gen:
                 stop = "generation changed"
             if not stop and time.time() >= deadline:
                 stop = "deadline"
@@ -665,17 +666,41 @@ def dispatch(
                     if delay:
                         break
                     delay = None
-                job, scheduled = scheduled, None
-                prompt = make_prompt(db, gen, job)
-                if pin(db)[0] != gen or time.time() >= deadline:
-                    stop = "generation changed" if pin(db)[0] != gen else "deadline"
+                try:
+                    if prepared is None:
+                        prepared = make_prompt(db, gen, scheduled)
+                    # Rendering and waiting for a writer can both take time.
+                    # Recheck eligibility under the same lock as the claim.
+                    with db:
+                        db.execute("begin immediate")
+                        if pin(db)[0] != gen:
+                            stop = "generation changed"
+                            break
+                        if time.time() >= deadline:
+                            stop = "deadline"
+                            break
+                        if observer and observer.pause_requested.is_set():
+                            stop = "paused"
+                            break
+                        # Record completed usage before admitting another call.
+                        # Keep the prepared prompt for the next iteration.
+                        if any(f.done() for f in pending):
+                            break
+                        store(
+                            db,
+                            scheduled,
+                            prepared,
+                            {"verdict": "interrupted", "metered": False},
+                            True,
+                        )
+                except Exception as exc:  # noqa: BLE001 - re-raised after draining
+                    # Preserve receipts for all calls already running, then
+                    # surface the original admission failure to the operator.
+                    admission_error = exc
+                    stop = "error"
                     break
-                if observer and observer.pause_requested.is_set():
-                    stop = "paused"
-                    break
-                store(
-                    db, job, prompt, {"verdict": "interrupted", "metered": False}, True
-                )
+                job, prompt = scheduled, prepared
+                scheduled = prepared = None
                 if observer:
                     observer.admitted(job)
                 pending[
@@ -718,8 +743,10 @@ def dispatch(
                 finished += 1
                 if not result["metered"]:
                     stop = "incomplete accounting"
-                elif spent > tokens:
+                elif spent > tokens and stop != "incomplete accounting":
                     stop = "budget"
+    if admission_error:
+        raise admission_error
     return {"stop": stop, "attempted": finished, "tokens": spent}
 
 
@@ -852,6 +879,12 @@ def audit(db, gen, plan):
 
 
 def export_batch(db, gen, plan, folder, count, retry):
+    # Retry exports include interrupted rows, which can be in-flight calls.
+    return _export_batch(db, gen, plan, folder, count, retry, live=retry)
+
+
+@coordinator
+def _export_batch(db, gen, plan, folder, count, retry, *, live):
     jobs = tasks(db, plan, count, retry)
     require(jobs, "no eligible work")
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -867,6 +900,14 @@ def export_batch(db, gen, plan, folder, count, retry):
 
 
 def collect(db, gen, plan, folder):
+    # A live worker reserves its row as interrupted until its receipt arrives.
+    # Do not let manual collection replace that reservation or claim work from
+    # the campaign's already-selected pages.
+    return _collect(db, gen, plan, folder, live=True)
+
+
+@coordinator
+def _collect(db, gen, plan, folder, *, live):
     from lab.output import candidate
 
     data = json.loads((folder / "batch.json").read_text())

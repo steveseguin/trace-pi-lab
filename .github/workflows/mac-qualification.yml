@@ -25,7 +25,7 @@ jobs:
           uname -sm
           ./install.sh --manual
           ./install.sh
-          .venv/bin/python -m unittest -v tests.test_mac_worker tests.test_operator_live tests.test_operator_scheduling tests.test_monitor
+          .venv/bin/python -m unittest -v tests.test_mac_worker tests.test_operator_live tests.test_operator_scheduling tests.test_monitor tests.test_inventory_edges
       - name: Build and reinstall the exact native kit
         run: |
           scripts/enterprise_bundle.sh

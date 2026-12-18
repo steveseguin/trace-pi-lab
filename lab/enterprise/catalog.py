@@ -17,7 +17,7 @@ from dashboard.indexer import (
     nodes,
     spring_endpoints,
 )
-from lab.v2.index import classify, digest, facts, git, require, snapshot
+from lab.v2.index import classify, decode_source, digest, facts, git, require, snapshot
 from review_packet import route
 
 from .calculation import validate_flows
@@ -160,6 +160,13 @@ def connect(db):
     return conn
 
 
+def validate_local_model(model):
+    require(
+        isinstance(model, str) and re.fullmatch(r"[\w./][\w./:@+-]{0,199}", model),
+        "Set the exact local model ID in Setup & Pi or with --model before live review.",
+    )
+
+
 def validate(config):
     require(
         set(config)
@@ -176,6 +183,13 @@ def validate(config):
         and config.get("repos"),
         "inventory only, no review hints",
     )
+    profile = config.get("profile", {})
+    require(isinstance(profile, dict), "expected a model profile object")
+    if profile.get("provider", "local") == "local":
+        port = profile.get("port", 8000)
+        require(type(port) is int and 1 <= port <= 65535, "invalid local port")
+        if "model" in profile:
+            validate_local_model(profile["model"])
     for name, r in config["repos"].items():
         require(
             re.fullmatch(r"[A-Za-z0-9][\w.-]*", name)
@@ -390,7 +404,7 @@ def collect(root, name, meta):
                 hashlib.sha256(raw).hexdigest() == meta["hashes"][path],
                 "export digest mismatch",
             )
-            yield path, raw.decode()
+            yield path, decode_source(raw, name + "/" + path)
     else:
         case = {"repos": {name: meta}, "target": name + "/" + meta["paths"][0]}
         for path, body in snapshot(root, case, workflows=True).items():
@@ -419,19 +433,23 @@ def refresh(conn, root, config):
         then = time.monotonic()
         if "hashes" not in meta:
             require(not (root / name).is_symlink(), "invalid repository root")
-            names = (
-                git(root / name, "ls-tree", "-rz", "--name-only", meta["revision"])
-                .decode()
-                .split("\0")
+            names = git(root / name, "ls-tree", "-rz", "--name-only", meta["revision"])
+            approved = {path.encode() for path in meta["paths"]}
+            metrics["excluded"][name] = sorted(
+                path.decode(errors="backslashreplace")
+                for path in names.split(b"\0")
+                if path and path not in approved
             )
-            metrics["excluded"][name] = sorted(set(names) - set(meta["paths"]) - {""})
         items = list(collect(root.resolve(), name, meta))
         metrics["readSeconds"] += time.monotonic() - then
         # Checkpoint successful parses independently. Only the final transaction changes visibility.
         with conn:
             for rel, body in items:
-                require("\0" not in body, "binary content")
                 path = name + "/" + rel
+                require(
+                    "\0" not in body,
+                    f"Binary content in {path}. Review the inventory and exclude it or pin a UTF-8 text version.",
+                )
                 key = digest([VERSION, Path(rel).suffix, body])
                 row = conn.execute(
                     "select status,lines from blobs where blob=?", (key,)

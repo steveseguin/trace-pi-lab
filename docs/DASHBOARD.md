@@ -34,7 +34,9 @@ For a MacBook connected to a Linux host, follow [remote setup](INSTALL.md#viewin
 
 Choose **Build index & queues** after approving a new inventory. Use **Prepare queues** if the correct snapshot is already indexed but its plans are missing. Watch **Processing** for the current stage. Both operations use local CPU and disk. Neither calls the model.
 
-In **Coverage**, filter **Pinned repositories** by name and check revisions, exclusions and file counts. Investigate unexpected omissions before running. Run **Audit coverage** to check the partitions and recorded evidence. Open **Processing** to see the **Coverage audit** totals per queue, including checked prompt hashes and reviewer checks. The scheduler creates two queues per pass, one for source regions and one for proposed cross-repository links.
+In **Coverage**, filter **Pinned repositories** by name and check revisions, exclusions and file counts. If the index reports omissions or parsing problems, choose **Inspect excluded files and parse failures**. Search by path or export the complete list for the current inventory. Excluded paths have no assignments. A parse failure can leave a file in the source queue with incomplete structural information. Investigate unexpected omissions before running.
+
+Run **Audit coverage** to check the partitions and recorded evidence. Open **Processing** to see the **Coverage audit** totals per queue, including checked prompt hashes and reviewer checks. The scheduler creates two queues per pass, one for source regions and one for proposed cross-repository links.
 
 | Pass | Question |
 |---|---|

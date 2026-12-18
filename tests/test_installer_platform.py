@@ -27,7 +27,12 @@ class InstallerPlatformTest(unittest.TestCase):
                 mkdir -p .venv/bin
                 ln -sf "$PATH/python3.12" .venv/bin/python
             elif [ "$1" = -m ] && [ "$2" = lab.enterprise.selfcheck ]; then
+                test "$PYTHONPATH" = "$PWD"
+                test "$PYTHONSAFEPATH" = 1
                 test -f runtime/pi/dist/bundle/cli.js
+            elif [ "$1" = -m ] && [ "$2" = pip ] && [ -f SHA256SUMS ]; then
+                test "$PIP_CONFIG_FILE" = /dev/null
+                test "$3 $4 $5 $6 $7" = "--isolated install --no-index --find-links wheels"
             fi
             """,
         )
@@ -100,6 +105,18 @@ class InstallerPlatformTest(unittest.TestCase):
         (self.project / "runtime/pi/package.json").unlink()
         self.assertIn("Expected Pi 1.10.0", self.invoke("--check", ok=False))
 
+    @unittest.skipUnless(
+        Path("/usr/bin/node").is_file(), "Linux preflight requires Node"
+    )
+    def test_linux_preflight_catches_blocked_namespaces_before_installing(self):
+        self.stub("bwrap", "exit 1")
+        output = self.invoke("--check", host="Linux x86_64", ok=False)
+        if "Pi needs Node" in output:
+            self.skipTest("Linux preflight requires Node 22.19+")
+        self.assertIn("user namespace", output)
+        self.assertIn("--manual", output)
+        self.assertFalse((self.project / ".venv").exists())
+
     def make_kit(self, target=None):
         self.install.unlink()
         shutil.copy(ROOT / "install.sh", self.install)
@@ -115,6 +132,25 @@ class InstallerPlatformTest(unittest.TestCase):
                     " " + name,
                     file=checksums,
                 )
+
+    @unittest.skipUnless(shutil.which("shasum"), "requires shasum")
+    def test_offline_install_ignores_pip_settings_and_uses_bundled_wheels(self):
+        (self.tools / "shasum").symlink_to(shutil.which("shasum"))
+        self.make_kit("Darwin arm64")
+        self.stub("node", 'if [ "$1" = -p ]; then echo 1.10.0; fi')
+        cli = self.project / "runtime/pi/dist/bundle/cli.js"
+        cli.parent.mkdir(parents=True)
+        cli.touch()
+        self.assertIn("Pi passed", self.invoke())
+
+    @unittest.skipUnless(shutil.which("shasum"), "requires shasum")
+    def test_mac_kit_catches_intel_python_in_native_terminal(self):
+        (self.tools / "shasum").symlink_to(shutil.which("shasum"))
+        self.make_kit("Darwin arm64")
+        self.stub("python3.12", 'test "${3:-}" != arm64')
+        result = self.invoke("--manual", "--check", ok=False)
+        self.assertIn("native arm64 Python 3.12", result)
+        self.assertFalse((self.project / ".venv").exists())
 
     @unittest.skipUnless(shutil.which("shasum"), "requires shasum")
     def test_mac_kit_checks_integrity_and_architecture_before_installing(self):

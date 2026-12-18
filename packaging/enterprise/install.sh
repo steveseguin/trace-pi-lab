@@ -60,6 +60,11 @@ echo '1/3  Checking this computer'
 git --version >/dev/null 2>&1 || fail 'Install Git to read local snapshots.'
 python3.12 -c 'import ensurepip, venv' 2>/dev/null ||
     fail 'Install Python 3.12 with venv and put python3.12 on PATH (python3.12-venv on Ubuntu).'
+if [ "$source_install" = no ]; then
+    # A native Mac terminal can still find an Intel Python first on PATH.
+    python3.12 -c 'import platform, sys; sys.exit(platform.machine() != sys.argv[1])' "${platform#* }" ||
+        fail "This kit needs a native ${platform#* } Python 3.12. Check python3.12 on PATH."
+fi
 
 bootstrap=no
 if [ "$manual" = no ]; then
@@ -77,6 +82,13 @@ if [ "$manual" = no ]; then
     fi
     "$node_bin" -e 'const [m,n]=process.versions.node.split(".").map(Number); process.exit(m>22 || m===22 && n>=19 ? 0 : 1)' 2>/dev/null ||
         fail "Pi needs Node 22.19+ $location. Use --manual without Node."
+    if [ "$mac" = no ]; then
+        # An installed Bubblewrap can still be blocked by the host's namespace policy.
+        bwrap --die-with-parent --unshare-pid --new-session --ro-bind /usr /usr \
+            --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+            --tmpfs /tmp --dev /dev "$node_bin" --version >/dev/null ||
+            fail 'Bubblewrap could not start Node. Check user namespace support with your administrator, or use --manual.'
+    fi
     pi_version() {
         [ -f "$1/dist/bundle/cli.js" ] &&
             [ "$("$node_bin" -p 'require(process.argv[1]).version' "$1/package.json" 2>/dev/null)" = '1.10.0' ]
@@ -109,9 +121,13 @@ echo '2/3  Installing dependencies'
 python3.12 -m venv .venv
 set -- --disable-pip-version-check --only-binary=:all: --quiet -r requirements.txt
 if [ "$source_install" = no ]; then
-    set -- --no-index --find-links wheels "$@"
+    # --no-index alone still follows remote find-links in pip settings.
+    export PIP_CONFIG_FILE=/dev/null
+    set -- --isolated install --no-index --find-links wheels "$@"
+else
+    set -- install "$@"
 fi
-.venv/bin/python -m pip install "$@" ||
+.venv/bin/python -m pip "$@" ||
     fail 'Python installation failed. Check the approved wheel source and Python version.'
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
@@ -132,7 +148,7 @@ if [ "$manual" = yes ]; then
     test -s "$scratch/preview/00001.txt"
     echo 'Ready for indexing and manual review. Pi was skipped.'
 else
-    if ! .venv/bin/python -m lab.enterprise.selfcheck; then
+    if ! PYTHONPATH="$PWD" PYTHONSAFEPATH=1 .venv/bin/python -m lab.enterprise.selfcheck; then
         if [ "$mac" = yes ]; then
             fail 'Pi loopback test failed. Check Node on PATH and local networking, or use --manual.'
         fi

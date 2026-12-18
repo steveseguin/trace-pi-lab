@@ -17,11 +17,12 @@ from lab.enterprise import settings, web
 from lab.enterprise.operations import Operations
 from tests.test_model_ui import CHROME, sync_playwright
 
-
 BROWSER = os.environ.get("TRACE_TEST_BROWSER")
 
 
-@unittest.skipUnless((BROWSER or CHROME) and sync_playwright, "Chrome and Playwright required")
+@unittest.skipUnless(
+    (BROWSER or CHROME) and sync_playwright, "Chrome and Playwright required"
+)
 class OperatorBrowserTest(unittest.TestCase):
     def setUp(self):
         from playwright.sync_api import expect
@@ -56,7 +57,9 @@ class OperatorBrowserTest(unittest.TestCase):
         self.addCleanup(server.shutdown)
         pw = self.enterContext(sync_playwright())
         browser = (
-            pw[BROWSER].launch() if BROWSER else pw.chromium.launch(executable_path=CHROME)
+            pw[BROWSER].launch()
+            if BROWSER
+            else pw.chromium.launch(executable_path=CHROME)
         )
         self.addCleanup(browser.close)
         self.addCleanup(self.release.set)
@@ -123,8 +126,21 @@ class OperatorBrowserTest(unittest.TestCase):
         p.click('nav a[href="#results"]')
         p.locator("#records .record").filter(has_text="Scripted candidate").click()
         expect(p.locator("#details")).to_contain_text("One extra unit")
-        p.locator("#details button").filter(has_text="Show source").first.click()
+        source = p.locator("#details button").filter(has_text="Show source").first
+        p.route(
+            "**/excerpt?**",
+            lambda route: route.fulfill(
+                status=400, json={"error": "Source unavailable for this revision."}
+            ),
+            times=1,
+        )
+        source.click()
+        expect(p.locator("#details")).to_contain_text(
+            "Source unavailable", timeout=2000
+        )
+        source.click()
         expect(p.locator("#details pre mark")).to_be_visible()
+        expect(p.locator("#details")).not_to_contain_text("Source unavailable")
         with p.expect_download() as download:
             p.get_by_role("button", name="Export record").click()
         row = json.loads(download.value.path().read_text())
@@ -155,3 +171,69 @@ class OperatorBrowserTest(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         expect(p.locator("#error")).to_be_hidden()
         self.assertFalse(self.errors, self.errors)
+
+    def test_recovers_when_initial_summary_is_unavailable(self):
+        p, expect = self.page, self.expect
+        expect(p.locator("#next")).to_contain_text("No inventory")
+        p.route(
+            "**/summary",
+            lambda route: route.fulfill(
+                status=503, json={"error": "Summary unavailable"}
+            ),
+            times=2,
+        )
+        p.reload()
+        expect(p.locator("#error")).to_contain_text("Summary unavailable")
+        expect(p.locator("#next")).to_contain_text("No inventory", timeout=8000)
+        expect(p.locator("#error")).to_be_hidden()
+        p.click('nav a[href="#setup"]')
+        expect(p.locator("#model")).to_be_enabled()
+        self.assertFalse(self.errors, self.errors)
+        self.assertFalse(self.calls)
+
+    def test_failed_filter_cannot_export_previous_records(self):
+        p, expect = self.page, self.expect
+        p.click('nav a[href="#setup"]')
+        p.click('[data-action="refresh"]')
+        expect(p.locator("#live")).to_contain_text("Done", timeout=9000)
+        p.click('nav a[href="#results"]')
+        p.select_option("#kind", "ledger")
+        expect(p.locator("#records .record")).to_have_count(9)
+        expect(p.locator("#page-export")).to_be_enabled()
+        p.route(
+            "**/records?kind=gaps**",
+            lambda route: route.fulfill(
+                status=503, json={"error": "Filters unavailable"}
+            ),
+            times=1,
+        )
+        p.select_option("#kind", "gaps")
+        expect(p.locator("#error")).to_contain_text("Filters unavailable")
+        expect(p.locator("#page-export")).to_be_disabled(timeout=1000)
+        expect(p.locator("#records .record")).to_have_count(0)
+        expect(p.locator("#more")).to_be_disabled()
+        p.click("#reload")
+        expect(p.locator("#records .record")).to_have_count(9)
+        expect(p.locator("#page-export")).to_be_enabled()
+        self.assertFalse(self.errors, self.errors)
+        self.assertFalse(self.calls)
+
+    def test_unsaved_destination_blocks_launch(self):
+        p, expect = self.page, self.expect
+        p.click('nav a[href="#setup"]')
+        p.fill("#model", "local-fixture")
+        p.click("#save")
+        expect(p.locator("#saved")).to_contain_text("Settings saved")
+        p.click('[data-action="refresh"]')
+        expect(p.locator("#run")).to_be_enabled(timeout=9000)
+        p.click('nav a[href="#setup"]')
+        p.fill("#port", "8888")
+        p.click('nav a[href="#activity"]')
+        expect(p.locator("#run")).to_be_disabled(timeout=1000)
+        expect(p.locator("#ready")).to_contain_text("Save")
+        p.click('nav a[href="#setup"]')
+        p.fill("#port", "8000")
+        p.click('nav a[href="#activity"]')
+        expect(p.locator("#run")).to_be_enabled()
+        self.assertFalse(self.errors, self.errors)
+        self.assertFalse(self.calls)

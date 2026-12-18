@@ -45,6 +45,14 @@ class EnterpriseInstallTest(unittest.TestCase):
         self.assertIn("checksum mismatch", result)
         self.assertFalse((self.kit / ".venv").exists())
 
+    def test_setup_rejects_custom_config_before_installing(self):
+        for option in ("--config", "--confi", "--conf"):
+            for suffix in ([option, "other.json"], [option + "=other.json"]):
+                result = self.command(self.kit / "setup.sh", ".", *suffix, ok=False)
+                self.assertIn("Use ./trace prepare", result)
+                self.assertNotIn("Incomplete kit", result)
+        self.assertFalse((self.kit / "other.json").exists())
+
     def test_setup_scopes_draft_without_indexing_or_overwriting(self):
         # Reuse the active test interpreter. Test real prepare against local Git
         # and isolate the installer from pip, npm and network access.

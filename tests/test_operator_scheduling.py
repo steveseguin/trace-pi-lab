@@ -153,3 +153,116 @@ class OperatorSchedulingTests(unittest.TestCase):
         report = self.status()
         self.assertEqual(report["states"], {"clean": 8, "incomplete": 1})
         self.assertEqual(report["unmeteredOrInFlight"], 1)
+
+    def test_pause_while_waiting_for_database_claim(self):
+        preparing = threading.Event()
+        writer_ready = threading.Event()
+        claiming = threading.Event()
+        render = sweep.render
+
+        def blocked(db, *args, **kwargs):
+            prompt = render(db, *args, **kwargs)
+            preparing.set()
+            writer_ready.wait(5)
+            db.set_trace_callback(
+                lambda sql: claiming.set() if sql.upper().startswith("BEGIN") else None
+            )
+            return prompt
+
+        with (
+            closing(connect(self.db)) as writer,
+            patch.object(sweep, "render", blocked),
+        ):
+            current = self.start()
+            try:
+                self.assertTrue(preparing.wait(5))
+                writer.execute("begin immediate")
+                writer_ready.set()
+                self.assertTrue(claiming.wait(5))
+                self.ops.pause(current["id"])
+            finally:
+                writer_ready.set()
+                writer.rollback()
+            self.assertEqual(self.finished("paused")["attempted"], 0)
+        self.assertEqual(self.status()["states"], {"pending": 9})
+
+    def test_finished_unmetered_worker_stops_admissions_during_render(self):
+        rendering = threading.Event()
+        done = threading.Event()
+        render = sweep.render
+
+        class Pool(sweep.ThreadPoolExecutor):
+            def submit(self, *args, **kwargs):
+                future = super().submit(*args, **kwargs)
+                future.add_done_callback(lambda _: done.set())
+                return future
+
+        def unmetered(*args, **kwargs):
+            rendering.wait(5)
+            metrics, _ = self.trial(*args, **kwargs)
+            return dict(metrics, tokens=0), None
+
+        def delayed(db, gen, row):
+            if row["hi"] == 0:
+                rendering.set()
+                self.assertTrue(done.wait(5))
+            return render(db, gen, row)
+
+        self.ops.trial = unmetered
+        with (
+            patch.object(sweep, "ThreadPoolExecutor", Pool),
+            patch.object(sweep, "render", delayed),
+        ):
+            self.start(count=2, workers=2, tokens=128000)
+            self.assertEqual(self.finished("failed")["attempted"], 1)
+        self.assertEqual(self.status()["states"], {"incomplete": 1, "pending": 8})
+
+    def test_prompt_error_preserves_calls_already_in_flight(self):
+        failed = threading.Event()
+        render = sweep.render
+
+        def delayed(*args, **kwargs):
+            failed.wait(5)
+            return self.trial(*args, **kwargs)
+
+        def broken(db, gen, row):
+            if row["hi"] == 0:
+                failed.set()
+                raise ValueError("cannot prepare link")
+            return render(db, gen, row)
+
+        self.ops.trial = delayed
+        with patch.object(sweep, "render", broken):
+            self.start(count=2, workers=2, tokens=128000)
+            job = self.finished("failed")
+        self.assertEqual(job["error"], "cannot prepare link")
+        self.assertEqual((job["attempted"], job["tokens"]), (1, 150))
+        self.assertEqual(self.status()["states"], {"clean": 1, "pending": 8})
+
+    def test_cli_manual_collection_excludes_active_live_workers(self):
+        release = threading.Event()
+
+        def delayed(*args, **kwargs):
+            release.wait(5)
+            return self.trial(*args, **kwargs)
+
+        self.ops.trial = delayed
+        folder = self.config.parent / "manual"
+        with closing(connect(self.db)) as db:
+            plan = sweep.plan_id(self.gen, False, "connected")
+            sweep.export_batch(db, self.gen, plan, folder, 2, False)
+            prompt = (folder / "2.txt").read_text()
+            _, answer = self.trial(None, prompt, None, None)
+            (folder / "2.json").write_text(json.dumps(answer))
+            self.start()
+            try:
+                wait_for(lambda: self.job()["active"])
+                with self.assertRaisesRegex(ValueError, "coordinator"):
+                    sweep.collect(db, self.gen, plan, folder)
+                with self.assertRaisesRegex(ValueError, "coordinator"):
+                    sweep.export_batch(db, self.gen, plan, folder / "retry", 2, True)
+            finally:
+                release.set()
+                self.finished()
+            self.assertEqual(sweep.collect(db, self.gen, plan, folder)["received"], 1)
+        self.assertEqual(self.status()["states"], {"clean": 2, "pending": 7})

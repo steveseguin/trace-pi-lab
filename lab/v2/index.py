@@ -35,6 +35,16 @@ def git(repo, *args, payload=None):
     )
 
 
+def decode_source(raw, path):
+    try:
+        return raw.decode()
+    except UnicodeDecodeError as error:
+        raise ValueError(
+            f"{path} is not UTF-8 at byte {error.start}. "
+            "Review the inventory and exclude it or pin a UTF-8 text version."
+        ) from None
+
+
 def snapshot(root, case, local=False, *, workflows=False):
     files = {}
     for name, meta in case["repos"].items():
@@ -91,7 +101,8 @@ def snapshot(root, case, local=False, *, workflows=False):
                 data.readline().split() == [obj, b"blob", str(size).encode()],
                 "wrong Git object",
             )
-            files[name + "/" + path] = data.read(size).decode()
+            key = name + "/" + path
+            files[key] = decode_source(data.read(size), key)
             require(data.read(1) == b"\n", "truncated Git object")
     require(case["target"] in files, "no target")
     return files

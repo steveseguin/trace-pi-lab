@@ -41,11 +41,13 @@ esac
 root=$(CDPATH= cd -- "$1" && pwd -P)
 shift
 for option in "$@"; do
-case "$option" in
-    --config|--config=*)
-    echo 'Use ./trace prepare for custom inventory paths. Setup writes private/site.json.' >&2
-    exit 2 ;;
-esac
+    # Also catch the unambiguous abbreviations recognized by argparse.
+    case "${option%%=*}" in
+        --conf|--confi|--config)
+            echo 'Use ./trace prepare for custom inventory paths. Setup writes private/site.json.' >&2
+            exit 2 ;;
+        -h|--help) usage; exit 0 ;;
+    esac
 done
 cd "$(dirname "$0")"
 [ -x ./trace ] && [ -f requirements.txt ] || { echo 'Run ./setup.sh from the clone or kit root.' >&2; exit 1; }

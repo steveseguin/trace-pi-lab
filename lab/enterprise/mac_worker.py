@@ -5,12 +5,13 @@ directory and settings, and disable all model tools and ambient extensions.
 This does not provide Linux Bubblewrap filesystem isolation.
 """
 
-import re
 import shutil
 import tempfile
 from pathlib import Path
 
 import pi_harness as pi
+
+from .catalog import validate_local_model
 
 PROVIDER = "trace-local"
 
@@ -25,10 +26,7 @@ def launch(control, folder, model, prompt, interval_ms, credential):
     cli = pi.PI / "dist/bundle/cli.js"
     if not node or not cli.is_file():
         raise ValueError("Install Node and Pi for local macOS reviews")
-    if not isinstance(model, str) or not re.fullmatch(
-        r"[\w./][\w./:@+-]{0,199}", model
-    ):
-        raise ValueError("Invalid local model ID")
+    validate_local_model(model)
 
     cwd = folder / "review"
     home = folder / "home"

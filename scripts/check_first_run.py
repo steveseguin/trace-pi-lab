@@ -79,7 +79,11 @@ def check(kit):
         Path.home().mkdir()
         os.environ["PIP_NO_INDEX"] = "1"
         errors = []
-        browser = pw[engine].launch() if engine else pw.chromium.launch(executable_path=chrome)
+        browser = (
+            pw[engine].launch()
+            if engine
+            else pw.chromium.launch(executable_path=chrome)
+        )
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -99,8 +103,10 @@ def check(kit):
         repo = Path(temp) / "My projects" / "shipping"
         repo.mkdir(parents=True)
         shutil.copy(root / "examples/enterprise/dispatch/Dispatch.java", repo)
+        (repo / "Template.java").write_text("class {{classname}} {}")
+        (repo / "Notes.md").write_text("Outside the source inventory.")
         invoke(repo, "git", "init", "-q")
-        invoke(repo, "git", "add", "Dispatch.java")
+        invoke(repo, "git", "add", "Dispatch.java", "Template.java", "Notes.md")
         invoke(
             repo,
             "git",
@@ -128,6 +134,17 @@ def check(kit):
             expect(page.locator("#live")).to_contain_text("Done", timeout=12000)
             page.click('nav a[href="#inventory"]')
             expect(page.locator("#repos tbody tr")).to_have_count(1)
+            page.click("#coverage-files")
+            expect(page.locator("#details")).to_contain_text("shipping/Template.java")
+            expect(page.locator("#details")).to_contain_text("shipping/Notes.md")
+            page.fill('#details input[type="search"]', "template")
+            expect(page.locator("#details")).not_to_contain_text("Notes.md")
+            with page.expect_download() as export:
+                page.get_by_role("button", name="Export all paths in this list").click()
+            paths = json.loads(export.value.path().read_text())
+            assert paths["parseFailures"] == ["shipping/Template.java"]
+            assert paths["excluded"] == ["shipping/Notes.md"]
+            page.click("#dialog button:has-text('Close')")
             page.click('[data-action="audit"]')
             expect(page.locator("#audit .kv")).to_have_count(6, timeout=10000)
             page.click('nav a[href="#activity"]')

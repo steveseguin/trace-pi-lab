@@ -216,8 +216,9 @@
               </select>
             </div>
             <div class="flex">
-              <button id="page-export">Export page</button><button id="previous">Previous</button
-              ><button id="more">Next</button>
+              <button id="page-export" disabled>Export page</button>
+              <button id="previous" disabled>Previous</button>
+              <button id="more" disabled>Next</button>
             </div>
           </div>
           <p>
@@ -251,6 +252,7 @@
             />
           </div>
           <p id="exclusions"></p>
+          <button id="coverage-files" hidden>Inspect excluded files and parse failures</button>
           <div id="repos"></div>
         </article>
       </section>

@@ -6,6 +6,8 @@ Trace reviews committed source across one or more Git repositories. You can try 
 
 Run `uname -sm`, `git --version` and `python3.12 --version`. Use Python 3.12 with venv. Trace creates its own virtual environment. You do not need to activate it. Keep the installation in a private directory outside the projects you will review.
 
+For an offline kit, run `python3.12 -c 'import platform; print(platform.machine())'`. This should match the architecture in `uname -sm`. An Apple silicon Mac can have an Intel Python installed alongside a native one. Put the native Python first on PATH before continuing.
+
 | Output of `uname -sm` | Machine | Additional requirements for automated Pi reviews |
 | --- | --- | --- |
 | `Darwin arm64` | Apple silicon Mac | Node 22.19 or newer on PATH |
@@ -77,6 +79,8 @@ Open [Trace on the Mac](http://127.0.0.1:8732/). Leave both sessions open. If th
 ## 3. Install and draft the inventory
 
 Pass a single Git checkout or the **parent** of several approved Git repositories. For example, if the checkouts are `/work/apps/orders` and `/work/apps/payments`, pass `/work/apps`. Run one of the following from the installation directory.
+
+Quote paths that contain spaces, for example `"/work/My projects/orders"`. The checkout name itself must start with a letter or digit and can contain letters, digits, periods, underscores and hyphens. Each checkout needs at least one commit. To check prerequisites for automated reviews before installing, use `./install.sh --check`. On Linux this also tries starting Node inside Bubblewrap.
 
 **No model yet or chat only**
 

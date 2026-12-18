@@ -117,7 +117,12 @@ def inventory(root, names, model, port, all_source=False):
                 and kind == b"blob"
                 and int(size) <= 1_000_000
             ):
-                path = raw.decode()
+                # Git paths can be arbitrary bytes. A non-UTF-8 name is outside
+                # the supported inventory and will appear in sweep exclusions.
+                try:
+                    path = raw.decode()
+                except UnicodeDecodeError:
+                    continue
                 if (
                     (reviewable(path) and Path(path).suffix != ".md")
                     if all_source

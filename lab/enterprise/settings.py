@@ -3,7 +3,6 @@
 import hashlib
 import json
 import os
-import re
 import tempfile
 from pathlib import Path
 
@@ -46,8 +45,7 @@ def save_profile(path, *, fingerprint, model, port, contracts):
         "Hosted profiles are read only. Prepare a separate local inventory.",
     )
     require(
-        isinstance(model, str)
-        and (not model or re.fullmatch(r"[\w./:@+-]{1,200}", model)),
+        isinstance(model, str),
         "Use the model identifier served by your local endpoint",
     )
     require(

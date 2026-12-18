@@ -42,6 +42,11 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.post("/api/init", {}).status_code, 200)
         current = self.get("/settings")
         self.assertEqual(self.get("/summary")["generation"], current["generation"])
+        paths = "/coverage-files?generation=" + current["generation"]
+        self.assertEqual(
+            self.get(paths),
+            {"generation": current["generation"], "excluded": [], "parseFailures": []},
+        )
         edits = {
             "fingerprint": current["fingerprint"],
             "model": "test-local",
@@ -57,6 +62,7 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(self.get("/summary")["generation"], current["generation"])
         self.assertEqual(self.post("/api/explore", {"live": True}).status_code, 400)
         self.assertEqual(self.post("/api/refresh", {}).status_code, 200)
+        self.assertEqual(self.client.get(paths, base_url=self.url).status_code, 400)
         self.assertEqual(
             self.get("/summary")["generation"], self.get("/settings")["generation"]
         )
@@ -104,6 +110,7 @@ class PublicStudyTest(SyntheticProject):
             self.assertTrue(client.get("/api/index").json["publicStudy"])
             self.assertTrue(client.get("/enterprise/summary").json["example"])
             for route in (
+                "coverage-files",
                 "settings",
                 "pulse",
                 "control/profile",

@@ -11,7 +11,7 @@ from lab import engine
 from lab.v2.index import digest, require
 from lab.v2.review import LIMIT, review
 
-from .catalog import pin
+from .catalog import pin, validate_local_model
 from .graph import VERSION as GRAPH_VERSION
 from .graph import cutoff
 from .search import packet, starts
@@ -323,7 +323,9 @@ def execute(
         and (not live or not remote or hosted),
         "hosted source transmission requires explicit approval",
     )
-    model = profile.get("model", pi.DEFAULT)
+    model = profile.get("model", pi.DEFAULT if remote else None)
+    if live and not remote:
+        validate_local_model(model)
     options = {}
     if provider == "openai":
         require(

@@ -121,6 +121,24 @@ function modal(title, ...parts) {
   if (!$("dialog").open) $("dialog").showModal();
   $("dialog").scrollTop = 0;
 }
+function fileList(title, description, paths, ...actions) {
+  const field = node("input");
+  field.type = "search";
+  field.placeholder = "Search by repository or path";
+  field.setAttribute("aria-label", field.placeholder);
+  const output = box("");
+  function filter() {
+    const term = field.value.toLowerCase(),
+      found = paths.filter(([p]) => p.toLowerCase().includes(term));
+    output.replaceChildren(
+      para(fmt(found.length) + " matching files" + (found.length > 100 ? " · first 100 shown" : "")),
+      ...found.slice(0, 100).map(([path, label]) => kv(path, label)),
+    );
+  }
+  field.oninput = filter;
+  filter();
+  modal(title, para(description), ...actions, field, output);
+}
 function switchView() {
   const name = location.hash.slice(1);
   current = Object.hasOwn(screens, name) ? name : "overview";
@@ -248,6 +266,7 @@ function stats() {
       fmt(i.unknownDeployments) +
       " unknown deployments. Exported inventories only know declared paths. Inclusion alone does not establish deployment.",
   );
+  $("coverage-files").hidden = report.example || !(i.excluded || i.parseErrors);
   set(
     "scope",
     kv("Repositories", fmt(i.repositories)),
@@ -487,8 +506,9 @@ function renderJob() {
             : !report.queues.every((q) => q.prepared)
               ? "Prepare all six queues."
               : null;
-  $("run").disabled = running || saving || !!reason;
-  if (reason) set("ready", reason + " ", link("Go to setup →", "#setup"));
+  $("run").disabled = running || saving || dirty || !!reason;
+  if (dirty) set("ready", "Save or revert your changes before starting. ", link("Go to setup →", "#setup"));
+  else if (reason) set("ready", reason + " ", link("Go to setup →", "#setup"));
   else
     set("ready", "Pi will send selected source to " + profile.model + " on port " + profile.port + ".");
   if (!running)
@@ -565,8 +585,8 @@ function capacity() {
       " concurrent calls within these limits.",
   );
 }
-function row(item) {
-  item.generation = report.generation;
+function row(item, generation) {
+  item.generation = generation;
   const f = item.findings[0];
   const title = f?.title || item.path.split("/").pop();
   const v = button("", () => inspect(item), "record");
@@ -604,7 +624,20 @@ function source(path, line, gen, label = "Region start") {
       b.textContent = caption;
       return;
     }
-    const data = await api("excerpt?" + new URLSearchParams({ generation: gen, path, line }));
+    // The rest of the page is inert while the evidence dialog is open.
+    area.querySelector('[role="alert"]')?.remove();
+    b.disabled = true;
+    let data;
+    try {
+      data = await api("excerpt?" + new URLSearchParams({ generation: gen, path, line }));
+    } catch (error) {
+      const warning = box("notice warn", error.message);
+      warning.setAttribute("role", "alert");
+      area.append(warning);
+      return;
+    } finally {
+      b.disabled = false;
+    }
     const pre = node("pre");
     data.lines.forEach((text, i) => {
       const value = String(data.first + i).padStart(5) + "   " + text + "\n";
@@ -665,6 +698,7 @@ function inspect(item) {
   modal("Assignment details", ...parts);
 }
 async function records(reset = true) {
+  if (!report) return;
   if (reset) {
     pageStack = [];
     offset = 0;
@@ -676,15 +710,28 @@ async function records(reset = true) {
     after: offset,
     generation: report.generation || "",
   };
-  const data = await api("records?" + new URLSearchParams(params));
+  // Never display or export rows from a previous filter while a new request
+  // is pending. Ignore late failures as well as late successes.
+  latestPage = null;
+  $("page-export").disabled = $("previous").disabled = $("more").disabled = true;
+  set("records", empty("Loading records…"));
+  let data;
+  try {
+    data = await api("records?" + new URLSearchParams(params));
+  } catch (error) {
+    if (id !== pageId) return;
+    set("records", empty("Records unavailable. Choose Refresh to retry."));
+    throw error;
+  }
   if (id !== pageId) return;
   latestPage = data;
+  $("page-export").disabled = false;
   $("previous").disabled = !pageStack.length;
   $("more").disabled = data.next === null;
   set(
     "records",
     ...(data.items.length
-      ? data.items.map(row)
+      ? data.items.map((item) => row(item, data.generation))
       : [empty("No matching records in the selected queues.")]),
   );
 }
@@ -714,11 +761,13 @@ async function loadView() {
     repos();
   } else if (current === "overview" || current === "activity") {
     const home = current === "overview";
-    const response = await api("records?kind=" + (home ? "findings" : "activity"));
+    const params = { kind: home ? "findings" : "activity", generation: report.generation || "" };
+    const response = await api("records?" + new URLSearchParams(params));
+    if (response.generation !== report.generation) return;
     set(
       home ? "sample" : "recorded",
       ...(response.items.length
-        ? response.items.slice(0, home ? 4 : 6).map(row)
+        ? response.items.slice(0, home ? 4 : 6).map((item) => row(item, response.generation))
         : [empty(home ? "No candidate findings recorded." : "No attempts recorded yet.")]),
     );
   }
@@ -733,13 +782,18 @@ async function refresh(full = false) {
   try {
     const previous = report?.generation,
       old = report?.totals.attempts;
-    report = await api("summary");
-    $("example").hidden = !report.example;
-    if (!report.example && full) {
-      profile = await api("settings");
-      configView();
-      job = (await api("pulse")).job;
+    // Publish the initial state together. A transient failure on any of these
+    // routes must retry the complete bootstrap before enabling controls.
+    const next = await api("summary");
+    if (!next.example && full) {
+      const settings = await api("settings");
+      const pulse = await api("pulse");
+      profile = settings;
+      job = pulse.job;
     }
+    report = next;
+    $("example").hidden = !report.example;
+    if (full && !report.example) configView();
     if (previous !== report.generation) {
       for (const input of $("limits").querySelectorAll("input")) input.value = input.defaultValue;
       try {
@@ -766,16 +820,23 @@ async function refresh(full = false) {
 let lastSync = 0;
 async function poll() {
   try {
-    if (!document.hidden && !loading && !saving && report && !report.example) {
-      const prior = job?.state;
-      job = (await api("pulse")).job;
+    if (!document.hidden && !loading && !saving && !report) {
+      await refresh(true);
+      $("error").hidden = true;
+      lastSync = Date.now();
+    } else if (!document.hidden && !loading && !saving && report && !report.example) {
+      const prior = job;
+      const pulse = await api("pulse");
+      if (job !== prior || saving || loading) return;
+      job = pulse.job;
       renderJob();
-      if (prior !== job?.state || Date.now() - lastSync > 12000) {
+      if (prior?.id !== job?.id || prior?.state !== job?.state || Date.now() - lastSync > 12000) {
         await refresh();
         lastSync = Date.now();
       }
     }
   } catch (e) {
+    lastSync = 0;
     $("sync").className = "stale";
     set("sync", "Disconnected · retrying");
   } finally {
@@ -856,29 +917,26 @@ function init() {
   };
   $("scope-list").onclick = wrap(async () => {
     const data = await api("scope");
-    const field = node("input");
-    field.type = "search";
-    field.placeholder = "Search by repository or path";
-    field.setAttribute("aria-label", field.placeholder);
-    const output = box("");
-    const paths = data.repositories.flatMap((r) =>
-      r.paths.map((path) => [r.name + "/" + path, r.revision]),
-    );
-    function filter() {
-      const term = field.value.toLowerCase(),
-        found = paths.filter(([p]) => p.toLowerCase().includes(term));
-      output.replaceChildren(
-        para(fmt(found.length) + " matching files · first 100 shown"),
-        ...found.slice(0, 100).map(([p, r]) => kv(p, r.slice(0, 12))),
-      );
-    }
-    field.oninput = filter;
-    filter();
-    modal(
+    fileList(
       "Approved files",
-      para(data.deployment || "Review the pinned revisions before indexing."),
-      field,
-      output,
+      data.deployment || "Review the pinned revisions before indexing.",
+      data.repositories.flatMap((r) =>
+        r.paths.map((path) => [r.name + "/" + path, r.revision.slice(0, 12)]),
+      ),
+    );
+  });
+  $("coverage-files").onclick = wrap(async () => {
+    const data = await api("coverage-files?" + new URLSearchParams({ generation: report.generation }));
+    if (data.generation !== report.generation) throw Error("Inventory changed. Refresh coverage.");
+    fileList(
+      "Excluded files and parse failures",
+      "Inventory " + data.generation.slice(0, 12) +
+        ". Excluded paths have no assignments. Files with parse failures can still have source reviews, but structural links may be missing.",
+      [
+        ...data.parseFailures.map((path) => [path, "Parse failure"]),
+        ...data.excluded.map((path) => [path, "Excluded"]),
+      ],
+      button("Export all paths in this list", () => download(data, "coverage-files")),
     );
   });
   $("limits").oninput = capacity;
@@ -950,7 +1008,7 @@ function init() {
   $("selfcheck").onclick = wrap(async () => {
     saving = true;
     renderJob();
-    set("check", "Testing the isolated Pi runtime…");
+    set("check", "Testing Pi with a local example…");
     try {
       set("check", (await api("control/selfcheck", {})).message);
     } catch (e) {

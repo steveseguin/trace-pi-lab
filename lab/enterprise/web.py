@@ -1,6 +1,7 @@
 """Loopback-only operator console bound to one operator-selected configuration."""
 
 import errno
+import json
 import sqlite3
 import subprocess
 import sys
@@ -11,7 +12,7 @@ from flask import Flask, abort, request
 
 from . import manual_web
 from .catalog import connect, pin
-from .monitor import pages
+from .monitor import pages, reader
 from .operations import Operations
 from .settings import profile, save_profile
 
@@ -83,6 +84,29 @@ def app_for(db, config, port):
     def settings():
         return profile(config)
 
+    @app.get("/coverage-files")
+    def coverage_files():
+        # The local operator can inspect omitted filenames. Keep them out of
+        # both the public study and the periodically refreshed summary.
+        generation = request.args.get("generation")
+        with reader(db) as conn:
+            row = conn.execute(
+                "select metrics from live join builds on gen=id where gen=?",
+                (generation,),
+            ).fetchone()
+        if not row:
+            raise ValueError("Inventory changed. Refresh coverage and try again.")
+        metrics = json.loads(row[0])
+        return {
+            "generation": generation,
+            "parseFailures": metrics["failures"],
+            "excluded": [
+                f"{repo}/{path}"
+                for repo, paths in metrics["excluded"].items()
+                for path in paths
+            ],
+        }
+
     def invalid(error):
         return {"error": str(error) or "Invalid request"}, 400
 
@@ -109,7 +133,7 @@ def app_for(db, config, port):
                 run = subprocess.run(
                     [sys.executable, "-m", "lab.enterprise.selfcheck"],
                     capture_output=True,
-                    timeout=50,
+                    timeout=90,
                     check=False,
                     text=True,
                 )
