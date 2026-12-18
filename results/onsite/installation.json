@@ -1,0 +1,16 @@
+{
+  "generatedRepositories": 100,
+  "matchedPackets": 100,
+  "setupTokens": 0,
+  "reused": 100,
+  "manual": {
+    "uncertain": 1,
+    "pending": 99
+  },
+  "loopback": {
+    "uncertain": 4
+  },
+  "syntheticTokens": 520,
+  "workers": 2,
+  "verifiedDefects": 0
+}
