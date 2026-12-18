@@ -30,6 +30,16 @@ class Budget:
     interval_ms: int = 0
 
 
+PACKET_MODELS = {
+    "gpt-4o-mini-2024-07-18": ("default",),
+    "gpt-4.1-mini-2025-04-14": ("default",),
+    "gpt-5.4-nano-2026-03-17": ("low","medium","high"),
+    "gpt-5.6-luna": ("low","medium","high"),
+    "gpt-6-luna": ("low","medium","high"),
+    "gpt-6.1-terra": ("low","medium","high"),
+}
+
+
 class Progress:
     """Look for recurring actions *and* outcomes. Different pages are different work."""
 
@@ -197,15 +207,19 @@ def trial(
     conf = folder / "models.json"
     provider_id = "nvidia"
     if luna_effort is not None:
-        if (model != "gpt-6-luna" or luna_effort not in ("low", "medium", "high")
+        if (luna_effort not in PACKET_MODELS.get(model, ())
                 or not packet_only or local_port is not None or sampling is not None):
-            raise ValueError("Luna requires a dedicated single-packet run")
+            raise ValueError("OpenAI profiles require a dedicated single-packet run")
         provider_id = "trace-luna"
+        reasoning = luna_effort != "default"
+        options = {"store": False}
+        if reasoning:
+            options["reasoning"] = {"effort": luna_effort}
         provider = {
             "api": "openai-responses", "baseUrl": "https://api.openai.com/v1",
             "apiKey": "${OPENAI_API_KEY}",
-            "models": [{"id": model, "reasoning": True, "maxTokens": budget.output,
-                        "samplingParams": {"store": False, "reasoning": {"effort": luna_effort}}}],
+            "models": [{"id": model, "reasoning": reasoning, "maxTokens": budget.output,
+                        "samplingParams": options}],
         }
         conf.write_text(json.dumps({"providers": {provider_id: provider}}))
     elif local_port is None:
@@ -253,7 +267,7 @@ def trial(
     cmd = pi.command(folder, model, "review", sources=work / "src")
     if luna_effort is not None:
         cmd[cmd.index("--provider") + 1] = provider_id
-        cmd[-1:-1] = ["--thinking", luna_effort]
+        cmd[-1:-1] = ["--thinking", "off" if luna_effort=="default" else luna_effort]
     if packet_only:
         if mount_skill:
             raise ValueError("A skill requires a read tool")
@@ -289,7 +303,9 @@ def trial(
         env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)
     control = ReviewStop()
     events = queue.Queue()
+    from lab.enterprise.resources import WorkerMeter
     proc = control.launch(cmd, env)
+    meter = WorkerMeter(proc.pid) if packet_only else None
     actions = {}
     tools = Counter()
     usage = Counter()
@@ -386,12 +402,14 @@ def trial(
                     reason = halt
                     break
     finally:
+        resources = meter.close() if meter else None
         # Drain the event pipe before closing the buffered stream on the other thread.
         terminate(proc)
         if reader.ident is not None:
             reader.join()
         control.finish()
     return {
+        **({"resources":resources} if resources else {}),
         "status": reason,
         "format": shape,
         "answerCharacters": characters,
