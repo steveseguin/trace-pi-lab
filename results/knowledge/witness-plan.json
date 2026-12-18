@@ -1,0 +1,52 @@
+{
+  "order": [
+    [
+      1,
+      "fresh"
+    ],
+    [
+      0,
+      "fresh"
+    ],
+    [
+      0,
+      "setup"
+    ],
+    [
+      1,
+      "setup"
+    ],
+    [
+      0,
+      "H"
+    ],
+    [
+      1,
+      "H"
+    ]
+  ],
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "live": false,
+  "arms": {
+    "fresh": "cold autonomous review",
+    "H": "autonomous review with peer note if available"
+  },
+  "cases": [
+    {
+      "sources": "01a8f39f8fc5f5a4c9cdb36873ba8ed0dbb525eeb58d20f5e2c22bacb495bbda",
+      "witness": {
+        "tested": 600,
+        "wrong": 0,
+        "digest": "cf7214c3d5fbd7b43155227325f25e3a461f4d8b247cbd1892964fc31bbb4d60"
+      }
+    },
+    {
+      "sources": "f85bbcb162b4d5aa0b2e785faf6c6cbc7219291e13d1231872a0e5b483990f62",
+      "witness": {
+        "tested": 600,
+        "wrong": 600,
+        "digest": "17dccd25712eadc49a206352806aae2579af38b81fbc8351c8a889c494f520a5"
+      }
+    }
+  ]
+}

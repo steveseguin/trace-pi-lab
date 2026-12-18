@@ -32,10 +32,28 @@ Inspect the generated `private/site.json` once before indexing. To include only 
 - Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. Trace withholds conclusions on unknown bindings.
 
 ```sh
-./trace onsite --count 10
+./trace onsite --mapped --count 10
 ```
 
 This builds the persistent local index, collects unverified rule statements, prioritizes possible cross-repository calls and message flows, and writes numbered prompts to `private/pilot/`. Check the printed file counts, parse failures and multi-repository packet counts. Inspect the prompts. Selection can fall back to other methods, so ten starts may not traverse ten distinct service boundaries. Each prompt includes functional review instructions and a JSON response format.
+
+## Inspect the map and shared notes
+
+Mapped review is optional. Omit `--mapped` for the original selection policy. The first mapped preview builds a local SQLite graph from the approved inventory with zero inference calls. Trace records operations, signatures, possible callers, consumers and source locations. It prioritizes contract questions, neighbors of unresolved observations and repository boundaries, rotating across repositories. Inspect the map before spending model tokens. Substitute actual names and line numbers from your inventory.
+
+```sh
+./trace map --limit 20
+./trace map --repo orders
+./trace map --repo orders --package com.example.orders
+./trace map --path orders/src/main/java/com/example/orders/Order.java --line 42 --hops 3
+./trace notes --limit 30
+```
+
+Java import, package and argument count checks can resolve some ambiguous names. Event and route matches only suggest a connection. Dynamic dispatch, configuration, overloaded methods and mixed deployments can lead to missing or incorrect links. Unit and null checks ask reviewers to look for adapters and guards. A bounded calculator follows a subset of straight-line Java integer expressions. Check its assumptions and legal input range. Missing checks give no assurance.
+
+Each mapped review can contribute one short description of its first excerpt and an open question. Trace requires a line citation in an active, parsed, unclipped excerpt. It can show these observations to later reviewers of connected operations. A citation locates the claim. Verify it independently before treating it as true. Notes require no separate model call, though they add prompt and response tokens.
+
+Each batch reads a fixed snapshot. Use a new folder after collecting answers to let agents follow up on earlier questions. To withdraw an inaccurate observation, use its sequence number, for example `./trace notes --retire 12 --reason "Adapter handles the conversion"`. Existing batches preserve their original context for replay. New batches skip withdrawn notes. Changing the indexed generation excludes all its observations from future work, including those on unchanged files. Retain the old database for audit.
 
 ## Run the basic model
 
@@ -62,7 +80,7 @@ Both modes apply the same citation and evidence checks. A candidate still requir
 Keep related services together. Use new folders and seeds to sample additional starts. The local runner can reuse exact eligible prior reviews within the same inventory and model profile. Multiple seeds can overlap. Track unique covered workflows separately from the number of calls.
 
 ```sh
-./trace onsite --folder private/next --count 50 --seed 40722
+./trace onsite --mapped --folder private/next --count 50 --seed 40722
 ./trace batch --folder private/next --live --workers 2 --tokens 640000 --seconds 1800
 ```
 

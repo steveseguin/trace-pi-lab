@@ -216,6 +216,29 @@ class Shared(unittest.TestCase):
             self.assertIsNone(mapped_answer({**reply, "evidence": ref}, excerpts))
         self.assertIsNone(mapped_answer({**reply, "verdict": "clean"}, excerpts))
 
+    def test_mapped_witness_requires_difference(self):
+        excerpts = [{"path": "a/X.java", "start": 10, "text": "a\nb"}]
+        reply = {
+            "verdict": "bug",
+            "summary": "drops the input",
+            "priority": "P3",
+            "input": 2,
+            "expected": 2,
+            "actual": 0,
+            "impact": "wrong total",
+            "does": "returns zero",
+            "line": 11,
+            "unknown": "",
+            "evidence": "E1:11",
+        }
+        finding = mapped_answer(reply, excerpts)["findings"][0]
+        self.assertEqual(finding["behavior"], "Expected 2, observed 0")
+        self.assertIn("2", finding["test"])
+        for value in (2, "2", 2.0, None, False, "", []):
+            self.assertIsNone(mapped_answer({**reply, "actual": value}, excerpts))
+        self.assertIsNone(mapped_answer({**reply, "evidence": "E1:45"}, excerpts))
+        self.assertIsNone(mapped_answer({**reply, "verdict": "clean"}, excerpts))
+
     def test_calculation_propagates_only_bounded_calls(self):
         for expression, expected in [
             ("delayMillis", 1),

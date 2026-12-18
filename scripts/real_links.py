@@ -39,7 +39,10 @@ def measure(conn, folder):
         first = row["start"]["target"]
         text = (folder / (row["name"] + ".txt")).read_text()
         paths = set(
-            re.findall(r"(?m)^([\w./-]+\.java) \(active=(?:None|False|True)\)$", text)
+            re.findall(
+                r"(?m)^(?:E[1-9]\d* )?([\w./-]+\.java) \(?active=(?:None|False|True)\)?$",
+                text,
+            )
         )
         if first not in paths:
             raise ValueError("missing starting excerpt")

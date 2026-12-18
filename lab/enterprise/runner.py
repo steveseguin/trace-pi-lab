@@ -368,7 +368,7 @@ def execute(
             else {}
         ),
         **({"focused": True} if focused else {}),
-        "policyVersion": 5,
+        "policyVersion": 6 if notes_through is not None else 5,
         "memory": memory,
         "challenge": challenge,
         "compact": compact,

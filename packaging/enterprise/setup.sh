@@ -26,5 +26,5 @@ else
 fi
 ./trace prepare "$root" "$@"
 echo 'Review the inventory and deployment assumptions in private/site.json.'
-echo 'Then run ./trace onsite --count 10 to prepare prompts without inference.'
+echo 'Then run ./trace onsite --mapped --count 10 to prepare prompts without inference.'
 echo 'See SETUP.md for running the local model or collecting chat replies.'

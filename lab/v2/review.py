@@ -140,16 +140,18 @@ def mapped_prompt(case, excerpts, check):
         + case["diff"]
         + "\n"
         + context
-        + "\nReturn exactly one JSON object. No markdown, explanation outside JSON or extra keys. "
-        "Use verdict clean, uncertain or bug. Always include summary, does (one factual sentence "
-        "about E1, up to 240 characters), line (supporting E1 line number), unknown (unresolved "
-        "assumption, up to 160 characters). Do not put verdicts or instructions in does. "
-        "For bug only, fill every remaining field for the single strongest reproducible defect. "
-        "P1 means broad or core failure, P2 ordinary, P3 edge and P4 minor. "
-        "Use comma-separated excerpt:line references, e.g. E1:12,E2:23. "
-        "For clean or uncertain leave all fields after unknown empty.\n"
-        '{"verdict":"","summary":"","does":"","line":0,"unknown":"","priority":"","title":"",'
-        '"trigger":"","behavior":"","impact":"","test":"","evidence":""}'
+        + "\nApply each operation once per call. Use the public contract and final result, "
+        "even if internal names are misleading. Never report a bug for equal results. "
+        "Return one JSON object only. Always give one factual sentence about E1 "
+        "in does, its integer line number and an open question or empty string in unknown. "
+        "For clean or uncertain use only these fields (choose one verdict):\n"
+        '{"verdict":"clean","summary":"reason","line":0,"does":"","unknown":""}\n'
+        "Only for a demonstrated difference use this form. Supply the exact final values "
+        "in the same units. Evidence is a comma-separated list of excerpt:line pairs only. "
+        "P1 broad, P2 ordinary, P3 edge, P4 minor.\n"
+        '{"verdict":"bug","summary":"cause","input":"legal input","expected":"required value",'
+        '"actual":"observed value","impact":"effect","priority":"P2","evidence":"E1:12,E2:23",'
+        '"line":0,"does":"","unknown":""}'
     )
 
 
@@ -158,6 +160,23 @@ def mapped_answer(answer, excerpts):
         return answer
     if not isinstance(answer.get("summary"), str) or not answer["summary"].strip():
         return None
+    witness = ("input", "expected", "actual")
+    if any(k in answer for k in witness):
+        if answer.get("verdict") != "bug" or not all(
+            type(answer.get(k)) in (str, int, float) and str(answer[k]).strip()
+            for k in witness
+        ):
+            return None
+        trigger, expected, actual = (str(answer[k]).strip() for k in witness)
+        if expected == actual or answer["expected"] == answer["actual"]:
+            return None
+        answer = dict(
+            answer,
+            title=answer["summary"],
+            trigger=trigger,
+            behavior=f"Expected {expected}, observed {actual}",
+            test=f"Use {trigger} and compare the final result with {expected}.",
+        )
     fields = ("priority", "title", "trigger", "behavior", "impact", "test")
     result = {
         "verdict": answer.get("verdict"),
@@ -402,6 +421,8 @@ def review(
             answer = call(prompt, "hypothesis", packet=True)
             if case.get("mapped"):
                 answer = mapped_answer(answer, excerpts)
+                if metrics and metrics[-1]["status"] == "ok" and answer is None:
+                    metrics[-1]["responseError"] = "invalid mapped fields or citations"
                 note = answer.get("note") if answer else None
             if (
                 prepared is not None
