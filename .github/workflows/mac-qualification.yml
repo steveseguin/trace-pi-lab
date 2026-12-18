@@ -35,18 +35,11 @@ jobs:
           cd trace-*-macos-*/
           ./install.sh
           ./trace doctor --config examples/enterprise/inventory.json
-      - name: Check controls and demo in Chrome
+      - name: Check controls and demo in Chromium
         run: |
           .venv/bin/python -m pip install --disable-pip-version-check playwright
-          mkdir -p "$RUNNER_TEMP/browser"
-          browser="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-          if ! test -x "$browser"; then
-            .venv/bin/python -m playwright install chromium
-            browser=$(.venv/bin/python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')
-          fi
-          test -x "$browser"
-          ln -s "$browser" "$RUNNER_TEMP/browser/google-chrome"
-          export PATH="$RUNNER_TEMP/browser:$PATH"
+          .venv/bin/python -m playwright install --only-shell chromium
+          export TRACE_TEST_USE_PLAYWRIGHT_BROWSER=1
           .venv/bin/python -m unittest -v tests.test_operator_browser
           .venv/bin/python scripts/check_first_run.py artifacts/trace-*-macos-*/
       - uses: actions/upload-artifact@v4

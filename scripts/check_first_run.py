@@ -51,7 +51,9 @@ def server(root, *args):
 
 def check(kit):
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    if not chrome:
+    if os.environ.get("TRACE_TEST_USE_PLAYWRIGHT_BROWSER") == "1":
+        chrome = None
+    elif not chrome:
         raise RuntimeError("Put google-chrome or chromium on PATH")
     with (
         tempfile.TemporaryDirectory(prefix="Trace first run ") as temp,

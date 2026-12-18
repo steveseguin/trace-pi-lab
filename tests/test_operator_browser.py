@@ -1,6 +1,7 @@
 """Drive the operator console end to end with an offline in-process model."""
 
 import json
+import os
 import re
 import tempfile
 import threading
@@ -17,7 +18,10 @@ from lab.enterprise.operations import Operations
 from tests.test_model_ui import CHROME, sync_playwright
 
 
-@unittest.skipUnless(CHROME and sync_playwright, "Chrome and Playwright required")
+BUNDLED = os.environ.get("TRACE_TEST_USE_PLAYWRIGHT_BROWSER") == "1"
+
+
+@unittest.skipUnless((BUNDLED or CHROME) and sync_playwright, "Chrome and Playwright required")
 class OperatorBrowserTest(unittest.TestCase):
     def setUp(self):
         from playwright.sync_api import expect
@@ -51,7 +55,7 @@ class OperatorBrowserTest(unittest.TestCase):
         self.addCleanup(worker.join, 5)
         self.addCleanup(server.shutdown)
         pw = self.enterContext(sync_playwright())
-        browser = pw.chromium.launch(executable_path=CHROME)
+        browser = pw.chromium.launch(executable_path=None if BUNDLED else CHROME)
         self.addCleanup(browser.close)
         self.addCleanup(self.release.set)
         self.page = browser.new_page(viewport={"width": 1280, "height": 850})
