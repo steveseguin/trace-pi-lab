@@ -94,8 +94,8 @@ def condition(db, gen, arm, stamp):
     first = {"target": "orders/Order.java", "line": 5}
     if arm == "setup":
         first = {"target": "schedule/Queue.java", "line": 4}
-    if arm == "H":
-        first = next(starts(db, gen, 40721, 1, "mapped"))
+    if arm in ("H", "fresh"):
+        first = next(starts(db, gen, 40721, 1, "mapped", stamp))
     p = packet(
         db,
         first["target"],
@@ -112,12 +112,13 @@ def condition(db, gen, arm, stamp):
         info = p["knowledge"]["map"]
         if arm == "C":
             info.pop("operations")
-        if arm not in ("F", "G", "H"):
+        if arm not in ("F", "G", "H", "fresh"):
+            info.pop("conditionalArithmetic", None)
             for item in info["possibleLinks"]:
                 item.pop("check", None)
-        if arm not in ("E", "F", "G", "H"):
+        if arm not in ("E", "F", "G", "H", "fresh"):
             info.pop("unverifiedNotes")
-    if arm not in ("G", "H"):
+    if arm not in ("G", "H", "fresh"):
         p["check"] = (
             "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
         )
@@ -127,6 +128,11 @@ def condition(db, gen, arm, stamp):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
+    cli.add_argument(
+        "--followup",
+        action="store_true",
+        help="test mapped review before and after one peer note",
+    )
     cli.add_argument("--allow-hosted-nemotron", action="store_true")
     cli.add_argument("--local-model")
     cli.add_argument("--port", type=int, default=8000)
@@ -138,6 +144,15 @@ def main():
     order = [(i, a) for i in (0, 1) for a in ARMS]
     rng.shuffle(order)
     order = [(0, "setup"), (1, "setup"), *order]
+    if args.followup:
+        order = [
+            (1, "fresh"),
+            (0, "fresh"),
+            (0, "setup"),
+            (1, "setup"),
+            (0, "H"),
+            (1, "H"),
+        ]
     model = args.local_model or pi.DEFAULT
     live = bool(args.local_model or args.allow_hosted_nemotron)
     trial = partial(
@@ -149,7 +164,12 @@ def main():
             "order": order,
             "model": model,
             "live": live,
-            "arms": ARMS,
+            "arms": {
+                "fresh": "cold autonomous review",
+                "H": "autonomous review with peer note if available",
+            }
+            if args.followup
+            else ARMS,
             "cases": [],
         }
         for i in (0, 1):
@@ -195,7 +215,7 @@ def main():
                     p,
                     trial,
                     120,
-                    challenge=arm in ("G", "H"),
+                    challenge=arm in ("G", "H", "fresh"),
                     compact=True,
                 )
                 result.update(

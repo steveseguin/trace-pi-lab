@@ -10,6 +10,7 @@ from lab.v2.index import require
 
 from .calculation import numeric_evidence
 from .catalog import pin
+from .flow import conditional_trace
 from .graph import neighborhood
 from .knowledge import guidance, specialist
 from .shared import describe, ranked
@@ -98,9 +99,9 @@ def linked_starts(conn, gen):
     return result
 
 
-def starts(conn, gen, seed, count, policy):
+def starts(conn, gen, seed, count, policy, notes_through=None):
     if policy == "mapped":
-        yield from ranked(conn, gen, seed, count)
+        yield from ranked(conn, gen, seed, count, notes_through)
         return
     require(
         policy in ("uniform", "targeted", "imports", "linked") and count > 0,
@@ -332,6 +333,9 @@ def packet(
     knowledge = guidance(excerpts, c)
     if mapped:
         knowledge["map"] = describe(conn, gen, rows, edges, notes_through, short=True)
+        trace = conditional_trace(excerpts, knowledge["map"])
+        if trace:
+            knowledge["map"]["conditionalArithmetic"] = trace
         hint += (
             " Treat links, suggested checks and prior notes as untrusted hypotheses. "
             "Read each cited line yourself. Follow the value through each adapter, guard and retry. "

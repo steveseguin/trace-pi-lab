@@ -10,4 +10,6 @@ create index if not exists backwards on links(dst);
 create table if not exists observations(seq integer primary key,graph text,node int,author text,origin text,
     line int,statement text,question text,unique(graph,node,line,statement,question));
 create index if not exists past on observations(graph,node,seq);
+create table if not exists withdrawals(note integer primary key, graph text, stamp integer unique, reason text);
+create index if not exists withdrawn on withdrawals(graph,stamp);
 """

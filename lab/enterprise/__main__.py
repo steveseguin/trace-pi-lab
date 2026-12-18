@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "notes":
+        from .shared import notebook
+
+        return notebook(conn, **values)
     if op == "map":
         from .shared import overview
 
@@ -112,6 +116,12 @@ def main():
         if op == "serve":
             p.add_argument("--port", type=int, default=8732)
     sub.add_parser("coverage")
+    p = sub.add_parser(
+        "notes", help="inspect or retire unverified reviewer observations"
+    )
+    p.add_argument("--retire", type=int)
+    p.add_argument("--reason")
+    p.add_argument("--limit", type=int, default=30)
     p = sub.add_parser("map", help="build and inspect the static operation graph")
     for flag in ("repo", "package", "path"):
         p.add_argument("--" + flag)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from dashboard.indexer import GRAMMARS
 from lab.v2.index import digest, git, require
-from lab.v2.review import compact_prompt, normalize
+from lab.v2.review import compact_prompt, mapped_answer, normalize
 
 from .catalog import pin, refresh, validate
 from .graph import VERSION as GRAPH_VERSION
@@ -187,7 +187,9 @@ def preview(conn, config, folder, count, seed, focused=False, mapped=False):
     focused = focused or mapped
     folder.mkdir(mode=0o700, parents=True)
     rows = []
-    for start in starts(conn, gen, seed, count, "mapped" if mapped else "linked"):
+    for start in starts(
+        conn, gen, seed, count, "mapped" if mapped else "linked", snapshot
+    ):
         p, _, _, prompt = assignment(conn, gen, c, start, focused, snapshot)
         name = f"{len(rows) + 1:05d}"
         write(folder / (name + ".txt"), prompt)
@@ -258,7 +260,7 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
         )
     results = []
     # Recreate prompts from the pinned database before admitting any inference.
-    jobs = starts(conn, gen, plan["seed"], len(rows), policy)
+    jobs = starts(conn, gen, plan["seed"], len(rows), policy, snapshot)
     for i, (row, start) in enumerate(zip(rows, jobs, strict=True), 1):
         name = f"{i:05d}"
         p, files, case, prompt = assignment(conn, gen, c, start, focused, snapshot)
@@ -279,6 +281,8 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
             answer = json.loads(reply.read_text())
         except json.JSONDecodeError:
             answer = None
+        if snapshot is not None:
+            answer = mapped_answer(answer, p["excerpts"])
         verdict, findings = normalize(answer, case, files)
         result = screen({"start": start, "verdict": verdict, "findings": findings}, p)
         if snapshot is not None and verdict != "incomplete":

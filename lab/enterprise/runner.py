@@ -404,7 +404,9 @@ def execute(
         not live or not previous["attempts"] or previous["accounted"],
         "interrupted or unmetered run, no automatic retry",
     )
-    jobs = iter([change] if change else starts(conn, gen, seed, count, policy))
+    jobs = iter(
+        [change] if change else starts(conn, gen, seed, count, policy, notes_through)
+    )
     index = len(previous["attempts"])
     for _ in range(index):
         next(jobs)

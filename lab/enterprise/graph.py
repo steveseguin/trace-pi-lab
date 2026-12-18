@@ -165,7 +165,9 @@ def build(db):
 def cutoff(db, gen):
     require(build(db)["generation"] == gen, "stale map")
     return db.execute(
-        "select coalesce(max(seq),0) from observations where graph=?", (key(gen),)
+        """select max(coalesce((select max(seq) from observations where graph=?),0),
+        coalesce((select max(stamp) from withdrawals where graph=?),0))""",
+        (key(gen), key(gen)),
     ).fetchone()[0]
 
 

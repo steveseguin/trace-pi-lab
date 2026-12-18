@@ -9,7 +9,9 @@ from lab.enterprise.graph import build, cutoff
 from lab.enterprise.onsite import preview, review_batch
 from lab.enterprise.runner import execute, verify
 from lab.enterprise.search import packet
-from lab.enterprise.shared import overview
+from lab.enterprise.shared import notebook, overview
+from lab.v2.review import mapped_answer
+from scripts.knowledge_study import example
 from scripts.transfer_cases import export
 from tests.test_enterprise import ROOT, response
 
@@ -120,7 +122,7 @@ class Shared(unittest.TestCase):
         metrics, answer = response("clean")
 
         def trial(root, prompt, *args, **kwargs):
-            self.assertIn('top-level field "note"', prompt)
+            self.assertIn("one factual sentence", prompt)
             self.assertNotIn("note from prior batch", prompt)
             return dict(metrics), {
                 **answer,
@@ -172,6 +174,106 @@ class Shared(unittest.TestCase):
         self.assertNotIn("Submits to timer", (folder / "00001.txt").read_text())
         preview(self.db, path, self.dir / "later", 1, 1, mapped=True)
         self.assertIn("Submits to timer", (self.dir / "later/00001.txt").read_text())
+
+        follow = json.loads((self.dir / "later/plan.json").read_text())["rows"][0]
+        self.assertEqual(follow["start"]["intent"], "follow-up")
+        self.assertNotEqual(follow["start"]["target"], "cli/Client.java")
+        listing = notebook(self.db)
+        self.assertEqual(listing["unverified"][0]["line"], 5)
+        notebook(self.db, retire=1, reason="adapter changes this interpretation")
+        self.assertEqual(cutoff(self.db, self.gen), 2)
+        self.assertFalse(
+            overview(self.db, path="cli/Client.java", line=5)["unverifiedNotes"]
+        )
+        self.assertRaises(ValueError, notebook, self.db, retire=1, reason="again")
+        # A prior preview and its earlier note snapshot still replay exactly.
+        review_batch(self.db, self.dir / "later", False, 1, 64000, 60)
+        preview(self.db, path, self.dir / "new", 1, 1, mapped=True)
+        self.assertNotIn("Submits to timer", (self.dir / "new/00001.txt").read_text())
+
+    def test_flat_reply_and_bad_reference(self):
+        excerpts = [{"path": "a/X.java", "start": 10, "text": "a\nb"}]
+        reply = {
+            "verdict": "bug",
+            "summary": "witness",
+            "priority": "P3",
+            "title": "wrong output",
+            "trigger": "x=1",
+            "test": "compare x",
+            "impact": "cost",
+            "behavior": "two vs one",
+            "does": "doubles",
+            "line": 11,
+            "unknown": "",
+            "evidence": "E1:11",
+        }
+        normalized = mapped_answer(reply, excerpts)
+        self.assertEqual(
+            normalized["findings"][0]["evidence"], [{"path": "a/X.java", "line": 11}]
+        )
+        self.assertEqual(normalized["note"]["does"], "doubles")
+        for ref in ("E1:12", "E1:9", "E0:10", "E1:11,E3:9", ""):
+            self.assertIsNone(mapped_answer({**reply, "evidence": ref}, excerpts))
+        self.assertIsNone(mapped_answer({**reply, "verdict": "clean"}, excerpts))
+
+    def test_calculation_propagates_only_bounded_calls(self):
+        for expression, expected in [
+            ("delayMillis", 1),
+            ("delayMillis * 1000", 1000),
+            ("delayMillis * 10000000", None),
+            ("Math.abs(delayMillis)", None),
+        ]:
+            src = example(True)
+            src["schedule/Queue.java"] = src["schedule/Queue.java"].replace(
+                "record(delayMillis)", f"record({expression})"
+            )
+            c = export(self.dir, src, "basic")
+            c["profile"] = {"provider": "local", "model": "basic"}
+            gen = refresh(self.db, self.dir, c)["generation"]
+            snapshot = cutoff(self.db, gen)
+            m = packet(self.db, "orders/Order.java", 5, gen, notes_through=snapshot)[
+                "knowledge"
+            ]["map"]
+            t = m.get("conditionalArithmetic")
+            if expected is None:
+                self.assertIsNone(t)
+            else:
+                self.assertEqual(
+                    t["inputThenEachResult"][1], [1, 1, expected, expected]
+                )
+
+    def test_replay_with_retirement_and_replacement(self):
+        self.init()
+        metrics, _answer = response("clean")
+        reply = {
+            "verdict": "clean",
+            "summary": "valid",
+            "does": "passes delay",
+            "line": 5,
+            "unknown": "",
+        }
+        trial = Mock(return_value=(metrics, reply))
+        initial = execute(self.db, policy="mapped", count=1, live=True, trial=trial)
+        self.assertEqual(initial["attempts"][0]["verdict"], "clean")
+        later = execute(
+            self.db,
+            policy="mapped",
+            count=1,
+            live=True,
+            trial=Mock(return_value=response("clean")),
+        )
+        self.assertEqual(later["parameters"]["notesThrough"], 1)
+        self.assertTrue(later["attempts"][0]["knowledge"]["map"]["unverifiedNotes"])
+        notebook(self.db, retire=1, reason="invalidated")
+        self.assertEqual(verify(self.db, later)["replayed"], 1)
+        execute(
+            self.db,
+            policy="mapped",
+            count=1,
+            live=True,
+            trial=Mock(return_value=(metrics, {**reply, "does": "calls timer"})),
+        )
+        self.assertEqual(cutoff(self.db, self.gen), 3)
 
     def test_event_and_repeated_live_review(self):
         refresh(self.db, ROOT, json.loads((ROOT / "inventory.json").read_text()))

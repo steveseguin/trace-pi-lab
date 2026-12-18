@@ -39,7 +39,9 @@ def remember(db, gen, start, note, excerpts, author, origin):
     return bool(
         db.execute(
             """insert or ignore into observations
-      (graph,node,author,origin,line,statement,question) values(?,?,?,?,?,?,?)""",
+      (seq,graph,node,author,origin,line,statement,question)
+      values(max(coalesce((select max(seq) from observations),0),
+        coalesce((select max(stamp) from withdrawals),0))+1,?,?,?,?,?,?,?)""",
             (
                 key(gen),
                 node[0],
@@ -58,8 +60,10 @@ def notes(db, gen, node, snapshot):
         dict(r)
         for r in db.execute(
             """select seq,author,origin,line,statement as does,question as unknown
-        from observations where graph=? and node=? and seq<=? order by seq desc limit 2""",
-            (key(gen), node, snapshot),
+        from observations where graph=? and node=? and seq<=?
+        and not exists (select 1 from withdrawals where note=seq and stamp<=?)
+        order by seq desc limit 2""",
+            (key(gen), node, snapshot, snapshot),
         )
     ]
 
@@ -170,11 +174,64 @@ def overview(db, repo=None, package=None, path=None, line=None, limit=20, hops=3
     return result
 
 
-def ranked(db, gen, seed, count):
+def notebook(db, limit=30, retire=None, reason=None):
+    gen, c = pin(db)
+    require(1 <= limit <= 500, "invalid limit")
+    require(
+        (retire is None) == (reason is None),
+        "retirement requires a reason and note number",
+    )
+    if retire is not None:
+        require(reason.strip() and len(reason) <= 400, "supply a short reason")
+        with db:
+            db.execute("begin immediate")
+            require(pin(db)[0] == gen, "inventory changed")
+            changed = db.execute(
+                """insert or ignore into withdrawals
+                select seq,graph,max(coalesce((select max(seq) from observations),0),
+                coalesce((select max(stamp) from withdrawals),0))+1,?
+                from observations where graph=? and seq=?""",
+                (reason, key(gen), retire),
+            )
+            require(changed.rowcount == 1, "note absent, stale or already retired")
+    rows = []
+    for row in db.execute(
+        """select n.seq,f.path,n.line,n.statement,n.question,n.author,n.origin,
+        w.reason as withdrawnBecause from observations n join operations o on n.node=o.id
+        join graph_files f on f.id=o.file left join withdrawals w on w.note=n.seq
+        where n.graph=? order by n.seq desc limit ?""",
+        (key(gen), limit),
+    ):
+        rows.append(
+            {**dict(row), "revision": c["repos"][row["path"].split("/")[0]]["revision"]}
+        )
+    return {"generation": gen, "unverified": rows}
+
+
+def ranked(db, gen, seed, count, snapshot=None):
     """Spend early starts on boundary questions, then rotate across repositories."""
     require(count > 0, "invalid count")
     rng = random.Random(seed)
     pool = defaultdict(lambda: defaultdict(list))
+    reviewed = set()
+    follow = set()
+    if snapshot:
+        for node, question in db.execute(
+            """select node,question from observations
+             where graph=? and seq<=? and not exists
+             (select 1 from withdrawals where note=seq and stamp<=?)""",
+            (key(gen), snapshot, snapshot),
+        ):
+            reviewed.add(node)
+            if question:
+                follow.add(node)
+    nearby = set()
+    if follow:
+        from .graph import adjacent
+
+        for node in sorted(follow):
+            for link in adjacent(db, node):
+                nearby.update((link["src"], link["dst"]))
     # Use integer IDs rather than loading every source or packet into memory.
     rows = db.execute(
         """select f.repo, o.id, max(case when l.question is not null then 3
@@ -184,6 +241,10 @@ def ranked(db, gen, seed, count):
         (key(gen),),
     )
     for repo, node, priority in rows:
+        if node in reviewed:
+            priority = -1
+        elif node in nearby and priority < 3:
+            priority = 2.5
         pool[priority][repo].append(node)
     seen = set()
     for level in sorted(pool, reverse=True):
@@ -211,9 +272,14 @@ def ranked(db, gen, seed, count):
                     "line": row[1],
                     "name": row[2],
                     "specialty": row[3],
-                    "intent": ("isolated", "internal", "boundary", "contract-check")[
-                        level
-                    ],
+                    "intent": {
+                        -1: "revisit",
+                        0: "isolated",
+                        1: "internal",
+                        2: "boundary",
+                        2.5: "follow-up",
+                        3: "contract-check",
+                    }[level],
                     "fallback": level == 0,
                 }
                 if len(seen) >= count:

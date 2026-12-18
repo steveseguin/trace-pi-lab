@@ -116,3 +116,64 @@ def compare(left, right):
             "Possible null argument to a required parameter. Check all guards, defaults and actual bindings."
         )
     return " ".join(hints) or None
+
+
+def conditional_trace(excerpts, graph):
+    """Compute one straight-line int chain, only when the whole path is visible."""
+    from .calculation import calculate
+
+    lookup = {e["id"]: e for e in excerpts}
+    outgoing = {}
+    for link in graph["possibleLinks"]:
+        outgoing.setdefault(link["from"], []).append(link)
+    steps = []
+    chain = []
+    current = "E1"
+    # Only static int functions with one int parameter and one return statement.
+    # Unsupported syntax, branching, recursion and ambiguous targets yield no trace.
+    while current not in chain:
+        e = lookup[current]
+        if (
+            not e["path"].endswith(".java")
+            or e["clipped"]
+            or e["active"] is not True
+            or e["status"] != "parsed"
+        ):
+            return None
+        match = re.fullmatch(
+            r"\s*(?:(?://[^\n]*|/\*.*?\*/)\s*)*(?:(?:public|private|protected|final)\s+)*"
+            r"static\s+int\s+(\w+)\s*\(\s*(?:final\s+)?int\s+(\w+)\s*\)\s*"
+            r"\{\s*return\s+([^;{}]+);\s*\}\s*",
+            e["text"],
+            re.DOTALL,
+        )
+        if not match or match[1] != e["name"]:
+            return None
+        expr = match[3].strip()
+        links = outgoing.get(current, [])
+        if links:
+            call = re.fullmatch(r"(\w+\.\w+)\s*\(([^(),;]+)\)", expr)
+            if (
+                len(links) != 1
+                or links[0]["via"] != "call"
+                or not call
+                or not links[0]["binding"].endswith("." + call[1] + "/1")
+            ):
+                return None
+            expr = call[2].strip()
+        # Java integer division differs from host arithmetic. The existing bounded
+        # interpreter rejects overflow. No expressions from source are evaluated by Python.
+        if not re.fullmatch(r"[a-zA-Z0-9 +*/()-]{1,160}", expr):
+            return None
+        steps.append({"language": "java-int", "variable": match[2], "expression": expr})
+        chain.append(current)
+        if not links:
+            if len(steps) < 2:
+                return None
+            try:
+                values = calculate(steps, [0, 1, 2, 60, 1000])
+            except (ValueError, ZeroDivisionError, OverflowError):
+                return None
+            return {"ifBindingsAndInputsValid": chain, "inputThenEachResult": values}
+        current = links[0]["to"]
+    return None
