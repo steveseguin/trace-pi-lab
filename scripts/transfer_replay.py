@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from contextlib import closing
 from pathlib import Path
 
@@ -25,6 +26,19 @@ def exposure(root, refs):
             for policy, jobs in plans.items()
         }
         labels = json.loads(refs.read_text())
+        if isinstance(labels, dict):
+            labels = labels["cases"]
+            for row in labels:
+                match = re.fullmatch(
+                    r"https://github\.com/apache/flink/blob/([0-9a-f]{40})/(.+)#L([0-9]+)-L([0-9]+)",
+                    row["source"],
+                )
+                require(match is not None, "expected a pinned source span")
+                row.update(
+                    revision=match[1],
+                    path=match[2],
+                    lines=[int(match[3]), int(match[4])],
+                )
         metrics = []
         for r in labels:
             issue = r["issue"]

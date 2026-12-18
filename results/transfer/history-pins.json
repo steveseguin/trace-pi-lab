@@ -1,0 +1,30 @@
+[
+  {
+    "origin": "apache/flink",
+    "revision": "65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df",
+    "javaLines": 846595,
+    "skipped": {},
+    "files": 5649
+  },
+  {
+    "origin": "apache/hive",
+    "revision": "56acdd2120b9ce6790185c679223b8b5e884aaf2",
+    "javaLines": 84942,
+    "skipped": {},
+    "files": 504
+  },
+  {
+    "origin": "apache/hadoop",
+    "revision": "1b5c6b3a3b90c6e396e00e991b49d170eb2dac55",
+    "javaLines": 704831,
+    "skipped": {},
+    "files": 3538
+  },
+  {
+    "origin": "apache/kafka",
+    "revision": "05fcfde8f69b0349216553f711fdfc3f0259c601",
+    "javaLines": 209709,
+    "skipped": {},
+    "files": 1370
+  }
+]

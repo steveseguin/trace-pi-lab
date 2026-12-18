@@ -32,6 +32,7 @@ summary{cursor:pointer}.source small{display:block;margin:4px 0}.source pre,.cla
 <label><input id="live" type="checkbox"> Use local inference</label>
 <label><input id="memory" type="checkbox"> Reuse exact live reviews</label>
 <label><input id="challenge" type="checkbox"> Recheck P1 and P2 claims</label>
+<label><input id="compact" type="checkbox"> Use shorter prompt</label>
 <button class="go" data-op="explore">Explore</button>
 <label for="change">Change JSON</label><textarea rows="3" id="change" placeholder='{"target":"repo/path","line":1,"diff":"..."}'></textarea>
 <button data-op="review">Review change</button></section>
@@ -153,7 +154,7 @@ async function act(op){
  el('state').textContent='Working…'
  let data={}
  if(['explore','review'].includes(op)){
- data={tokens:+val('tokens'),seconds:+val('seconds'),live:el('live').checked,memory:el('memory').checked,challenge:el('challenge').checked}
+ data={tokens:+val('tokens'),seconds:+val('seconds'),live:el('live').checked,memory:el('memory').checked,challenge:el('challenge').checked,compact:el('compact').checked}
  if(op==='review')data.change=JSON.parse(val('change'))
  else Object.assign(data,{count:+val('count'),seed:+val('seed'),policy:val('mode')})
  }else if(op==='knowledge')data.term=val('term')

@@ -1,0 +1,238 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "signature": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+  "system": "tariff",
+  "metered": false,
+  "code": "64b6f048de119238e15351c7e48c4afb2e2dc542",
+  "witness": {
+    "checked": 100,
+    "differences": 50,
+    "first": [
+      [
+        5,
+        1,
+        0
+      ]
+    ],
+    "expected": "bug"
+  },
+  "audit": {
+    "run": "ab0b444b747b5133a959ea6e581f99bc5a9184c23e6efb78d4dc579ff258c98c",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": false
+  },
+  "attempt": {
+    "arm": "v2",
+    "caseHash": "c2d5ae28319db996d8008519a6633ca812ddd6fa8399bce813cc82946221e5ab",
+    "revisions": {
+      "adapter": "d0f58716e20ce404990ff78f5fb8befbfc36587a",
+      "client": "d1c17e86c57711c6a35023935588b5474cf8a849",
+      "origin": "e4648dc26a8810e4284ae5dc10162c847ebeea5d"
+    },
+    "variant": "single",
+    "verdict": "incomplete",
+    "findings": [],
+    "refuted": [],
+    "summary": "",
+    "stages": [
+      {
+        "status": "rate",
+        "format": "none",
+        "answerCharacters": 0,
+        "seconds": 0.702,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 429,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cached": 0,
+        "reasoningTokens": 0,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "e99c742d7ebcb6ed12cf7624ffc23d9c6290698d5c21c14f3ded101d99d661a2",
+        "stage": "hypothesis"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "E1",
+        "path": "origin/Origin.java",
+        "revision": "e4648dc26a8810e4284ae5dc10162c847ebeea5d",
+        "start": 2,
+        "end": 7,
+        "text": "    // Input is gross cents. Charge a tenth of gross, rounded to nearest cent with half rounded up.\n    // Public input x is an integer in [1, 100], step 1.\n    double submit(int x) {\n        String destination = \"/api/v2/tariff\";\n        return x;\n    }",
+        "clipped": false,
+        "active": true,
+        "reason": "start",
+        "status": "parsed",
+        "name": "submit",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "destination",
+            "double",
+            "submit",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(int x)",
+          "calls": [],
+          "implements": [
+            "Origin.submit/1"
+          ],
+          "invokes": [],
+          "returns": [
+            6
+          ],
+          "channels": {
+            "/api/v2/tariff": [
+              "reader",
+              "reference"
+            ]
+          }
+        }
+      },
+      {
+        "id": "E2",
+        "path": "adapter/convert.js",
+        "revision": "d0f58716e20ce404990ff78f5fb8befbfc36587a",
+        "start": 1,
+        "end": 4,
+        "text": "function convert(v) {\n    const channel = \"/api/v2/tariff\";\n    return v;\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "channel:/api/v2/tariff via submit, routes:/api/v2/tariff via submit, fields:/api/v2/tariff via submit",
+        "status": "parsed",
+        "name": "convert",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "channel",
+            "const",
+            "convert",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(v)",
+          "calls": [],
+          "channels": {
+            "/api/v2/tariff": [
+              "reference"
+            ]
+          }
+        }
+      },
+      {
+        "id": "E3",
+        "path": "client/display.js",
+        "revision": "d1c17e86c57711c6a35023935588b5474cf8a849",
+        "start": 1,
+        "end": 4,
+        "text": "function display(y) {\n    const source = \"/api/v2/tariff\";\n    return Math.floor(y / 10);\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "channel:/api/v2/tariff via submit, routes:/api/v2/tariff via submit, fields:/api/v2/tariff via submit",
+        "status": "parsed",
+        "name": "display",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "Math",
+            "const",
+            "display",
+            "floor",
+            "source",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(y)",
+          "calls": [
+            [
+              "Math",
+              "floor"
+            ]
+          ],
+          "channels": {
+            "/api/v2/tariff": [
+              "reference"
+            ]
+          }
+        }
+      }
+    ],
+    "specialty": "contracts",
+    "index": {
+      "omitted": 0,
+      "investigator": "financial",
+      "check": "Recompute the final amount at a legal rounding or cap boundary. Distinguish a transport promise from the required business transformation."
+    },
+    "seconds": 0.703,
+    "tokens": 0,
+    "metered": false,
+    "knowledge": {
+      "possibleCalls": [],
+      "claims": []
+    },
+    "start": {
+      "target": "origin/Origin.java",
+      "line": 4,
+      "name": "submit",
+      "specialty": "contracts",
+      "intent": "uniform",
+      "fallback": false
+    }
+  }
+}

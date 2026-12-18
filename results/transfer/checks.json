@@ -1,0 +1,2602 @@
+{
+  "scope": "development, 12 correlated arithmetic rules, synthetic usage, no inference",
+  "examples": 144,
+  "referenceInputs": 8580,
+  "starts": 432,
+  "fullChain": 432,
+  "avoided": 432,
+  "results": [
+    {
+      "case": "36abb07614741c2006858d9d8ee91cc43bea39ed50561e3edbd06db4bb343e31",
+      "variant": 0,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "36abb07614741c2006858d9d8ee91cc43bea39ed50561e3edbd06db4bb343e31",
+      "variant": 1,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "36abb07614741c2006858d9d8ee91cc43bea39ed50561e3edbd06db4bb343e31",
+      "variant": 2,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "36abb07614741c2006858d9d8ee91cc43bea39ed50561e3edbd06db4bb343e31",
+      "variant": 3,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "36abb07614741c2006858d9d8ee91cc43bea39ed50561e3edbd06db4bb343e31",
+      "variant": 4,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "36abb07614741c2006858d9d8ee91cc43bea39ed50561e3edbd06db4bb343e31",
+      "variant": 5,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+      "variant": 0,
+      "witness": {
+        "checked": 35,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+      "variant": 1,
+      "witness": {
+        "checked": 35,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+      "variant": 2,
+      "witness": {
+        "checked": 35,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+      "variant": 3,
+      "witness": {
+        "checked": 35,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+      "variant": 4,
+      "witness": {
+        "checked": 35,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+      "variant": 5,
+      "witness": {
+        "checked": 35,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+      "variant": 0,
+      "witness": {
+        "checked": 30,
+        "differences": 29,
+        "first": [
+          [
+            2,
+            77,
+            74.0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+      "variant": 1,
+      "witness": {
+        "checked": 30,
+        "differences": 29,
+        "first": [
+          [
+            2,
+            77,
+            74.0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+      "variant": 2,
+      "witness": {
+        "checked": 30,
+        "differences": 29,
+        "first": [
+          [
+            2,
+            77,
+            74.0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+      "variant": 3,
+      "witness": {
+        "checked": 30,
+        "differences": 29,
+        "first": [
+          [
+            2,
+            77,
+            74.0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+      "variant": 4,
+      "witness": {
+        "checked": 30,
+        "differences": 29,
+        "first": [
+          [
+            2,
+            77,
+            74.0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+      "variant": 5,
+      "witness": {
+        "checked": 30,
+        "differences": 29,
+        "first": [
+          [
+            2,
+            77,
+            74.0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+      "variant": 0,
+      "witness": {
+        "checked": 100,
+        "differences": 50,
+        "first": [
+          [
+            5,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+      "variant": 1,
+      "witness": {
+        "checked": 100,
+        "differences": 50,
+        "first": [
+          [
+            5,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+      "variant": 2,
+      "witness": {
+        "checked": 100,
+        "differences": 50,
+        "first": [
+          [
+            5,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+      "variant": 3,
+      "witness": {
+        "checked": 100,
+        "differences": 50,
+        "first": [
+          [
+            5,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+      "variant": 4,
+      "witness": {
+        "checked": 100,
+        "differences": 50,
+        "first": [
+          [
+            5,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+      "variant": 5,
+      "witness": {
+        "checked": 100,
+        "differences": 50,
+        "first": [
+          [
+            5,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "5776c530092fbb7e4a58b9b4f06aaea1036ce5ff96330d73e7732d6ea0e2efaf",
+      "variant": 0,
+      "witness": {
+        "checked": 31,
+        "differences": 31,
+        "first": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "5776c530092fbb7e4a58b9b4f06aaea1036ce5ff96330d73e7732d6ea0e2efaf",
+      "variant": 1,
+      "witness": {
+        "checked": 31,
+        "differences": 31,
+        "first": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "5776c530092fbb7e4a58b9b4f06aaea1036ce5ff96330d73e7732d6ea0e2efaf",
+      "variant": 2,
+      "witness": {
+        "checked": 31,
+        "differences": 31,
+        "first": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "5776c530092fbb7e4a58b9b4f06aaea1036ce5ff96330d73e7732d6ea0e2efaf",
+      "variant": 3,
+      "witness": {
+        "checked": 31,
+        "differences": 31,
+        "first": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "5776c530092fbb7e4a58b9b4f06aaea1036ce5ff96330d73e7732d6ea0e2efaf",
+      "variant": 4,
+      "witness": {
+        "checked": 31,
+        "differences": 31,
+        "first": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "5776c530092fbb7e4a58b9b4f06aaea1036ce5ff96330d73e7732d6ea0e2efaf",
+      "variant": 5,
+      "witness": {
+        "checked": 31,
+        "differences": 31,
+        "first": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "d375b9d50026dcf0bf7097b719321a4e4975ba4625aa17739a184eb0981c5342",
+      "variant": 0,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "d375b9d50026dcf0bf7097b719321a4e4975ba4625aa17739a184eb0981c5342",
+      "variant": 1,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "d375b9d50026dcf0bf7097b719321a4e4975ba4625aa17739a184eb0981c5342",
+      "variant": 2,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "d375b9d50026dcf0bf7097b719321a4e4975ba4625aa17739a184eb0981c5342",
+      "variant": 3,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "d375b9d50026dcf0bf7097b719321a4e4975ba4625aa17739a184eb0981c5342",
+      "variant": 4,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "d375b9d50026dcf0bf7097b719321a4e4975ba4625aa17739a184eb0981c5342",
+      "variant": 5,
+      "witness": {
+        "checked": 50,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e0d81bf7e666b38b04d97ff76a07245e8497e4edc7972c401ec9a975ef248cc5",
+      "variant": 0,
+      "witness": {
+        "checked": 24,
+        "differences": 3,
+        "first": [
+          [
+            21,
+            0,
+            24
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e0d81bf7e666b38b04d97ff76a07245e8497e4edc7972c401ec9a975ef248cc5",
+      "variant": 1,
+      "witness": {
+        "checked": 24,
+        "differences": 3,
+        "first": [
+          [
+            21,
+            0,
+            24
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e0d81bf7e666b38b04d97ff76a07245e8497e4edc7972c401ec9a975ef248cc5",
+      "variant": 2,
+      "witness": {
+        "checked": 24,
+        "differences": 3,
+        "first": [
+          [
+            21,
+            0,
+            24
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e0d81bf7e666b38b04d97ff76a07245e8497e4edc7972c401ec9a975ef248cc5",
+      "variant": 3,
+      "witness": {
+        "checked": 24,
+        "differences": 3,
+        "first": [
+          [
+            21,
+            0,
+            24
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e0d81bf7e666b38b04d97ff76a07245e8497e4edc7972c401ec9a975ef248cc5",
+      "variant": 4,
+      "witness": {
+        "checked": 24,
+        "differences": 3,
+        "first": [
+          [
+            21,
+            0,
+            24
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e0d81bf7e666b38b04d97ff76a07245e8497e4edc7972c401ec9a975ef248cc5",
+      "variant": 5,
+      "witness": {
+        "checked": 24,
+        "differences": 3,
+        "first": [
+          [
+            21,
+            0,
+            24
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "ecbb50576dc08a65a0abf9999dc8221b431d931c617898bffc6656c2cea9ece6",
+      "variant": 0,
+      "witness": {
+        "checked": 31,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "ecbb50576dc08a65a0abf9999dc8221b431d931c617898bffc6656c2cea9ece6",
+      "variant": 1,
+      "witness": {
+        "checked": 31,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "ecbb50576dc08a65a0abf9999dc8221b431d931c617898bffc6656c2cea9ece6",
+      "variant": 2,
+      "witness": {
+        "checked": 31,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "ecbb50576dc08a65a0abf9999dc8221b431d931c617898bffc6656c2cea9ece6",
+      "variant": 3,
+      "witness": {
+        "checked": 31,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "ecbb50576dc08a65a0abf9999dc8221b431d931c617898bffc6656c2cea9ece6",
+      "variant": 4,
+      "witness": {
+        "checked": 31,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "ecbb50576dc08a65a0abf9999dc8221b431d931c617898bffc6656c2cea9ece6",
+      "variant": 5,
+      "witness": {
+        "checked": 31,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "45013928ea6d8bafae65a0954e4e7f20593cafa25532e2e9d94b058f2a3c1f41",
+      "variant": 0,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "45013928ea6d8bafae65a0954e4e7f20593cafa25532e2e9d94b058f2a3c1f41",
+      "variant": 1,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "45013928ea6d8bafae65a0954e4e7f20593cafa25532e2e9d94b058f2a3c1f41",
+      "variant": 2,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "45013928ea6d8bafae65a0954e4e7f20593cafa25532e2e9d94b058f2a3c1f41",
+      "variant": 3,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "45013928ea6d8bafae65a0954e4e7f20593cafa25532e2e9d94b058f2a3c1f41",
+      "variant": 4,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "45013928ea6d8bafae65a0954e4e7f20593cafa25532e2e9d94b058f2a3c1f41",
+      "variant": 5,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "9df065d29dd6a925df153617ee99cc9ff605916075bbfe510a6c8d24561632c8",
+      "variant": 0,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "9df065d29dd6a925df153617ee99cc9ff605916075bbfe510a6c8d24561632c8",
+      "variant": 1,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "9df065d29dd6a925df153617ee99cc9ff605916075bbfe510a6c8d24561632c8",
+      "variant": 2,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "9df065d29dd6a925df153617ee99cc9ff605916075bbfe510a6c8d24561632c8",
+      "variant": 3,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "9df065d29dd6a925df153617ee99cc9ff605916075bbfe510a6c8d24561632c8",
+      "variant": 4,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "9df065d29dd6a925df153617ee99cc9ff605916075bbfe510a6c8d24561632c8",
+      "variant": 5,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "c344542dc3197058e5fe3304fc93574c7dbb5181a723af7b8da0b93feb78e405",
+      "variant": 0,
+      "witness": {
+        "checked": 240,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "c344542dc3197058e5fe3304fc93574c7dbb5181a723af7b8da0b93feb78e405",
+      "variant": 1,
+      "witness": {
+        "checked": 240,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "c344542dc3197058e5fe3304fc93574c7dbb5181a723af7b8da0b93feb78e405",
+      "variant": 2,
+      "witness": {
+        "checked": 240,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "c344542dc3197058e5fe3304fc93574c7dbb5181a723af7b8da0b93feb78e405",
+      "variant": 3,
+      "witness": {
+        "checked": 240,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "c344542dc3197058e5fe3304fc93574c7dbb5181a723af7b8da0b93feb78e405",
+      "variant": 4,
+      "witness": {
+        "checked": 240,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "c344542dc3197058e5fe3304fc93574c7dbb5181a723af7b8da0b93feb78e405",
+      "variant": 5,
+      "witness": {
+        "checked": 240,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "71f9354bfc911e896339a8743c29c31f58ff302c97f12a0eda66cd4513ff93be",
+      "variant": 0,
+      "witness": {
+        "checked": 40,
+        "differences": 27,
+        "first": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "71f9354bfc911e896339a8743c29c31f58ff302c97f12a0eda66cd4513ff93be",
+      "variant": 1,
+      "witness": {
+        "checked": 40,
+        "differences": 27,
+        "first": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "71f9354bfc911e896339a8743c29c31f58ff302c97f12a0eda66cd4513ff93be",
+      "variant": 2,
+      "witness": {
+        "checked": 40,
+        "differences": 27,
+        "first": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "71f9354bfc911e896339a8743c29c31f58ff302c97f12a0eda66cd4513ff93be",
+      "variant": 3,
+      "witness": {
+        "checked": 40,
+        "differences": 27,
+        "first": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "71f9354bfc911e896339a8743c29c31f58ff302c97f12a0eda66cd4513ff93be",
+      "variant": 4,
+      "witness": {
+        "checked": 40,
+        "differences": 27,
+        "first": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "71f9354bfc911e896339a8743c29c31f58ff302c97f12a0eda66cd4513ff93be",
+      "variant": 5,
+      "witness": {
+        "checked": 40,
+        "differences": 27,
+        "first": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "8b6f5415f85754bf4f916a8173717f88bf8dd7446d3496131734666e96de17f6",
+      "variant": 0,
+      "witness": {
+        "checked": 60,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "8b6f5415f85754bf4f916a8173717f88bf8dd7446d3496131734666e96de17f6",
+      "variant": 1,
+      "witness": {
+        "checked": 60,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "8b6f5415f85754bf4f916a8173717f88bf8dd7446d3496131734666e96de17f6",
+      "variant": 2,
+      "witness": {
+        "checked": 60,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "8b6f5415f85754bf4f916a8173717f88bf8dd7446d3496131734666e96de17f6",
+      "variant": 3,
+      "witness": {
+        "checked": 60,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "8b6f5415f85754bf4f916a8173717f88bf8dd7446d3496131734666e96de17f6",
+      "variant": 4,
+      "witness": {
+        "checked": 60,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "8b6f5415f85754bf4f916a8173717f88bf8dd7446d3496131734666e96de17f6",
+      "variant": 5,
+      "witness": {
+        "checked": 60,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2a56035ab00b8b54cd17c69a40662a10ad0ec40ac4db9c33ad49b30df67b26f2",
+      "variant": 0,
+      "witness": {
+        "checked": 25,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2a56035ab00b8b54cd17c69a40662a10ad0ec40ac4db9c33ad49b30df67b26f2",
+      "variant": 1,
+      "witness": {
+        "checked": 25,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2a56035ab00b8b54cd17c69a40662a10ad0ec40ac4db9c33ad49b30df67b26f2",
+      "variant": 2,
+      "witness": {
+        "checked": 25,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2a56035ab00b8b54cd17c69a40662a10ad0ec40ac4db9c33ad49b30df67b26f2",
+      "variant": 3,
+      "witness": {
+        "checked": 25,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2a56035ab00b8b54cd17c69a40662a10ad0ec40ac4db9c33ad49b30df67b26f2",
+      "variant": 4,
+      "witness": {
+        "checked": 25,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2a56035ab00b8b54cd17c69a40662a10ad0ec40ac4db9c33ad49b30df67b26f2",
+      "variant": 5,
+      "witness": {
+        "checked": 25,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "03650c00ae71da7a1ec705827b4bd257513ec3b10e2ac681219539de8d3eb6a9",
+      "variant": 0,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "03650c00ae71da7a1ec705827b4bd257513ec3b10e2ac681219539de8d3eb6a9",
+      "variant": 1,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "03650c00ae71da7a1ec705827b4bd257513ec3b10e2ac681219539de8d3eb6a9",
+      "variant": 2,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "03650c00ae71da7a1ec705827b4bd257513ec3b10e2ac681219539de8d3eb6a9",
+      "variant": 3,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "03650c00ae71da7a1ec705827b4bd257513ec3b10e2ac681219539de8d3eb6a9",
+      "variant": 4,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "03650c00ae71da7a1ec705827b4bd257513ec3b10e2ac681219539de8d3eb6a9",
+      "variant": 5,
+      "witness": {
+        "checked": 50,
+        "differences": 50,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "857aaa72085cc4ef57a9573b62f1afd1197ad048076d8e870fe9ccfde974a6b8",
+      "variant": 0,
+      "witness": {
+        "checked": 30,
+        "differences": 30,
+        "first": [
+          [
+            1000,
+            1,
+            1000
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "857aaa72085cc4ef57a9573b62f1afd1197ad048076d8e870fe9ccfde974a6b8",
+      "variant": 1,
+      "witness": {
+        "checked": 30,
+        "differences": 30,
+        "first": [
+          [
+            1000,
+            1,
+            1000
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "857aaa72085cc4ef57a9573b62f1afd1197ad048076d8e870fe9ccfde974a6b8",
+      "variant": 2,
+      "witness": {
+        "checked": 30,
+        "differences": 30,
+        "first": [
+          [
+            1000,
+            1,
+            1000
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "857aaa72085cc4ef57a9573b62f1afd1197ad048076d8e870fe9ccfde974a6b8",
+      "variant": 3,
+      "witness": {
+        "checked": 30,
+        "differences": 30,
+        "first": [
+          [
+            1000,
+            1,
+            1000
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "857aaa72085cc4ef57a9573b62f1afd1197ad048076d8e870fe9ccfde974a6b8",
+      "variant": 4,
+      "witness": {
+        "checked": 30,
+        "differences": 30,
+        "first": [
+          [
+            1000,
+            1,
+            1000
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "857aaa72085cc4ef57a9573b62f1afd1197ad048076d8e870fe9ccfde974a6b8",
+      "variant": 5,
+      "witness": {
+        "checked": 30,
+        "differences": 30,
+        "first": [
+          [
+            1000,
+            1,
+            1000
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e496e846b18d51399cce21292e926c5a6a15b74d8e70302c09bbb15146bc11e5",
+      "variant": 0,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e496e846b18d51399cce21292e926c5a6a15b74d8e70302c09bbb15146bc11e5",
+      "variant": 1,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e496e846b18d51399cce21292e926c5a6a15b74d8e70302c09bbb15146bc11e5",
+      "variant": 2,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e496e846b18d51399cce21292e926c5a6a15b74d8e70302c09bbb15146bc11e5",
+      "variant": 3,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e496e846b18d51399cce21292e926c5a6a15b74d8e70302c09bbb15146bc11e5",
+      "variant": 4,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e496e846b18d51399cce21292e926c5a6a15b74d8e70302c09bbb15146bc11e5",
+      "variant": 5,
+      "witness": {
+        "checked": 30,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "56314217117e16c8315362ee0b3a715ee31fb823be99320bb85c10ae89373108",
+      "variant": 0,
+      "witness": {
+        "checked": 25,
+        "differences": 4,
+        "first": [
+          [
+            0,
+            0,
+            -4
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "56314217117e16c8315362ee0b3a715ee31fb823be99320bb85c10ae89373108",
+      "variant": 1,
+      "witness": {
+        "checked": 25,
+        "differences": 4,
+        "first": [
+          [
+            0,
+            0,
+            -4
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "56314217117e16c8315362ee0b3a715ee31fb823be99320bb85c10ae89373108",
+      "variant": 2,
+      "witness": {
+        "checked": 25,
+        "differences": 4,
+        "first": [
+          [
+            0,
+            0,
+            -4
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "56314217117e16c8315362ee0b3a715ee31fb823be99320bb85c10ae89373108",
+      "variant": 3,
+      "witness": {
+        "checked": 25,
+        "differences": 4,
+        "first": [
+          [
+            0,
+            0,
+            -4
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "56314217117e16c8315362ee0b3a715ee31fb823be99320bb85c10ae89373108",
+      "variant": 4,
+      "witness": {
+        "checked": 25,
+        "differences": 4,
+        "first": [
+          [
+            0,
+            0,
+            -4
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "56314217117e16c8315362ee0b3a715ee31fb823be99320bb85c10ae89373108",
+      "variant": 5,
+      "witness": {
+        "checked": 25,
+        "differences": 4,
+        "first": [
+          [
+            0,
+            0,
+            -4
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e630ca660a6aff3413d5cce38f82a079c0810afa36379c1d37600f11569fffd9",
+      "variant": 0,
+      "witness": {
+        "checked": 60,
+        "differences": 55,
+        "first": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e630ca660a6aff3413d5cce38f82a079c0810afa36379c1d37600f11569fffd9",
+      "variant": 1,
+      "witness": {
+        "checked": 60,
+        "differences": 55,
+        "first": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e630ca660a6aff3413d5cce38f82a079c0810afa36379c1d37600f11569fffd9",
+      "variant": 2,
+      "witness": {
+        "checked": 60,
+        "differences": 55,
+        "first": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e630ca660a6aff3413d5cce38f82a079c0810afa36379c1d37600f11569fffd9",
+      "variant": 3,
+      "witness": {
+        "checked": 60,
+        "differences": 55,
+        "first": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e630ca660a6aff3413d5cce38f82a079c0810afa36379c1d37600f11569fffd9",
+      "variant": 4,
+      "witness": {
+        "checked": 60,
+        "differences": 55,
+        "first": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "e630ca660a6aff3413d5cce38f82a079c0810afa36379c1d37600f11569fffd9",
+      "variant": 5,
+      "witness": {
+        "checked": 60,
+        "differences": 55,
+        "first": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2277d86ea2378da4ff5ffc438aabe715a1571170d3fc8a112e09b9c0635b0612",
+      "variant": 0,
+      "witness": {
+        "checked": 100,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2277d86ea2378da4ff5ffc438aabe715a1571170d3fc8a112e09b9c0635b0612",
+      "variant": 1,
+      "witness": {
+        "checked": 100,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2277d86ea2378da4ff5ffc438aabe715a1571170d3fc8a112e09b9c0635b0612",
+      "variant": 2,
+      "witness": {
+        "checked": 100,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2277d86ea2378da4ff5ffc438aabe715a1571170d3fc8a112e09b9c0635b0612",
+      "variant": 3,
+      "witness": {
+        "checked": 100,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2277d86ea2378da4ff5ffc438aabe715a1571170d3fc8a112e09b9c0635b0612",
+      "variant": 4,
+      "witness": {
+        "checked": 100,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "2277d86ea2378da4ff5ffc438aabe715a1571170d3fc8a112e09b9c0635b0612",
+      "variant": 5,
+      "witness": {
+        "checked": 100,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "49cf9bc5f33ae7737908bbee6916e0511b366e4160928826ff5072431e25d4f7",
+      "variant": 0,
+      "witness": {
+        "checked": 240,
+        "differences": 236,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "49cf9bc5f33ae7737908bbee6916e0511b366e4160928826ff5072431e25d4f7",
+      "variant": 1,
+      "witness": {
+        "checked": 240,
+        "differences": 236,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "49cf9bc5f33ae7737908bbee6916e0511b366e4160928826ff5072431e25d4f7",
+      "variant": 2,
+      "witness": {
+        "checked": 240,
+        "differences": 236,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "49cf9bc5f33ae7737908bbee6916e0511b366e4160928826ff5072431e25d4f7",
+      "variant": 3,
+      "witness": {
+        "checked": 240,
+        "differences": 236,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "49cf9bc5f33ae7737908bbee6916e0511b366e4160928826ff5072431e25d4f7",
+      "variant": 4,
+      "witness": {
+        "checked": 240,
+        "differences": 236,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "49cf9bc5f33ae7737908bbee6916e0511b366e4160928826ff5072431e25d4f7",
+      "variant": 5,
+      "witness": {
+        "checked": 240,
+        "differences": 236,
+        "first": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "a9a397f990c5c3b1a94c39ff751b4895bc64141d1f07ad5dc0910537a499dffa",
+      "variant": 0,
+      "witness": {
+        "checked": 40,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "a9a397f990c5c3b1a94c39ff751b4895bc64141d1f07ad5dc0910537a499dffa",
+      "variant": 1,
+      "witness": {
+        "checked": 40,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "a9a397f990c5c3b1a94c39ff751b4895bc64141d1f07ad5dc0910537a499dffa",
+      "variant": 2,
+      "witness": {
+        "checked": 40,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "a9a397f990c5c3b1a94c39ff751b4895bc64141d1f07ad5dc0910537a499dffa",
+      "variant": 3,
+      "witness": {
+        "checked": 40,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "a9a397f990c5c3b1a94c39ff751b4895bc64141d1f07ad5dc0910537a499dffa",
+      "variant": 4,
+      "witness": {
+        "checked": 40,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "a9a397f990c5c3b1a94c39ff751b4895bc64141d1f07ad5dc0910537a499dffa",
+      "variant": 5,
+      "witness": {
+        "checked": 40,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "0d68c9074134e99013eae32e9f341b325dbf3bfa0f2c674bcadf8274b33ae95b",
+      "variant": 0,
+      "witness": {
+        "checked": 35,
+        "differences": 14,
+        "first": [
+          [
+            21,
+            100,
+            105
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "0d68c9074134e99013eae32e9f341b325dbf3bfa0f2c674bcadf8274b33ae95b",
+      "variant": 1,
+      "witness": {
+        "checked": 35,
+        "differences": 14,
+        "first": [
+          [
+            21,
+            100,
+            105
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "0d68c9074134e99013eae32e9f341b325dbf3bfa0f2c674bcadf8274b33ae95b",
+      "variant": 2,
+      "witness": {
+        "checked": 35,
+        "differences": 14,
+        "first": [
+          [
+            21,
+            100,
+            105
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "0d68c9074134e99013eae32e9f341b325dbf3bfa0f2c674bcadf8274b33ae95b",
+      "variant": 3,
+      "witness": {
+        "checked": 35,
+        "differences": 14,
+        "first": [
+          [
+            21,
+            100,
+            105
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "0d68c9074134e99013eae32e9f341b325dbf3bfa0f2c674bcadf8274b33ae95b",
+      "variant": 4,
+      "witness": {
+        "checked": 35,
+        "differences": 14,
+        "first": [
+          [
+            21,
+            100,
+            105
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "0d68c9074134e99013eae32e9f341b325dbf3bfa0f2c674bcadf8274b33ae95b",
+      "variant": 5,
+      "witness": {
+        "checked": 35,
+        "differences": 14,
+        "first": [
+          [
+            21,
+            100,
+            105
+          ]
+        ],
+        "expected": "bug"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "539febed0606e53e38487255b072c96dc9c64d0b4f9d370ed0da440f15c0735c",
+      "variant": 0,
+      "witness": {
+        "checked": 24,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "539febed0606e53e38487255b072c96dc9c64d0b4f9d370ed0da440f15c0735c",
+      "variant": 1,
+      "witness": {
+        "checked": 24,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "539febed0606e53e38487255b072c96dc9c64d0b4f9d370ed0da440f15c0735c",
+      "variant": 2,
+      "witness": {
+        "checked": 24,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "539febed0606e53e38487255b072c96dc9c64d0b4f9d370ed0da440f15c0735c",
+      "variant": 3,
+      "witness": {
+        "checked": 24,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "539febed0606e53e38487255b072c96dc9c64d0b4f9d370ed0da440f15c0735c",
+      "variant": 4,
+      "witness": {
+        "checked": 24,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    },
+    {
+      "case": "539febed0606e53e38487255b072c96dc9c64d0b4f9d370ed0da440f15c0735c",
+      "variant": 5,
+      "witness": {
+        "checked": 24,
+        "differences": 0,
+        "first": [],
+        "expected": "clean"
+      },
+      "fullChain": 3,
+      "sampled": 3,
+      "syntheticInitialTokens": 369,
+      "syntheticRepeatTokens": 0,
+      "avoided": 3
+    }
+  ]
+}

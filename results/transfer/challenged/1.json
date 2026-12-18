@@ -1,0 +1,292 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "signature": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+  "system": "rebate",
+  "challenge": true,
+  "metered": true,
+  "code": "60886078fa845a46768f7a82f763519912bab818",
+  "witness": {
+    "checked": 35,
+    "differences": 0,
+    "first": [],
+    "expected": "clean"
+  },
+  "audit": {
+    "run": "1fa82ffd6bc9e9e38ae3c874e982e091263d03e4b9d51a18db16a88c0228be26",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": true
+  },
+  "attempt": {
+    "counterevidence": {
+      "initial": [
+        {
+          "title": "origin overproduces beyond cap",
+          "priority": "P2",
+          "trigger": "x >= 21",
+          "behavior": "origin returns x*5 up to 170, adapter caps at 100, client observes 100",
+          "impact": "credits incorrectly capped for purchases 21-34",
+          "test": "x=21: expected 105, observed 100",
+          "id": "68912e6c8086057cdbff3d9ea0d76d797ae14a1e7f82d042e7cb20ac4378b45f",
+          "evidence": [
+            {
+              "path": "origin/Origin.java",
+              "line": 4,
+              "revision": "cfd885092bcb0f51143480c891d2e9317745cbff",
+              "quote": "    double submit(int x) {"
+            }
+          ],
+          "state": "candidate"
+        }
+      ],
+      "summary": "cap boundary failure",
+      "response": {
+        "verdict": "clean",
+        "trigger": "cap boundary failure claim",
+        "expected": "100",
+        "actual": "100",
+        "summary": "The cap boundary claim is refuted. The Java submit(34)=170 flows through adapter convert.js Math.min(170,100)=100, then client display.js returns 100. The boundary cap at 100 is intentional adapter behavior, not a failure. For x<=20, values pass through uncapped (e.g., submit(15)=75 \u2192 75 \u2192 75)."
+      }
+    },
+    "arm": "v2",
+    "caseHash": "d290c91cd683158f6ba2fbf65d4286926a1ed1d3d6777668646353a6f2cdfe4d",
+    "revisions": {
+      "adapter": "85be9e063dfe3cacf72ddb2f440c1f1c94796449",
+      "client": "788b3defc84f3cb2e0114070ccef2602daaaad0a",
+      "origin": "cfd885092bcb0f51143480c891d2e9317745cbff"
+    },
+    "variant": "single",
+    "verdict": "clean",
+    "findings": [],
+    "refuted": [],
+    "summary": "The cap boundary claim is refuted. The Java submit(34)=170 flows through adapter convert.js Math.min(170,100)=100, then client display.js returns 100. The boundary cap at 100 is intentional adapter behavior, not a failure. For x<=20, values pass through uncapped (e.g., submit(15)=75 \u2192 75 \u2192 75).",
+    "stages": [
+      {
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 378,
+        "seconds": 9.583,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2632,
+        "inputTokens": 1487,
+        "outputTokens": 1145,
+        "cached": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 2,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "09a435a08c75e1b0265e2b35d037c78ca0e3c1f37a71847dfd08bbdb5f8b7a0d",
+        "stage": "hypothesis"
+      },
+      {
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 394,
+        "seconds": 8.82,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2068,
+        "inputTokens": 919,
+        "outputTokens": 1149,
+        "cached": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 61368,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "d33cba4acb45705acc462e9ebeb37edd515f28ad30d91064bd45053f7fb8f691",
+        "stage": "counterevidence"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "E1",
+        "path": "origin/Origin.java",
+        "revision": "cfd885092bcb0f51143480c891d2e9317745cbff",
+        "start": 2,
+        "end": 7,
+        "text": "    // Credit five cents per purchase up to a maximum total of 100 cents.\n    // Public input x is an integer in [0, 34], step 1.\n    double submit(int x) {\n        String destination = \"rebate.posted.v2\";\n        return x * 5;\n    }",
+        "clipped": false,
+        "active": true,
+        "reason": "start",
+        "status": "parsed",
+        "name": "submit",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "rebate.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "destination",
+            "double",
+            "posted",
+            "rebate",
+            "submit"
+          ],
+          "handler": "",
+          "parameters": "(int x)",
+          "calls": [],
+          "implements": [
+            "Origin.submit/1"
+          ],
+          "invokes": [],
+          "returns": [
+            6
+          ],
+          "channels": {
+            "rebate.posted.v2": [
+              "reader"
+            ]
+          }
+        }
+      },
+      {
+        "id": "E2",
+        "path": "adapter/convert.js",
+        "revision": "85be9e063dfe3cacf72ddb2f440c1f1c94796449",
+        "start": 1,
+        "end": 4,
+        "text": "function convert(v) {\n    const channel = \"rebate.posted.v2\";\n    return Math.min(v, 100);\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "fields:rebate.posted.v2 via submit, symbol:rebate via submit, symbol:posted via submit",
+        "status": "parsed",
+        "name": "convert",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "rebate.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "Math",
+            "channel",
+            "const",
+            "convert",
+            "posted",
+            "rebate"
+          ],
+          "handler": "",
+          "parameters": "(v)",
+          "calls": [
+            [
+              "Math",
+              "min"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "E3",
+        "path": "client/display.js",
+        "revision": "788b3defc84f3cb2e0114070ccef2602daaaad0a",
+        "start": 1,
+        "end": 4,
+        "text": "function display(y) {\n    const source = \"rebate.posted.v2\";\n    return y;\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "fields:rebate.posted.v2 via submit, symbol:rebate via submit, symbol:posted via submit",
+        "status": "parsed",
+        "name": "display",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "rebate.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "const",
+            "display",
+            "posted",
+            "rebate",
+            "source"
+          ],
+          "handler": "",
+          "parameters": "(y)",
+          "calls": []
+        }
+      }
+    ],
+    "specialty": "money",
+    "index": {
+      "omitted": 0,
+      "challenge": true,
+      "investigator": "financial",
+      "check": "Recompute the final amount at a legal rounding or cap boundary. Distinguish a transport promise from the required business transformation."
+    },
+    "seconds": 18.405,
+    "tokens": 4700,
+    "metered": true,
+    "knowledge": {
+      "possibleCalls": [],
+      "claims": [
+        {
+          "origin": "comment",
+          "path": "origin/Origin.java",
+          "revision": "cfd885092bcb0f51143480c891d2e9317745cbff",
+          "line": 2,
+          "statement": "// Credit five cents per purchase up to a maximum total of 100 cents.",
+          "environment": null,
+          "status": "unverified"
+        }
+      ]
+    },
+    "start": {
+      "target": "origin/Origin.java",
+      "line": 4,
+      "name": "submit",
+      "specialty": "invariants",
+      "intent": "uniform",
+      "fallback": false
+    }
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "decision": "INCONCLUSIVE",
+  "scope": "Development only. Repeated generated cases, no independent grades.",
+  "historicalNemotron": 4900968,
+  "cumulativeNemotronLowerBound": 4949124,
+  "models": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "attempts": 19,
+      "unmetered": 2,
+      "knownTokens": 48156
+    },
+    "qwen/qwen4-35b-a3b": {
+      "attempts": 5,
+      "unmetered": 1,
+      "knownTokens": 17396
+    },
+    "z-ai/glm-5.3-flash": {
+      "attempts": 2,
+      "unmetered": 2,
+      "knownTokens": 0
+    }
+  },
+  "blocks": {
+    "baseline": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "code": "a6b3376e64abba3413106a459b0606b38d3b6ee3",
+      "knownTokens": 4337,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 1799,
+          "metered": true
+        },
+        {
+          "system": "rebate",
+          "expected": "clean",
+          "verdict": "bug",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2538,
+          "metered": true
+        },
+        {
+          "system": "returns",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "rate"
+          ],
+          "tokens": 0,
+          "metered": false
+        }
+      ],
+      "unattempted": [
+        "tariff"
+      ]
+    },
+    "paced-baseline": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "code": "57a2c3a37308b77d0d69da306a96f977cdab0c28",
+      "knownTokens": 10212,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "bug",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2587,
+          "metered": true
+        },
+        {
+          "system": "rebate",
+          "expected": "clean",
+          "verdict": "bug",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2554,
+          "metered": true
+        },
+        {
+          "system": "returns",
+          "expected": "bug",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2466,
+          "metered": true
+        },
+        {
+          "system": "tariff",
+          "expected": "bug",
+          "verdict": "uncertain",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2605,
+          "metered": true
+        }
+      ],
+      "unattempted": []
+    },
+    "nemotron": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "code": "64b6f048de119238e15351c7e48c4afb2e2dc542",
+      "knownTokens": 8357,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2589,
+          "metered": true
+        },
+        {
+          "system": "rebate",
+          "expected": "clean",
+          "verdict": "bug",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2826,
+          "metered": true
+        },
+        {
+          "system": "returns",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "format"
+          ],
+          "tokens": 2942,
+          "metered": true
+        },
+        {
+          "system": "tariff",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "rate"
+          ],
+          "tokens": 0,
+          "metered": false
+        }
+      ],
+      "unattempted": []
+    },
+    "qwen": {
+      "model": "qwen/qwen4-35b-a3b",
+      "code": "64b6f048de119238e15351c7e48c4afb2e2dc542",
+      "knownTokens": 0,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "incomplete",
+          "stages": [
+            "invalid"
+          ],
+          "tokens": 0,
+          "metered": false
+        }
+      ],
+      "unattempted": [
+        "rebate",
+        "returns",
+        "tariff"
+      ]
+    },
+    "qwen-compatible": {
+      "model": "qwen/qwen4-35b-a3b",
+      "code": "de8a5bbf6a7226438386a3a94b98fbfc78e5e8e3",
+      "knownTokens": 17396,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 3509,
+          "metered": true
+        },
+        {
+          "system": "rebate",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2620,
+          "metered": true
+        },
+        {
+          "system": "returns",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "length"
+          ],
+          "tokens": 5621,
+          "metered": true
+        },
+        {
+          "system": "tariff",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "length"
+          ],
+          "tokens": 5646,
+          "metered": true
+        }
+      ],
+      "unattempted": []
+    },
+    "glm": {
+      "model": "z-ai/glm-5.3-flash",
+      "code": "64b6f048de119238e15351c7e48c4afb2e2dc542",
+      "knownTokens": 0,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "incomplete",
+          "stages": [
+            "idle"
+          ],
+          "tokens": 0,
+          "metered": false
+        }
+      ],
+      "unattempted": [
+        "rebate",
+        "returns",
+        "tariff"
+      ]
+    },
+    "glm-low": {
+      "model": "z-ai/glm-5.3-flash",
+      "code": "fb7dcce108e4d8c2849aec2ae57c4bca8f0da474",
+      "knownTokens": 0,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "incomplete",
+          "stages": [
+            "idle"
+          ],
+          "tokens": 0,
+          "metered": false
+        }
+      ],
+      "unattempted": [
+        "rebate",
+        "returns",
+        "tariff"
+      ]
+    },
+    "challenged": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "code": "60886078fa845a46768f7a82f763519912bab818",
+      "knownTokens": 16771,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2576,
+          "metered": true
+        },
+        {
+          "system": "rebate",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok",
+            "ok"
+          ],
+          "tokens": 4700,
+          "metered": true
+        },
+        {
+          "system": "returns",
+          "expected": "bug",
+          "verdict": "clean",
+          "stages": [
+            "ok",
+            "ok"
+          ],
+          "tokens": 4743,
+          "metered": true
+        },
+        {
+          "system": "tariff",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "ok",
+            "format"
+          ],
+          "tokens": 4752,
+          "metered": true
+        }
+      ],
+      "unattempted": []
+    },
+    "compact": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "code": "2851630675d4322c3647a1409600111ebf5c7b37",
+      "knownTokens": 8479,
+      "outcomes": [
+        {
+          "system": "settlement",
+          "expected": "clean",
+          "verdict": "clean",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2037,
+          "metered": true
+        },
+        {
+          "system": "rebate",
+          "expected": "clean",
+          "verdict": "bug",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2172,
+          "metered": true
+        },
+        {
+          "system": "returns",
+          "expected": "bug",
+          "verdict": "incomplete",
+          "stages": [
+            "format"
+          ],
+          "tokens": 2150,
+          "metered": true
+        },
+        {
+          "system": "tariff",
+          "expected": "bug",
+          "verdict": "uncertain",
+          "stages": [
+            "ok"
+          ],
+          "tokens": 2120,
+          "metered": true
+        }
+      ],
+      "unattempted": []
+    }
+  }
+}

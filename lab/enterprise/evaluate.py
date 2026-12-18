@@ -293,6 +293,21 @@ def transfer(plan, labels, rows):
     require(
         len(systems) >= 5 and {x[0] for x in expected} == set(systems), "system split"
     )
+    primary = {model for _, model, arm in plan["fixed"] if arm == "pr"}
+    seeds = {x[3] for x in expected}
+    require(
+        len(primary) == 1
+        and len(seeds) == 3
+        and expected
+        == {
+            (s, m, a, seed)
+            for s in systems
+            for m in primary
+            for a in ARMS
+            for seed in seeds
+        },
+        "unmatched transfer arms, model or seeds",
+    )
     pool = [(k, l) for family in labels.values() for k, l in family.items()]
     require(
         len(pool) == len({k for k, _ in pool}) >= 100

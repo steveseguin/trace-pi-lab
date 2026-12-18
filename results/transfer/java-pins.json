@@ -1,0 +1,831 @@
+[
+  {
+    "origin": "apache/commons-lang",
+    "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+    "javaLines": 106718,
+    "skipped": {},
+    "files": 265
+  },
+  {
+    "origin": "apache/commons-math",
+    "revision": "be05bf552a9fa967ce575e932d76adb1ab3cd7f4",
+    "javaLines": 143347,
+    "skipped": {},
+    "files": 672
+  },
+  {
+    "origin": "apache/commons-collections",
+    "revision": "c023e5b8eb2d55970c7448855b0dc0052768be12",
+    "javaLines": 82718,
+    "skipped": {},
+    "files": 368
+  },
+  {
+    "origin": "apache/commons-text",
+    "revision": "6e679d002458a0cdcd48042551e1710f1935effd",
+    "javaLines": 29872,
+    "skipped": {},
+    "files": 114
+  },
+  {
+    "origin": "apache/commons-csv",
+    "revision": "6dc672e8829e07ffcac0534f7aa23d3ec3e3c4c2",
+    "javaLines": 8064,
+    "skipped": {},
+    "files": 14
+  },
+  {
+    "origin": "apache/commons-cli",
+    "revision": "a17cf71b12db0fdeec8e99f40fb91319ebd1d956",
+    "javaLines": 9856,
+    "skipped": {},
+    "files": 37
+  },
+  {
+    "origin": "apache/commons-codec",
+    "revision": "739b31cfa5e2f28e243c8ffabef7868fd46cfed4",
+    "javaLines": 27547,
+    "skipped": {},
+    "files": 91
+  },
+  {
+    "origin": "apache/commons-compress",
+    "revision": "17572acc5620f574ae25b81525cbb04ad103c1db",
+    "javaLines": 95597,
+    "skipped": {},
+    "files": 429
+  },
+  {
+    "origin": "apache/commons-dbcp",
+    "revision": "1c62f76afbe36d453c2c2f37d3eff8ef999261cc",
+    "javaLines": 26822,
+    "skipped": {},
+    "files": 70
+  },
+  {
+    "origin": "apache/commons-pool",
+    "revision": "74ef078ff75e6ef83d849da6fbe3b8d8c7d88bf7",
+    "javaLines": 15737,
+    "skipped": {},
+    "files": 55
+  },
+  {
+    "origin": "apache/commons-beanutils",
+    "revision": "2d7d705f160d07b0787ac00e7a6f0dbd76ad182e",
+    "javaLines": 24765,
+    "skipped": {},
+    "files": 125
+  },
+  {
+    "origin": "apache/commons-configuration",
+    "revision": "b7ca1d0401e3d64db052cbd5c9b40889c9ca5d0c",
+    "javaLines": 55815,
+    "skipped": {},
+    "files": 268
+  },
+  {
+    "origin": "apache/commons-io",
+    "revision": "d0704310c1faed94ce691e1ffebb05787161854f",
+    "javaLines": 63985,
+    "skipped": {},
+    "files": 279
+  },
+  {
+    "origin": "apache/commons-fileupload",
+    "revision": "03b036055b7b4d96b7e3ec4ca0f9cee62984c1aa",
+    "javaLines": 7171,
+    "skipped": {},
+    "files": 46
+  },
+  {
+    "origin": "apache/commons-net",
+    "revision": "9d786b4e4eb051c180af87e132f21af40e14a29e",
+    "javaLines": 43935,
+    "skipped": {},
+    "files": 219
+  },
+  {
+    "origin": "apache/commons-validator",
+    "revision": "75d197070fe8e640b02518065ca4d2ee997df575",
+    "javaLines": 20437,
+    "skipped": {},
+    "files": 74
+  },
+  {
+    "origin": "apache/commons-exec",
+    "revision": "87c5a1900454c7dbb6774041d0c12f9cf52da9ae",
+    "javaLines": 5177,
+    "skipped": {},
+    "files": 38
+  },
+  {
+    "origin": "apache/commons-rng",
+    "revision": "80b507797e70b2c681e5f8b5d7a145f28880459f",
+    "javaLines": 65736,
+    "skipped": {},
+    "files": 268
+  },
+  {
+    "origin": "apache/commons-numbers",
+    "revision": "ac4c80086767adc4e333461b5fa37a4da085f6ea",
+    "javaLines": 74583,
+    "skipped": {},
+    "files": 160
+  },
+  {
+    "origin": "apache/commons-statistics",
+    "revision": "7190a646b3a9662898c3e51905aca14a0981c214",
+    "javaLines": 52620,
+    "skipped": {},
+    "files": 207
+  },
+  {
+    "origin": "apache/commons-geometry",
+    "revision": "dd0aa5217de781f0b12cca3b1ce6f944743d8bf0",
+    "javaLines": 58957,
+    "skipped": {},
+    "files": 298
+  },
+  {
+    "origin": "apache/commons-imaging",
+    "revision": "2aab5cd62ba1165f63331242d1f265683226bf14",
+    "javaLines": 61281,
+    "skipped": {},
+    "files": 417
+  },
+  {
+    "origin": "apache/commons-bcel",
+    "revision": "0bcc6cec07ec3128c49e7481a4c5360fd87f75ee",
+    "javaLines": 72164,
+    "skipped": {},
+    "files": 409
+  },
+  {
+    "origin": "apache/commons-jexl",
+    "revision": "13615a65503c37f3d87e0db5ce6ad4204501afd4",
+    "javaLines": 39623,
+    "skipped": {},
+    "files": 133
+  },
+  {
+    "origin": "apache/commons-vfs",
+    "revision": "c8a3c4b252c9d9701b4cf487e1013ea2e8fdb4c3",
+    "javaLines": 53667,
+    "skipped": {},
+    "files": 387
+  },
+  {
+    "origin": "apache/commons-email",
+    "revision": "6896db2973944eaa349c0261f52ef1faaa478b9d",
+    "javaLines": 10385,
+    "skipped": {},
+    "files": 51
+  },
+  {
+    "origin": "apache/commons-logging",
+    "revision": "6b8859d08f41b48c1a8d96dd269ca0fecf0376cb",
+    "javaLines": 7439,
+    "skipped": {},
+    "files": 20
+  },
+  {
+    "origin": "apache/commons-digester",
+    "revision": "323d7abb2df69dcb1bc414947b68a181c65a5d45",
+    "javaLines": 26694,
+    "skipped": {},
+    "files": 209
+  },
+  {
+    "origin": "apache/commons-dbutils",
+    "revision": "1d935fe34a0d02eb64b82829f2b998909a9e4cb0",
+    "javaLines": 8193,
+    "skipped": {},
+    "files": 50
+  },
+  {
+    "origin": "apache/commons-parent",
+    "revision": "b6b6c337a58aea9fc7db474bad103ce028c770d6",
+    "javaLines": 0,
+    "skipped": {},
+    "files": 1
+  },
+  {
+    "origin": "apache/maven",
+    "revision": "d7df230c6dfcc4d3c43d5b157009e1b0d5101f84",
+    "javaLines": 267228,
+    "skipped": {},
+    "files": 2016
+  },
+  {
+    "origin": "apache/maven-resolver",
+    "revision": "e0a142b6cadf7ae4ab423e9a353fd1bf83cfa162",
+    "javaLines": 98667,
+    "skipped": {},
+    "files": 678
+  },
+  {
+    "origin": "apache/maven-shared-utils",
+    "revision": "6e4ff567b9eb40115b747b446d42c5e46d42fd52",
+    "javaLines": 15965,
+    "skipped": {},
+    "files": 63
+  },
+  {
+    "origin": "apache/maven-compiler-plugin",
+    "revision": "ce4ee01d9521add8f0d7d3b74499206e6534ad8e",
+    "javaLines": 10760,
+    "skipped": {},
+    "files": 220
+  },
+  {
+    "origin": "apache/maven-surefire",
+    "revision": "49435c26ed51cc15cf10458a4ad4cfe05cd57013",
+    "javaLines": 48253,
+    "skipped": {},
+    "files": 374
+  },
+  {
+    "origin": "apache/maven-jar-plugin",
+    "revision": "5eb0757abc3008b49108c6a149de9ffc1bd2dc55",
+    "javaLines": 968,
+    "skipped": {},
+    "files": 11
+  },
+  {
+    "origin": "apache/maven-resources-plugin",
+    "revision": "61450233f9f794db3f3e0c76146c25040c813960",
+    "javaLines": 913,
+    "skipped": {},
+    "files": 6
+  },
+  {
+    "origin": "apache/maven-shade-plugin",
+    "revision": "4f948b7796c5c44984fcb022801b548774904178",
+    "javaLines": 14019,
+    "skipped": {
+      "src/it/projects/mini-jar-jdk11+/src/main/java/Main.java": "path or size"
+    },
+    "files": 131
+  },
+  {
+    "origin": "apache/maven-dependency-plugin",
+    "revision": "724cea68671a0ed546292d228458b69d79432650",
+    "javaLines": 20187,
+    "skipped": {},
+    "files": 116
+  },
+  {
+    "origin": "apache/maven-enforcer",
+    "revision": "051fdbb65248fa23de58f31093ea2b3d3c203c24",
+    "javaLines": 13074,
+    "skipped": {},
+    "files": 99
+  },
+  {
+    "origin": "apache/maven-clean-plugin",
+    "revision": "bcf9f682eeacff7ae9e2b25cd6514c2a2267c3c1",
+    "javaLines": 1144,
+    "skipped": {},
+    "files": 6
+  },
+  {
+    "origin": "apache/maven-install-plugin",
+    "revision": "a6fa67ee5c1ffcd13859da6105ae85fcb0cc2112",
+    "javaLines": 1114,
+    "skipped": {},
+    "files": 3
+  },
+  {
+    "origin": "apache/maven-deploy-plugin",
+    "revision": "295444911245b57429877bdd3d9756ab37e948cf",
+    "javaLines": 1585,
+    "skipped": {},
+    "files": 8
+  },
+  {
+    "origin": "apache/maven-site-plugin",
+    "revision": "979bd22874014e16a66e417e90d3ede37fd186de",
+    "javaLines": 6312,
+    "skipped": {},
+    "files": 73
+  },
+  {
+    "origin": "apache/maven-archiver",
+    "revision": "0fa131f2d61915f95737dc6a6847e2fefa2b2e69",
+    "javaLines": 1907,
+    "skipped": {},
+    "files": 7
+  },
+  {
+    "origin": "apache/maven-filtering",
+    "revision": "2ee770d74bbb3444eb64ff94d328c1fa25ecaaf7",
+    "javaLines": 4395,
+    "skipped": {},
+    "files": 22
+  },
+  {
+    "origin": "apache/maven-javadoc-plugin",
+    "revision": "0f245a1469894ad2d1fe9b226f65614c688d8a7a",
+    "javaLines": 17817,
+    "skipped": {
+      "src/it/projects/output-encoding/default/src/main/java/Test.java": "encoding"
+    },
+    "files": 256
+  },
+  {
+    "origin": "apache/maven-war-plugin",
+    "revision": "c4a60af0197cd178bab71140418caefd1601d6ce",
+    "javaLines": 5078,
+    "skipped": {},
+    "files": 28
+  },
+  {
+    "origin": "apache/maven-checkstyle-plugin",
+    "revision": "699ea2fa68486c958976f3aada1f37b5edc60c40",
+    "javaLines": 6875,
+    "skipped": {},
+    "files": 63
+  },
+  {
+    "origin": "apache/maven-assembly-plugin",
+    "revision": "16e29a32a504c905162b24fdeb87439b91418007",
+    "javaLines": 14270,
+    "skipped": {},
+    "files": 181
+  },
+  {
+    "origin": "apache/maven-antrun-plugin",
+    "revision": "6976a92c3fd238d9a934ed1a9942277d01b2d794",
+    "javaLines": 1454,
+    "skipped": {},
+    "files": 14
+  },
+  {
+    "origin": "apache/logging-log4j2",
+    "revision": "3f259a78c54e222fb9ef063ba8e2edc5cbf17c06",
+    "javaLines": 235387,
+    "skipped": {},
+    "files": 1593
+  },
+  {
+    "origin": "apache/avro",
+    "revision": "c5724efd903f9b2a30bb5236f5353f942d7ac1f2",
+    "javaLines": 77448,
+    "skipped": {},
+    "files": 467
+  },
+  {
+    "origin": "apache/parquet-java",
+    "revision": "ff4201876590afcbec8a79937f6bcb595fdb2901",
+    "javaLines": 127792,
+    "skipped": {},
+    "files": 637
+  },
+  {
+    "origin": "apache/calcite",
+    "revision": "fdddfc9ae8e087f5c2e642d74b075f9ff709f441",
+    "javaLines": 531498,
+    "skipped": {},
+    "files": 2243
+  },
+  {
+    "origin": "apache/arrow-java",
+    "revision": "b867efad60e0aa0cd43c45a4d2e196fd9fad469d",
+    "javaLines": 141231,
+    "skipped": {},
+    "files": 904
+  },
+  {
+    "origin": "apache/pdfbox",
+    "revision": "335b9427968ab3340955a699adc56b61d930484d",
+    "javaLines": 245631,
+    "skipped": {},
+    "files": 1098
+  },
+  {
+    "origin": "apache/tika",
+    "revision": "76c7d9be1a9de4572ffd4217d8ce699a8b43064e",
+    "javaLines": 297609,
+    "skipped": {},
+    "files": 1637
+  },
+  {
+    "origin": "apache/lucene",
+    "revision": "3de32d448b6b7ee6e1c3b5efd2a80f93acc7361a",
+    "javaLines": 15973,
+    "skipped": {},
+    "files": 83
+  },
+  {
+    "origin": "apache/kafka",
+    "revision": "f023f1460d59417c4aad9962931a5bccece5b214",
+    "javaLines": 699411,
+    "skipped": {},
+    "files": 3866
+  },
+  {
+    "origin": "apache/flink",
+    "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856",
+    "javaLines": 1548187,
+    "skipped": {},
+    "files": 9800
+  },
+  {
+    "origin": "FasterXML/jackson-core",
+    "revision": "b7929af19cd065c6b5af355926e6d0b264a6878c",
+    "javaLines": 62545,
+    "skipped": {},
+    "files": 141
+  },
+  {
+    "origin": "FasterXML/jackson-databind",
+    "revision": "e5af0ba5c6289d57f91708775d82f815873ff27e",
+    "javaLines": 154434,
+    "skipped": {},
+    "files": 580
+  },
+  {
+    "origin": "FasterXML/jackson-annotations",
+    "revision": "4cffc45fdd1a41e2f57a3919e2451a02334dc83a",
+    "javaLines": 6546,
+    "skipped": {},
+    "files": 50
+  },
+  {
+    "origin": "FasterXML/jackson-dataformat-xml",
+    "revision": "9573a937c94c6c15fb439f52486272d814f7beb0",
+    "javaLines": 12690,
+    "skipped": {},
+    "files": 62
+  },
+  {
+    "origin": "FasterXML/jackson-dataformats-text",
+    "revision": "6e75caf999a87810a059e2bdf41358beac3fd3ac",
+    "javaLines": 24699,
+    "skipped": {},
+    "files": 75
+  },
+  {
+    "origin": "FasterXML/jackson-dataformats-binary",
+    "revision": "6949fb293ef0538aa0eb9c6bd0a26d682919cf5b",
+    "javaLines": 49748,
+    "skipped": {},
+    "files": 184
+  },
+  {
+    "origin": "FasterXML/jackson-module-kotlin",
+    "revision": "6fccb8685702a7d48a18960c335bf423cb142b90",
+    "javaLines": 136,
+    "skipped": {},
+    "files": 4
+  },
+  {
+    "origin": "FasterXML/jackson-modules-base",
+    "revision": "d90da9ccff321136f5774c9de29fe3f5c108d54c",
+    "javaLines": 18219,
+    "skipped": {},
+    "files": 147
+  },
+  {
+    "origin": "FasterXML/jackson-modules-java8",
+    "revision": "39b4f222f15577cc0ae267c92cdd136fb73e9abe",
+    "javaLines": 7997,
+    "skipped": {},
+    "files": 81
+  },
+  {
+    "origin": "FasterXML/jackson-datatype-joda",
+    "revision": "b77ab9d9687b4af72597e53d707185f3bae10621",
+    "javaLines": 3777,
+    "skipped": {},
+    "files": 47
+  },
+  {
+    "origin": "google/gson",
+    "revision": "e44a74aa314719656369f5f6773fe0d358f8a8cd",
+    "javaLines": 24284,
+    "skipped": {},
+    "files": 124
+  },
+  {
+    "origin": "google/guava",
+    "revision": "2a9e835fa9e1f2c8ab5a5f0ec2411967dbce43a5",
+    "javaLines": 0,
+    "skipped": {},
+    "files": 1
+  },
+  {
+    "origin": "google/guice",
+    "revision": "b85c4e2b683ccf895dbaee02326197559330694c",
+    "javaLines": 64,
+    "skipped": {},
+    "files": 3
+  },
+  {
+    "origin": "google/auto",
+    "revision": "38c51735bdd277d677e428006f46258ec4d1c530",
+    "javaLines": 24007,
+    "skipped": {},
+    "files": 132
+  },
+  {
+    "origin": "google/jimfs",
+    "revision": "a5e757cfa487074a037204b3c7c501fa16708877",
+    "javaLines": 12490,
+    "skipped": {},
+    "files": 63
+  },
+  {
+    "origin": "google/error-prone",
+    "revision": "c55a4b91aef4e4ab35026e8f0b25aa39906c279d",
+    "javaLines": 176436,
+    "skipped": {},
+    "files": 1081
+  },
+  {
+    "origin": "google/truth",
+    "revision": "ca4b147f35dc568860d07b7efb46d2a1e19a4719",
+    "javaLines": 29990,
+    "skipped": {},
+    "files": 103
+  },
+  {
+    "origin": "google/dagger",
+    "revision": "97f1402c0fa17c3faf9847d556b1e9dd853dbd11",
+    "javaLines": 5852,
+    "skipped": {},
+    "files": 128
+  },
+  {
+    "origin": "spring-projects/spring-framework",
+    "revision": "354d7ae23af7edc3e57ccad2018a41cc762d2173",
+    "javaLines": 801520,
+    "skipped": {},
+    "files": 5470
+  },
+  {
+    "origin": "spring-projects/spring-data-commons",
+    "revision": "c9a867ea9a6293ebe93f64cc27a6cb1ba2391dcf",
+    "javaLines": 94653,
+    "skipped": {},
+    "files": 644
+  },
+  {
+    "origin": "spring-projects/spring-data-jpa",
+    "revision": "f3ddf892d566011d41e012ff85502a5f3be7f2ea",
+    "javaLines": 44325,
+    "skipped": {},
+    "files": 237
+  },
+  {
+    "origin": "spring-projects/spring-data-mongodb",
+    "revision": "5fc8613f10f2aa58696cdb34c96a6fb9f6bae3aa",
+    "javaLines": 145212,
+    "skipped": {},
+    "files": 667
+  },
+  {
+    "origin": "spring-projects/spring-data-redis",
+    "revision": "c6bedc6fcf2c2c82a45f6a0f0e8bb15eaef15ede",
+    "javaLines": 150860,
+    "skipped": {},
+    "files": 619
+  },
+  {
+    "origin": "spring-projects/spring-data-rest",
+    "revision": "0cd14bcae71ac9493f390850f9818e7e9c7958dc",
+    "javaLines": 32005,
+    "skipped": {},
+    "files": 303
+  },
+  {
+    "origin": "spring-projects/spring-integration",
+    "revision": "9d699e1d48c074b52648ccf4e06c4652926f05aa",
+    "javaLines": 240936,
+    "skipped": {},
+    "files": 2171
+  },
+  {
+    "origin": "spring-projects/spring-batch",
+    "revision": "b21fa04d249778f1e6c5cf5c1e6bcd8d8af765bb",
+    "javaLines": 101784,
+    "skipped": {},
+    "files": 1012
+  },
+  {
+    "origin": "spring-projects/spring-retry",
+    "revision": "40f557cc27ab404b2f3775c4a022ebc4838e0e36",
+    "javaLines": 11250,
+    "skipped": {},
+    "files": 93
+  },
+  {
+    "origin": "spring-projects/spring-kafka",
+    "revision": "4900adde64545f5824b6b06d16791c038e88fc51",
+    "javaLines": 63818,
+    "skipped": {},
+    "files": 415
+  },
+  {
+    "origin": "spring-projects/spring-amqp",
+    "revision": "7fee3961809c27abe9956b94cc92af0b203ff304",
+    "javaLines": 67307,
+    "skipped": {},
+    "files": 455
+  },
+  {
+    "origin": "spring-projects/spring-webflow",
+    "revision": "4bc51cf460613353e7b7f4bfa018bf1cffdfc323",
+    "javaLines": 53931,
+    "skipped": {},
+    "files": 535
+  },
+  {
+    "origin": "spring-projects/spring-ws",
+    "revision": "6811a3c3f61aef0324007c57aad81ed532513892",
+    "javaLines": 52964,
+    "skipped": {},
+    "files": 606
+  },
+  {
+    "origin": "eclipse-collections/eclipse-collections",
+    "revision": "430e933cab99c9b36f5045db3ceadec79c61ef96",
+    "javaLines": 221701,
+    "skipped": {},
+    "files": 1024
+  },
+  {
+    "origin": "JodaOrg/joda-time",
+    "revision": "21de5266d166b555a0cef56343c9c18cfa5c7a01",
+    "javaLines": 72360,
+    "skipped": {},
+    "files": 167
+  },
+  {
+    "origin": "JodaOrg/joda-money",
+    "revision": "39d5bbf91c01dcac8234cc2fb3ac167320df670c",
+    "javaLines": 7027,
+    "skipped": {},
+    "files": 25
+  },
+  {
+    "origin": "jfree/jfreechart",
+    "revision": "c5c7130c82b6352feb825fbb60e5837fd61bba96",
+    "javaLines": 211117,
+    "skipped": {},
+    "files": 667
+  },
+  {
+    "origin": "junit-team/junit4",
+    "revision": "890f3c972647de378f25e7271d8fbbd9d3456b79",
+    "javaLines": 19976,
+    "skipped": {},
+    "files": 220
+  },
+  {
+    "origin": "junit-team/junit-framework",
+    "revision": "b6b046cc0487de6f00519a31bab54451d46108c2",
+    "javaLines": 106945,
+    "skipped": {},
+    "files": 930
+  },
+  {
+    "origin": "mockito/mockito",
+    "revision": "6cdb55625f65834c8a46d32099f5555235de3277",
+    "javaLines": 44446,
+    "skipped": {},
+    "files": 497
+  },
+  {
+    "origin": "assertj/assertj",
+    "revision": "55bfcdcbc3fa6ada9e4a47c15702166fb797bea7",
+    "javaLines": 152785,
+    "skipped": {},
+    "files": 766
+  },
+  {
+    "origin": "awaitility/awaitility",
+    "revision": "2947cf835fc61d9798b949be379a3da44ca85cb7",
+    "javaLines": 8439,
+    "skipped": {},
+    "files": 85
+  },
+  {
+    "origin": "hamcrest/JavaHamcrest",
+    "revision": "3d58e993a5d12e65ec1309497cf8fab4bf5f3645",
+    "javaLines": 10473,
+    "skipped": {},
+    "files": 105
+  },
+  {
+    "origin": "jhy/jsoup",
+    "revision": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+    "javaLines": 31271,
+    "skipped": {},
+    "files": 103
+  },
+  {
+    "origin": "qos-ch/slf4j",
+    "revision": "69d28be9fba7a9c0072dfbac8cbee8e40bb965d5",
+    "javaLines": 22696,
+    "skipped": {},
+    "files": 184
+  },
+  {
+    "origin": "qos-ch/logback",
+    "revision": "cbc0a43ab2d8b51635dfd07151e928da221bd56b",
+    "javaLines": 68530,
+    "skipped": {},
+    "files": 717
+  },
+  {
+    "origin": "mybatis/mybatis-3",
+    "revision": "d19c696ea1cadb1b95cd06022129e992a4e3bb38",
+    "javaLines": 40139,
+    "skipped": {},
+    "files": 394
+  },
+  {
+    "origin": "mybatis/spring",
+    "revision": "ac4e45b5649d964041d7bf9a04593f855024bc62",
+    "javaLines": 5122,
+    "skipped": {},
+    "files": 34
+  },
+  {
+    "origin": "mybatis/generator",
+    "revision": "eb4ca1c7d7d4d5e29dd2ff1f965fa514bd191c4d",
+    "javaLines": 45442,
+    "skipped": {},
+    "files": 419
+  },
+  {
+    "origin": "mapstruct/mapstruct",
+    "revision": "c88e7b6bc9190a4809345855ea15ef2d0e352770",
+    "javaLines": 57464,
+    "skipped": {},
+    "files": 599
+  },
+  {
+    "origin": "openfeign/feign",
+    "revision": "916e723fcfc59cf7dd0c328a4ec950efd550b6d2",
+    "javaLines": 42003,
+    "skipped": {},
+    "files": 340
+  },
+  {
+    "origin": "reactor/reactor-core",
+    "revision": "b5f5fcce4bc99e85913796f3770a047f6a00f1c3",
+    "javaLines": 139297,
+    "skipped": {},
+    "files": 504
+  },
+  {
+    "origin": "reactor/reactor-netty",
+    "revision": "bdf00daff94dc67e430b015574fa091ea3ba07e4",
+    "javaLines": 75606,
+    "skipped": {},
+    "files": 545
+  },
+  {
+    "origin": "ReactiveX/RxJava",
+    "revision": "29080e73224fe30d7ed23f61189a2ed7bfef36f1",
+    "javaLines": 202819,
+    "skipped": {
+      "src/main/java/io/reactivex/rxjava4/core/Flowable.java": "path or size"
+    },
+    "files": 1016
+  },
+  {
+    "origin": "vavr-io/vavr",
+    "revision": "56325ea8379d86ec18303d1edae41f67c5ced860",
+    "javaLines": 51575,
+    "skipped": {
+      "vavr/src/main/java/io/vavr/$.java": "path or size"
+    },
+    "files": 67
+  },
+  {
+    "origin": "jOOQ/jOOQ",
+    "revision": "10c8050fadb03db4248fd4a24c870022d91d6fea",
+    "javaLines": 780794,
+    "skipped": {
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$checkConstraints.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$fields.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$functionArguments.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$functions.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$generators.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$indexSegments.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$indices.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$procedureParameters.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$procedures.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$refConstraints.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$relationConstraints.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$relationFields.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$relations.java": "path or size",
+      "jOOQ-meta/src/main/java/org/jooq/meta/firebird/rdb/tables/Rdb$triggers.java": "path or size",
+      "jOOQ/src/main/java/org/jooq/impl/DSL.java": "path or size"
+    },
+    "files": 2702
+  }
+]

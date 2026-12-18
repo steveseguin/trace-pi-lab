@@ -9,11 +9,12 @@ from unittest.mock import Mock
 from lab.enterprise.catalog import analyze, connect, refresh
 from lab.enterprise.knowledge import specialist
 from lab.enterprise.lineage import compare, shapes
+from lab.enterprise.registry import registry
 from lab.enterprise.runner import execute, verify
 from lab.enterprise.search import imported_boundaries, packet, starts
 from lab.enterprise.study import ARMS, run
 from lab.v2.slice import commit
-from scripts.transfer_cases import design, scalar, scenario, witness
+from scripts.transfer_cases import design, export, scalar, scenario, witness
 from tests.test_enterprise import ROOT, response
 
 
@@ -72,6 +73,14 @@ class Price implements Quote {
         self.assertEqual(p["excerpts"][1]["start"], 4)
         self.assertEqual(p["knowledge"]["claims"][0]["status"], "unverified")
         self.assertEqual(p["knowledge"]["claims"][0]["line"], 5)
+        evidence = registry(self.db, "minimum")
+        self.assertEqual(evidence["totalIndexed"], 1)
+        self.assertEqual(
+            evidence["claims"][0]["revision"], m["repos"]["client"]["revision"]
+        )
+        self.assertEqual(evidence["claims"][0]["status"], "unverified")
+        self.assertEqual(registry(self.db, "MINIMUM"), evidence)
+        self.assertEqual(registry(self.db, "other")["claims"], [])
         jobs = list(starts(self.db, gen, 40721, 30, "imports"))
         self.assertEqual(len(jobs), len({(j["target"], j["line"]) for j in jobs}))
         self.assertTrue(
@@ -112,6 +121,26 @@ class Price implements Quote {
         self.assertEqual(recall.call_count, 2)
         with self.assertRaises(ValueError):
             execute(self.db, memory=True)
+
+    def test_replay_disputed_controls(self):
+        root = Path(__file__).resolve().parents[1] / "results/transfer/challenged"
+        for i in (1, 2):
+            record = json.loads((root / f"{i}.json").read_text())
+            name, broken, signature = design()[i]
+            self.assertEqual(signature, record["signature"])
+            self.assertEqual(record["attempt"]["verdict"], "clean")
+            src = scenario(name, broken)
+            refresh(self.db, self.dir, export(self.dir, src, record["model"]))
+            dispute = record["attempt"]["counterevidence"]
+            review, check = response(), response("clean")
+            review[1].update(summary=dispute["summary"], findings=dispute["initial"])
+            check[1].update(dispute["response"])
+            trial = Mock(side_effect=[review, check])
+            result = execute(self.db, live=True, hosted=True, trial=trial, challenge=True)
+            a = result["attempts"][0]
+            self.assertEqual(a["verdict"], "uncertain")
+            self.assertEqual(a["counterevidence"]["response"], dispute["response"])
+            self.assertEqual(trial.call_count, 2)
 
     def test_counterevidence(self):
         for i, (verdict, expected, actual, final) in enumerate(

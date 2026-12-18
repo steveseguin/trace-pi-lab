@@ -366,6 +366,21 @@ class EvaluatorTest(unittest.TestCase):
         self.assertIn("validIntegration", extra["unmeasured"])
         with self.assertRaisesRegex(ValueError, "commitment"):
             assess(plan, labels, rows, observations, "tampered")
+        for invalid in ({"familiar": True}, {"family": "absent"}, {"falseRules": 2}):
+            bad = [{**observations[0], **invalid}]
+            with self.assertRaises(ValueError):
+                assess(
+                    plan,
+                    labels,
+                    rows,
+                    bad,
+                    digest([plan["commitment"], labels, rows, bad]),
+                )
+        # A self-consistent digest alone cannot establish matched seeds across arms.
+        other = [(*plan["transfer"][0][:3], 99), *plan["transfer"][1:]]
+        altered = dict(plan, transfer=other, commitment=digest([plan["fixed"], other]))
+        with self.assertRaisesRegex(ValueError, "unmatched transfer"):
+            transfer(altered, labels, [dict(rows[0], assignment=other[0]), *rows[1:]])
         result = transfer(plan, labels, rows)
         self.assertTrue(all(result["checks"].values()))
         self.assertEqual(result["labDecision"], "INCONCLUSIVE")
@@ -440,6 +455,7 @@ class ConsoleTest(unittest.TestCase):
                         "init",
                         "refresh",
                         "coverage",
+                        "knowledge",
                         "explore",
                         "report",
                         "verify",

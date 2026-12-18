@@ -1,0 +1,217 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "signature": "e72021f20fdaecbe1ffcd5c0c976a47a1a7567e36e129eebc4d2814787777a94",
+  "system": "returns",
+  "metered": true,
+  "code": "64b6f048de119238e15351c7e48c4afb2e2dc542",
+  "witness": {
+    "checked": 30,
+    "differences": 29,
+    "first": [
+      [
+        2,
+        77,
+        74.0
+      ]
+    ],
+    "expected": "bug"
+  },
+  "audit": {
+    "run": "3afb591f2fe68250b1dce463c36d0c8ad75618f9712ad790958720a6b911bd54",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": true
+  },
+  "attempt": {
+    "arm": "v2",
+    "caseHash": "55ab984feb444bb14ddaae2276c7fd9d4d32a95364f0504cad9982a76749eb12",
+    "revisions": {
+      "adapter": "9a3c18eb8ec59310011b2165016732a1701fd493",
+      "client": "9dc7ee8db09690709bc695142331ba67dc618717",
+      "origin": "24ea9823417718aaeb9d1ae9f1cb52e96f234ce0"
+    },
+    "variant": "single",
+    "verdict": "incomplete",
+    "findings": [],
+    "refuted": [],
+    "summary": "",
+    "stages": [
+      {
+        "status": "format",
+        "format": "invalid",
+        "answerCharacters": 1537,
+        "seconds": 16.112,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2942,
+        "inputTokens": 1496,
+        "outputTokens": 1446,
+        "cached": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "f0b923f346829b1db5a7b332b1218e098aa5eb810fa878ff22edadfb05192e04",
+        "stage": "hypothesis"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "E1",
+        "path": "origin/Origin.java",
+        "revision": "24ea9823417718aaeb9d1ae9f1cb52e96f234ce0",
+        "start": 2,
+        "end": 7,
+        "text": "    // Input is returned item count. Deduct a single handling fee of 3 cents per return from the 40 cents per item refund.\n    // Public input x is an integer in [1, 30], step 1.\n    double submit(int x) {\n        String destination = \"returns.posted.v2\";\n        return x * 40;\n    }",
+        "clipped": false,
+        "active": true,
+        "reason": "start",
+        "status": "parsed",
+        "name": "submit",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "returns.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "destination",
+            "double",
+            "posted",
+            "returns",
+            "submit"
+          ],
+          "handler": "",
+          "parameters": "(int x)",
+          "calls": [],
+          "implements": [
+            "Origin.submit/1"
+          ],
+          "invokes": [],
+          "returns": [
+            6
+          ],
+          "channels": {
+            "returns.posted.v2": [
+              "reader"
+            ]
+          }
+        }
+      },
+      {
+        "id": "E2",
+        "path": "adapter/convert.js",
+        "revision": "9a3c18eb8ec59310011b2165016732a1701fd493",
+        "start": 1,
+        "end": 4,
+        "text": "function convert(v) {\n    const channel = \"returns.posted.v2\";\n    return v - 3 * (v / 40);\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "fields:returns.posted.v2 via submit, symbol:returns via submit, symbol:posted via submit",
+        "status": "parsed",
+        "name": "convert",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "returns.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "channel",
+            "const",
+            "convert",
+            "posted",
+            "returns"
+          ],
+          "handler": "",
+          "parameters": "(v)",
+          "calls": []
+        }
+      },
+      {
+        "id": "E3",
+        "path": "client/display.js",
+        "revision": "9dc7ee8db09690709bc695142331ba67dc618717",
+        "start": 1,
+        "end": 4,
+        "text": "function display(y) {\n    const source = \"returns.posted.v2\";\n    return y;\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "fields:returns.posted.v2 via submit, symbol:returns via submit, symbol:posted via submit",
+        "status": "parsed",
+        "name": "display",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "returns.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "const",
+            "display",
+            "posted",
+            "returns",
+            "source"
+          ],
+          "handler": "",
+          "parameters": "(y)",
+          "calls": []
+        }
+      }
+    ],
+    "specialty": "money",
+    "index": {
+      "omitted": 0,
+      "investigator": "financial",
+      "check": "Recompute the final amount at a legal rounding or cap boundary. Distinguish a transport promise from the required business transformation."
+    },
+    "seconds": 16.113,
+    "tokens": 2942,
+    "metered": true,
+    "knowledge": {
+      "possibleCalls": [],
+      "claims": []
+    },
+    "start": {
+      "target": "origin/Origin.java",
+      "line": 4,
+      "name": "submit",
+      "specialty": "invariants",
+      "intent": "uniform",
+      "fallback": false
+    }
+  }
+}

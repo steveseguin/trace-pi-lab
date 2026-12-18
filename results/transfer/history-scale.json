@@ -1,0 +1,50 @@
+{
+  "kind": "development, unknown deployments, no hosted inference",
+  "repos": 4,
+  "javaFiles": 11058,
+  "javaLinesIncludingComments": 1846077,
+  "parseErrors": 12,
+  "refresh": {
+    "generation": "61816f94927481eaa7df1c2138a5af6eefffd77f56265c93986de8e2b30f612f",
+    "files": 11061,
+    "lines": 1849871,
+    "parsedBlobs": 11057,
+    "reused": 4,
+    "setupTokens": 0,
+    "readSeconds": 1.3815699350088835,
+    "parseSeconds": 30.20116480407887,
+    "writeSeconds": 9.301313166259206,
+    "excluded": {},
+    "failures": [
+      "apache--flink/flink-quickstart/flink-quickstart-java/src/main/resources/archetype-resources/src/main/java/BatchJob.java",
+      "apache--flink/flink-quickstart/flink-quickstart-java/src/main/resources/archetype-resources/src/main/java/StreamingJob.java",
+      "apache--flink/flink-walkthroughs/flink-walkthrough-datastream-java/src/main/resources/archetype-resources/src/main/java/FraudDetectionJob.java",
+      "apache--flink/flink-walkthroughs/flink-walkthrough-datastream-java/src/main/resources/archetype-resources/src/main/java/FraudDetector.java",
+      "apache--flink/flink-walkthroughs/flink-walkthrough-table-java/src/main/resources/archetype-resources/src/main/java/SpendReport.java",
+      "apache--hadoop/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/webapp/ResponseInfo.java",
+      "apache--hadoop/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/webapp/hamlet/Hamlet.java",
+      "apache--hadoop/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/webapp/hamlet/HamletImpl.java",
+      "apache--hadoop/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-common/src/main/java/org/apache/hadoop/yarn/webapp/hamlet/HamletSpec.java",
+      "apache--kafka/streams/quickstart/java/src/main/resources/archetype-resources/src/main/java/LineSplit.java",
+      "apache--kafka/streams/quickstart/java/src/main/resources/archetype-resources/src/main/java/Pipe.java",
+      "apache--kafka/streams/quickstart/java/src/main/resources/archetype-resources/src/main/java/WordCount.java"
+    ],
+    "seconds": 42.65515637000499
+  },
+  "coldSeconds": 42.86536778300069,
+  "queries": 100,
+  "seed": 40721,
+  "selectionDigest": "15be897529ceba5d799380754184a2c42a38ff27266f599a27a38dc77e534a3c",
+  "workers": 4,
+  "warmSeconds": {
+    "50": 0.1905350559973158,
+    "95": 0.5165179809991969,
+    "99": 0.6415229330013972,
+    "100": 1.0041210769995814
+  },
+  "packetsSpanningRepos": 39,
+  "explicitUnknown": 100,
+  "packetsWithCallCandidates": 65,
+  "peakRSSKiB": 163896,
+  "databaseBytes": 319807488
+}

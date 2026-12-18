@@ -1,0 +1,218 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "signature": "037d8a0392ed599b7feda7bba7c6e446104d6aae4de37c774e6646d25d9666a5",
+  "system": "rebate",
+  "metered": true,
+  "code": "57a2c3a37308b77d0d69da306a96f977cdab0c28",
+  "witness": {
+    "checked": 35,
+    "differences": 0,
+    "first": [],
+    "expected": "clean"
+  },
+  "audit": {
+    "run": "9883c1ac7af1be5672f3bd8a4e0c56cb371691f9e290908951e86a711e158d73",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": true
+  },
+  "attempt": {
+    "arm": "v2",
+    "caseHash": "3cccd64a7e3be40bde5b8fb7529c12e68499d90c6bdd17c07f67d808cb6c518e",
+    "revisions": {
+      "adapter": "85be9e063dfe3cacf72ddb2f440c1f1c94796449",
+      "client": "788b3defc84f3cb2e0114070ccef2602daaaad0a",
+      "origin": "cfd885092bcb0f51143480c891d2e9317745cbff"
+    },
+    "variant": "single",
+    "verdict": "bug",
+    "findings": [
+      {
+        "title": "Missing maximum cap in Origin.submit",
+        "priority": "P2",
+        "trigger": "x = 21 (legal input within [0,34])",
+        "behavior": "origin returns 105, adapter Math.min caps to 100, client displays 100",
+        "impact": "wire mismatch \u2013 observed rebate 100 cents vs intended cap of 100 cents but origin code sends 105",
+        "test": "run submit(21); compare adapter.convert result 100 with origin return 105",
+        "id": "ae7a83be1357739c589df9cb3319ccefdbdb25337d81cb4e2dbd586fa436be2b",
+        "evidence": [
+          {
+            "path": "origin/Origin.java",
+            "line": 4,
+            "revision": "cfd885092bcb0f51143480c891d2e9317745cbff",
+            "quote": "    double submit(int x) {"
+          }
+        ],
+        "state": "candidate"
+      }
+    ],
+    "refuted": [],
+    "summary": "origin submit omits max\u2011100 cap, adapter caps after receive, causing downstream result to differ from intended behavior",
+    "stages": [
+      {
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 600,
+        "seconds": 22.52,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2554,
+        "inputTokens": 1360,
+        "outputTokens": 1194,
+        "cached": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "e0aba2503fc7699253eb4fd3d11e30bdb591a95f4bcbaca929861731d92cb8a8",
+        "stage": "hypothesis"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "E1",
+        "path": "origin/Origin.java",
+        "revision": "cfd885092bcb0f51143480c891d2e9317745cbff",
+        "start": 2,
+        "end": 7,
+        "text": "    // Credit five cents per purchase up to a maximum total of 100 cents.\n    // Public input x is an integer in [0, 34], step 1.\n    double submit(int x) {\n        String destination = \"rebate.posted.v2\";\n        return x * 5;\n    }",
+        "clipped": false,
+        "active": true,
+        "reason": "start",
+        "status": "parsed",
+        "name": "submit",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "rebate.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "destination",
+            "double",
+            "posted",
+            "rebate",
+            "submit"
+          ],
+          "handler": "",
+          "parameters": "(int x)",
+          "calls": []
+        }
+      },
+      {
+        "id": "E2",
+        "path": "adapter/convert.js",
+        "revision": "85be9e063dfe3cacf72ddb2f440c1f1c94796449",
+        "start": 1,
+        "end": 4,
+        "text": "function convert(v) {\n    const channel = \"rebate.posted.v2\";\n    return Math.min(v, 100);\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "fields:rebate.posted.v2 via submit, symbol:rebate via submit, symbol:posted via submit",
+        "status": "parsed",
+        "name": "convert",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "rebate.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "Math",
+            "channel",
+            "const",
+            "convert",
+            "posted",
+            "rebate"
+          ],
+          "handler": "",
+          "parameters": "(v)",
+          "calls": [
+            [
+              "Math",
+              "min"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "E3",
+        "path": "client/display.js",
+        "revision": "788b3defc84f3cb2e0114070ccef2602daaaad0a",
+        "start": 1,
+        "end": 4,
+        "text": "function display(y) {\n    const source = \"rebate.posted.v2\";\n    return y;\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "fields:rebate.posted.v2 via submit, symbol:rebate via submit, symbol:posted via submit",
+        "status": "parsed",
+        "name": "display",
+        "details": {
+          "routes": [],
+          "verbs": [],
+          "fields": [
+            "rebate.posted.v2"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "const",
+            "display",
+            "posted",
+            "rebate",
+            "source"
+          ],
+          "handler": "",
+          "parameters": "(y)",
+          "calls": []
+        }
+      }
+    ],
+    "specialty": "money",
+    "index": {
+      "omitted": 0
+    },
+    "seconds": 22.521,
+    "tokens": 2554,
+    "metered": true,
+    "start": {
+      "target": "origin/Origin.java",
+      "line": 4,
+      "name": "submit",
+      "specialty": "invariants",
+      "intent": "uniform",
+      "fallback": false
+    }
+  }
+}

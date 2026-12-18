@@ -26,7 +26,7 @@ def assess(plan, labels, rows, observations, seal):
             record["grader"]
             and record["witness"]
             and record["grader"] != record["witness"]
-            and record["family"]
+            and record["family"] in labels
             and record["artifact"],
             "unwitnessed grade",
         )
@@ -49,6 +49,14 @@ def assess(plan, labels, rows, observations, seal):
             value = record[field]
             require(type(value) is int and value >= 0, "bad event count")
             counts[field] += value
+        require(
+            record["falseRules"] <= record["rulesChecked"],
+            "impossible false rule count",
+        )
+        require(
+            ("familiar" in record) == ("unfamiliar" in record),
+            "unpaired framework comparison",
+        )
         if "repeat" in record:
             r = record["repeat"]
             require(

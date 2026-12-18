@@ -1,0 +1,262 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "signature": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+  "system": "tariff",
+  "challenge": false,
+  "compact": true,
+  "metered": true,
+  "code": "2851630675d4322c3647a1409600111ebf5c7b37",
+  "witness": {
+    "checked": 100,
+    "differences": 50,
+    "first": [
+      [
+        5,
+        1,
+        0
+      ]
+    ],
+    "expected": "bug"
+  },
+  "audit": {
+    "run": "9d4a9b3924ec789bafe2a9308494bc2859f19e56e63ee992433e0036c76ebcec",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": true
+  },
+  "attempt": {
+    "arm": "v2",
+    "caseHash": "c2d5ae28319db996d8008519a6633ca812ddd6fa8399bce813cc82946221e5ab",
+    "revisions": {
+      "adapter": "d0f58716e20ce404990ff78f5fb8befbfc36587a",
+      "client": "d1c17e86c57711c6a35023935588b5474cf8a849",
+      "origin": "e4648dc26a8810e4284ae5dc10162c847ebeea5d"
+    },
+    "variant": "single",
+    "verdict": "uncertain",
+    "findings": [
+      {
+        "title": "Rounding mode mismatch in client/display.js",
+        "priority": "P2",
+        "trigger": "x=37 (legal input in [1,100])",
+        "behavior": "display returns 3 (Math.floor(37/10)=3) versus expected 4 (3.7 cents rounds up)",
+        "impact": "charge accuracy for 37% of cent values",
+        "test": "reproduction with x=37: origin returns 37, adapter passes 37, display yields Math.floor(37/10)=3, but business requirement rounds 3.7 to 4",
+        "id": "28acf6b82da1c5084c2ff1b3ee3781eb84251809c80b5d50db198074acc93651",
+        "evidence": [
+          {
+            "path": "client/display.js",
+            "line": 3,
+            "revision": "d1c17e86c57711c6a35023935588b5474cf8a849",
+            "quote": "    return Math.floor(y / 10);"
+          }
+        ],
+        "state": "withheld",
+        "reason": "Missing cross-service evidence of a reachable trigger"
+      }
+    ],
+    "refuted": [],
+    "summary": "Math.floor rounds down instead of rounding to nearest cent with half up",
+    "stages": [
+      {
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 570,
+        "seconds": 9.602,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2120,
+        "inputTokens": 924,
+        "outputTokens": 1196,
+        "cached": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "9a1142eed00f96790f02500ca39cd191524df8323972f5c73a0cb373e0c65bc4",
+        "stage": "hypothesis"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "E1",
+        "path": "origin/Origin.java",
+        "revision": "e4648dc26a8810e4284ae5dc10162c847ebeea5d",
+        "start": 2,
+        "end": 7,
+        "text": "    // Input is gross cents. Charge a tenth of gross, rounded to nearest cent with half rounded up.\n    // Public input x is an integer in [1, 100], step 1.\n    double submit(int x) {\n        String destination = \"/api/v2/tariff\";\n        return x;\n    }",
+        "clipped": false,
+        "active": true,
+        "reason": "start",
+        "status": "parsed",
+        "name": "submit",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "destination",
+            "double",
+            "submit",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(int x)",
+          "calls": [],
+          "implements": [
+            "Origin.submit/1"
+          ],
+          "invokes": [],
+          "returns": [
+            6
+          ],
+          "channels": {
+            "/api/v2/tariff": [
+              "reader",
+              "reference"
+            ]
+          }
+        }
+      },
+      {
+        "id": "E2",
+        "path": "adapter/convert.js",
+        "revision": "d0f58716e20ce404990ff78f5fb8befbfc36587a",
+        "start": 1,
+        "end": 4,
+        "text": "function convert(v) {\n    const channel = \"/api/v2/tariff\";\n    return v;\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "channel:/api/v2/tariff via submit, routes:/api/v2/tariff via submit, fields:/api/v2/tariff via submit",
+        "status": "parsed",
+        "name": "convert",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "channel",
+            "const",
+            "convert",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(v)",
+          "calls": [],
+          "channels": {
+            "/api/v2/tariff": [
+              "reference"
+            ]
+          }
+        }
+      },
+      {
+        "id": "E3",
+        "path": "client/display.js",
+        "revision": "d1c17e86c57711c6a35023935588b5474cf8a849",
+        "start": 1,
+        "end": 4,
+        "text": "function display(y) {\n    const source = \"/api/v2/tariff\";\n    return Math.floor(y / 10);\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "channel:/api/v2/tariff via submit, routes:/api/v2/tariff via submit, fields:/api/v2/tariff via submit",
+        "status": "parsed",
+        "name": "display",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "Math",
+            "const",
+            "display",
+            "floor",
+            "source",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(y)",
+          "calls": [
+            [
+              "Math",
+              "floor"
+            ]
+          ],
+          "channels": {
+            "/api/v2/tariff": [
+              "reference"
+            ]
+          }
+        }
+      }
+    ],
+    "specialty": "contracts",
+    "index": {
+      "omitted": 0,
+      "challenge": false,
+      "compact": true,
+      "investigator": "financial",
+      "check": "Recompute the final amount at a legal rounding or cap boundary. Distinguish a transport promise from the required business transformation."
+    },
+    "seconds": 9.603,
+    "tokens": 2120,
+    "metered": true,
+    "knowledge": {
+      "possibleCalls": [],
+      "claims": []
+    },
+    "start": {
+      "target": "origin/Origin.java",
+      "line": 4,
+      "name": "submit",
+      "specialty": "contracts",
+      "intent": "uniform",
+      "fallback": false
+    }
+  }
+}

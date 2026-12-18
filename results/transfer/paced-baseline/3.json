@@ -1,0 +1,229 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "signature": "945a18dc6ed7bb74b9ab1db14c98b5eba7fdf1b8e29e19c88ece71768da7ad69",
+  "system": "tariff",
+  "metered": true,
+  "code": "57a2c3a37308b77d0d69da306a96f977cdab0c28",
+  "witness": {
+    "checked": 100,
+    "differences": 50,
+    "first": [
+      [
+        5,
+        1,
+        0
+      ]
+    ],
+    "expected": "bug"
+  },
+  "audit": {
+    "run": "fefc9347428ddd577baca324ce43134e4bddc3d1ccbe8bcde1ea726e50c87575",
+    "replayed": 1,
+    "verifiedCauses": 0,
+    "accounted": true
+  },
+  "attempt": {
+    "arm": "v2",
+    "caseHash": "8a88f1aed525cf51fb334d154f87fbdec1fcb087337cc6c3d6f9c42682e2c7c2",
+    "revisions": {
+      "adapter": "d0f58716e20ce404990ff78f5fb8befbfc36587a",
+      "client": "d1c17e86c57711c6a35023935588b5474cf8a849",
+      "origin": "e4648dc26a8810e4284ae5dc10162c847ebeea5d"
+    },
+    "variant": "single",
+    "verdict": "uncertain",
+    "findings": [
+      {
+        "title": "Origin returns x unchanged instead of x/10",
+        "priority": "P2",
+        "trigger": "any x in [1,100]",
+        "behavior": "Origin.submit(50) returns 50, adapter passes 50 unchanged, client displays Math.floor(50/10)=5. Expected: origin should compute a tenth per comment, i.e., return x/10 or similar",
+        "impact": "Final client result is Math.floor(x/10) but origin bypasses the intended division, causing double-division or incorrect scaling",
+        "test": "Origin.submit(50) returns 50; expected per comment 'Charge a tenth of gross' is 5; observed is 50 passed to client",
+        "id": "02b3744d24a3d4857595b831f7b74f021bab4994f78523a6b1d62d08914c35cf",
+        "evidence": [
+          {
+            "path": "origin/Origin.java",
+            "line": 4,
+            "revision": "e4648dc26a8810e4284ae5dc10162c847ebeea5d",
+            "quote": "    double submit(int x) {"
+          }
+        ],
+        "state": "withheld",
+        "reason": "Missing cross-service evidence of a reachable trigger"
+      }
+    ],
+    "refuted": [],
+    "summary": "Functional mismatch: origin returns raw input instead of computing a tenth",
+    "stages": [
+      {
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 723,
+        "seconds": 11.605,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2605,
+        "inputTokens": 1385,
+        "outputTokens": 1220,
+        "cached": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "d64c99d7e1643b736cae246dddbec9d9d3f21abd5e6ed1af74400b48c252218b",
+        "stage": "hypothesis"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "E1",
+        "path": "origin/Origin.java",
+        "revision": "e4648dc26a8810e4284ae5dc10162c847ebeea5d",
+        "start": 2,
+        "end": 7,
+        "text": "    // Input is gross cents. Charge a tenth of gross, rounded to nearest cent with half rounded up.\n    // Public input x is an integer in [1, 100], step 1.\n    double submit(int x) {\n        String destination = \"/api/v2/tariff\";\n        return x;\n    }",
+        "clipped": false,
+        "active": true,
+        "reason": "start",
+        "status": "parsed",
+        "name": "submit",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "destination",
+            "double",
+            "submit",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(int x)",
+          "calls": []
+        }
+      },
+      {
+        "id": "E2",
+        "path": "adapter/convert.js",
+        "revision": "d0f58716e20ce404990ff78f5fb8befbfc36587a",
+        "start": 1,
+        "end": 4,
+        "text": "function convert(v) {\n    const channel = \"/api/v2/tariff\";\n    return v;\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "routes:/api/v2/tariff via submit, fields:/api/v2/tariff via submit, symbol:tariff via submit",
+        "status": "parsed",
+        "name": "convert",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "channel",
+            "const",
+            "convert",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(v)",
+          "calls": []
+        }
+      },
+      {
+        "id": "E3",
+        "path": "client/display.js",
+        "revision": "d1c17e86c57711c6a35023935588b5474cf8a849",
+        "start": 1,
+        "end": 4,
+        "text": "function display(y) {\n    const source = \"/api/v2/tariff\";\n    return Math.floor(y / 10);\n}",
+        "clipped": false,
+        "active": true,
+        "reason": "routes:/api/v2/tariff via submit, fields:/api/v2/tariff via submit, symbol:tariff via submit",
+        "status": "parsed",
+        "name": "display",
+        "details": {
+          "routes": [
+            "/api/v2/tariff"
+          ],
+          "verbs": [],
+          "fields": [
+            "/api/v2/tariff"
+          ],
+          "topics": [],
+          "units": [],
+          "transitions": [],
+          "schema": [
+            "v2"
+          ],
+          "symbols": [
+            "Math",
+            "const",
+            "display",
+            "floor",
+            "source",
+            "tariff"
+          ],
+          "handler": "",
+          "parameters": "(y)",
+          "calls": [
+            [
+              "Math",
+              "floor"
+            ]
+          ]
+        }
+      }
+    ],
+    "specialty": "contracts",
+    "index": {
+      "omitted": 0
+    },
+    "seconds": 11.606,
+    "tokens": 2605,
+    "metered": true,
+    "start": {
+      "target": "origin/Origin.java",
+      "line": 4,
+      "name": "submit",
+      "specialty": "contracts",
+      "intent": "uniform",
+      "fallback": false
+    }
+  }
+}
