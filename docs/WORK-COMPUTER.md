@@ -14,27 +14,21 @@ Both modes need Git, Python 3.12 with venv, tar and coreutils. Automated Pi infe
 
 ## First run
 
-Place one archive and its separate checksum in an empty directory. Check the digest against the approved transfer record. Use the installer option from the table.
+Place one archive and its separate checksum in an empty directory. Check the digest against the approved transfer record. Replace BASIC_MODEL_ID with the approved local model name. For chat-only use, substitute `./setup.sh --manual /path/to/approved-checkouts` for the last line.
 
 ```sh
 sha256sum -c trace-enterprise-*.tar.gz.sha256
 tar -xzf trace-enterprise-*.tar.gz
 cd trace-enterprise-*-linux-x86_64
-./install.sh
+./setup.sh /path/to/approved-checkouts --model BASIC_MODEL_ID --port 8000
 ```
 
-The standard installer makes a synthetic local request to check Pi. It never tests the enterprise endpoint. For chat-only mode substitute `./install.sh --manual` above. This checks one generated example prompt without starting Pi.
-
-Run the next command with the parent directory of approved Git checkouts. Replace BASIC_MODEL_ID with the exact model ID served on the work machine. Omit both optional arguments for chat-only use.
-
-```sh
-./trace prepare /path/to/approved-checkouts --model BASIC_MODEL_ID --port 8000
-```
+The setup script installs the kit and drafts an inventory of the Git checkouts under that directory. The standard installer sends one synthetic test through Pi to a temporary loopback fixture. The manual installer checks a generated prompt. Neither contacts the configured model. To run the steps separately, use the installer in the table, then `./trace prepare /path/to/approved-checkouts` with the same model and port options as applicable.
 
 Inspect the generated `private/site.json` once before indexing. To include only specific checkouts supply repeated `--repo billing --repo ledger` options to prepare. The command only drafts an inventory. A previous configuration is never overwritten.
 
 - Trace pins local HEAD in each direct child checkout. Uncommitted changes, symlinks, submodules and history are excluded. Use fully available UTF-8 source trees with SHA-1 Git commits. The tool does not fetch dependencies or execute application code.
-- The default selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, generated and third-party paths. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
+- The default selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
 - Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. Trace withholds conclusions on unknown bindings.
 
 ```sh

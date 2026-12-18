@@ -89,6 +89,10 @@ class OnsiteTests(unittest.TestCase):
 
     def test_filter(self):
         for name in (
+            "docs/assets/search-data.js",
+            "project/src/main/resources/archetype-resources/src/main/java/Job.java",
+            "build/generated/src/main/java/Rule.java",
+            "target/generated-sources/Rule.java",
             "src/test/java/Example.java",
             "node_modules/x.js",
             "generated/X.go",
@@ -100,6 +104,10 @@ class OnsiteTests(unittest.TestCase):
         ):
             self.assertFalse(eligible(name))
         self.assertTrue(eligible("server/src/main/java/payments/Rule.java"))
+        for package in ("generated", "build", "out", "target"):
+            self.assertTrue(
+                eligible(f"server/src/main/java/payments/{package}/Rule.java")
+            )
         summary = prepare(self.root, self.config, ["stock"], None, 8000)
         self.assertEqual(summary["repositories"], 1)
         with self.assertRaises(FileExistsError):

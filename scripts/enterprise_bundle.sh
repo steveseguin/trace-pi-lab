@@ -16,7 +16,8 @@ git archive "$rev" requirements.txt pi_harness.py review_packet.py dashboard/{__
     lab/{__init__,engine,skill,output}.py lab/v2/{__init__,index,review,score}.py lab/enterprise \
     pi/extensions/pace.ts examples/enterprise docs/{WORK-COMPUTER,P3-AUDIT,WORKER-POOL,ENTERPRISE-TRANSFER,ENTERPRISE-OPERATIONS,TRANSFER-STUDY,ENTERPRISE-IMPROVEMENTS,V2-GOAL,V2-PLAN}.md \
     packaging/enterprise | tar -xf - -C "$kit"
-mv "$kit/packaging/enterprise/"{install.sh,trace} "$kit/"
+mv "$kit/packaging/enterprise/"{install.sh,setup.sh,trace} "$kit/"
+sed -E 's@\(([A-Z-]+\.md)\)@(docs/\1)@g' "$kit/docs/WORK-COMPUTER.md" > "$kit/SETUP.md"
 printf '%s\n' "$rev" > "$kit/REVISION"
 pi=${PI_DIR:-$HOME/.local/lib/node_modules/@earendil-works/pi-coding-agent}
 test "$(node -p 'require(process.argv[1]).version' "$pi/package.json")" = '1.10.0'

@@ -33,15 +33,29 @@ SKIP = {
     "androidtest",
     "examples",
     "mocks",
+    "archetype-resources",
 }
 
 
 def eligible(path):
     p = Path(path)
+    parents = tuple(part.lower() for part in p.parts[:-1])
+    if parents[:1] == ("docs",):
+        return False
+    # Inside a Java source root these names are packages, not output trees.
+    for i, part in enumerate(parents):
+        if part not in SKIP:
+            continue
+        if (
+            p.suffix == ".java"
+            and part in {"generated", "build", "out", "target"}
+            and "/src/main/java/" in "/" + "/".join(parents[:i]) + "/"
+        ):
+            continue
+        return False
     return (
         p.suffix in GRAMMARS
         and re.fullmatch(r"[\w-][\w.-]*(?:/[\w-][\w.-]*)*", path)
-        and not SKIP.intersection(part.lower() for part in p.parts[:-1])
         and not p.name.endswith(
             (
                 "Test.java",
