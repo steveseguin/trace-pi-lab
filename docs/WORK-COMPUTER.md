@@ -69,3 +69,11 @@ Keep related services together. Use new folders and seeds to sample additional s
 After a revision change, run prepare with `--config private/site-next.json`, carry over any approved scope restrictions and deployment facts, then run onsite with that configuration and a new folder. Unchanged content is reused. Keep the original database with its reports. Use `./trace coverage` and `./trace knowledge` for local inspection. Treat these outputs and every file under private as enterprise data.
 
 For a different team or environment, use a separate installation directory or a separate `--db` before each command along with separate configuration and output paths. The [worker guide](WORKER-POOL.md) covers monitoring, rate limits and more advanced campaigns.
+
+## Optional focused review
+
+If a small model drifts into unrelated methods, try `./trace onsite --focused --folder private/focused --count 10` followed by `./trace batch --folder private/focused` for manual responses or add `--live` for the approved local endpoint. The same flag is available on explore and review.
+
+This mode keeps the first operation, nearby contract comments, potential typed caller and implementation links, and complementary senders and receivers. It excludes neighbors connected only by shared strings or names. It withholds findings without a citation in the first excerpt. In dynamic systems, this can also hide important evidence. Compare outputs on separate unseen examples before selecting a default.
+
+The event extractor now requires a complete action name. Upgrading from analyzer version 2 to 3 requires a new index. Keep the old kit and its database together for replay. Use a fresh installation directory or a new `--db` path and generate new previews.

@@ -24,7 +24,7 @@ from review_packet import route
 from .calculation import validate_flows
 from .knowledge import augment, java_types
 
-VERSION = 2
+VERSION = 3
 DOCS = {
     ".gradle",
     ".md",

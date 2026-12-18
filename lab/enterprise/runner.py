@@ -88,6 +88,7 @@ def investigate(files, c, selection, p, trial, seconds, challenge=False, compact
             files,
             p["excerpts"],
             {
+                **({"focused": True} if p.get("focused") else {}),
                 "omitted": p["omitted"],
                 "challenge": challenge,
                 "compact": compact,
@@ -104,6 +105,14 @@ def screen(result, p):
     # Model hypotheses are never promoted by a citation check alone.
     participants = contract_participants(p["excerpts"])
     for f in result["findings"]:
+        primary = p["excerpts"][0]
+        if p.get("focused") and not any(
+            e["path"] == primary["path"]
+            and primary["start"] <= e["line"] <= primary["end"]
+            for e in f["evidence"]
+        ):
+            f["state"] = "unsupported"
+            f["reason"] = "Missing citation for the selected operation"
         cited = {e["path"].split("/")[0] for e in f["evidence"]}
         if len(participants) > 1 and len(participants & cited) < 2:
             f["state"] = "unsupported"
@@ -279,6 +288,7 @@ def execute(
     starts_per_minute=0,
     pool_mib=2048,
     expected_generation=None,
+    focused=False,
 ):
     gen, c = pin(conn)
     if expected_generation is not None:
@@ -333,6 +343,7 @@ def execute(
         "invalid worker limits",
     )
     params = {
+        **({"focused": True} if focused else {}),
         "policyVersion": 5,
         "memory": memory,
         "challenge": challenge,
@@ -447,7 +458,12 @@ def execute(
                 stop = "exhausted"
                 continue
             p = packet(
-                conn, selection["target"], selection["line"], gen, directional=True
+                conn,
+                selection["target"],
+                selection["line"],
+                gen,
+                directional=True,
+                focused=focused,
             )
             key = digest(
                 [
@@ -548,6 +564,7 @@ def verify(conn, bundle):
             s["line"],
             gen,
             directional=original["parameters"]["policyVersion"] >= 5,
+            focused=original["parameters"].get("focused", False),
         )
         require(
             a.get("excerpts", a.get("packet", {}).get("excerpts")) == p["excerpts"],

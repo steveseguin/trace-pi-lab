@@ -152,15 +152,17 @@ def prepare(root, config, repo, model, port):
     }
 
 
-def assignment(conn, gen, c, start):
-    p = packet(conn, start["target"], start["line"], gen, directional=True)
+def assignment(conn, gen, c, start, focused):
+    p = packet(
+        conn, start["target"], start["line"], gen, directional=True, focused=focused
+    )
     files = source_map(conn, p)
     case = review_case(files, c, start, p)
-    prompt = compact_prompt(case, p["excerpts"], p["check"])
+    prompt = compact_prompt(case, p["excerpts"], p["check"], focused)
     return p, files, case, prompt
 
 
-def preview(conn, config, folder, count, seed):
+def preview(conn, config, folder, count, seed, focused=False):
     require(1 <= count <= 100000, "invalid number of starts")
     require(not folder.exists(), "use a new folder for each preview")
     c = json.loads(config.read_text())
@@ -175,7 +177,7 @@ def preview(conn, config, folder, count, seed):
     folder.mkdir(mode=0o700, parents=True)
     rows = []
     for start in starts(conn, gen, seed, count, "linked"):
-        p, _, _, prompt = assignment(conn, gen, c, start)
+        p, _, _, prompt = assignment(conn, gen, c, start, focused)
         name = f"{len(rows) + 1:05d}"
         write(folder / (name + ".txt"), prompt)
         rows.append(
@@ -188,7 +190,10 @@ def preview(conn, config, folder, count, seed):
         )
     require(rows, "no eligible start locations, inspect coverage")
     require(pin(conn)[0] == gen, "inventory changed")
-    write(folder / "plan.json", {"generation": gen, "seed": seed, "rows": rows})
+    write(
+        folder / "plan.json",
+        {"generation": gen, "seed": seed, "rows": rows, "focused": focused},
+    )
     return {
         "folder": str(folder),
         "generation": gen,
@@ -213,6 +218,7 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
         "stale or nonlocal review plan",
     )
     rows = plan["rows"]
+    focused = plan.get("focused", False)
     require(0 < len(rows) <= 100000, "invalid batch size")
     if live:
         require(
@@ -223,7 +229,7 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
     jobs = starts(conn, gen, plan["seed"], len(rows), "linked")
     for i, (row, start) in enumerate(zip(rows, jobs, strict=True), 1):
         name = f"{i:05d}"
-        p, files, case, prompt = assignment(conn, gen, c, start)
+        p, files, case, prompt = assignment(conn, gen, c, start, focused)
         require(
             row["name"] == name
             and start == row["start"]
@@ -255,6 +261,7 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
             tokens=tokens,
             seconds=seconds,
             compact=True,
+            focused=focused,
             memory=True,
             expected_generation=gen,
         )
@@ -312,6 +319,11 @@ def configure(sub):
     p.add_argument("--config", type=Path, default=config)
     p.add_argument("--folder", type=Path, default=folder)
     p.add_argument("--count", type=int, default=10)
+    p.add_argument(
+        "--focused",
+        action="store_true",
+        help="restrict retrieval to complementary calls and channels",
+    )
     p.add_argument("--seed", type=int, default=40721)
     p = sub.add_parser(
         "batch", help="collect manual answers or run the approved loopback endpoint"

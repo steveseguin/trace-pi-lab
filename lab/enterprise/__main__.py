@@ -131,6 +131,11 @@ def main():
             )
         p.add_argument("--live", action="store_true")
         p.add_argument(
+            "--focused",
+            action="store_true",
+            help="limit evidence to the selected operation and structural links",
+        )
+        p.add_argument(
             "--compact", action="store_true", help="use the shorter enterprise prompt"
         )
         p.add_argument(

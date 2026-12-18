@@ -106,7 +106,7 @@ def channel_terms(text, details):
     for name in details.get("topics", []):
         roles[name].add("reference")
     for action, key in re.findall(
-        r"""(publish|send|subscribe|emit|on|topics?)\s*(?:\(|=)\s*["']([^"']{1,160})["']""",
+        r"""(?<![\w$])(publish|send|subscribe|emit|on|topics?)\s*(?:\(|=)\s*["']([^"']{1,160})["']""",
         text,
     ):
         roles[key].add("sender" if action in ("publish", "send", "emit") else "reader")

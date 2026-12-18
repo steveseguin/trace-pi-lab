@@ -168,9 +168,16 @@ def starts(conn, gen, seed, count, policy):
         }
 
 
-def neighbors(conn, gen, uid, directional=False):
-    def roles(details, member):
+def neighbors(conn, gen, uid, directional=False, focused=False):
+    def roles(details, member, kind):
         d = json.loads(details)
+        if kind == "channel":
+            channel = d.get("channels", {}).get(member, [])
+            return (
+                "handler" in channel or "reader" in channel,
+                "sender" in channel
+                or ("reference" in channel and member in d.get("routes", [])),
+            )
         return member in d.get("implements", []), any(
             k == member for k, _ in d.get("invokes", [])
         )
@@ -179,6 +186,8 @@ def neighbors(conn, gen, uid, directional=False):
         "select term from terms where id=? order by term", (uid,)
     ):
         kind, value = term.split(":", 1)
+        if focused and kind not in ("channel", "member"):
+            continue
         weight = {
             "member": 180,
             "channel": 150,
@@ -189,7 +198,7 @@ def neighbors(conn, gen, uid, directional=False):
         }[kind]
         if weight <= 5 and len(value) < 4:
             continue
-        check = directional and kind == "member"
+        check = focused or (directional and kind == "member")
         rows = conn.execute(
             """select f.path,s.id,s.start,s.end,s.name,s.specialty,f.active,case when ? then s.details end as binding
             from terms t join spans s on s.id=t.id join files f on f.blob=s.blob
@@ -199,21 +208,19 @@ def neighbors(conn, gen, uid, directional=False):
         if len(rows) > 64:
             continue
         if check and rows:
-            declared, invoked = roles(
-                conn.execute("select details from spans where id=?", (uid,)).fetchone()[
-                    0
-                ],
-                value,
-            )
+            details = conn.execute(
+                "select details from spans where id=?", (uid,)
+            ).fetchone()[0]
+            declared, invoked = roles(details, value, kind)
         for row in rows:
             if check:
-                declaration, invocation = roles(row["binding"], value)
+                declaration, invocation = roles(row["binding"], value, kind)
                 if not (declared and invocation or invoked and declaration):
                     continue
             yield row, weight, term
 
 
-def packet(conn, path, line, gen=None, *, directional=False):
+def packet(conn, path, line, gen=None, *, directional=False, focused=False):
     gen, c = pin(conn, gen)
     first = conn.execute(
         """select f.path,s.id,s.start,s.end,s.name,s.specialty,f.active
@@ -229,7 +236,9 @@ def packet(conn, path, line, gen=None, *, directional=False):
         for parent, _ in selected[:4] if depth else selected:
             if depth and parent == first:
                 continue
-            for row, weight, term in neighbors(conn, gen, parent["id"], directional):
+            for row, weight, term in neighbors(
+                conn, gen, parent["id"], directional, focused
+            ):
                 key = row["path"], row["id"]
                 if key in used:
                     continue
@@ -273,7 +282,7 @@ def packet(conn, path, line, gen=None, *, directional=False):
         start = row["start"]
         while (
             start > 1
-            and row["start"] - start < 4
+            and row["start"] - start < (16 if focused else 4)
             and lines[start - 2].strip().startswith(("//", "#", "*", "/*"))
         ):
             start -= 1
@@ -297,10 +306,18 @@ def packet(conn, path, line, gen=None, *, directional=False):
             }
         )
     role, hint = specialist(excerpts)
+    if focused:
+        hint = (
+            f"Review only behavior through the first excerpt ({first['name']}). "
+            "Use the other excerpts only to trace this operation. Cite the first excerpt "
+            "in each finding. Check each branch and use legal inputs to show exactly which result is returned. "
+            "If required context is absent, return uncertain. " + hint
+        )
     knowledge = guidance(excerpts, c)
     if c.get("numericFlows"):
         knowledge["calculations"] = numeric_evidence(excerpts, c["numericFlows"])
     return {
+        **({"focused": True} if focused else {}),
         "knowledge": knowledge,
         "investigator": role,
         "check": hint,

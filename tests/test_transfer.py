@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from lab.enterprise.catalog import analyze, connect, refresh
-from lab.enterprise.knowledge import specialist
+from lab.enterprise.knowledge import channel_terms, specialist
 from lab.enterprise.lineage import compare, shapes
 from lab.enterprise.registry import registry
 from lab.enterprise.runner import execute, verify
@@ -27,6 +27,46 @@ class TransferTest(unittest.TestCase):
         self.db = connect(":memory:")
         self.addCleanup(self.db.close)
         refresh(self.db, ROOT, self.config)
+
+    def test_channel_boundaries(self):
+        self.assertFalse(
+            channel_terms('throw new IllegalArgumentException("missing");', {})
+        )
+        self.assertFalse(channel_terms('resend("one"); obj.connection("two");', {}))
+        self.assertEqual(
+            channel_terms('bus.on("one", reader); send("two");', {}),
+            {"one": ["reader"], "two": ["sender"]},
+        )
+
+    def test_focused_review(self):
+        task = {"target": "dispatch/Dispatch.java", "line": 4, "diff": ""}
+        a = execute(self.db, change=task, focused=True, compact=True)
+        p = a["attempts"][0]["packet"]
+        self.assertTrue(p["focused"])
+        self.assertEqual(
+            {x["path"] for x in p["excerpts"]},
+            {"dispatch/Dispatch.java", "stock/stock.js"},
+        )
+        self.assertEqual(verify(self.db, a)["replayed"], 1)
+        self.assertNotEqual(
+            a["run"], execute(self.db, change=task, compact=True)["run"]
+        )
+        files = {
+            "svc/Calc.java": """class Calc {
+    int convert(int input) {
+        if (input < 0) throw new IllegalArgumentException("unsupported");
+        return input + 1;
+    }
+    int unrelated(int input) {
+        if (input < 0) throw new IllegalArgumentException("unsupported");
+        return input - 1;
+    }
+}"""
+        }
+        config = export(self.dir, files, "example")
+        refresh(self.db, self.dir, config)
+        p = packet(self.db, "svc/Calc.java", 2, focused=True)
+        self.assertEqual([x["name"] for x in p["excerpts"]], ["convert"])
 
     def test_receiver_resolution_and_unknown_claims(self):
         sources = {
@@ -136,7 +176,9 @@ class Price implements Quote {
             review[1].update(summary=dispute["summary"], findings=dispute["initial"])
             check[1].update(dispute["response"])
             trial = Mock(side_effect=[review, check])
-            result = execute(self.db, live=True, hosted=True, trial=trial, challenge=True)
+            result = execute(
+                self.db, live=True, hosted=True, trial=trial, challenge=True
+            )
             a = result["attempts"][0]
             self.assertEqual(a["verdict"], "uncertain")
             self.assertEqual(a["counterevidence"]["response"], dispute["response"])
