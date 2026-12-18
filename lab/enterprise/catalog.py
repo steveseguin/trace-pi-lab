@@ -21,7 +21,9 @@ from dashboard.indexer import (
 from lab.v2.index import classify, digest, facts, git, require, snapshot
 from review_packet import route
 
-VERSION = 1
+from .knowledge import augment, java_types
+
+VERSION = 2
 DOCS = {
     ".gradle",
     ".md",
@@ -52,8 +54,13 @@ create table if not exists runs(run text primary key,gen text,parameters text,st
 """
 
 
+class Catalog(sqlite3.Connection):
+    cached_generation = None
+    cached_inventory = None
+
+
 def connect(db):
-    conn = sqlite3.connect(db, timeout=30)
+    conn = sqlite3.connect(db, timeout=30, factory=Catalog)
     conn.row_factory = sqlite3.Row
     conn.execute("pragma journal_mode=wal")
     conn.executescript(SCHEMA)
@@ -135,6 +142,7 @@ def analyze(path, body):
             for i, chunk in pages(body)
         ]
     tree = PARSERS[ext].parse(body.encode())
+    types = java_types(tree) if ext == ".java" else {}
     spans = []
     for n in nodes(tree.root_node):
         if n.type not in DEFS or not (name := func_name(n)):
@@ -158,6 +166,7 @@ def analyze(path, body):
             | set(re.findall(r"""topics?\s*=\s*["']([^"']+)""", text))
         )
         terms = {"symbol:" + name}
+        augment(n, text, data, types, terms)
         for kind in ("routes", "topics", "fields", "symbols"):
             terms.update(
                 ("symbol" if kind == "symbols" else kind) + ":" + s
@@ -204,10 +213,14 @@ def pin(conn, gen=None):
         row = conn.execute("select gen from live").fetchone()
         require(row, "no published index")
         gen = row[0]
+    if isinstance(conn, Catalog) and conn.cached_generation == gen:
+        return gen, conn.cached_inventory
     build = conn.execute("select * from builds where id=?", (gen,)).fetchone()
     require(build, "unknown generation")
     config = json.loads(build["manifest"])
     require(gen == digest([VERSION, config]), "incompatible analyzer or manifest")
+    if isinstance(conn, Catalog):
+        conn.cached_generation, conn.cached_inventory = gen, config
     return gen, config
 
 

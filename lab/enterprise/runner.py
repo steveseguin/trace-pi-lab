@@ -53,6 +53,7 @@ def investigate(conn, c, selection, p, trial, seconds):
                 "description": c.get("deployment"),
                 "environment": c.get("environment"),
                 "operatorAssertions": p["assertions"],
+                "unverifiedHints": p["knowledge"]["possibleCalls"],
             }
         ),
     }
@@ -63,8 +64,17 @@ def investigate(conn, c, selection, p, trial, seconds):
         variant="single",
         trial=trial,
         limit=replace(LIMIT, seconds=min(seconds, LIMIT.seconds), turns=1),
-        prepared=(files, p["excerpts"], {"omitted": p["omitted"]}),
+        prepared=(
+            files,
+            p["excerpts"],
+            {
+                "omitted": p["omitted"],
+                "investigator": p["investigator"],
+                "check": p["check"],
+            },
+        ),
     )
+    result["knowledge"] = p["knowledge"]
     # Model hypotheses are never promoted by a citation check alone.
     participants = contract_participants(p["excerpts"])
     for f in result["findings"]:
@@ -173,7 +183,7 @@ def execute(
             "invalid review change",
         )
     params = {
-        "policyVersion": 2,
+        "policyVersion": 3,
         "seed": seed,
         "count": count,
         "policy": policy,

@@ -110,7 +110,13 @@ def fetch(root, record):
         }
         receipt.write_text(json.dumps(row, sort_keys=True))
         return row
-    except Exception as exc:
+    except (
+        OSError,
+        subprocess.SubprocessError,
+        tarfile.TarError,
+        IndexError,
+        EOFError,
+    ) as exc:
         return {"origin": repo, "revision": rev, "reason": type(exc).__name__}
 
 

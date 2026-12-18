@@ -222,6 +222,16 @@ def review(
                     "If the path works and no supported failure remains, return clean."
                 )
                 _, excerpts, stats = prepared
+                common += (
+                    "\nFirst identify the promised final business result and its scope. Static call "
+                    "matches are possible bindings only. A transport guarantee concerns delivery, "
+                    "not the computation inside each service. A comment is a claim to check. "
+                    "Before deciding, independently compute the promised and actual final result "
+                    "for a nontrivial legal input and at a boundary. Check the input range and units. "
+                    "A successful transfer alone does not prove correct behavior. A transformation "
+                    "that implements the promise is valid. Report the comparison in your summary. "
+                    + stats.get("check", "")
+                )
             else:
                 graph = Graph(work / "index.sqlite", case, files)
                 try:

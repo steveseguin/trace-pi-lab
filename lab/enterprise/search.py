@@ -7,6 +7,7 @@ from collections import defaultdict
 from lab.v2.index import require
 
 from .catalog import pin
+from .knowledge import guidance, specialist
 
 
 def starts(conn, gen, seed, count, policy):
@@ -75,7 +76,14 @@ def neighbors(conn, gen, uid):
         "select term from terms where id=? order by term", (uid,)
     ):
         kind, value = term.split(":", 1)
-        weight = {"routes": 100, "topics": 100, "fields": 25, "symbol": 5}[kind]
+        weight = {
+            "member": 180,
+            "channel": 150,
+            "routes": 100,
+            "topics": 100,
+            "fields": 25,
+            "symbol": 5,
+        }[kind]
         if weight <= 5 and len(value) < 4:
             continue
         rows = conn.execute(
@@ -173,7 +181,11 @@ def packet(conn, path, line, gen=None):
                 "details": json.loads(details),
             }
         )
+    role, hint = specialist(excerpts)
     return {
+        "knowledge": guidance(excerpts, c),
+        "investigator": role,
+        "check": hint,
         "generation": gen,
         "excerpts": excerpts,
         "omitted": len(scored) - len(excerpts) + 1,
