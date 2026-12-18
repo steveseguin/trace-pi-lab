@@ -1,0 +1,685 @@
+{
+  "candidates": 3386,
+  "runs": [
+    {
+      "scope": "Historical location exposure only. No model calls or verified discoveries.",
+      "generation": "61816f94927481eaa7df1c2138a5af6eefffd77f56265c93986de8e2b30f612f",
+      "seed": 40721,
+      "plans": {
+        "uniform": "6f08c1ab436f78473dea2ab02a5b6ebd2f8efe96cbf53cc4298ca89554c53f67",
+        "targeted": "0bbfb7b809d426cdf1978a1735c5982f2ff36a20f9bc4ece1a2de71c76fd03d9",
+        "imports": "ca269ac9a38764ec1a24c5e6a479187142d75dec6af294c477e1340ba6312371",
+        "linked": "6701bf61074eb045f8eea4b2494622f96c732dbf901a9f6f953b4f3f0a26a4c0"
+      },
+      "cases": [
+        {
+          "issue": "FLINK-13758",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java#L290-L292",
+          "fix": "https://github.com/apache/flink/commit/8bb83c7fed2142aba5e7f3188a69c32ee04f2761",
+          "methods": [
+            [
+              264,
+              328,
+              "submitJob"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 69
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 66
+          }
+        },
+        {
+          "issue": "FLINK-15194",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-runtime/src/main/java/org/apache/flink/runtime/filecache/FileCache.java#L285-L310",
+          "fix": "https://github.com/apache/flink/commit/e47bbcc61437bd5987585a1fc526196d662bb979",
+          "methods": [
+            [
+              290,
+              302,
+              "CopyFromDFSProcess"
+            ],
+            [
+              304,
+              310,
+              "call"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 45
+          }
+        },
+        {
+          "issue": "FLINK-15429",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/table/functions/hive/conversion/HiveInspectors.java#L165-L174",
+          "fix": "https://github.com/apache/flink/commit/1c5806ae443626ce80f2de3bb85100abe9ba8e0c",
+          "methods": [
+            [
+              131,
+              224,
+              "getConversion"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-17996",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-table/flink-table-planner-blink/src/main/java/org/apache/flink/table/planner/utils/CatalogTableStatisticsConverter.java#L67-L76",
+          "fix": "https://github.com/apache/flink/commit/65878caddfc05af4a34f22a9d5e92b2d4004d859",
+          "methods": [
+            [
+              64,
+              72,
+              "convertToColumnStatsMap"
+            ],
+            [
+              74,
+              139,
+              "convertToColumnStats"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        }
+      ],
+      "linkedStarts": 793
+    },
+    {
+      "scope": "Historical location exposure only. No model calls or verified discoveries.",
+      "generation": "61816f94927481eaa7df1c2138a5af6eefffd77f56265c93986de8e2b30f612f",
+      "seed": 40722,
+      "plans": {
+        "uniform": "fb31675311c1d4ee95c9f585fa75cdc05a313b68f64af66026589a4ddf142e74",
+        "targeted": "fca2ae11613cff0d19217bc6169e9a54124f99da5aaf637c1c3f7fe581acc33e",
+        "imports": "8bd163ac802df4c0dfa347a3df3c7d2f195210d62f7db6655952af3b60032aa0",
+        "linked": "2aeb193a4220f3f3e2821d2c5b50e8478c27dbe6ee6ab8698577939548e663f4"
+      },
+      "cases": [
+        {
+          "issue": "FLINK-13758",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java#L290-L292",
+          "fix": "https://github.com/apache/flink/commit/8bb83c7fed2142aba5e7f3188a69c32ee04f2761",
+          "methods": [
+            [
+              264,
+              328,
+              "submitJob"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15194",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-runtime/src/main/java/org/apache/flink/runtime/filecache/FileCache.java#L285-L310",
+          "fix": "https://github.com/apache/flink/commit/e47bbcc61437bd5987585a1fc526196d662bb979",
+          "methods": [
+            [
+              290,
+              302,
+              "CopyFromDFSProcess"
+            ],
+            [
+              304,
+              310,
+              "call"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": 93,
+            "firstPacketWithin100": 93
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15429",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/table/functions/hive/conversion/HiveInspectors.java#L165-L174",
+          "fix": "https://github.com/apache/flink/commit/1c5806ae443626ce80f2de3bb85100abe9ba8e0c",
+          "methods": [
+            [
+              131,
+              224,
+              "getConversion"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-17996",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-table/flink-table-planner-blink/src/main/java/org/apache/flink/table/planner/utils/CatalogTableStatisticsConverter.java#L67-L76",
+          "fix": "https://github.com/apache/flink/commit/65878caddfc05af4a34f22a9d5e92b2d4004d859",
+          "methods": [
+            [
+              64,
+              72,
+              "convertToColumnStatsMap"
+            ],
+            [
+              74,
+              139,
+              "convertToColumnStats"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        }
+      ],
+      "linkedStarts": 796
+    },
+    {
+      "scope": "Historical location exposure only. No model calls or verified discoveries.",
+      "generation": "61816f94927481eaa7df1c2138a5af6eefffd77f56265c93986de8e2b30f612f",
+      "seed": 40723,
+      "plans": {
+        "uniform": "9e2da999d0d90a26c0430da02880c089aafab71c1247ae2528c6d0db7ecbc9a0",
+        "targeted": "26756606e29a602258c10e79f02811f21a2896dff12957878d7ac05b36866729",
+        "imports": "8d0a685bd610676a6b30d4791808c1637218f85ae3b3d772315616151b21a2dd",
+        "linked": "2b08e524b9b734d70f9885fb0e5d90abe5cff527380c5ee5441a013fbce8cb16"
+      },
+      "cases": [
+        {
+          "issue": "FLINK-13758",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java#L290-L292",
+          "fix": "https://github.com/apache/flink/commit/8bb83c7fed2142aba5e7f3188a69c32ee04f2761",
+          "methods": [
+            [
+              264,
+              328,
+              "submitJob"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 80
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 52
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 49
+          }
+        },
+        {
+          "issue": "FLINK-15194",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-runtime/src/main/java/org/apache/flink/runtime/filecache/FileCache.java#L285-L310",
+          "fix": "https://github.com/apache/flink/commit/e47bbcc61437bd5987585a1fc526196d662bb979",
+          "methods": [
+            [
+              290,
+              302,
+              "CopyFromDFSProcess"
+            ],
+            [
+              304,
+              310,
+              "call"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15429",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/table/functions/hive/conversion/HiveInspectors.java#L165-L174",
+          "fix": "https://github.com/apache/flink/commit/1c5806ae443626ce80f2de3bb85100abe9ba8e0c",
+          "methods": [
+            [
+              131,
+              224,
+              "getConversion"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-17996",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-table/flink-table-planner-blink/src/main/java/org/apache/flink/table/planner/utils/CatalogTableStatisticsConverter.java#L67-L76",
+          "fix": "https://github.com/apache/flink/commit/65878caddfc05af4a34f22a9d5e92b2d4004d859",
+          "methods": [
+            [
+              64,
+              72,
+              "convertToColumnStatsMap"
+            ],
+            [
+              74,
+              139,
+              "convertToColumnStats"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        }
+      ],
+      "linkedStarts": 816
+    },
+    {
+      "scope": "Historical location exposure only. No model calls or verified discoveries.",
+      "generation": "61816f94927481eaa7df1c2138a5af6eefffd77f56265c93986de8e2b30f612f",
+      "seed": 40724,
+      "plans": {
+        "uniform": "27bc858ffd6256d1b473575ecd990d5c350154e7aaf611ecf2d754c5f9b0ba2b",
+        "targeted": "38b51ef046e3e0c567ea759777406e2a1b6e72ba180600e973dbe4d8548809da",
+        "imports": "f3ce7ed3b15bd5b2f4a41d8cfa3e50bc182cd642f217a6a953b20d1654c39ca6",
+        "linked": "06b4d3ff2971390ae0c8f2a4456c9eb9f082086de396fa6d619f93a6fface4ad"
+      },
+      "cases": [
+        {
+          "issue": "FLINK-13758",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java#L290-L292",
+          "fix": "https://github.com/apache/flink/commit/8bb83c7fed2142aba5e7f3188a69c32ee04f2761",
+          "methods": [
+            [
+              264,
+              328,
+              "submitJob"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": 32
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15194",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-runtime/src/main/java/org/apache/flink/runtime/filecache/FileCache.java#L285-L310",
+          "fix": "https://github.com/apache/flink/commit/e47bbcc61437bd5987585a1fc526196d662bb979",
+          "methods": [
+            [
+              290,
+              302,
+              "CopyFromDFSProcess"
+            ],
+            [
+              304,
+              310,
+              "call"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15429",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/table/functions/hive/conversion/HiveInspectors.java#L165-L174",
+          "fix": "https://github.com/apache/flink/commit/1c5806ae443626ce80f2de3bb85100abe9ba8e0c",
+          "methods": [
+            [
+              131,
+              224,
+              "getConversion"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-17996",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-table/flink-table-planner-blink/src/main/java/org/apache/flink/table/planner/utils/CatalogTableStatisticsConverter.java#L67-L76",
+          "fix": "https://github.com/apache/flink/commit/65878caddfc05af4a34f22a9d5e92b2d4004d859",
+          "methods": [
+            [
+              64,
+              72,
+              "convertToColumnStatsMap"
+            ],
+            [
+              74,
+              139,
+              "convertToColumnStats"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        }
+      ],
+      "linkedStarts": 807
+    },
+    {
+      "scope": "Historical location exposure only. No model calls or verified discoveries.",
+      "generation": "61816f94927481eaa7df1c2138a5af6eefffd77f56265c93986de8e2b30f612f",
+      "seed": 40725,
+      "plans": {
+        "uniform": "d15c68f9a23a0c09f1725d64722c503d66e31a77b3bd6df89a852b7fcc387b1b",
+        "targeted": "f7027512d9838b24bab14564b20c9efbfb2c91a4e2f59c5a2e122ef888552a83",
+        "imports": "9aa7ad72f9a151f0ab8cde911ac46147f60cc2eab44a158657117b7d1ada7bbc",
+        "linked": "cbbdc5cb92da026bf37cfc15b1aa4a2f1298a7ad3346429490a1bb3b96a968d3"
+      },
+      "cases": [
+        {
+          "issue": "FLINK-13758",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java#L290-L292",
+          "fix": "https://github.com/apache/flink/commit/8bb83c7fed2142aba5e7f3188a69c32ee04f2761",
+          "methods": [
+            [
+              264,
+              328,
+              "submitJob"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15194",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-runtime/src/main/java/org/apache/flink/runtime/filecache/FileCache.java#L285-L310",
+          "fix": "https://github.com/apache/flink/commit/e47bbcc61437bd5987585a1fc526196d662bb979",
+          "methods": [
+            [
+              290,
+              302,
+              "CopyFromDFSProcess"
+            ],
+            [
+              304,
+              310,
+              "call"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-15429",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/table/functions/hive/conversion/HiveInspectors.java#L165-L174",
+          "fix": "https://github.com/apache/flink/commit/1c5806ae443626ce80f2de3bb85100abe9ba8e0c",
+          "methods": [
+            [
+              131,
+              224,
+              "getConversion"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        },
+        {
+          "issue": "FLINK-17996",
+          "source": "https://github.com/apache/flink/blob/65fbb3d0bb1a9cd8468e3fe6dbf2b2b952c421df/flink-table/flink-table-planner-blink/src/main/java/org/apache/flink/table/planner/utils/CatalogTableStatisticsConverter.java#L67-L76",
+          "fix": "https://github.com/apache/flink/commit/65878caddfc05af4a34f22a9d5e92b2d4004d859",
+          "methods": [
+            [
+              64,
+              72,
+              "convertToColumnStatsMap"
+            ],
+            [
+              74,
+              139,
+              "convertToColumnStats"
+            ]
+          ],
+          "uniform": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "targeted": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "imports": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          },
+          "linked": {
+            "firstStartWithin1000": null,
+            "firstPacketWithin100": null
+          }
+        }
+      ],
+      "linkedStarts": 808
+    }
+  ]
+}

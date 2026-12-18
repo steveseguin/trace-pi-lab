@@ -1,0 +1,44 @@
+{
+  "outcome": "correctClean",
+  "answer": {
+    "verdict": "clean"
+  },
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 19,
+    "seconds": 4.533,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 1260,
+    "inputTokens": 842,
+    "outputTokens": 418,
+    "cached": 0,
+    "reasoningTokens": 410,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "52a50c58fed4e1a2d8ea9d1ffe38bea79980f73ae219dc98d649c91cd26c9cb1"
+  },
+  "case": "a26fd7538fb03b933bbbe5940b91cf4b7a3afc9d7432ef93e015b4234979f7da",
+  "fault": false,
+  "assistance": true,
+  "profile": 0,
+  "model": "qwen/qwen4-35b-a3b",
+  "accounted": true
+}

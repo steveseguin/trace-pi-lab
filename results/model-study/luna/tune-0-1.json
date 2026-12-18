@@ -1,0 +1,44 @@
+{
+  "outcome": "miss",
+  "answer": {
+    "verdict": "clean"
+  },
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 19,
+    "seconds": 1.217,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 776,
+    "inputTokens": 720,
+    "outputTokens": 56,
+    "cached": 0,
+    "reasoningTokens": 44,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "85c91466edd669bc9229743b4c06da3a68428c9b45bd0e8dbdcf92c9af847e12"
+  },
+  "case": "458daaf0d0f9a090f4cfada103d5d1591a9b379eda9ef35782159fd3c52491c2",
+  "fault": true,
+  "assistance": true,
+  "profile": 0,
+  "model": "gpt-6-luna",
+  "accounted": true
+}

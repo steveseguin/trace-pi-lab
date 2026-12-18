@@ -1,0 +1,56 @@
+{
+  "name": "schedule",
+  "effort": "high",
+  "style": 0,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 52,
+    "seconds": 1.511,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 518,
+    "inputTokens": 447,
+    "outputTokens": 71,
+    "cached": 0,
+    "reasoningTokens": 40,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "fce4859b172baf8f381a81bb9549b24f2c5ed34e9bcfab0b4949eeee395dd397"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    3,
+    4,
+    5,
+    9,
+    15,
+    21,
+    1,
+    2
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    22,
+    1,
+    25.0
+  ],
+  "witness": true
+}

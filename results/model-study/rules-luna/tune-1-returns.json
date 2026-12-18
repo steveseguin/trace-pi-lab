@@ -1,0 +1,56 @@
+{
+  "name": "returns",
+  "effort": "low",
+  "style": 1,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 66,
+    "seconds": 1.646,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 590,
+    "inputTokens": 462,
+    "outputTokens": 128,
+    "cached": 0,
+    "reasoningTokens": 95,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "e06062aa74414fdc6cca31403b95804e8cf184c7d26eaf3598cf5db05ec45785"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    37,
+    77,
+    117,
+    317,
+    637,
+    917,
+    1157,
+    1197
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    2,
+    77,
+    74.0
+  ],
+  "witness": true
+}

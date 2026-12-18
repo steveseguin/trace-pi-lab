@@ -130,6 +130,25 @@ def report(root=OUT):
                         for r in block
                     ],
                 }
+        if "supplement-test" in blocks:
+            # Descriptive reconciliation. Keep each attempt and all usage in its own block.
+            history = audit_direct(root, family, family + "-comparison")
+            history.update(audit_direct(root, family, family + "-supplement"))
+            accounted = [
+                history[f"test-{i}"]
+                for i in range(len(COMPARE))
+                if f"test-{i}" in history and history[f"test-{i}"]["accounted"]
+            ]
+            if len(accounted) == len(COMPARE):
+                blocks["assembled"] = {
+                    **summarize(accounted),
+                    "profile": accounted[0]["profile"],
+                    "missing": [],
+                    "cases": [
+                        {k: r[k] for k in ("case", "outcome", "answer", "fault")}
+                        for r in accounted
+                    ],
+                }
         folder = root / ("rules-" + family)
         if folder.exists():
             spec = read(folder / "plan.json")

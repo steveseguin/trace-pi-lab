@@ -1,0 +1,47 @@
+{
+  "outcome": "witness",
+  "answer": {
+    "x": 0,
+    "expected": 0,
+    "actual": -4,
+    "verdict": "bug"
+  },
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 48,
+    "seconds": 1.775,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 784,
+    "inputTokens": 631,
+    "outputTokens": 153,
+    "cached": 0,
+    "reasoningTokens": 128,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "3d2558caabe31d196fbe987c5d864417d61436ca8ed01b204ff67ddab78196cd"
+  },
+  "case": "27e40481d45f216c0746386fe1bc34deebc29fe129e909233100c58e3c7e220c",
+  "fault": true,
+  "assistance": false,
+  "profile": 1,
+  "model": "gpt-6-luna",
+  "accounted": true
+}

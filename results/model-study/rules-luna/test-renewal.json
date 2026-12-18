@@ -1,0 +1,56 @@
+{
+  "name": "renewal",
+  "effort": "high",
+  "style": 0,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 54,
+    "seconds": 1.432,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 521,
+    "inputTokens": 436,
+    "outputTokens": 85,
+    "cached": 0,
+    "reasoningTokens": 54,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "1acb4cf962454baa856134b35dc389caee253c1b9e323e5313a370e6401f8929"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    1,
+    2,
+    3,
+    8,
+    16,
+    24,
+    30,
+    31
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    0,
+    1,
+    0.0
+  ],
+  "witness": true
+}

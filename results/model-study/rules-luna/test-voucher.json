@@ -1,0 +1,56 @@
+{
+  "name": "voucher",
+  "effort": "high",
+  "style": 0,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 55,
+    "seconds": 1.664,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 567,
+    "inputTokens": 440,
+    "outputTokens": 127,
+    "cached": 0,
+    "reasoningTokens": 96,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "d4f3dd8826040f43bd99f50f37e03a55d0f47acfae0491e9de7f5e9cf3b00051"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    1,
+    2,
+    4,
+    14,
+    28,
+    41,
+    52,
+    53
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    1,
+    1,
+    2.0
+  ],
+  "witness": true
+}

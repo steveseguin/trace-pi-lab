@@ -1,0 +1,97 @@
+{
+  "revision": "9e312649e6165a0b4f7d3797643f26c2bd754576",
+  "profiles": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "order": [
+    [
+      "rebate",
+      1
+    ],
+    [
+      "returns",
+      0
+    ],
+    [
+      "returns",
+      2
+    ],
+    [
+      "returns",
+      1
+    ],
+    [
+      "settlement",
+      1
+    ],
+    [
+      "tariff",
+      1
+    ],
+    [
+      "tariff",
+      0
+    ],
+    [
+      "returns",
+      3
+    ],
+    [
+      "settlement",
+      0
+    ],
+    [
+      "settlement",
+      2
+    ],
+    [
+      "rebate",
+      2
+    ],
+    [
+      "tariff",
+      2
+    ],
+    [
+      "rebate",
+      3
+    ],
+    [
+      "settlement",
+      3
+    ],
+    [
+      "rebate",
+      0
+    ],
+    [
+      "tariff",
+      3
+    ]
+  ],
+  "comparison": [
+    "archive",
+    "freight",
+    "packing",
+    "renewal",
+    "schedule",
+    "voucher"
+  ],
+  "criterion": "most exact tables then least tokens"
+}

@@ -1,0 +1,44 @@
+{
+  "outcome": "miss",
+  "answer": {
+    "verdict": "clean"
+  },
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 19,
+    "seconds": 8.665,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 1631,
+    "inputTokens": 878,
+    "outputTokens": 753,
+    "cached": 0,
+    "reasoningTokens": 745,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": 2048,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "9208acfb479db2ee2cae4732ce06e41874f5af85a91b146e3678f294ef7b3cc7"
+  },
+  "case": "7253a22b677edbef842f53786e46117c4101244e98c80dff2a5dad4ed5f95140",
+  "fault": true,
+  "assistance": true,
+  "profile": 1,
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "accounted": true
+}

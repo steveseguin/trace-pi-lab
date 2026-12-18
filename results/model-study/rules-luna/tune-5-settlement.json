@@ -1,0 +1,56 @@
+{
+  "name": "settlement",
+  "effort": "high",
+  "style": 1,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 63,
+    "seconds": 2.266,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 693,
+    "inputTokens": 451,
+    "outputTokens": 242,
+    "cached": 0,
+    "reasoningTokens": 210,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "d33bf5feb9b7804a98a98fa29651ef1901201c8a9e1c77a6de74091bd686e350"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    -1,
+    -2,
+    -3,
+    -13,
+    -26,
+    -38,
+    -49,
+    -50
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    1,
+    -1,
+    1.0
+  ],
+  "witness": true
+}

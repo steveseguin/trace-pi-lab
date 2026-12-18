@@ -1,0 +1,18 @@
+{
+  "revision": "282eec75b987187fa454f2ac1b5427b8ed9aed66",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "lockedEffort": 1,
+  "style": 0,
+  "delay": 9,
+  "diagnostic": [
+    "returns"
+  ],
+  "comparison": [
+    "archive",
+    "freight",
+    "packing",
+    "renewal",
+    "schedule",
+    "voucher"
+  ]
+}

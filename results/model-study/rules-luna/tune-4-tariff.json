@@ -1,0 +1,56 @@
+{
+  "name": "tariff",
+  "effort": "high",
+  "style": 0,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 52,
+    "seconds": 1.633,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 577,
+    "inputTokens": 441,
+    "outputTokens": 136,
+    "cached": 0,
+    "reasoningTokens": 105,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "6517f2dbeac1d035d9fe10620d8e849c53e0fb8745c683f890f5560cb183873f"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    0,
+    0,
+    0,
+    3,
+    5,
+    8,
+    10,
+    10
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    26,
+    3,
+    2.0
+  ],
+  "witness": true
+}

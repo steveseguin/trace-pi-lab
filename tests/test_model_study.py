@@ -138,9 +138,12 @@ class ModelChecks(unittest.TestCase):
                 key = root / ".secret"
                 key.write_text("sk-" + "proj-" + "fixture")
                 key.chmod(0o600)
-                with patch.object(
-                    engine.ReviewStop, "launch", side_effect=RuntimeError("offline")
-                ) as launch, self.assertRaisesRegex(RuntimeError, "offline"):
+                with (
+                    patch.object(
+                        engine.ReviewStop, "launch", side_effect=RuntimeError("offline")
+                    ) as launch,
+                    self.assertRaisesRegex(RuntimeError, "offline"),
+                ):
                     engine.trial(
                         root,
                         "test",
@@ -161,3 +164,46 @@ class ModelChecks(unittest.TestCase):
                     provider["models"][0]["samplingParams"]["reasoning"]["effort"],
                     "medium",
                 )
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_reconstruct_published_evidence(self):
+        from scripts.model_report import report
+        from scripts.model_study import OUT
+
+        data = report()
+        self.assertEqual(data, json.loads((OUT / "summary.json").read_text()))
+        for family, v in data["models"].items():
+            folder = OUT / family
+            receipts = list(folder.glob("*-started.json"))
+            for sub in OUT.glob(family + "-*"):
+                receipts.extend(sub.glob("*-started.json"))
+            for sub in OUT.glob("rules-" + family + "*"):
+                receipts.extend(
+                    f
+                    for f in sub.glob("*.json")
+                    if "metrics" in json.loads(f.read_text())
+                )
+            self.assertEqual(
+                v["total"]["attempts"], len(receipts) + int(family == "luna")
+            )
+
+    def test_reject_altered_meter_or_grade(self):
+        import shutil
+
+        from scripts.model_report import audit_direct
+        from scripts.model_study import OUT
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "luna"
+            shutil.copytree(OUT / "luna", folder)
+            file = folder / "test-1.json"
+            row = json.loads(file.read_text())
+            for field, value in (
+                ("accounted", False),
+                ("outcome", "miss"),
+                ("profile", 0),
+            ):
+                file.write_text(json.dumps({**row, field: value}))
+                with self.assertRaises(ValueError):
+                    audit_direct(Path(tmp), "luna", "luna")

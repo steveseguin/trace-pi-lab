@@ -1,0 +1,42 @@
+{
+  "outcome": "incomplete",
+  "answer": {},
+  "metrics": {
+    "status": "idle",
+    "format": "none",
+    "answerCharacters": 0,
+    "seconds": 70.475,
+    "turns": 0,
+    "httpResponses": 0,
+    "lastStatus": 0,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cached": 0,
+    "reasoningTokens": 0,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "d8c4adde7fc45b56e304b8fd08e884330954f63be1febabc8ba8add62c6c6045"
+  },
+  "case": "39836f75b46bea7cb8e112851b1c177cf19eb65f04efbada66e645bbb513f7bb",
+  "fault": false,
+  "assistance": true,
+  "profile": 0,
+  "model": "z-ai/glm-5.3-flash",
+  "accounted": false
+}

@@ -42,24 +42,24 @@ function show(mode){
  cols.forEach(x=>add(head,'th',x))
  for(const key of families){
   const v=m[key]
-  const blocks=mode==='usage'?[v.total]:mode==='rules'?[data.rules[key]?.test||data.rules[key]?.['fixed-test']]:mode==='tune'?[v.direct['tune-0'],v.direct['tune-1']]:[v.direct['repeat-test']||v.direct.test]
+  const blocks=mode==='usage'?[v.total]:mode==='rules'?[data.rules[key]?.test||data.rules[key]?.['fixed-test']]:mode==='tune'?[v.direct['tune-0'],v.direct['tune-1']]:[v.direct.assembled||v.direct['repeat-test']||v.direct.test]
   blocks.forEach((r,i)=>{
    const row=add(b,'tr',''),name=add(row,'th',names[key])
    add(name,'small',mode==='tune'?'Profile '+i:mode==='test'&&v.chosen!=null?'Profile '+v.chosen:v.model)
-   if(!r||!r.attempts){add(row,'td','No comparison').colSpan=5;return}
+   if(!r||!r.attempts||(mode==='rules'&&r.attempts===r.missingMeters)){add(row,'td','No comparison').colSpan=5;return}
    const o=r.outcomes
    if(mode==='usage'){[r.attempts,r.tokens||null,r.tokens?r.reasoningTokens:null,r.missingMeters].forEach(x=>add(row,'td',fmt(x)))}
    else if(mode==='rules'){[String(o.exact||0)+' / 6',r.witnesses,r.cleanAlarms,fmt(r.tokens)].forEach(x=>add(row,'td',x))}
    else {
     const total=mode==='test'?8:4,bar=add(add(row,'td',''),'div','');bar.className='bar'
-    for(let j=0;j<total;j++){const c=r.cases[j],el=add(bar,'i','');if(c){el.className=['witness','correctClean'].includes(c.outcome)?'yes':'no';el.title=data.labels[c.case]+' — '+labels[c.outcome]}}
+    for(let j=0;j<total;j++){const c=r.cases[j],el=add(bar,'i','');if(c){el.className=c.outcome==='incomplete'?'':['witness','correctClean'].includes(c.outcome)?'yes':'no';el.title=data.labels[c.case]+' — '+labels[c.outcome]}}
     add(bar,'b',((o.witness||0)+(o.correctClean||0))+' / '+total)
     add(row,'td',(o.witness||0)+' / '+total/2);add(row,'td',(o.correctClean||0)+' / '+total/2);add(row,'td',fmt(r.tokens||null))
    }
    add(row,'td',r.medianSeconds+' s')
   })
  }
- q('#note').textContent={test:'Teal indicates correct grades, orange indicates errors, and gray indicates absent attempts. The paced Nemotron comparison followed a rate limit. The original is available below.',tune:'Each profile has the same four tuning cases. A missing usage meter prevents selection. Settings appear below.',usage:'¹ Reasoning tokens are included in reported totals. A zero may mean that no breakdown was provided.',rules:'The model saw only the written rule and eight inputs per contract. A bounded local calculator compared the same prediction with both implementations. Six contracts were reserved for this experiment.'}[mode]
+ q('#note').textContent={test:'Teal indicates correct grades, orange indicates errors, and gray indicates absent attempts. Nemotron combines six graded responses and two separate follow-ups after rate limits. Inspect the original blocks below.',tune:'Each profile has the same four tuning cases. A missing usage meter prevents selection. Settings appear below.',usage:'¹ Reasoning tokens are included in reported totals. A zero may mean that no breakdown was provided.',rules:'The model saw only the written rule and eight inputs per contract. A bounded local calculator compared the same prediction with both implementations. Six contracts were reserved for this experiment.'}[mode]
 }
 const family=q('#family'),block=q('#block')
 function inspect(){
@@ -70,7 +70,7 @@ function inspect(){
  add(d,'small',fmt(r.tokens)+' reported tokens · '+r.missingMeters+' missing meters · '+JSON.stringify(r.transport))
  r.cases.forEach(c=>{const row=add(t,'tr','');[data.labels[c.case],labels[c.outcome],c.answer.x,c.answer.expected,c.answer.actual].forEach(v=>add(row,'td',v??'—'))})
 }
-function load(){block.replaceChildren();const d=m[family.value].direct;Object.keys(d).forEach(k=>add(block,'option',k));block.value=d['repeat-test']?'repeat-test':d.test?'test':'tune-0';inspect()}
+function load(){block.replaceChildren();const d=m[family.value].direct;Object.keys(d).forEach(k=>add(block,'option',k));block.value=d.assembled?'assembled':d['repeat-test']?'repeat-test':d.test?'test':'tune-0';inspect()}
 families.forEach(k=>add(family,'option',names[k]).value=k)
 document.querySelectorAll('button').forEach(e=>e.onclick=()=>show(e.id))
 family.onchange=load;block.onchange=inspect;load();show('test')

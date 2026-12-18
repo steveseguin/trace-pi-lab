@@ -1,0 +1,56 @@
+{
+  "name": "archive",
+  "effort": "high",
+  "style": 0,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 55,
+    "seconds": 1.179,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 488,
+    "inputTokens": 432,
+    "outputTokens": 56,
+    "cached": 0,
+    "reasoningTokens": 25,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "bfb4720acd5d94e94e4cc7efd6bae7553b1c963ed7e8c4c48293c1d7b03f789d"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    1,
+    2,
+    3,
+    13,
+    26,
+    38,
+    49,
+    50
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    1,
+    1,
+    0.0
+  ],
+  "witness": true
+}

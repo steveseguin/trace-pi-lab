@@ -1,0 +1,56 @@
+{
+  "name": "rebate",
+  "effort": "medium",
+  "style": 0,
+  "metrics": {
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 59,
+    "seconds": 1.428,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 523,
+    "inputTokens": 436,
+    "outputTokens": 87,
+    "cached": 0,
+    "reasoningTokens": 56,
+    "budget": {
+      "seconds": 90,
+      "idle": 70,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 6144,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "cd1e3d10dde5b2c0ae5f2e4ec9ecfb3ac506d7755dc2634d45824e616b491d39"
+  },
+  "outcome": "exact",
+  "correct": 8,
+  "values": [
+    0,
+    5,
+    10,
+    40,
+    85,
+    100,
+    100,
+    100
+  ],
+  "cleanAlarm": false,
+  "firstDifference": [
+    26,
+    100,
+    130.0
+  ],
+  "witness": true
+}
