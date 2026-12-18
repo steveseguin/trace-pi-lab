@@ -566,8 +566,7 @@ def save(db, job, prompt, result, begin=False):
         )
 
 
-@coordinator
-def run(
+def dispatch(
     db,
     *,
     live,
@@ -583,6 +582,7 @@ def run(
     countercheck=False,
     context=None,
     output_tokens=4096,
+    schedule=None,
 ):
     profile = pin(db, gen)[1].get("profile", {})
     provider = profile.get("provider")
@@ -600,7 +600,9 @@ def run(
             "invalid model or effort",
         )
     require(
-        1 <= workers <= 32 and 1 <= seconds <= 86400 and RESERVE <= tokens <= 5000000,
+        1 <= workers <= 32
+        and 1 <= seconds <= 86400
+        and RESERVE <= tokens <= (5000000 if schedule is None else 2_000_000_000),
         "invalid worker or run limits",
     )
     require(
@@ -613,7 +615,10 @@ def run(
         if countercheck
         else (render, tasks, save, validate)
     )
-    if context is not None:
+    if schedule is not None:
+        require(context is None and not countercheck and not retry, "invalid schedule")
+        queue = iter(schedule)
+    elif context is not None:
         require(not countercheck and not retry, "context requires a separate follow-up")
         queue = iter(followups(db, gen, plan, context, count))
     else:
@@ -638,6 +643,9 @@ def run(
                     stop = "batch exhausted"
                     break
                 prompt = make_prompt(db, gen, job)
+                if pin(db)[0] != gen or time.time() >= deadline:
+                    stop = "generation changed" if pin(db)[0] != gen else "deadline"
+                    break
                 store(
                     db, job, prompt, {"verdict": "interrupted", "metered": False}, True
                 )
@@ -677,6 +685,10 @@ def run(
                 elif spent > tokens:
                     stop = "budget"
     return {"stop": stop, "attempted": finished, "tokens": spent}
+
+
+# Campaign admission holds this same process-wide lock across both rounds.
+run = coordinator(dispatch)
 
 
 def summary(db, gen, plan):

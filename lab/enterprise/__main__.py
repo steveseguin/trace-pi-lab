@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "campaign":
+        from . import campaign
+
+        return campaign.apply(conn, **values)
     if op == "sweep":
         from . import sweep
 
@@ -117,8 +121,9 @@ def main():
     )
     sub = parser.add_subparsers(dest="op", required=True)
     onsite.configure(sub)
-    from . import sweep
+    from . import campaign, sweep
 
+    campaign.configure(sub)
     sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):

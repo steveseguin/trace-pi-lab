@@ -44,6 +44,41 @@ Use `--all-source` when preparing the inventory. It adds tests, generated and ve
 
 The first audit checks a contiguous partition of every approved file, down to long lines and final fragments. It preserves identical files at different paths. Every nonempty region is eligible even when parsing fails or a revision's deployment is unknown. Empty files are counted separately. The second audit constructs an independent queue for every proposed cross-repository link in the current map. No model calls occur during these steps. Auditing the map cannot reveal links that the extractor missed.
 
+### Run all three passes
+
+With an approved loopback model you can run all six queues from one command. Plan first, then start a short live batch. Use the same database and configuration when resuming.
+
+```sh
+./trace campaign
+./trace campaign --live --workers 2 --count 50 --seconds 900 --tokens 500000 --recover-output 12288
+./trace sweep compare
+./trace sweep compare --links
+```
+
+Each pass starts a fresh Pi session for each assignment. Connected review follows callers, consumers and adapters. Behavioral review traces concrete inputs and checks controls. General review uses the original prompt. A campaign alternates source and link assignments within each pass while both have work. It fully schedules the connected queues first, followed by behavior and general. A clean answer in one pass never cancels the others. Prior findings stay out of the independent prompts.
+
+Connected and behavioral reviews can add up to 7,000 characters of numbered evidence from the current index, including neighboring lines and possible callers and callees. Cross-file evidence depends on active bindings. Static links can be wrong and missing dependencies remain unknown. Confirm versions before relying on the results.
+
+The count, token and wall time limits apply across all six queues **per invocation**. Each in-flight assignment reserves 64,000 tokens. Match the worker count to the service capacity. A single coordinator owns the live database. Run the same command again to resume pending work. A short batch may finish before the next pass starts. Watch `batch.stop`, `totalTokens`, `unmeteredOrInFlight` and the per-queue states. A missing usage record stops new admissions in that batch. Check accounting before resuming.
+
+By default each job gets 4,096 output tokens. If enabled, `--recover-output` retries each metered incomplete first attempt at most once after the initial queues are exhausted. Use a value supported by your model. Interrupted, uncertain and persistently incomplete jobs stay visible as outstanding. Compare reports include line coverage per source pass and pages of conflicting verdicts. Inspect `--after NUMBER` for later disagreements. An assignment flagged by several reviewers may still be a single false alarm.
+
+```sh
+for pass in connected behavior general; do
+  ./trace sweep audit --pass "$pass"
+  ./trace sweep audit --pass "$pass" --links
+done
+./trace sweep findings --pass connected
+./trace sweep gaps --pass behavior --links
+./trace sweep challenge --pass connected --live --workers 2 --count 20
+```
+
+Challenges are separate calls with their own limits. They preserve the original claims and add evidence for the selected pass. Check each claim against reachable inputs, real contracts and an executable control wherever possible. Never resolve an uncertain job based on agreement alone.
+
+### Working with one queue
+
+Add `--pass connected` or `--pass behavior` to the following sweep commands to use the corresponding queue. The default is `general`. Use separate export folders for each scope and pass.
+
 **Local API.** Use the approved loopback endpoint described below. Start with a small limit. Increase count and concurrency after inspecting throughput and memory. Each command resumes pending work from the same database. Tokens and seconds limit this invocation. Each additional worker requires a 64,000-token reservation. Count is a per-invocation cap. Re-run until pending is zero, checking the stop reason after each run.
 
 ```sh
