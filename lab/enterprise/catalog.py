@@ -21,6 +21,7 @@ from dashboard.indexer import (
 from lab.v2.index import classify, digest, facts, git, require, snapshot
 from review_packet import route
 
+from .calculation import validate_flows
 from .knowledge import augment, java_types
 
 VERSION = 2
@@ -71,7 +72,15 @@ def connect(db):
 def validate(config):
     require(
         set(config)
-        <= {"repos", "environment", "deployment", "profile", "root", "facts"}
+        <= {
+            "repos",
+            "environment",
+            "deployment",
+            "profile",
+            "root",
+            "facts",
+            "numericFlows",
+        }
         and config.get("repos"),
         "inventory only, no review hints",
     )
@@ -113,6 +122,7 @@ def validate(config):
                 and Path(p).name.lower() not in ("agent.md", "agents.md"),
                 "unapproved file path",
             )
+    validate_flows(config)
     questions = config.get("facts", [])
     require(
         len(questions) <= 20 and sum(f["minutes"] for f in questions) <= 120,

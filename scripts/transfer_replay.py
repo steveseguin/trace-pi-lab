@@ -11,13 +11,12 @@ from lab.enterprise.search import packet, starts
 from lab.v2.index import digest, require
 
 
-def exposure(root, refs):
+def exposure(root, refs, policies=("uniform", "targeted", "imports"), seed=40721):
     with closing(connect(root / "catalog.sqlite")) as c:
         gen, config = pin(c)
         # The reviewer makes every selection before the evaluator reads reference IDs.
         plans = {
-            policy: list(starts(c, gen, 40721, 1000, policy))
-            for policy in ("uniform", "targeted", "imports")
+            policy: list(starts(c, gen, seed, 1000, policy)) for policy in policies
         }
         packets = {
             policy: [
@@ -88,7 +87,7 @@ def exposure(root, refs):
         return {
             "scope": "Historical location exposure only. No model calls or verified discoveries.",
             "generation": gen,
-            "seed": 40721,
+            "seed": seed,
             "plans": {k: digest(v) for k, v in plans.items()},
             "cases": metrics,
         }

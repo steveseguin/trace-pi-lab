@@ -4,9 +4,11 @@ import json
 import random
 import re
 from collections import defaultdict
+from itertools import groupby
 
 from lab.v2.index import require
 
+from .calculation import numeric_evidence
 from .catalog import pin
 from .knowledge import guidance, specialist
 
@@ -51,13 +53,58 @@ def imported_boundaries(conn, gen):
     return marked
 
 
+def linked_starts(conn, gen):
+    """Require complementary roles in distinct repositories for a high-priority start."""
+    result = set()
+    for prefix in ("channel:", "member:"):
+        # Use the same fanout ceiling as retrieval. Match only senders/callers to
+        # consumers/declarations. Shared names in unrelated callers do not qualify.
+        rows = conn.execute(
+            """
+          with links as (
+            select term from terms join spans s on s.id=terms.id join files f using(blob)
+            where gen=? and active is not 0 and term glob ?
+            group by term having count(*) between 2 and 64 and min(repo)!=max(repo)
+          )
+          select term,repo,path,start,details from links join terms using(term)
+          join spans s on s.id=terms.id join files f using(blob) join blobs using(blob)
+          where gen=? and active is not 0 and status='parsed' order by term
+        """,
+            (gen, prefix + "*", gen),
+        )
+
+        for term, group in groupby(rows, key=lambda r: r[0]):
+            ref = term[len(prefix) :]
+            sinks = set()
+            sources = []
+            for _, repo, path, line, raw in group:
+                data = json.loads(raw)
+                if prefix == "member:":
+                    source = any(k == ref for k, _ in data.get("invokes", []))
+                    sink = ref in data.get("implements", [])
+                else:
+                    roles = data.get("channels", {}).get(ref, [])
+                    source = "sender" in roles or (
+                        "reference" in roles and ref in data.get("routes", [])
+                    )
+                    sink = "reader" in roles or "handler" in roles
+                if sink:
+                    sinks.add(repo)
+                if source:
+                    sources.append((repo, path, line))
+            result.update((p, n) for repo, p, n in sources if sinks - {repo})
+    return result
+
+
 def starts(conn, gen, seed, count, policy):
     require(
-        policy in ("uniform", "targeted", "imports") and count > 0,
+        policy in ("uniform", "targeted", "imports", "linked") and count > 0,
         "invalid sampling parameters",
     )
     rng = random.Random(seed)
     boundary = imported_boundaries(conn, gen) if policy == "imports" else set()
+    if policy == "linked":
+        boundary = linked_starts(conn, gen)
     services = defaultdict(list)
     _, config = pin(conn, gen)
     buckets = defaultdict(lambda: defaultdict(list))
@@ -78,7 +125,7 @@ def starts(conn, gen, seed, count, policy):
     for repo, path, line, name, kind in rows:
         item = (path, line, name, kind)
         if (path, line) in boundary:
-            buckets["imports"][repo].append(item)
+            buckets[policy][repo].append(item)
         services[repo].append(item)
         buckets[kind][repo].append(item)
         if path in hot:
@@ -94,8 +141,8 @@ def starts(conn, gen, seed, count, policy):
             if policy == "targeted"
             else "uniform"
         )
-        if policy == "imports" and rng.random() < 0.8:
-            intent = "imports"
+        if policy in ("imports", "linked") and rng.random() < 0.8:
+            intent = policy
         eligible = buckets[intent]
         fallback = not eligible and intent != "uniform"
         pool = eligible or services
@@ -106,7 +153,7 @@ def starts(conn, gen, seed, count, policy):
             [buckets["history"]] if path in hot else []
         )
         if (path, line) in boundary:
-            groups.append(buckets["imports"])
+            groups.append(buckets[policy])
         for group in groups:
             group[repo].remove(item)
             if not group[repo]:
@@ -232,8 +279,11 @@ def packet(conn, path, line, gen=None):
             }
         )
     role, hint = specialist(excerpts)
+    knowledge = guidance(excerpts, c)
+    if c.get("numericFlows"):
+        knowledge["calculations"] = numeric_evidence(excerpts, c["numericFlows"])
     return {
-        "knowledge": guidance(excerpts, c),
+        "knowledge": knowledge,
         "investigator": role,
         "check": hint,
         "generation": gen,

@@ -112,7 +112,7 @@ def main():
             p.add_argument("--count", type=int, default=1)
             p.add_argument(
                 "--policy",
-                choices=("targeted", "uniform", "imports"),
+                choices=("targeted", "uniform", "imports", "linked"),
                 default="targeted",
             )
         p.add_argument("--live", action="store_true")

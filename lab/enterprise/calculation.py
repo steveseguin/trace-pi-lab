@@ -113,3 +113,82 @@ def samples(rows):
             if len(chosen) >= 10:
                 break
     return [rows[i] for i in sorted(chosen)]
+
+
+def validate_flows(config):
+    flows = config.get("numericFlows", [])
+    require(isinstance(flows, list) and len(flows) <= 16, "invalid numeric flows")
+    for flow in flows:
+        require(
+            set(flow) == {"steps", "inputs"}
+            and isinstance(flow["inputs"], list)
+            and 0 < len(flow["inputs"]) <= 512
+            and all(type(x) is int and abs(x) < 2**31 for x in flow["inputs"])
+            and isinstance(flow["steps"], list)
+            and 1 <= len(flow["steps"]) <= 12,
+            "invalid numeric flow",
+        )
+        for step in flow["steps"]:
+            require(
+                set(step) == {"path", "line", "variable"}
+                and type(step["line"]) is int
+                and step["line"] > 0
+                and re.fullmatch(r"[A-Za-z]\w*", step["variable"])
+                and step["path"].endswith((".java", ".js")),
+                "invalid numeric step",
+            )
+            name, _, rel = step["path"].partition("/")
+            require(
+                name in config["repos"] and rel in config["repos"][name]["paths"],
+                "unapproved numeric source",
+            )
+
+
+def numeric_evidence(excerpts, flows):
+    """Use only active, fully visible return statements, under operator-supplied assumptions."""
+    results = []
+    for flow in flows:
+        steps = []
+        for step in flow["steps"]:
+            match = next(
+                (
+                    e
+                    for e in excerpts
+                    if e["path"] == step["path"]
+                    and e["active"] is True
+                    and e["status"] == "parsed"
+                    and not e["clipped"]
+                    and e["start"] <= step["line"] <= e["end"]
+                ),
+                None,
+            )
+            if match is None:
+                break
+            line = match["text"].splitlines()[step["line"] - match["start"]]
+            ret = re.fullmatch(r"\s*return\s+([^;]+);\s*", line)
+            if not ret:
+                break
+            steps.append(
+                {
+                    **step,
+                    "revision": match["revision"],
+                    "expression": ret[1],
+                    "language": "java-int" if step["path"].endswith(".java") else "js",
+                }
+            )
+        if len(steps) != len(flow["steps"]):
+            continue
+        try:
+            values = samples(calculate(steps, flow["inputs"]))
+        except (ValueError, ArithmeticError):
+            continue
+        results.append(
+            {
+                "assumption": "Operator supplied order and inputs. Java expressions assume int operands. Conditional arithmetic only. Check reachability, types and the public requirement independently.",
+                "steps": steps,
+                "inputThenStepValues": values,
+            }
+        )
+        if len(results) >= 2:
+            break
+    return results

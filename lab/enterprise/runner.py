@@ -54,6 +54,11 @@ def investigate(conn, c, selection, p, trial, seconds, challenge=False, compact=
                 "environment": c.get("environment"),
                 "operatorAssertions": p["assertions"],
                 "unverifiedHints": p["knowledge"]["possibleCalls"],
+                **(
+                    {"conditionalCalculations": p["knowledge"]["calculations"]}
+                    if p["knowledge"].get("calculations")
+                    else {}
+                ),
             }
         ),
     }
