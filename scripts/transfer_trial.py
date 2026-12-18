@@ -18,6 +18,7 @@ MODELS = {"nemotron": pi.DEFAULT, "glm": pi.GLM_FLASH, "qwen": "qwen/qwen4-35b-a
 
 
 def trial(root, model, live):
+    code = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     root.mkdir(parents=True, exist_ok=True)
     for i, (name, broken, signature) in enumerate(design()[:4]):
         path = root / f"{i}.json"
@@ -55,9 +56,7 @@ def trial(root, model, live):
                 "signature": signature,
                 "system": name,
                 "metered": out["accounted"],
-                "code": subprocess.check_output(
-                    ["git", "rev-parse", "HEAD"], text=True
-                ).strip(),
+                "code": code,
                 "witness": witness(name, src),
                 "audit": audit,
                 "attempt": item,
@@ -76,7 +75,7 @@ def trial(root, model, live):
             if live and not out["accounted"]:
                 break
             if live and i < 3:
-                time.sleep(10)
+                time.sleep(45)
 
 
 if __name__ == "__main__":
