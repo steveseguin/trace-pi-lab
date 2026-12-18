@@ -2,6 +2,7 @@
 
 Trace is a LAN dashboard and a separate, reproducible test runner for functional code review with [Pi](https://github.com/earendil-works/pi). The lab measures whether a change finds more real behavior differences under a fixed budget. The dashboard still uses the existing implementation. The experimental reviewer is opt-in.
 
+- [Enterprise improvement roadmap and Nemotron usage](docs/ENTERPRISE-IMPROVEMENTS.md) · proposed experiments, transfer targets and budget
 - [Enterprise kit and installation](docs/ENTERPRISE-OPERATIONS.md) · [Development results](results/enterprise-dev/README.md) · [Enterprise transfer plan and acceptance criteria](docs/ENTERPRISE-TRANSFER.md) · independent installation, model portability and autonomous discovery
 - [Trace v2 operator guide](docs/V2-OPERATIONS.md) and [development pilot](results/v2-pilot/README.md) · INCONCLUSIVE, no locked evaluation yet
 - [Trace v2 plan](docs/V2-PLAN.md) and [copyable build prompt with acceptance criteria](docs/V2-GOAL.md)
