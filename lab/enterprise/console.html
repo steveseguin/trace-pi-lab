@@ -22,9 +22,10 @@ summary{cursor:pointer}.source small{display:block;margin:4px 0}.source pre,.cla
 <div id="stats"><article>Repositories<b>–</b></article><article>Files<b>–</b></article><article>Unknown deployments<b>–</b></article><article>Runs<b>–</b></article></div>
 <div class="columns"><div>
 <section><h2>Workspace</h2><button data-op="doctor">Check setup</button><button class="go" data-op="init">Initialize</button><button data-op="refresh">Refresh</button><button data-op="coverage">Coverage</button>
+<label for="term">Rule evidence</label><input id="term" placeholder="Search approved statements"><button data-op="knowledge">Search evidence</button>
 <label for="gen">Generation</label><select id="gen"></select><button data-op="rollback">Roll back</button></section>
 <section><h2>Investigation</h2>
-<label for="mode">Start policy</label><select id="mode"><option>targeted</option><option>uniform</option></select>
+<label for="mode">Start policy</label><select id="mode"><option>targeted</option><option>uniform</option><option>imports</option></select>
 <label>Seed<input type="number" id="seed" value="40721"></label><label>Starts<input type="number" id="count" value="1"></label>
 <label>Token budget<input type="number" id="tokens" value="64000"></label>
 <label>Seconds<input type="number" id="seconds" value="180"></label>
@@ -121,6 +122,13 @@ function render(report){
    add(box,'small',meta.revision)
    if(meta.reason)add(box,'p',meta.reason)
   }
+ }else if(report.claims){
+  add(body,'p',report.claims.length+' displayed · '+report.totalIndexed+' indexed · unverified','meta')
+  for(const claim of report.claims){
+   const box=add(body,'div','','source')
+   add(box,'b',claim.statement)
+   add(box,'small',claim.origin+' · '+claim.path+' · line '+claim.line+' · '+claim.revision.slice(0,10))
+  }
  }else if(report.dependencies){
   add(body,'h2',report.available?'Runtime available':'Missing dependencies')
   add(body,'p',report.approvedFiles+' approved files across '+report.repositories+' repositories')
@@ -148,7 +156,8 @@ async function act(op){
  data={tokens:+val('tokens'),seconds:+val('seconds'),live:el('live').checked,memory:el('memory').checked,challenge:el('challenge').checked}
  if(op==='review')data.change=JSON.parse(val('change'))
  else Object.assign(data,{count:+val('count'),seed:+val('seed'),policy:val('mode')})
- }else if(op==='rollback')data.generation=val('gen')
+ }else if(op==='knowledge')data.term=val('term')
+ else if(op==='rollback')data.generation=val('gen')
  else if(['report','pause','resume'].includes(op))data.run=val('runs')
  else if(op==='verify')data.bundle=last
  last=op==='coverage'?await stats():await send(op,data)

@@ -196,7 +196,7 @@ SPECIALISTS = [
     ),
     (
         "financial",
-        r"amount|cent[s]?\b|refund|ledger|charge|gross|currency|invoice|rounding|rebate",
+        r"price|amount|cent[s]?\b|refund|ledger|charge|gross|currency|invoice|rounding|rebate",
         "Recompute the final amount at a legal rounding or cap boundary. Distinguish a transport promise from the required business transformation.",
     ),
     (

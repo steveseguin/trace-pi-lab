@@ -31,7 +31,7 @@ def contract_participants(excerpts):
     }
 
 
-def investigate(conn, c, selection, p, trial, seconds, challenge=False):
+def investigate(conn, c, selection, p, trial, seconds, challenge=False, compact=False):
     files = {
         e["path"]: conn.execute(
             "select source from files join blobs using(blob) where gen=? and path=?",
@@ -77,6 +77,7 @@ def investigate(conn, c, selection, p, trial, seconds, challenge=False):
             {
                 "omitted": p["omitted"],
                 "challenge": challenge,
+                "compact": compact,
                 "investigator": p["investigator"],
                 "check": p["check"],
             },
@@ -192,6 +193,7 @@ def execute(
     hosted=False,
     memory=False,
     challenge=False,
+    compact=False,
     change=None,
     trial=engine.trial,
 ):
@@ -226,9 +228,10 @@ def execute(
         "memory requires a live operator run",
     )
     params = {
-        "policyVersion": 3,
+        "policyVersion": 4,
         "memory": memory,
         "challenge": challenge,
+        "compact": compact,
         "seed": seed,
         "count": count,
         "policy": policy,
@@ -273,6 +276,7 @@ def execute(
                 gen,
                 params["policyVersion"],
                 params["challenge"],
+                params["compact"],
                 policy,
                 model,
                 port,
@@ -320,6 +324,7 @@ def execute(
                 partial(trial, model=model, local_port=port),
                 max(1, int(deadline - time.time())),
                 challenge,
+                compact,
             )
             spent += result["tokens"]
         else:
@@ -368,6 +373,7 @@ def verify(conn, bundle):
                     gen,
                     params["policyVersion"],
                     params["challenge"],
+                    params["compact"],
                     params["policy"],
                     params["model"],
                     params["port"],

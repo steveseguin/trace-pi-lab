@@ -42,6 +42,10 @@ def apply(conn, op, config=None, **values):
         if op == "doctor":
             return doctor(data)
         return refresh(conn, Path(config).resolve().parent / data["root"], data)
+    if op == "knowledge":
+        from .registry import registry
+
+        return registry(conn, **values)
     if op == "coverage":
         return {
             **coverage(conn),
@@ -93,6 +97,9 @@ def main():
         if op == "serve":
             p.add_argument("--port", type=int, default=8732)
     sub.add_parser("coverage")
+    p = sub.add_parser("knowledge")
+    p.add_argument("--term", default="")
+    p.add_argument("--limit", type=int, default=50)
     p = sub.add_parser("query")
     p.add_argument("path")
     p.add_argument("line", type=int)
@@ -104,9 +111,14 @@ def main():
             p.add_argument("--seed", type=int, default=40721)
             p.add_argument("--count", type=int, default=1)
             p.add_argument(
-                "--policy", choices=("targeted", "uniform"), default="targeted"
+                "--policy",
+                choices=("targeted", "uniform", "imports"),
+                default="targeted",
             )
         p.add_argument("--live", action="store_true")
+        p.add_argument(
+            "--compact", action="store_true", help="use the shorter enterprise prompt"
+        )
         p.add_argument(
             "--challenge",
             action="store_true",

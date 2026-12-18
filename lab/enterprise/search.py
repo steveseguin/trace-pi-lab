@@ -2,6 +2,7 @@
 
 import json
 import random
+import re
 from collections import defaultdict
 
 from lab.v2.index import require
@@ -10,11 +11,53 @@ from .catalog import pin
 from .knowledge import guidance, specialist
 
 
+def imported_boundaries(conn, gen):
+    """Link explicit imports to project-local Java types. Keep wildcard and ambiguous bindings unresolved."""
+    packages = defaultdict(set)
+    imports = defaultdict(list)
+    for path, repo, source in conn.execute(
+        """select path,repo,source from files join blobs using(blob)
+        where gen=? and path like '%.java' and active is not 0 and status='parsed'""",
+        (gen,),
+    ):
+        package = re.search(r"(?m)^\s*package\s+([\w.]+)\s*;", source)
+        if package:
+            packages[package[1] + "." + path.rsplit("/", 1)[-1][:-5]].add(repo)
+        imports[path] = re.findall(r"(?m)^\s*import\s+([\w.]+)\s*;", source)
+    paths = {}
+    for path, names in imports.items():
+        repo = path.split("/")[0]
+        keys = {
+            n.rsplit(".", 1)[-1]
+            for n in names
+            if n in packages and len(packages[n]) == 1 and repo not in packages[n]
+        }
+        if keys:
+            paths[path] = keys
+    marked = set()
+    for path, keys in paths.items():
+        blob, source = conn.execute(
+            "select blob,source from files join blobs using(blob) where gen=? and path=?",
+            (gen, path),
+        ).fetchone()
+        lines = source.splitlines()
+        for start, end in conn.execute(
+            "select start,end from spans where blob=?", (blob,)
+        ):
+            if keys.intersection(
+                re.findall(r"\b\w+\b", "\n".join(lines[start - 1 : end]))
+            ):
+                marked.add((path, start))
+    return marked
+
+
 def starts(conn, gen, seed, count, policy):
     require(
-        policy in ("uniform", "targeted") and count > 0, "invalid sampling parameters"
+        policy in ("uniform", "targeted", "imports") and count > 0,
+        "invalid sampling parameters",
     )
     rng = random.Random(seed)
+    boundary = imported_boundaries(conn, gen) if policy == "imports" else set()
     services = defaultdict(list)
     _, config = pin(conn, gen)
     buckets = defaultdict(lambda: defaultdict(list))
@@ -34,6 +77,8 @@ def starts(conn, gen, seed, count, policy):
     )
     for repo, path, line, name, kind in rows:
         item = (path, line, name, kind)
+        if (path, line) in boundary:
+            buckets["imports"][repo].append(item)
         services[repo].append(item)
         buckets[kind][repo].append(item)
         if path in hot:
@@ -49,15 +94,20 @@ def starts(conn, gen, seed, count, policy):
             if policy == "targeted"
             else "uniform"
         )
+        if policy == "imports" and rng.random() < 0.8:
+            intent = "imports"
         eligible = buckets[intent]
         fallback = not eligible and intent != "uniform"
         pool = eligible or services
         repo = rng.choice(sorted(pool))
         item = rng.choice(pool[repo])
         path, line, name, kind = item
-        for group in [services, buckets[kind]] + (
+        groups = [services, buckets[kind]] + (
             [buckets["history"]] if path in hot else []
-        ):
+        )
+        if (path, line) in boundary:
+            groups.append(buckets["imports"])
+        for group in groups:
             group[repo].remove(item)
             if not group[repo]:
                 del group[repo]

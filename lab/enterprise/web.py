@@ -51,6 +51,7 @@ def app_for(db, config, port):
             "bundle",
             "path",
             "line",
+            "term",
             "live",
             "memory",
             "challenge",

@@ -332,6 +332,40 @@ class EvaluatorTest(unittest.TestCase):
                     "metered": True,
                 }
             )
+        from lab.enterprise.objectives import assess
+        from lab.v2.index import digest
+
+        observations = [
+            {
+                "id": "fixture",
+                "witness": "a",
+                "grader": "b",
+                "artifact": "proof",
+                "family": "a",
+                "causalChain": True,
+                "falseRules": 0,
+                "strongerCalls": 0,
+                "investigations": 1,
+                "rulesChecked": 1,
+                "repeat": {
+                    "baseline": 1000,
+                    "current": 300,
+                    "duplicates": 10,
+                    "avoided": 9,
+                    "sameInputs": True,
+                    "unchangedOutcome": True,
+                },
+            }
+        ]
+        seal = digest([plan["commitment"], labels, rows, observations])
+        extra = assess(plan, labels, rows, observations, seal)
+        self.assertEqual(len(extra["checks"]), 12)
+        self.assertTrue(extra["checks"]["yieldDouble"])
+        self.assertTrue(extra["checks"]["savings"])
+        self.assertTrue(extra["checks"]["avoidance"])
+        self.assertIn("validIntegration", extra["unmeasured"])
+        with self.assertRaisesRegex(ValueError, "commitment"):
+            assess(plan, labels, rows, observations, "tampered")
         result = transfer(plan, labels, rows)
         self.assertTrue(all(result["checks"].values()))
         self.assertEqual(result["labDecision"], "INCONCLUSIVE")
