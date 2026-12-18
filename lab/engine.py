@@ -185,7 +185,7 @@ def _stream(pipe, events):
 
 
 def trial(
-    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False, observer=None, local_port=None
+    work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False, packet_only=False, observer=None, local_port=None, sampling=None, luna_effort=None
 ):
     """One real Pi process, one fixed model, fresh home, no session or model fallback."""
     start = time.monotonic()
@@ -195,7 +195,20 @@ def trial(
     folder = work / "pi"
     folder.mkdir(exist_ok=True)
     conf = folder / "models.json"
-    if local_port is None:
+    provider_id = "nvidia"
+    if luna_effort is not None:
+        if (model != "gpt-6-luna" or luna_effort not in ("low", "medium", "high")
+                or not packet_only or local_port is not None or sampling is not None):
+            raise ValueError("Luna requires a dedicated single-packet run")
+        provider_id = "trace-luna"
+        provider = {
+            "api": "openai-responses", "baseUrl": "https://api.openai.com/v1",
+            "apiKey": "${OPENAI_API_KEY}",
+            "models": [{"id": model, "reasoning": True, "maxTokens": budget.output,
+                        "samplingParams": {"store": False, "reasoning": {"effort": luna_effort}}}],
+        }
+        conf.write_text(json.dumps({"providers": {provider_id: provider}}))
+    elif local_port is None:
         pi.prepare(folder, model)
     else:
         if type(local_port) is not int or not 1 <= local_port <= 65535:
@@ -209,9 +222,16 @@ def trial(
         }
         conf.write_text(json.dumps({"providers": {"nvidia": provider}}))
     config = json.loads(conf.read_text())
-    selected = config["providers"]["nvidia"]["models"][0]
+    selected = config["providers"][provider_id]["models"][0]
     selected["maxTokens"] = min(selected.get("maxTokens", budget.output), budget.output)
-    if not budget.thinking:
+    if luna_effort is not None:
+        pass
+    elif sampling is not None:
+        if (not packet_only or local_port is not None or
+                set(sampling) - {"temperature", "reasoning_effort", "reasoning_budget", "chat_template_kwargs"}):
+            raise ValueError("Unsupported packet sampling settings")
+        selected["samplingParams"] = sampling
+    elif not budget.thinking:
         selected["samplingParams"] = {
             "chat_template_kwargs": {"enable_thinking": False},
             "temperature": 0.2,
@@ -231,6 +251,9 @@ def trial(
     }
     (folder / "settings.json").write_text(json.dumps(settings))
     cmd = pi.command(folder, model, "review", sources=work / "src")
+    if luna_effort is not None:
+        cmd[cmd.index("--provider") + 1] = provider_id
+        cmd[-1:-1] = ["--thinking", luna_effort]
     if packet_only:
         if mount_skill:
             raise ValueError("A skill requires a read tool")
@@ -250,8 +273,18 @@ def trial(
         "HOME": "/home/pi",
         "PATH": "/tools:/usr/bin",
         "LANG": "C.UTF-8",
-        "NVIDIA_API_KEY": pi.load_key() if local_port is None else "trace-local-no-credential",
     }
+    if luna_effort is not None:
+        secret = pi.ROOT / ".secret"
+        if secret.is_symlink() or secret.stat().st_mode & 0o077:
+            raise ValueError("Expected a private Luna key file")
+        credential = secret.read_text().strip()
+        if not re.fullmatch(r"sk-proj-[A-Za-z0-9_-]+", credential):
+            raise ValueError("Unexpected Luna key format")
+        env["OPENAI_API_KEY"] = credential
+    else:
+        credential = pi.load_key() if local_port is None else "trace-local-no-credential"
+        env["NVIDIA_API_KEY"] = credential
     if budget.interval_ms:
         env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)
     control = ReviewStop()
@@ -311,7 +344,7 @@ def trial(
                     break
                 if msg.get("stopReason") == "stop":
                     output = "".join(b["text"] for b in msg.get("content", []) if b["type"] == "text")
-                    if env["NVIDIA_API_KEY"] not in output:
+                    if credential not in output:
                         shape, reply = parse(output) if observer is None else observer.parse(output)
                         characters = len(output)
                     reason = "ok" if reply else "format"
