@@ -60,3 +60,27 @@ Run `.venv/bin/python -m lab.enterprise.objectives audit.json` in the evaluator 
 Each observation has a unique id, family matching a system in labels, grader, distinct witness, artifact reference and nonnegative counts for falseRules, rulesChecked, strongerCalls and investigations. Record applicable booleans for causalChain, evidence, validIntegration, preserved, reproducible and paired familiar and unfamiliar outcomes. For matched memory trials add repeat with sameInputs and unchangedOutcome true, baseline and current tokens, duplicates and avoided counts. Preserve failures. Report missing strata and denominators before interpreting pooled rates. See tests/test_enterprise.py in the research checkout for a synthetic schema example.
 
 The evaluator retains the original score and adds the stricter targeted yield comparison and the other engineering goals. Numerical checks alone cannot certify a site, an untouched holdout or independent operators. Register grade coverage and denominators before opening results. Never use development receipts to fill missing grades.
+
+## Linked starts and conditional calculations
+
+Try `./trace explore --policy linked --count 10`. This policy tries a cross-repository sender or caller on 80% of draws. It checks for a matching active or unknown reader, handler or declaration, skips high-fanout terms and falls back to uniform starts when it runs out. Unknown deployment and name collisions still require investigation. This development option leaves the default policy unchanged.
+
+For a site-approved numeric path, an operator can add a top-level numericFlows array to the inventory. The example assumes two approved files with standalone return statements at the given lines. Change the paths and lines to match the inventory before running init.
+
+```json
+{
+  "numericFlows": [
+    {
+      "inputs": [1, 2, 3, 10],
+      "steps": [
+        {"path":"payments/Amount.java","line":12,"variable":"count"},
+        {"path":"bridge/convert.js","line":7,"variable":"value"}
+      ]
+    }
+  ]
+}
+```
+
+Run query on a participating method and inspect knowledge.calculations. Each row starts with a public input, followed by each intermediate value in order. The same conditional values can enter a review when every step occurs in the packet. No code executes. Changing the flow creates a different generation. Charge the operator's setup effort and keep this assisted experiment separate from unhinted discovery. Do not supply known defect locations to autonomous comparisons.
+
+Only supply pure expressions using one numeric parameter, integer literals, arithmetic and supported Math calls. The Java subset assumes int operands and rejects overflow. JavaScript uses bounded numeric calculations. The calculator omits unsupported steps, inactive or unknown sources, partial excerpts and undefined arithmetic. It cannot establish the path, language types, business intent or deployability. An empty result provides no evidence of correctness. Unsupported paths still receive ordinary review. The offline kit needs no hosted provider, Luna credential or evaluator answers.
