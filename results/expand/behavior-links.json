@@ -1,0 +1,31 @@
+{
+  "plan": "392a1acc67a4f9b7f61368690cf8c8f63f6f272ffa89a11ae27a86082d1631a6",
+  "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+  "current": true,
+  "files": 367,
+  "emptyFiles": 0,
+  "excludedGitPaths": 0,
+  "states": {
+    "bug": 9,
+    "clean": 39,
+    "uncertain": 96
+  },
+  "attempts": 146,
+  "reportedTokens": 712045,
+  "unmeteredOrInFlight": 0,
+  "candidateReports": 9,
+  "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+  "challengeAttempts": 0,
+  "challengeTokens": 0,
+  "unmeteredChallenges": 0,
+  "totalTokens": 712045,
+  "proposedLinks": 144,
+  "allLinksAnswered": false,
+  "reviewPass": "behavior",
+  "audit": {
+    "proposedLinks": 144,
+    "promptHashesChecked": 146,
+    "graphMatched": true,
+    "challengeHashesChecked": 0
+  }
+}

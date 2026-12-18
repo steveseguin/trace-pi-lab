@@ -13,7 +13,7 @@
 <nav id="nav" aria-label="Studies"></nav>
 <section>
 <div class="bar"><h2 id="heading"></h2><select id="phase" aria-label="Attempt"><option value="recovered">After retries</option><option value="primary">First attempts</option></select></div>
-<p id="note"></p><div class="matrix"><table id="matrix"></table></div><p id="scope"></p>
+<p id="note"></p><div class="matrix"><table id="matrix"></table></div><p id="scope"></p><p id="depth" hidden></p>
 </section>
 <section><details id="capacity">
 <summary>Estimate a full review on your worker pool</summary>
@@ -66,6 +66,11 @@ function draw(){
  const d=data[tab],generated=tab==='contracts'||tab==='nemotron',actual=tab==='public',first=el('phase').value==='primary';
  el('heading').textContent=names[tab];el('phase').hidden=actual;el('matrix').replaceChildren();
  let note,scope;
+ el('depth').hidden=!actual;
+ if(actual){
+ const z=data.depth;
+ el('depth').textContent='Separate follow-up on all 114 uncertain connected links. Repeating the prompt left '+z.repeat.final.uncertain+' uncertain. Extra downstream excerpts left '+z.downstream.final.uncertain+' uncertain, costing '+Math.round(100*(z.downstream.usage.tokens/z.repeat.usage.tokens-1))+'% more tokens. Both produced four alerts, three on the same links. This comparison adds '+num(z.usage.attempts)+' attempts and '+num(z.usage.tokens)+' tokens.';
+ }
  if(actual){
  note='Every selected source region and proposed external link received three reviews. There are no independent labels for this inventory.';
  row(['Queue','Assignments','Answered by any','Answered by all','Flagged','Disagreements'],true);

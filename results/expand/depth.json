@@ -1,0 +1,155 @@
+{
+  "usage": {
+    "inputTokens": 684,
+    "outputTokens": 285477,
+    "cacheWriteTokens": 969295,
+    "cached": 0,
+    "tokens": 1255456,
+    "reasoningTokens": 265118,
+    "httpResponses": 228,
+    "attempts": 228,
+    "metered": 228,
+    "statuses": {
+      "ok": 228
+    },
+    "verdicts": {
+      "uncertain": 183,
+      "clean": 37,
+      "bug": 8
+    },
+    "seconds": {
+      "median": 10.509,
+      "p95": 23.413,
+      "max": 33.698
+    },
+    "cpuSeconds": {
+      "median": 0.96,
+      "p95": 1.11,
+      "max": 1.2
+    },
+    "peakPssMiB": {
+      "median": 99.84,
+      "p95": 106.26,
+      "max": 108.14
+    },
+    "peakRssMiB": {
+      "median": 152.69,
+      "p95": 159.14,
+      "max": 161.12
+    },
+    "elapsed": 105.26
+  },
+  "transitions": {
+    "uncertain to uncertain": 75,
+    "uncertain to clean": 17,
+    "clean to uncertain": 14,
+    "bug to bug": 3,
+    "clean to clean": 3,
+    "uncertain to bug": 1,
+    "bug to uncertain": 1
+  },
+  "repeat": {
+    "usage": {
+      "inputTokens": 342,
+      "outputTokens": 145202,
+      "cacheWriteTokens": 376103,
+      "cached": 0,
+      "tokens": 521647,
+      "reasoningTokens": 134933,
+      "httpResponses": 114,
+      "attempts": 114,
+      "metered": 114,
+      "statuses": {
+        "ok": 114
+      },
+      "verdicts": {
+        "uncertain": 93,
+        "clean": 17,
+        "bug": 4
+      },
+      "seconds": {
+        "median": 11.116,
+        "p95": 24.973,
+        "max": 33.698
+      },
+      "cpuSeconds": {
+        "median": 0.97,
+        "p95": 1.11,
+        "max": 1.18
+      },
+      "peakPssMiB": {
+        "median": 100.01,
+        "p95": 106.14,
+        "max": 107.69
+      },
+      "peakRssMiB": {
+        "median": 152.965,
+        "p95": 159.22,
+        "max": 160.75
+      },
+      "elapsed": 104.98
+    },
+    "primary": {
+      "uncertain": 93,
+      "clean": 17,
+      "bug": 4
+    },
+    "final": {
+      "uncertain": 93,
+      "clean": 17,
+      "bug": 4
+    }
+  },
+  "downstream": {
+    "usage": {
+      "inputTokens": 342,
+      "outputTokens": 140275,
+      "cacheWriteTokens": 593192,
+      "cached": 0,
+      "tokens": 733809,
+      "reasoningTokens": 130185,
+      "httpResponses": 114,
+      "attempts": 114,
+      "metered": 114,
+      "statuses": {
+        "ok": 114
+      },
+      "verdicts": {
+        "uncertain": 90,
+        "clean": 20,
+        "bug": 4
+      },
+      "seconds": {
+        "median": 9.877,
+        "p95": 20.144,
+        "max": 28.688
+      },
+      "cpuSeconds": {
+        "median": 0.945,
+        "p95": 1.12,
+        "max": 1.2
+      },
+      "peakPssMiB": {
+        "median": 99.355,
+        "p95": 106.49,
+        "max": 108.14
+      },
+      "peakRssMiB": {
+        "median": 152.4,
+        "p95": 159.14,
+        "max": 161.12
+      },
+      "elapsed": 94.53
+    },
+    "primary": {
+      "uncertain": 90,
+      "clean": 20,
+      "bug": 4
+    },
+    "final": {
+      "uncertain": 90,
+      "clean": 20,
+      "bug": 4
+    }
+  }
+}

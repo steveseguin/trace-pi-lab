@@ -1,0 +1,79 @@
+{
+  "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+  "queues": [
+    {
+      "pass": "general",
+      "scope": "source",
+      "plan": "055fcefa21e008c38ea8ebb1265eb25093024212ec11435a776610d7b515abde",
+      "states": {
+        "bug": 280,
+        "clean": 966,
+        "uncertain": 25
+      }
+    },
+    {
+      "pass": "general",
+      "scope": "links",
+      "plan": "d2b7acffcf578d106007fb14375c32c2576708ab1ceab8d632684f555d40b91c",
+      "states": {
+        "bug": 5,
+        "clean": 33,
+        "uncertain": 106
+      }
+    },
+    {
+      "pass": "connected",
+      "scope": "source",
+      "plan": "0ddce15efe7cbabf75f4301ddf81a2b38f493c8f1a6af163f6a33dca47d166fa",
+      "states": {
+        "bug": 271,
+        "clean": 959,
+        "incomplete": 2,
+        "uncertain": 39
+      }
+    },
+    {
+      "pass": "connected",
+      "scope": "links",
+      "plan": "518c1b53d1f77afa56ca1afea293d68eb299ec80c074b2d72456f160e9fa26e7",
+      "states": {
+        "bug": 4,
+        "clean": 26,
+        "uncertain": 114
+      }
+    },
+    {
+      "pass": "behavior",
+      "scope": "source",
+      "plan": "c02a653e5c5ef9e4419b92eab4d8df630c7ae168ab1f08b81ce7a32a2a38a871",
+      "states": {
+        "bug": 267,
+        "clean": 963,
+        "incomplete": 1,
+        "uncertain": 40
+      }
+    },
+    {
+      "pass": "behavior",
+      "scope": "links",
+      "plan": "392a1acc67a4f9b7f61368690cf8c8f63f6f272ffa89a11ae27a86082d1631a6",
+      "states": {
+        "bug": 9,
+        "clean": 39,
+        "uncertain": 96
+      }
+    }
+  ],
+  "assignments": 4245,
+  "attemptsIncludingChallenges": 4607,
+  "totalTokens": 20271987,
+  "unmeteredOrInFlight": 0,
+  "states": {
+    "bug": 836,
+    "clean": 2986,
+    "uncertain": 420,
+    "incomplete": 3
+  },
+  "outstanding": 423,
+  "meaning": "Counts reviews across six queues. Flags still require independent verification."
+}

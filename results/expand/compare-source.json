@@ -1,0 +1,2569 @@
+{
+  "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+  "scope": "source",
+  "jobs": 1271,
+  "answeredByAny": 1268,
+  "answeredByAll": 1178,
+  "flaggedByAny": 402,
+  "disagreements": 224,
+  "disagreementsPage": [
+    {
+      "job": 3,
+      "path": "apache--commons-numbers/commons-numbers-angle/src/main/java/org/apache/commons/numbers/angle/Angle.java",
+      "first": 241,
+      "last": 337,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 7,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/BitIndexUpdatingInterval.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 13,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/IndexSupport.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 21,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/QuickSelect.java",
+      "first": 182,
+      "last": 301,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 23,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/QuickSelect.java",
+      "first": 422,
+      "last": 541,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 33,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/QuickSelect.java",
+      "first": 1622,
+      "last": 1741,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 38,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/QuickSelect.java",
+      "first": 2222,
+      "last": 2341,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 42,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/QuickSelect.java",
+      "first": 2702,
+      "last": 2821,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 53,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/QuickSelect.java",
+      "first": 4022,
+      "last": 4129,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 65,
+      "path": "apache--commons-numbers/commons-numbers-arrays/src/main/java/org/apache/commons/numbers/arrays/Sorting.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 75,
+      "path": "apache--commons-numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Combinations.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 89,
+      "path": "apache--commons-numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 90,
+      "path": "apache--commons-numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 93,
+      "path": "apache--commons-numbers/commons-numbers-complex-streams/src/main/java/org/apache/commons/numbers/complex/streams/ComplexUtils.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "uncertain",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 94,
+      "path": "apache--commons-numbers/commons-numbers-complex-streams/src/main/java/org/apache/commons/numbers/complex/streams/ComplexUtils.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 99,
+      "path": "apache--commons-numbers/commons-numbers-complex-streams/src/main/java/org/apache/commons/numbers/complex/streams/ComplexUtils.java",
+      "first": 721,
+      "last": 840,
+      "verdicts": {
+        "general": "uncertain",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 102,
+      "path": "apache--commons-numbers/commons-numbers-complex-streams/src/main/java/org/apache/commons/numbers/complex/streams/ComplexUtils.java",
+      "first": 1081,
+      "last": 1200,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 104,
+      "path": "apache--commons-numbers/commons-numbers-complex-streams/src/main/java/org/apache/commons/numbers/complex/streams/ComplexUtils.java",
+      "first": 1321,
+      "last": 1440,
+      "verdicts": {
+        "general": "bug",
+        "connected": "uncertain",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 105,
+      "path": "apache--commons-numbers/commons-numbers-complex-streams/src/main/java/org/apache/commons/numbers/complex/streams/ComplexUtils.java",
+      "first": 1441,
+      "last": 1560,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 110,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 236,
+      "last": 355,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 115,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 836,
+      "last": 955,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 118,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 1196,
+      "last": 1313,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 127,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 2274,
+      "last": 2388,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "uncertain"
+      }
+    },
+    {
+      "job": 128,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 2389,
+      "last": 2508,
+      "verdicts": {
+        "general": "bug",
+        "connected": "uncertain",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 132,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 2868,
+      "last": 2987,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 134,
+      "path": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+      "first": 3108,
+      "last": 3227,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 156,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+      "first": 920,
+      "last": 1039,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 157,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+      "first": 1040,
+      "last": 1159,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 160,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+      "first": 1400,
+      "last": 1519,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 163,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+      "first": 1760,
+      "last": 1879,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "uncertain"
+      }
+    },
+    {
+      "job": 165,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+      "first": 2000,
+      "last": 2119,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 166,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DD.java",
+      "first": 2120,
+      "last": 2239,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 170,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DDMath.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 172,
+      "path": "apache--commons-numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/DDMath.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 200,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/BitIndexUpdatingInterval.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 207,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/CompressedIndexSet.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 208,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/CompressedIndexSet.java",
+      "first": 601,
+      "last": 698,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 210,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/CompressedIndexSet2.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "uncertain",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 216,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/DualPivotingStrategy.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "uncertain"
+      }
+    },
+    {
+      "job": 222,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/DualPivotingStrategy.java",
+      "first": 721,
+      "last": 817,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 229,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/IndexIntervals.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 237,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/IndexSet.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 246,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/IndexSortingPerformance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 249,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/KeyIndexIterator.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 255,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/KthSelector.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 257,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/KthSelector.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 259,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/KthSelector.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 271,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/KthSelector.java",
+      "first": 2041,
+      "last": 2160,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 272,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/KthSelector.java",
+      "first": 2161,
+      "last": 2280,
+      "verdicts": {
+        "general": "bug",
+        "connected": "uncertain",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 282,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 767,
+      "last": 886,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 283,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 887,
+      "last": 1006,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 285,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 1127,
+      "last": 1245,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 294,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 2206,
+      "last": 2325,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 299,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 2797,
+      "last": 2916,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 305,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 3496,
+      "last": 3615,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 306,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 3616,
+      "last": 3735,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 307,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 3736,
+      "last": 3855,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 309,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 3976,
+      "last": 4095,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 312,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 4336,
+      "last": 4455,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 316,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 4816,
+      "last": 4918,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 332,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 6719,
+      "last": 6838,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 333,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 6839,
+      "last": 6958,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 338,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 7439,
+      "last": 7558,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 341,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 7799,
+      "last": 7918,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 346,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 8399,
+      "last": 8518,
+      "verdicts": {
+        "general": "clean",
+        "connected": "uncertain",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 349,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 8759,
+      "last": 8878,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 350,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 8879,
+      "last": 8998,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 351,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 8999,
+      "last": 9118,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 358,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 9839,
+      "last": 9958,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 361,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 10199,
+      "last": 10318,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 366,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionFactory.java",
+      "first": 351,
+      "last": 420,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 372,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/PivotCaches.java",
+      "first": 361,
+      "last": 374,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 388,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/SelectionPerformance.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 393,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/SelectionPerformance.java",
+      "first": 1201,
+      "last": 1320,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 395,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/SelectionPerformance.java",
+      "first": 1441,
+      "last": 1560,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 399,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/SelectionPerformance.java",
+      "first": 1921,
+      "last": 2040,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 410,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/SelectionPerformance.java",
+      "first": 3226,
+      "last": 3258,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 415,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Sorting.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 420,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Sorting.java",
+      "first": 1081,
+      "last": 1200,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 423,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Sorting.java",
+      "first": 1441,
+      "last": 1560,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "uncertain"
+      }
+    },
+    {
+      "job": 429,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Sorting.java",
+      "first": 2161,
+      "last": 2280,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 431,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Sorting.java",
+      "first": 2401,
+      "last": 2520,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 444,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/complex/SinCosPerformance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 447,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/ArithmeticPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 457,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/DDPerformance.java",
+      "first": 721,
+      "last": 840,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 458,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/DDPerformance.java",
+      "first": 841,
+      "last": 960,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 461,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/DoublePrecision.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 469,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/DoubleSplitPerformance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 483,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/EuclideanNormAlgorithms.java",
+      "first": 721,
+      "last": 750,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 499,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinationPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 501,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinationPerformance.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 508,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinations.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 510,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinations.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 512,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinations.java",
+      "first": 841,
+      "last": 960,
+      "verdicts": {
+        "general": "clean",
+        "connected": "uncertain",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 517,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinations.java",
+      "first": 1441,
+      "last": 1560,
+      "verdicts": {
+        "general": "uncertain",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 520,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/LinearCombinations.java",
+      "first": 1801,
+      "last": 1920,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 522,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/NormPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 531,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/SDD.java",
+      "first": 839,
+      "last": 958,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 532,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/SDD.java",
+      "first": 959,
+      "last": 1078,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 540,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/StickySumPerformance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 542,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/core/StickySumPerformance.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 550,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/fraction/RationalFractionPerformance.java",
+      "first": 241,
+      "last": 304,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 554,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/gamma/DiTriGammaPerformance.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 556,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/gamma/DiTriGammaPerformance.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 558,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/gamma/ErfPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 563,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/gamma/ErfPerformance.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 571,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/gamma/GammaContinuedFractionPerformance.java",
+      "first": 578,
+      "last": 697,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 573,
+      "path": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/gamma/GammaContinuedFractionPerformance.java",
+      "first": 818,
+      "last": 937,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 580,
+      "path": "apache--commons-numbers/commons-numbers-field/src/main/java/org/apache/commons/numbers/field/FP64.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 588,
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/BigFraction.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 591,
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/BigFraction.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 599,
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/ContinuedFraction.java",
+      "first": 121,
+      "last": 162,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 604,
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 605,
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 613,
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/GeneralizedContinuedFraction.java",
+      "first": 361,
+      "last": 471,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 617,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostBeta.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "uncertain"
+      }
+    },
+    {
+      "job": 618,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostBeta.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 620,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostBeta.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 627,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostBeta.java",
+      "first": 1321,
+      "last": 1354,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 628,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostDigamma.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 636,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostErf.java",
+      "first": 721,
+      "last": 789,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 642,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+      "first": 586,
+      "last": 705,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 646,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+      "first": 1066,
+      "last": 1185,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 648,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+      "first": 1306,
+      "last": 1425,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 650,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+      "first": 1546,
+      "last": 1665,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 652,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+      "first": 1786,
+      "last": 1905,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 654,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+      "first": 2026,
+      "last": 2145,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 657,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostMath.java",
+      "first": 1,
+      "last": 76,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 664,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/Erf.java",
+      "first": 1,
+      "last": 51,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 666,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/Erfc.java",
+      "first": 1,
+      "last": 54,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 692,
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/SpecialMath.java",
+      "first": 121,
+      "last": 219,
+      "verdicts": {
+        "general": "uncertain",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 700,
+      "path": "apache--commons-numbers/commons-numbers-quaternion/src/main/java/org/apache/commons/numbers/quaternion/Quaternion.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "uncertain",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 705,
+      "path": "apache--commons-numbers/commons-numbers-quaternion/src/main/java/org/apache/commons/numbers/quaternion/Quaternion.java",
+      "first": 601,
+      "last": 720,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 707,
+      "path": "apache--commons-numbers/commons-numbers-quaternion/src/main/java/org/apache/commons/numbers/quaternion/Slerp.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 712,
+      "path": "apache--commons-numbers/commons-numbers-rootfinder/src/main/java/org/apache/commons/numbers/rootfinder/BrentSolver.java",
+      "first": 241,
+      "last": 337,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 718,
+      "path": "apache--commons-numbers/pom.xml",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 735,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/GeometricMean.java",
+      "first": 121,
+      "last": 231,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 737,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Int128.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 746,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/IntMean.java",
+      "first": 121,
+      "last": 192,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 750,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/IntStandardDeviation.java",
+      "first": 121,
+      "last": 232,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 759,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/IntStatistics.java",
+      "first": 721,
+      "last": 791,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 764,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/IntSumOfSquares.java",
+      "first": 241,
+      "last": 251,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 766,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/IntVariance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 767,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/IntVariance.java",
+      "first": 241,
+      "last": 330,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 768,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Interpolation.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 769,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Interpolation.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 770,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Interpolation.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 773,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Kurtosis.java",
+      "first": 241,
+      "last": 299,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 781,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/LongStandardDeviation.java",
+      "first": 121,
+      "last": 212,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 796,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/LongVariance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 823,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/Quantile.java",
+      "first": 1081,
+      "last": 1200,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 844,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/SumOfCubedDeviations.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 846,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/SumOfCubedDeviations.java",
+      "first": 361,
+      "last": 394,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 855,
+      "path": "apache--commons-statistics/commons-statistics-descriptive/src/main/java/org/apache/commons/statistics/descriptive/SumOfSquaredDeviations.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 872,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/AbstractContinuousDistribution.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 881,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/BinomialDistribution.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 889,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/Constants.java",
+      "first": 1,
+      "last": 42,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 893,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/DiscreteDistribution.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 901,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/FDistribution.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 902,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/FDistribution.java",
+      "first": 241,
+      "last": 330,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 903,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/FoldedNormalDistribution.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 905,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/FoldedNormalDistribution.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 913,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/GumbelDistribution.java",
+      "first": 121,
+      "last": 226,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 925,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/LevyDistribution.java",
+      "first": 121,
+      "last": 231,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 928,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/LogNormalDistribution.java",
+      "first": 241,
+      "last": 276,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 936,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/NormalDistribution.java",
+      "first": 121,
+      "last": 214,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 938,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/ParetoDistribution.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 943,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/PoissonDistribution.java",
+      "first": 121,
+      "last": 170,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "uncertain"
+      }
+    },
+    {
+      "job": 945,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/SaddlePointExpansionUtils.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 960,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/TruncatedNormalDistribution.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 965,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/UniformContinuousDistribution.java",
+      "first": 121,
+      "last": 215,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 967,
+      "path": "apache--commons-statistics/commons-statistics-distribution/src/main/java/org/apache/commons/statistics/distribution/UniformDiscreteDistribution.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 987,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/BinomialCommand.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 998,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/DistributionUtils.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1001,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/DistributionUtils.java",
+      "first": 352,
+      "last": 471,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1005,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/DistributionUtils.java",
+      "first": 832,
+      "last": 871,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1012,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/FoldedNormalCommand.java",
+      "first": 121,
+      "last": 185,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1034,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/NakagamiCommand.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1046,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-distribution/src/main/java/org/apache/commons/statistics/examples/distribution/StandardOptions.java",
+      "first": 1,
+      "last": 34,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1067,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/Int128.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1069,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/IntMath.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1079,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/IntMomentPerformance.java",
+      "first": 841,
+      "last": 960,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1080,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/IntMomentPerformance.java",
+      "first": 961,
+      "last": 1080,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1084,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/IntMomentPerformance.java",
+      "first": 1441,
+      "last": 1560,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1087,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/IntegerSumOfCubedDeviations.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1090,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/InterpolationPerformance.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1093,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/InterpolationPerformance.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1095,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/InterpolationPerformance.java",
+      "first": 721,
+      "last": 840,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1098,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/InterpolationPerformance.java",
+      "first": 1081,
+      "last": 1200,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1100,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/LongVariance2.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1102,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/MedianPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1115,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/QuantilePerformance.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1135,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/UInt96.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1138,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/distribution/InverseProbabilityPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1141,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/distribution/InverseProbabilityPerformance.java",
+      "first": 361,
+      "last": 458,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1143,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/distribution/NormalPDFPerformance.java",
+      "first": 121,
+      "last": 204,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1144,
+      "path": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/distribution/NormalSamplerPerformance.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1162,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/BinomialTest.java",
+      "first": 121,
+      "last": 203,
+      "verdicts": {
+        "general": "clean",
+        "connected": "uncertain",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1169,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/ChiSquareTest.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1171,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/ChiSquareTest.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1178,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/GTest.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1179,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/GTest.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1180,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/GTest.java",
+      "first": 241,
+      "last": 334,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1181,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/Hypergeom.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1186,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovDistribution.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1202,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "first": 809,
+      "last": 928,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1203,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "first": 929,
+      "last": 1048,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1205,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "first": 1169,
+      "last": 1288,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1207,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "first": 1409,
+      "last": 1508,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1210,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/MannWhitneyUTest.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1211,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/MannWhitneyUTest.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1219,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/Searches.java",
+      "first": 1,
+      "last": 120,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1231,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/TTest.java",
+      "first": 481,
+      "last": 531,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1238,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/UnconditionedExactTest.java",
+      "first": 718,
+      "last": 837,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1239,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/UnconditionedExactTest.java",
+      "first": 838,
+      "last": 957,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1242,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/UnconditionedExactTest.java",
+      "first": 1198,
+      "last": 1239,
+      "verdicts": {
+        "general": "bug",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1244,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/WilcoxonSignedRankTest.java",
+      "first": 121,
+      "last": 240,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1245,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/WilcoxonSignedRankTest.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1246,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/WilcoxonSignedRankTest.java",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1247,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/WilcoxonSignedRankTest.java",
+      "first": 481,
+      "last": 600,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1248,
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/WilcoxonSignedRankTest.java",
+      "first": 601,
+      "last": 659,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1260,
+      "path": "apache--commons-statistics/commons-statistics-ranking/src/main/java/org/apache/commons/statistics/ranking/NaturalRanking.java",
+      "first": 241,
+      "last": 360,
+      "verdicts": {
+        "general": "bug",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    },
+    {
+      "job": 1269,
+      "path": "apache--commons-statistics/pom.xml",
+      "first": 361,
+      "last": 480,
+      "verdicts": {
+        "general": "clean",
+        "connected": "bug",
+        "behavior": "clean"
+      }
+    },
+    {
+      "job": 1271,
+      "path": "apache--commons-statistics/pom.xml",
+      "first": 601,
+      "last": 624,
+      "verdicts": {
+        "general": "clean",
+        "connected": "clean",
+        "behavior": "bug"
+      }
+    }
+  ],
+  "passes": {
+    "general": {
+      "plan": "055fcefa21e008c38ea8ebb1265eb25093024212ec11435a776610d7b515abde",
+      "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+      "current": true,
+      "files": 367,
+      "emptyFiles": 0,
+      "parserFailuresIncluded": 0,
+      "excludedGitPaths": 0,
+      "lines": 128476,
+      "linesWithValidReviews": 125705,
+      "unresolvedLines": 2771,
+      "filesWithGaps": 18,
+      "regions": 1271,
+      "states": {
+        "bug": 280,
+        "clean": 966,
+        "uncertain": 25
+      },
+      "allRegionsAnswered": false,
+      "attempts": 1288,
+      "reportedTokens": 4287352,
+      "unmeteredOrInFlight": 0,
+      "candidateReports": 327,
+      "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+      "challengeAttempts": 280,
+      "challengeTokens": 2002732,
+      "unmeteredChallenges": 0,
+      "totalTokens": 6290084
+    },
+    "connected": {
+      "plan": "0ddce15efe7cbabf75f4301ddf81a2b38f493c8f1a6af163f6a33dca47d166fa",
+      "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+      "current": true,
+      "files": 367,
+      "emptyFiles": 0,
+      "parserFailuresIncluded": 0,
+      "excludedGitPaths": 0,
+      "lines": 128476,
+      "linesWithValidReviews": 124032,
+      "unresolvedLines": 4444,
+      "filesWithGaps": 29,
+      "regions": 1271,
+      "states": {
+        "bug": 271,
+        "clean": 959,
+        "incomplete": 2,
+        "uncertain": 39
+      },
+      "allRegionsAnswered": false,
+      "attempts": 1294,
+      "reportedTokens": 6016427,
+      "unmeteredOrInFlight": 0,
+      "candidateReports": 312,
+      "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+      "challengeAttempts": 0,
+      "challengeTokens": 0,
+      "unmeteredChallenges": 0,
+      "totalTokens": 6016427
+    },
+    "behavior": {
+      "plan": "c02a653e5c5ef9e4419b92eab4d8df630c7ae168ab1f08b81ce7a32a2a38a871",
+      "generation": "19732e39ed906d12d560da463fb5c9d5285dd7dc0d3cc3d5e22a06747d4f17fa",
+      "current": true,
+      "files": 367,
+      "emptyFiles": 0,
+      "parserFailuresIncluded": 0,
+      "excludedGitPaths": 0,
+      "lines": 128476,
+      "linesWithValidReviews": 123892,
+      "unresolvedLines": 4584,
+      "filesWithGaps": 31,
+      "regions": 1271,
+      "states": {
+        "bug": 267,
+        "clean": 963,
+        "incomplete": 1,
+        "uncertain": 40
+      },
+      "allRegionsAnswered": false,
+      "attempts": 1304,
+      "reportedTokens": 6236324,
+      "unmeteredOrInFlight": 0,
+      "candidateReports": 297,
+      "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+      "challengeAttempts": 0,
+      "challengeTokens": 0,
+      "unmeteredChallenges": 0,
+      "totalTokens": 6236324
+    }
+  },
+  "totalTokens": 18542835,
+  "unmeteredOrInFlight": 0,
+  "meaning": "Counts jobs, not unique defects. A disagreement has both bug and clean verdicts. Null indicates a pass without a plan."
+}

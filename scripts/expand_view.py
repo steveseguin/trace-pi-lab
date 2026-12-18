@@ -16,6 +16,7 @@ def table(name):
 
 def main():
     data = load(OUT / "summary.json")
+    data["depth"] = load(OUT / "depth.json")
     data["compare"] = [
         load(OUT / ("compare-" + scope + ".json")) for scope in ("source", "links")
     ]
