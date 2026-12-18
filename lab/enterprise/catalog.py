@@ -21,6 +21,7 @@ from lab.v2.index import classify, digest, facts, git, require, snapshot
 from review_packet import route
 
 from .calculation import validate_flows
+from .graph_schema import GRAPH_SCHEMA
 from .knowledge import augment, java_types
 
 VERSION = 4
@@ -64,7 +65,7 @@ def connect(db):
     conn = sqlite3.connect(db, timeout=30, factory=Catalog)
     conn.row_factory = sqlite3.Row
     conn.execute("pragma journal_mode=wal")
-    conn.executescript(SCHEMA)
+    conn.executescript(SCHEMA + GRAPH_SCHEMA)
     return conn
 
 

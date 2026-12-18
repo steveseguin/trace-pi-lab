@@ -12,7 +12,10 @@ from lab.v2.index import digest, require
 from lab.v2.review import LIMIT, review
 
 from .catalog import pin
+from .graph import VERSION as GRAPH_VERSION
+from .graph import cutoff
 from .search import packet, starts
+from .shared import remember
 
 
 def contract_participants(excerpts):
@@ -44,6 +47,7 @@ def source_map(conn, p):
 
 def review_case(files, c, selection, p):
     return {
+        **({"mapped": True} if "map" in p["knowledge"] else {}),
         "target": selection["target"],
         "line": selection["line"],
         "diff": selection.get("diff", ""),
@@ -57,7 +61,9 @@ def review_case(files, c, selection, p):
                 "description": c.get("deployment"),
                 "environment": c.get("environment"),
                 "operatorAssertions": p["assertions"],
-                "unverifiedHints": p["knowledge"]["possibleCalls"],
+                "unverifiedHints": p["knowledge"].get(
+                    "map", p["knowledge"]["possibleCalls"]
+                ),
                 **(
                     {"conditionalCalculations": p["knowledge"]["calculations"]}
                     if p["knowledge"].get("calculations")
@@ -289,6 +295,8 @@ def execute(
     pool_mib=2048,
     expected_generation=None,
     focused=False,
+    mapped=False,
+    notes_through=None,
 ):
     gen, c = pin(conn)
     if expected_generation is not None:
@@ -342,7 +350,23 @@ def execute(
         and 0 <= starts_per_minute <= 60000,
         "invalid worker limits",
     )
+    if mapped or policy == "mapped":
+        current = cutoff(conn, gen)
+        if notes_through is None:
+            notes_through = current
+        require(
+            type(notes_through) is int and 0 <= notes_through <= current,
+            "invalid note snapshot",
+        )
+        compact = focused = True
+    else:
+        require(notes_through is None, "note snapshot requires mapped review")
     params = {
+        **(
+            {"notesThrough": notes_through, "graphVersion": GRAPH_VERSION}
+            if notes_through is not None
+            else {}
+        ),
         **({"focused": True} if focused else {}),
         "policyVersion": 5,
         "memory": memory,
@@ -397,6 +421,20 @@ def execute(
                 "replace into attempts values(?,?,?,?)",
                 (run, gen, i, json.dumps(result)),
             )
+            if (
+                notes_through is not None
+                and result.get("metered")
+                and result["verdict"] in ("clean", "uncertain", "bug")
+            ):
+                remember(
+                    conn,
+                    gen,
+                    selection,
+                    result.get("note"),
+                    result["excerpts"],
+                    model,
+                    f"{run}/{i}",
+                )
             if (
                 memory
                 and result.get("metered")
@@ -464,6 +502,7 @@ def execute(
                 gen,
                 directional=True,
                 focused=focused,
+                notes_through=notes_through,
             )
             key = digest(
                 [
@@ -553,6 +592,10 @@ def verify(conn, bundle):
     run = bundle["run"]
     original = report(conn, run)
     require(
+        original["parameters"].get("graphVersion", GRAPH_VERSION) == GRAPH_VERSION,
+        "different graph version",
+    )
+    require(
         all(bundle.get(k) == v for k, v in original.items() if k != "paused"),
         "bundle differs from local ledger",
     )
@@ -565,11 +608,18 @@ def verify(conn, bundle):
             gen,
             directional=original["parameters"]["policyVersion"] >= 5,
             focused=original["parameters"].get("focused", False),
+            notes_through=original["parameters"].get("notesThrough"),
         )
         require(
             a.get("excerpts", a.get("packet", {}).get("excerpts")) == p["excerpts"],
             "packet mismatch",
         )
+        if "notesThrough" in original["parameters"] and "memory" not in a:
+            require(
+                a.get("knowledge", a.get("packet", {}).get("knowledge"))
+                == p["knowledge"],
+                "knowledge snapshot mismatch",
+            )
         if "memory" in a:
             params = original["parameters"]
             key = digest(

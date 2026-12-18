@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "map":
+        from .shared import overview
+
+        return overview(conn, **values)
     if op == "onsite":
         return onsite.preview(conn, config, **values)
     if op == "batch":
@@ -108,6 +112,12 @@ def main():
         if op == "serve":
             p.add_argument("--port", type=int, default=8732)
     sub.add_parser("coverage")
+    p = sub.add_parser("map", help="build and inspect the static operation graph")
+    for flag in ("repo", "package", "path"):
+        p.add_argument("--" + flag)
+    p.add_argument("--line", type=int)
+    p.add_argument("--limit", type=int, default=20)
+    p.add_argument("--hops", type=int, default=3)
     p = sub.add_parser("knowledge")
     p.add_argument("--term", default="")
     p.add_argument("--limit", type=int, default=50)
@@ -118,6 +128,7 @@ def main():
         p = sub.add_parser(op)
         if op == "review":
             p.add_argument("--change", required=True, type=load)
+            p.add_argument("--mapped", action="store_true")
         else:
             p.add_argument("--seed", type=int, default=40721)
             p.add_argument("--count", type=int, default=1)
@@ -126,7 +137,7 @@ def main():
             p.add_argument("--pool-mib", type=int, default=2048)
             p.add_argument(
                 "--policy",
-                choices=("targeted", "uniform", "imports", "linked"),
+                choices=("targeted", "uniform", "imports", "linked", "mapped"),
                 default="targeted",
             )
         p.add_argument("--live", action="store_true")

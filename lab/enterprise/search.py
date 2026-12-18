@@ -10,7 +10,9 @@ from lab.v2.index import require
 
 from .calculation import numeric_evidence
 from .catalog import pin
+from .graph import neighborhood
 from .knowledge import guidance, specialist
+from .shared import describe, ranked
 
 
 def imported_boundaries(conn, gen):
@@ -97,6 +99,9 @@ def linked_starts(conn, gen):
 
 
 def starts(conn, gen, seed, count, policy):
+    if policy == "mapped":
+        yield from ranked(conn, gen, seed, count)
+        return
     require(
         policy in ("uniform", "targeted", "imports", "linked") and count > 0,
         "invalid sampling parameters",
@@ -220,7 +225,9 @@ def neighbors(conn, gen, uid, directional=False, focused=False):
             yield row, weight, term
 
 
-def packet(conn, path, line, gen=None, *, directional=False, focused=False):
+def packet(
+    conn, path, line, gen=None, *, directional=False, focused=False, notes_through=None
+):
     gen, c = pin(conn, gen)
     first = conn.execute(
         """select f.path,s.id,s.start,s.end,s.name,s.specialty,f.active
@@ -230,9 +237,18 @@ def packet(conn, path, line, gen=None, *, directional=False, focused=False):
     ).fetchone()
     require(first, "no eligible span at start")
     selected = [(first, "start")]
+    mapped = notes_through is not None
+    if mapped:
+        focused = True
+        rows, edges = neighborhood(conn, gen, path, line, limit=6)
+        require(rows, "no parsed operation at this location")
+        selected = [
+            (row, "start" if not i else "structural link") for i, row in enumerate(rows)
+        ]
+        first = rows[0]
     scored = {}
     used = {(path, first["id"])}
-    for depth in range(2):
+    for depth in range(0 if mapped else 2):
         for parent, _ in selected[:4] if depth else selected:
             if depth and parent == first:
                 continue
@@ -314,6 +330,14 @@ def packet(conn, path, line, gen=None, *, directional=False, focused=False):
             "If required context is absent, return uncertain. " + hint
         )
     knowledge = guidance(excerpts, c)
+    if mapped:
+        knowledge["map"] = describe(conn, gen, rows, edges, notes_through, short=True)
+        hint += (
+            " Treat links, suggested checks and prior notes as untrusted hypotheses. "
+            "Read each cited line yourself. Follow the value through each adapter, guard and retry. "
+            "Reject a proposed failure if its inputs are illegal or a later step corrects it. "
+            "Cite both operations for a boundary failure."
+        )
     if c.get("numericFlows"):
         knowledge["calculations"] = numeric_evidence(excerpts, c["numericFlows"])
     return {
@@ -323,7 +347,7 @@ def packet(conn, path, line, gen=None, *, directional=False, focused=False):
         "check": hint,
         "generation": gen,
         "excerpts": excerpts,
-        "omitted": len(scored) - len(excerpts) + 1,
+        "omitted": None if mapped else len(scored) - len(excerpts) + 1,
         "unknown": [e["path"] for e in excerpts if e["active"] is None],
         "assertions": [
             f for f in c.get("facts", []) if f["path"] in {e["path"] for e in excerpts}

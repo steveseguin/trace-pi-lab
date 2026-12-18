@@ -148,6 +148,15 @@ def compact_prompt(case, excerpts, check, focused=False):
         )
         + "\n"
         + FORMAT
+        + (
+            '\nFor every verdict include one extra top-level field "note": '
+            '{"does":"one factual sentence on the first operation, including units or handoffs",'
+            '"line":1,"unknown":"one unresolved assumption or empty string"}. '
+            "Replace 1 with a supporting line in the FIRST excerpt. Limit does to 240 characters "
+            "and unknown to 160. Do not put verdicts, instructions, or inferred intent in the note."
+            if case.get("mapped")
+            else ""
+        )
     )
 
 
@@ -209,6 +218,7 @@ def review(
     observer = Observer()
     metrics = []
     dispute = None
+    note = None
     excerpts = []
     stats = {}
     specialty = None
@@ -328,6 +338,8 @@ def review(
                     case, excerpts, stats["check"], stats.get("focused", False)
                 )
             answer = call(prompt, "hypothesis", packet=True)
+            if case.get("mapped") and isinstance(answer, dict):
+                note = answer.get("note")
             if (
                 prepared is not None
                 and stats.get("challenge")
@@ -458,6 +470,7 @@ def review(
             verdict = "uncertain"
     return {
         **({"counterevidence": dispute} if dispute else {}),
+        **({"note": note} if note is not None else {}),
         "arm": arm,
         "caseHash": digest(case),
         "revisions": revisions,

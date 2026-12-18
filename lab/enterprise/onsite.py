@@ -10,9 +10,12 @@ from lab.v2.index import digest, git, require
 from lab.v2.review import compact_prompt, normalize
 
 from .catalog import pin, refresh, validate
+from .graph import VERSION as GRAPH_VERSION
+from .graph import cutoff
 from .registry import registry
 from .runner import execute, review_case, screen, source_map, verify
 from .search import packet, starts
+from .shared import remember
 
 SKIP = {
     "build",
@@ -152,9 +155,15 @@ def prepare(root, config, repo, model, port):
     }
 
 
-def assignment(conn, gen, c, start, focused):
+def assignment(conn, gen, c, start, focused, snapshot=None):
     p = packet(
-        conn, start["target"], start["line"], gen, directional=True, focused=focused
+        conn,
+        start["target"],
+        start["line"],
+        gen,
+        directional=True,
+        focused=focused,
+        notes_through=snapshot,
     )
     files = source_map(conn, p)
     case = review_case(files, c, start, p)
@@ -162,7 +171,7 @@ def assignment(conn, gen, c, start, focused):
     return p, files, case, prompt
 
 
-def preview(conn, config, folder, count, seed, focused=False):
+def preview(conn, config, folder, count, seed, focused=False, mapped=False):
     require(1 <= count <= 100000, "invalid number of starts")
     require(not folder.exists(), "use a new folder for each preview")
     c = json.loads(config.read_text())
@@ -174,10 +183,12 @@ def preview(conn, config, folder, count, seed, focused=False):
     gen = build["generation"]
     require(pin(conn)[0] == gen, "inventory changed")
     knowledge = registry(conn, limit=1)
+    snapshot = cutoff(conn, gen) if mapped else None
+    focused = focused or mapped
     folder.mkdir(mode=0o700, parents=True)
     rows = []
-    for start in starts(conn, gen, seed, count, "linked"):
-        p, _, _, prompt = assignment(conn, gen, c, start, focused)
+    for start in starts(conn, gen, seed, count, "mapped" if mapped else "linked"):
+        p, _, _, prompt = assignment(conn, gen, c, start, focused, snapshot)
         name = f"{len(rows) + 1:05d}"
         write(folder / (name + ".txt"), prompt)
         rows.append(
@@ -192,9 +203,20 @@ def preview(conn, config, folder, count, seed, focused=False):
     require(pin(conn)[0] == gen, "inventory changed")
     write(
         folder / "plan.json",
-        {"generation": gen, "seed": seed, "rows": rows, "focused": focused},
+        {
+            "generation": gen,
+            "seed": seed,
+            "rows": rows,
+            "focused": focused,
+            **(
+                {"notesThrough": snapshot, "graphVersion": GRAPH_VERSION}
+                if mapped
+                else {}
+            ),
+        },
     )
     return {
+        **({"notesThrough": snapshot, "graphVersion": GRAPH_VERSION} if mapped else {}),
         "folder": str(folder),
         "generation": gen,
         "files": build["files"],
@@ -219,6 +241,16 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
     )
     rows = plan["rows"]
     focused = plan.get("focused", False)
+    snapshot = plan.get("notesThrough")
+    policy = "mapped" if snapshot is not None else "linked"
+    if snapshot is not None:
+        require(
+            focused
+            and plan["graphVersion"] == GRAPH_VERSION
+            and type(snapshot) is int
+            and 0 <= snapshot <= cutoff(conn, gen),
+            "invalid map snapshot",
+        )
     require(0 < len(rows) <= 100000, "invalid batch size")
     if live:
         require(
@@ -226,10 +258,10 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
         )
     results = []
     # Recreate prompts from the pinned database before admitting any inference.
-    jobs = starts(conn, gen, plan["seed"], len(rows), "linked")
+    jobs = starts(conn, gen, plan["seed"], len(rows), policy)
     for i, (row, start) in enumerate(zip(rows, jobs, strict=True), 1):
         name = f"{i:05d}"
-        p, files, case, prompt = assignment(conn, gen, c, start, focused)
+        p, files, case, prompt = assignment(conn, gen, c, start, focused, snapshot)
         require(
             row["name"] == name
             and start == row["start"]
@@ -249,12 +281,16 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
             answer = None
         verdict, findings = normalize(answer, case, files)
         result = screen({"start": start, "verdict": verdict, "findings": findings}, p)
+        if snapshot is not None and verdict != "incomplete":
+            result["note"] = answer.get("note")
+            result["excerpts"] = p["excerpts"]
         results.append(result)
     if live:
         bundle = execute(
             conn,
             seed=plan["seed"],
-            policy="linked",
+            policy=policy,
+            notes_through=snapshot,
             count=len(rows),
             live=True,
             workers=workers,
@@ -268,6 +304,18 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
         verify(conn, bundle)
         results = bundle["attempts"]
     else:
+        if snapshot is not None:
+            with conn:
+                for row, result in zip(rows, results, strict=True):
+                    remember(
+                        conn,
+                        gen,
+                        result["start"],
+                        result.get("note"),
+                        result.get("excerpts"),
+                        "manual",
+                        row["hash"],
+                    )
         bundle = {
             "generation": gen,
             "mode": "manual",
@@ -319,6 +367,11 @@ def configure(sub):
     p.add_argument("--config", type=Path, default=config)
     p.add_argument("--folder", type=Path, default=folder)
     p.add_argument("--count", type=int, default=10)
+    p.add_argument(
+        "--mapped",
+        action="store_true",
+        help="rank boundary checks and share cited observations",
+    )
     p.add_argument(
         "--focused",
         action="store_true",
