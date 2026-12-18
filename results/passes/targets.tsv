@@ -1,0 +1,89 @@
+case	target
+Cli1	Short and long option aliases should resolve the same value or presence.
+Cli12	Short option with equals sign keeps the equals sign in its argument.
+Cli3	A decimal option has the wrong number type for a Double result.
+Cli15	Option defaults after an explicit argument disappear.
+Cli22	Stopping at a non-option interferes with an option argument.
+Cli17	Option bursting continues after an unknown character and adds extra arguments.
+Cli27	Long-only group selection loses the selected key.
+Cli19	An unrecognized option fails to cause the required exception.
+Csv16	Separate iterators discard an already buffered record.
+Csv6	Mapping a short record to headers indexes beyond the record.
+Csv10	Configured header is missing from printer output.
+Csv5	Null record separator causes unintended output.
+Csv2	Inconsistent record by header throws the wrong exception.
+Csv12	Excel preset rejects missing header names.
+Csv9	Conversion to a map without headers dereferences null.
+Csv3	Unknown escape such as MySQL backslash N loses the escape.
+Collections11	MultiKey hash changes or vanishes after serialization.
+Collections18	Retain-all fails to maintain backing set and order together.
+Collections21	Sublist accepts modifications despite required immutability.
+Collections5	Indexed bulk insert ignores insertion index.
+Collections1	Map entry update falls through into other keys or values.
+Collections8	Empty buffer loses capacity after serialization, breaking first add.
+Collections17	Default equator bypasses the required equals behavior.
+Collections16	Sublist membership incorrectly uses parent set.
+Lang28	Supplementary character is truncated when unescaping a numeric entity.
+Lang27	Combined exponent markers produce substring bounds error.
+Lang36	Valid number with trailing decimal point is rejected.
+Lang52	JavaScript string formatting omits slash escape.
+Lang33	Null array element causes toClass to throw.
+Lang5	Locale with country and no language is rejected.
+Lang51	Boolean conversion falls through to out-of-bounds character access.
+Lang10	Whitespace in date pattern does not match the required literal.
+Math64	Optimizer retains a rejected point, objective or corrupted residual state.
+Math46	Complex division by zero produces infinity where NaN is expected in atan.
+Math92	Rounding doubles corrupts integer binomial coefficients.
+Math70	Solve overload drops the supplied function.
+Math58	Invalid Gaussian parameters abort the fit instead of allowing recovery.
+Math40	Stagnation of one endpoint causes root finding to exhaust evaluations.
+Math33	Tableau positivity uses ULP tolerance in place of epsilon.
+Math57	Integer total truncates small fractional squared distances.
+JxPath2	Node set result is not expanded into the required iterator.
+JxPath5	Comparing unrelated pointer trees throws in union.
+JxPath14	Nonfinite numbers lose semantics in rounding.
+JxPath12	DOM matches fail when namespace URI is absent but prefix matches.
+JxPath3	Factory failing to create a required parent is not diagnosed.
+JxPath15	Union returns concatenated results out of document order.
+JxPath6	Initial context is not reset correctly in comparisons.
+JxPath8	NaN produces a true relational comparison.
+Time6	Pre-year-one chronology cutover fails to be rejected.
+Time4	Adding a field bypasses validation of partial field ordering.
+Time11	Verbose ThreadLocal is uninitialized on another thread.
+Time18	Pre-cutover Julian leap day is rejected as invalid Gregorian date.
+Time15	Minimum long multiplied by minus one fails to raise overflow.
+Time10	Month-day containing leap day fails with nonleap base year.
+Time7	Parsing a partial date applies local time offset twice in year selection.
+Time16	Parsing into an existing instant replaces its year with a default.
+Gson17	Null date token is rejected.
+Gson3	Concurrent map is constructed with incompatible map implementation.
+Gson6	Null adapter returned from factory is dereferenced.
+Gson2	Hierarchy adapter returns incompatible subtype without checking.
+Gson12	Skipping top-level value indexes an empty stack.
+Gson8	Interface or abstract type instantiation is not rejected appropriately.
+Gson5	ISO date parser rejects hour-only timezone offset.
+Gson11	Number deserializer rejects numeric strings.
+Mockito35	Null matcher result fails when unboxed as primitive.
+Mockito23	Deep-stub helper fields prevent serialization.
+Mockito27	Reset loses invocation listeners.
+Mockito32	Spy name does not reflect field name.
+Mockito36	Attempt to call an interface real method is not properly diagnosed.
+Mockito34	Argument capture exceeds available arguments.
+Mockito2	Timer accepts a negative duration.
+Mockito9	Abstract method is sent to real implementation.
+JacksonCore23	Pretty printer inheritance loses subclass due to missing override.
+JacksonCore11	Skipped rehash check leads to symbol table bounds error.
+JacksonCore5	Double increment skips invalid array-index characters.
+JacksonCore8	Empty text buffer returns null segment.
+JacksonCore13	Disabling field name quoting leaves cached option stale.
+JacksonCore15	More scalar matches returned despite single-match mode.
+JacksonCore21	Single match with path omits closing tokens.
+JacksonCore4	Consecutive expansions can stop growing or shrink text buffer.
+Jsoup33	Tokenizer fails to reset for self-closing raw text element.
+Jsoup69	Form still includes removed control.
+Jsoup49	Moving children within same parent leaves order or indices incorrect.
+Jsoup13	Attribute presence check misses absolute URL prefix.
+Jsoup36	Duplicate charset prefix produces invalid charset.
+Jsoup39	BOM remains when charset detection has already parsed the document.
+Jsoup20	Leading BOM remains in decoded HTML.
+Jsoup27	Unsupported charset from header is accepted.
