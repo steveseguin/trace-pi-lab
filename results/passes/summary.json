@@ -1,0 +1,2546 @@
+{
+  "matrix": {
+    "all": {
+      "inputTokens": 794279,
+      "outputTokens": 5308319,
+      "cacheWriteTokens": 12069871,
+      "cached": 0,
+      "tokens": 18172469,
+      "reasoningTokens": 4867843,
+      "httpResponses": 6177,
+      "attempts": 6177,
+      "metered": 6176,
+      "statuses": {
+        "ok": 6026,
+        "provider": 1,
+        "length": 150
+      },
+      "verdicts": {
+        "clean": 4578,
+        "bug": 1326,
+        "incomplete": 153,
+        "uncertain": 120
+      },
+      "seconds": {
+        "median": 6.58,
+        "p95": 29.735,
+        "max": 120.015
+      },
+      "cpuSeconds": {
+        "median": 1.08,
+        "p95": 1.2,
+        "max": 1.33
+      },
+      "peakPssMiB": {
+        "median": 92.31,
+        "p95": 103.44,
+        "max": 108.53
+      },
+      "peakRssMiB": {
+        "median": 145.83,
+        "p95": 156.89,
+        "max": 177.85
+      },
+      "elapsed": 1140.6
+    },
+    "initial": {
+      "inputTokens": 792831,
+      "outputTokens": 4673110,
+      "cacheWriteTokens": 11641230,
+      "cached": 0,
+      "tokens": 17107171,
+      "reasoningTokens": 4255421,
+      "httpResponses": 6024,
+      "attempts": 6024,
+      "metered": 6023,
+      "statuses": {
+        "ok": 5873,
+        "provider": 1,
+        "length": 150
+      },
+      "verdicts": {
+        "clean": 4531,
+        "bug": 1227,
+        "incomplete": 153,
+        "uncertain": 113
+      },
+      "seconds": {
+        "median": 6.4,
+        "p95": 27.068,
+        "max": 55.222
+      },
+      "cpuSeconds": {
+        "median": 1.08,
+        "p95": 1.2,
+        "max": 1.33
+      },
+      "peakPssMiB": {
+        "median": 92.11,
+        "p95": 103.37,
+        "max": 108.53
+      },
+      "peakRssMiB": {
+        "median": 145.555,
+        "p95": 156.78,
+        "max": 177.85
+      },
+      "elapsed": 922.44
+    },
+    "retries": {
+      "inputTokens": 1448,
+      "outputTokens": 635209,
+      "cacheWriteTokens": 428641,
+      "cached": 0,
+      "tokens": 1065298,
+      "reasoningTokens": 612422,
+      "httpResponses": 153,
+      "attempts": 153,
+      "metered": 153,
+      "statuses": {
+        "ok": 153
+      },
+      "verdicts": {
+        "bug": 99,
+        "clean": 47,
+        "uncertain": 7
+      },
+      "seconds": {
+        "median": 31.529,
+        "p95": 62.498,
+        "max": 120.015
+      },
+      "cpuSeconds": {
+        "median": 0.91,
+        "p95": 1.23,
+        "max": 1.28
+      },
+      "peakPssMiB": {
+        "median": 98.47,
+        "p95": 106.54,
+        "max": 107.79
+      },
+      "peakRssMiB": {
+        "median": 152.77,
+        "p95": 160.1,
+        "max": 160.72
+      },
+      "elapsed": 217.27
+    },
+    "final": {
+      "clean": 4578,
+      "bug": 1326,
+      "uncertain": 120
+    },
+    "displacedTokens": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      45575,
+      7889,
+      31108,
+      130182,
+      235514,
+      234524,
+      362904
+    ],
+    "primary": {
+      "cells": [
+        {
+          "id": 1,
+          "effort": "low",
+          "wide": false,
+          "check": false,
+          "usage": {
+            "inputTokens": 89580,
+            "outputTokens": 129623,
+            "cacheWriteTokens": 764861,
+            "cached": 0,
+            "tokens": 984064,
+            "reasoningTokens": 97797,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 408,
+              "uncertain": 7,
+              "bug": 87
+            },
+            "seconds": {
+              "median": 4.893,
+              "p95": 13.701,
+              "max": 22.799
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.14,
+              "max": 1.24
+            },
+            "peakPssMiB": {
+              "median": 91.77,
+              "p95": 103.23,
+              "max": 107.13
+            },
+            "peakRssMiB": {
+              "median": 146.015,
+              "p95": 156.73,
+              "max": 158.74
+            },
+            "elapsed": 893.56
+          },
+          "sourceAndLinks": {
+            "clean": 395,
+            "uncertain": 7,
+            "bug": 76
+          },
+          "generated": {
+            "cleared": 11,
+            "wrongExample": 1,
+            "miss": 2,
+            "exact": 9,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 2,
+          "effort": "low",
+          "wide": false,
+          "check": true,
+          "usage": {
+            "inputTokens": 60500,
+            "outputTokens": 161977,
+            "cacheWriteTokens": 821551,
+            "cached": 0,
+            "tokens": 1044028,
+            "reasoningTokens": 128825,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 406,
+              "bug": 86,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 5.697,
+              "p95": 15.651,
+              "max": 26.142
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.15,
+              "max": 1.22
+            },
+            "peakPssMiB": {
+              "median": 91.56,
+              "p95": 103.37,
+              "max": 106.24
+            },
+            "peakRssMiB": {
+              "median": 145.015,
+              "p95": 157.02,
+              "max": 160.07
+            },
+            "elapsed": 892.35
+          },
+          "sourceAndLinks": {
+            "clean": 394,
+            "bug": 74,
+            "uncertain": 10
+          },
+          "generated": {
+            "miss": 1,
+            "cleared": 11,
+            "exact": 11,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 3,
+          "effort": "low",
+          "wide": true,
+          "check": false,
+          "usage": {
+            "inputTokens": 73212,
+            "outputTokens": 131836,
+            "cacheWriteTokens": 1117447,
+            "cached": 0,
+            "tokens": 1322495,
+            "reasoningTokens": 97977,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 398,
+              "bug": 96,
+              "uncertain": 8
+            },
+            "seconds": {
+              "median": 5.098,
+              "p95": 14.571,
+              "max": 25.733
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.14,
+              "max": 1.22
+            },
+            "peakPssMiB": {
+              "median": 92.435,
+              "p95": 102.96,
+              "max": 108.53
+            },
+            "peakRssMiB": {
+              "median": 145.48,
+              "p95": 156.61,
+              "max": 160.21
+            },
+            "elapsed": 892.42
+          },
+          "sourceAndLinks": {
+            "clean": 384,
+            "bug": 86,
+            "uncertain": 8
+          },
+          "generated": {
+            "cleared": 12,
+            "exact": 10,
+            "miss": 2
+          }
+        },
+        {
+          "id": 4,
+          "effort": "low",
+          "wide": true,
+          "check": true,
+          "usage": {
+            "inputTokens": 40986,
+            "outputTokens": 150445,
+            "cacheWriteTokens": 1177283,
+            "cached": 0,
+            "tokens": 1368714,
+            "reasoningTokens": 117129,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 406,
+              "bug": 87,
+              "uncertain": 9
+            },
+            "seconds": {
+              "median": 5.772,
+              "p95": 14.086,
+              "max": 19.745
+            },
+            "cpuSeconds": {
+              "median": 1.07,
+              "p95": 1.14,
+              "max": 1.25
+            },
+            "peakPssMiB": {
+              "median": 92.095,
+              "p95": 103.48,
+              "max": 106.26
+            },
+            "peakRssMiB": {
+              "median": 145.88,
+              "p95": 157.07,
+              "max": 159.64
+            },
+            "elapsed": 885.99
+          },
+          "sourceAndLinks": {
+            "clean": 394,
+            "bug": 75,
+            "uncertain": 9
+          },
+          "generated": {
+            "miss": 1,
+            "cleared": 11,
+            "exact": 10,
+            "wrongExample": 1,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 5,
+          "effort": "medium",
+          "wide": false,
+          "check": false,
+          "usage": {
+            "inputTokens": 89580,
+            "outputTokens": 326642,
+            "cacheWriteTokens": 764861,
+            "cached": 0,
+            "tokens": 1181083,
+            "reasoningTokens": 290109,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 373,
+              "bug": 119,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 5.455,
+              "p95": 18.185,
+              "max": 40.944
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.17,
+              "max": 1.29
+            },
+            "peakPssMiB": {
+              "median": 91.16,
+              "p95": 102.96,
+              "max": 106.27
+            },
+            "peakRssMiB": {
+              "median": 144.435,
+              "p95": 156.18,
+              "max": 177.85
+            },
+            "elapsed": 893.33
+          },
+          "sourceAndLinks": {
+            "clean": 361,
+            "bug": 107,
+            "uncertain": 10
+          },
+          "generated": {
+            "exact": 11,
+            "cleared": 11,
+            "falseAlarm": 1,
+            "miss": 1
+          }
+        },
+        {
+          "id": 6,
+          "effort": "medium",
+          "wide": false,
+          "check": true,
+          "usage": {
+            "inputTokens": 60500,
+            "outputTokens": 426723,
+            "cacheWriteTokens": 821551,
+            "cached": 0,
+            "tokens": 1308774,
+            "reasoningTokens": 390369,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 495,
+              "length": 7
+            },
+            "verdicts": {
+              "clean": 382,
+              "bug": 99,
+              "uncertain": 14,
+              "incomplete": 7
+            },
+            "seconds": {
+              "median": 6.495,
+              "p95": 23.439,
+              "max": 49.68
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.2,
+              "max": 1.29
+            },
+            "peakPssMiB": {
+              "median": 92.63,
+              "p95": 103.48,
+              "max": 106.51
+            },
+            "peakRssMiB": {
+              "median": 145.87,
+              "p95": 156.93,
+              "max": 160.25
+            },
+            "elapsed": 904.09
+          },
+          "sourceAndLinks": {
+            "clean": 371,
+            "bug": 86,
+            "uncertain": 14,
+            "incomplete": 7
+          },
+          "generated": {
+            "cleared": 11,
+            "exact": 12,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 7,
+          "effort": "medium",
+          "wide": true,
+          "check": false,
+          "usage": {
+            "inputTokens": 73212,
+            "outputTokens": 366412,
+            "cacheWriteTokens": 1117447,
+            "cached": 0,
+            "tokens": 1557071,
+            "reasoningTokens": 328909,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 501,
+              "length": 1
+            },
+            "verdicts": {
+              "clean": 365,
+              "bug": 126,
+              "uncertain": 10,
+              "incomplete": 1
+            },
+            "seconds": {
+              "median": 5.649,
+              "p95": 20.196,
+              "max": 36.081
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.16,
+              "max": 1.32
+            },
+            "peakPssMiB": {
+              "median": 92.215,
+              "p95": 103.27,
+              "max": 106.52
+            },
+            "peakRssMiB": {
+              "median": 146.54,
+              "p95": 156.61,
+              "max": 160.61
+            },
+            "elapsed": 898.18
+          },
+          "sourceAndLinks": {
+            "clean": 353,
+            "bug": 114,
+            "uncertain": 10,
+            "incomplete": 1
+          },
+          "generated": {
+            "cleared": 11,
+            "falseAlarm": 1,
+            "wrongExample": 1,
+            "exact": 10,
+            "miss": 1
+          }
+        },
+        {
+          "id": 8,
+          "effort": "medium",
+          "wide": true,
+          "check": true,
+          "usage": {
+            "inputTokens": 40986,
+            "outputTokens": 440807,
+            "cacheWriteTokens": 1177283,
+            "cached": 0,
+            "tokens": 1659076,
+            "reasoningTokens": 402956,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 498,
+              "length": 4
+            },
+            "verdicts": {
+              "clean": 381,
+              "bug": 107,
+              "uncertain": 10,
+              "incomplete": 4
+            },
+            "seconds": {
+              "median": 6.709,
+              "p95": 24.034,
+              "max": 41.212
+            },
+            "cpuSeconds": {
+              "median": 1.085,
+              "p95": 1.21,
+              "max": 1.28
+            },
+            "peakPssMiB": {
+              "median": 92.1,
+              "p95": 103.43,
+              "max": 106.68
+            },
+            "peakRssMiB": {
+              "median": 144.89,
+              "p95": 156.55,
+              "max": 159.84
+            },
+            "elapsed": 906.13
+          },
+          "sourceAndLinks": {
+            "clean": 368,
+            "bug": 96,
+            "uncertain": 10,
+            "incomplete": 4
+          },
+          "generated": {
+            "cleared": 12,
+            "exact": 10,
+            "wrongExample": 1,
+            "miss": 1
+          }
+        },
+        {
+          "id": 9,
+          "effort": "high",
+          "wide": false,
+          "check": false,
+          "usage": {
+            "inputTokens": 89577,
+            "outputTokens": 528466,
+            "cacheWriteTokens": 762665,
+            "cached": 0,
+            "tokens": 1380708,
+            "reasoningTokens": 492748,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 501,
+            "statuses": {
+              "ok": 480,
+              "provider": 1,
+              "length": 21
+            },
+            "verdicts": {
+              "clean": 348,
+              "incomplete": 22,
+              "bug": 120,
+              "uncertain": 12
+            },
+            "seconds": {
+              "median": 7.268,
+              "p95": 31.838,
+              "max": 55.222
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.23,
+              "max": 1.33
+            },
+            "peakPssMiB": {
+              "median": 93.155,
+              "p95": 103.47,
+              "max": 106.89
+            },
+            "peakRssMiB": {
+              "median": 146.005,
+              "p95": 156.97,
+              "max": 160.41
+            },
+            "elapsed": 906.03
+          },
+          "sourceAndLinks": {
+            "clean": 336,
+            "incomplete": 22,
+            "bug": 108,
+            "uncertain": 12
+          },
+          "generated": {
+            "exact": 10,
+            "cleared": 11,
+            "miss": 1,
+            "falseAlarm": 1,
+            "wrongExample": 1
+          }
+        },
+        {
+          "id": 10,
+          "effort": "high",
+          "wide": false,
+          "check": true,
+          "usage": {
+            "inputTokens": 60500,
+            "outputTokens": 695701,
+            "cacheWriteTokens": 821551,
+            "cached": 0,
+            "tokens": 1577752,
+            "reasoningTokens": 661992,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 464,
+              "length": 38
+            },
+            "verdicts": {
+              "clean": 365,
+              "bug": 92,
+              "incomplete": 38,
+              "uncertain": 7
+            },
+            "seconds": {
+              "median": 10.032,
+              "p95": 32.785,
+              "max": 51.849
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.24,
+              "max": 1.31
+            },
+            "peakPssMiB": {
+              "median": 92.035,
+              "p95": 103.08,
+              "max": 105.92
+            },
+            "peakRssMiB": {
+              "median": 145.39,
+              "p95": 156.57,
+              "max": 159.47
+            },
+            "elapsed": 916.32
+          },
+          "sourceAndLinks": {
+            "clean": 353,
+            "bug": 80,
+            "incomplete": 38,
+            "uncertain": 7
+          },
+          "generated": {
+            "cleared": 11,
+            "exact": 11,
+            "falseAlarm": 1,
+            "miss": 1
+          }
+        },
+        {
+          "id": 11,
+          "effort": "high",
+          "wide": true,
+          "check": false,
+          "usage": {
+            "inputTokens": 73212,
+            "outputTokens": 600992,
+            "cacheWriteTokens": 1117447,
+            "cached": 0,
+            "tokens": 1791651,
+            "reasoningTokens": 566062,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 471,
+              "length": 31
+            },
+            "verdicts": {
+              "clean": 347,
+              "bug": 115,
+              "incomplete": 32,
+              "uncertain": 8
+            },
+            "seconds": {
+              "median": 7.942,
+              "p95": 31.902,
+              "max": 49.882
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.23,
+              "max": 1.27
+            },
+            "peakPssMiB": {
+              "median": 93.355,
+              "p95": 103.86,
+              "max": 106.75
+            },
+            "peakRssMiB": {
+              "median": 148.37,
+              "p95": 157.12,
+              "max": 159.75
+            },
+            "elapsed": 921.64
+          },
+          "sourceAndLinks": {
+            "clean": 335,
+            "bug": 103,
+            "incomplete": 32,
+            "uncertain": 8
+          },
+          "generated": {
+            "cleared": 11,
+            "miss": 1,
+            "exact": 11,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 12,
+          "effort": "high",
+          "wide": true,
+          "check": true,
+          "usage": {
+            "inputTokens": 40986,
+            "outputTokens": 713486,
+            "cacheWriteTokens": 1177283,
+            "cached": 0,
+            "tokens": 1931755,
+            "reasoningTokens": 680548,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 454,
+              "length": 48
+            },
+            "verdicts": {
+              "clean": 352,
+              "bug": 93,
+              "uncertain": 8,
+              "incomplete": 49
+            },
+            "seconds": {
+              "median": 10.216,
+              "p95": 34.837,
+              "max": 50.298
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.24,
+              "max": 1.33
+            },
+            "peakPssMiB": {
+              "median": 92.045,
+              "p95": 103.29,
+              "max": 106.31
+            },
+            "peakRssMiB": {
+              "median": 145.63,
+              "p95": 156.61,
+              "max": 160.07
+            },
+            "elapsed": 917.17
+          },
+          "sourceAndLinks": {
+            "clean": 339,
+            "bug": 82,
+            "uncertain": 8,
+            "incomplete": 49
+          },
+          "generated": {
+            "cleared": 12,
+            "exact": 11,
+            "miss": 1
+          }
+        }
+      ],
+      "flaggedPassesPerRegion": {
+        "0": 242,
+        "1": 38,
+        "2": 27,
+        "3": 11,
+        "4": 11,
+        "5": 17,
+        "6": 8,
+        "7": 5,
+        "8": 7,
+        "9": 9,
+        "10": 7,
+        "11": 20,
+        "12": 15
+      },
+      "anyBugAndAnyClean": 145,
+      "alwaysClean": 215,
+      "expectedDistinctFlaggedRegions": [
+        78.67,
+        105.12,
+        120.95,
+        132.35,
+        141.2,
+        148.39,
+        154.44,
+        159.66,
+        164.22,
+        168.26,
+        171.83,
+        175.0
+      ]
+    },
+    "recovered": {
+      "cells": [
+        {
+          "id": 1,
+          "effort": "low",
+          "wide": false,
+          "check": false,
+          "usage": {
+            "inputTokens": 89580,
+            "outputTokens": 129623,
+            "cacheWriteTokens": 764861,
+            "cached": 0,
+            "tokens": 984064,
+            "reasoningTokens": 97797,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 408,
+              "uncertain": 7,
+              "bug": 87
+            },
+            "seconds": {
+              "median": 4.893,
+              "p95": 13.701,
+              "max": 22.799
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.14,
+              "max": 1.24
+            },
+            "peakPssMiB": {
+              "median": 91.77,
+              "p95": 103.23,
+              "max": 107.13
+            },
+            "peakRssMiB": {
+              "median": 146.015,
+              "p95": 156.73,
+              "max": 158.74
+            },
+            "elapsed": 893.56
+          },
+          "sourceAndLinks": {
+            "clean": 395,
+            "uncertain": 7,
+            "bug": 76
+          },
+          "generated": {
+            "cleared": 11,
+            "wrongExample": 1,
+            "miss": 2,
+            "exact": 9,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 2,
+          "effort": "low",
+          "wide": false,
+          "check": true,
+          "usage": {
+            "inputTokens": 60500,
+            "outputTokens": 161977,
+            "cacheWriteTokens": 821551,
+            "cached": 0,
+            "tokens": 1044028,
+            "reasoningTokens": 128825,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 406,
+              "bug": 86,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 5.697,
+              "p95": 15.651,
+              "max": 26.142
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.15,
+              "max": 1.22
+            },
+            "peakPssMiB": {
+              "median": 91.56,
+              "p95": 103.37,
+              "max": 106.24
+            },
+            "peakRssMiB": {
+              "median": 145.015,
+              "p95": 157.02,
+              "max": 160.07
+            },
+            "elapsed": 892.35
+          },
+          "sourceAndLinks": {
+            "clean": 394,
+            "bug": 74,
+            "uncertain": 10
+          },
+          "generated": {
+            "miss": 1,
+            "cleared": 11,
+            "exact": 11,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 3,
+          "effort": "low",
+          "wide": true,
+          "check": false,
+          "usage": {
+            "inputTokens": 73212,
+            "outputTokens": 131836,
+            "cacheWriteTokens": 1117447,
+            "cached": 0,
+            "tokens": 1322495,
+            "reasoningTokens": 97977,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 398,
+              "bug": 96,
+              "uncertain": 8
+            },
+            "seconds": {
+              "median": 5.098,
+              "p95": 14.571,
+              "max": 25.733
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.14,
+              "max": 1.22
+            },
+            "peakPssMiB": {
+              "median": 92.435,
+              "p95": 102.96,
+              "max": 108.53
+            },
+            "peakRssMiB": {
+              "median": 145.48,
+              "p95": 156.61,
+              "max": 160.21
+            },
+            "elapsed": 892.42
+          },
+          "sourceAndLinks": {
+            "clean": 384,
+            "bug": 86,
+            "uncertain": 8
+          },
+          "generated": {
+            "cleared": 12,
+            "exact": 10,
+            "miss": 2
+          }
+        },
+        {
+          "id": 4,
+          "effort": "low",
+          "wide": true,
+          "check": true,
+          "usage": {
+            "inputTokens": 40986,
+            "outputTokens": 150445,
+            "cacheWriteTokens": 1177283,
+            "cached": 0,
+            "tokens": 1368714,
+            "reasoningTokens": 117129,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 406,
+              "bug": 87,
+              "uncertain": 9
+            },
+            "seconds": {
+              "median": 5.772,
+              "p95": 14.086,
+              "max": 19.745
+            },
+            "cpuSeconds": {
+              "median": 1.07,
+              "p95": 1.14,
+              "max": 1.25
+            },
+            "peakPssMiB": {
+              "median": 92.095,
+              "p95": 103.48,
+              "max": 106.26
+            },
+            "peakRssMiB": {
+              "median": 145.88,
+              "p95": 157.07,
+              "max": 159.64
+            },
+            "elapsed": 885.99
+          },
+          "sourceAndLinks": {
+            "clean": 394,
+            "bug": 75,
+            "uncertain": 9
+          },
+          "generated": {
+            "miss": 1,
+            "cleared": 11,
+            "exact": 10,
+            "wrongExample": 1,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 5,
+          "effort": "medium",
+          "wide": false,
+          "check": false,
+          "usage": {
+            "inputTokens": 89580,
+            "outputTokens": 326642,
+            "cacheWriteTokens": 764861,
+            "cached": 0,
+            "tokens": 1181083,
+            "reasoningTokens": 290109,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 373,
+              "bug": 119,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 5.455,
+              "p95": 18.185,
+              "max": 40.944
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.17,
+              "max": 1.29
+            },
+            "peakPssMiB": {
+              "median": 91.16,
+              "p95": 102.96,
+              "max": 106.27
+            },
+            "peakRssMiB": {
+              "median": 144.435,
+              "p95": 156.18,
+              "max": 177.85
+            },
+            "elapsed": 893.33
+          },
+          "sourceAndLinks": {
+            "clean": 361,
+            "bug": 107,
+            "uncertain": 10
+          },
+          "generated": {
+            "exact": 11,
+            "cleared": 11,
+            "falseAlarm": 1,
+            "miss": 1
+          }
+        },
+        {
+          "id": 6,
+          "effort": "medium",
+          "wide": false,
+          "check": true,
+          "usage": {
+            "inputTokens": 60500,
+            "outputTokens": 419103,
+            "cacheWriteTokens": 821551,
+            "cached": 0,
+            "tokens": 1301154,
+            "reasoningTokens": 381898,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 384,
+              "bug": 103,
+              "uncertain": 15
+            },
+            "seconds": {
+              "median": 6.495,
+              "p95": 23.102,
+              "max": 56.396
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.19,
+              "max": 1.29
+            },
+            "peakPssMiB": {
+              "median": 92.63,
+              "p95": 103.46,
+              "max": 106.51
+            },
+            "peakRssMiB": {
+              "median": 145.87,
+              "p95": 156.93,
+              "max": 160.25
+            },
+            "elapsed": 1051.98
+          },
+          "sourceAndLinks": {
+            "clean": 373,
+            "bug": 90,
+            "uncertain": 15
+          },
+          "generated": {
+            "cleared": 11,
+            "exact": 12,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 7,
+          "effort": "medium",
+          "wide": true,
+          "check": false,
+          "usage": {
+            "inputTokens": 73212,
+            "outputTokens": 365233,
+            "cacheWriteTokens": 1117447,
+            "cached": 0,
+            "tokens": 1555892,
+            "reasoningTokens": 327818,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 365,
+              "bug": 127,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 5.649,
+              "p95": 20.196,
+              "max": 36.081
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.16,
+              "max": 1.32
+            },
+            "peakPssMiB": {
+              "median": 92.215,
+              "p95": 103.27,
+              "max": 106.52
+            },
+            "peakRssMiB": {
+              "median": 146.54,
+              "p95": 156.61,
+              "max": 160.61
+            },
+            "elapsed": 984.98
+          },
+          "sourceAndLinks": {
+            "clean": 353,
+            "bug": 115,
+            "uncertain": 10
+          },
+          "generated": {
+            "cleared": 11,
+            "falseAlarm": 1,
+            "wrongExample": 1,
+            "exact": 10,
+            "miss": 1
+          }
+        },
+        {
+          "id": 8,
+          "effort": "medium",
+          "wide": true,
+          "check": true,
+          "usage": {
+            "inputTokens": 40986,
+            "outputTokens": 439348,
+            "cacheWriteTokens": 1177283,
+            "cached": 0,
+            "tokens": 1657617,
+            "reasoningTokens": 400879,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 381,
+              "bug": 111,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 6.709,
+              "p95": 23.808,
+              "max": 41.475
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.2,
+              "max": 1.28
+            },
+            "peakPssMiB": {
+              "median": 92.185,
+              "p95": 103.46,
+              "max": 106.68
+            },
+            "peakRssMiB": {
+              "median": 144.945,
+              "p95": 156.58,
+              "max": 159.84
+            },
+            "elapsed": 1065.16
+          },
+          "sourceAndLinks": {
+            "clean": 368,
+            "bug": 100,
+            "uncertain": 10
+          },
+          "generated": {
+            "cleared": 12,
+            "exact": 10,
+            "wrongExample": 1,
+            "miss": 1
+          }
+        },
+        {
+          "id": 9,
+          "effort": "high",
+          "wide": false,
+          "check": false,
+          "usage": {
+            "inputTokens": 89580,
+            "outputTokens": 541624,
+            "cacheWriteTokens": 764861,
+            "cached": 0,
+            "tokens": 1396065,
+            "reasoningTokens": 502082,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 351,
+              "bug": 137,
+              "uncertain": 14
+            },
+            "seconds": {
+              "median": 7.277,
+              "p95": 31.552,
+              "max": 89.237
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.22,
+              "max": 1.33
+            },
+            "peakPssMiB": {
+              "median": 94.41,
+              "p95": 103.89,
+              "max": 106.89
+            },
+            "peakRssMiB": {
+              "median": 147.055,
+              "p95": 157.34,
+              "max": 160.41
+            },
+            "elapsed": 1072.51
+          },
+          "sourceAndLinks": {
+            "clean": 339,
+            "bug": 125,
+            "uncertain": 14
+          },
+          "generated": {
+            "exact": 10,
+            "cleared": 11,
+            "miss": 1,
+            "falseAlarm": 1,
+            "wrongExample": 1
+          }
+        },
+        {
+          "id": 10,
+          "effort": "high",
+          "wide": false,
+          "check": true,
+          "usage": {
+            "inputTokens": 60500,
+            "outputTokens": 711388,
+            "cacheWriteTokens": 821551,
+            "cached": 0,
+            "tokens": 1593439,
+            "reasoningTokens": 673164,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 376,
+              "bug": 116,
+              "uncertain": 10
+            },
+            "seconds": {
+              "median": 9.947,
+              "p95": 33.978,
+              "max": 120.015
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.24,
+              "max": 1.31
+            },
+            "peakPssMiB": {
+              "median": 93.05,
+              "p95": 103.16,
+              "max": 106.56
+            },
+            "peakRssMiB": {
+              "median": 147.805,
+              "p95": 156.64,
+              "max": 159.47
+            },
+            "elapsed": 1140.49
+          },
+          "sourceAndLinks": {
+            "clean": 364,
+            "bug": 104,
+            "uncertain": 10
+          },
+          "generated": {
+            "cleared": 11,
+            "exact": 11,
+            "falseAlarm": 1,
+            "miss": 1
+          }
+        },
+        {
+          "id": 11,
+          "effort": "high",
+          "wide": true,
+          "check": false,
+          "usage": {
+            "inputTokens": 73212,
+            "outputTokens": 594829,
+            "cacheWriteTokens": 1117447,
+            "cached": 0,
+            "tokens": 1785488,
+            "reasoningTokens": 555648,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 356,
+              "bug": 137,
+              "uncertain": 9
+            },
+            "seconds": {
+              "median": 7.92,
+              "p95": 30.943,
+              "max": 62.498
+            },
+            "cpuSeconds": {
+              "median": 1.09,
+              "p95": 1.21,
+              "max": 1.27
+            },
+            "peakPssMiB": {
+              "median": 94.925,
+              "p95": 104.04,
+              "max": 107.79
+            },
+            "peakRssMiB": {
+              "median": 148.76,
+              "p95": 157.3,
+              "max": 160.72
+            },
+            "elapsed": 1065.6
+          },
+          "sourceAndLinks": {
+            "clean": 344,
+            "bug": 125,
+            "uncertain": 9
+          },
+          "generated": {
+            "cleared": 11,
+            "miss": 1,
+            "exact": 11,
+            "falseAlarm": 1
+          }
+        },
+        {
+          "id": 12,
+          "effort": "high",
+          "wide": true,
+          "check": true,
+          "usage": {
+            "inputTokens": 40986,
+            "outputTokens": 716465,
+            "cacheWriteTokens": 1177283,
+            "cached": 0,
+            "tokens": 1934734,
+            "reasoningTokens": 676887,
+            "httpResponses": 502,
+            "attempts": 502,
+            "metered": 502,
+            "statuses": {
+              "ok": 502
+            },
+            "verdicts": {
+              "clean": 374,
+              "bug": 120,
+              "uncertain": 8
+            },
+            "seconds": {
+              "median": 10.187,
+              "p95": 36.1,
+              "max": 81.402
+            },
+            "cpuSeconds": {
+              "median": 1.08,
+              "p95": 1.23,
+              "max": 1.33
+            },
+            "peakPssMiB": {
+              "median": 93.56,
+              "p95": 103.84,
+              "max": 107.02
+            },
+            "peakRssMiB": {
+              "median": 146.6,
+              "p95": 157.05,
+              "max": 160.16
+            },
+            "elapsed": 1083.51
+          },
+          "sourceAndLinks": {
+            "clean": 361,
+            "bug": 109,
+            "uncertain": 8
+          },
+          "generated": {
+            "cleared": 12,
+            "exact": 11,
+            "miss": 1
+          }
+        }
+      ],
+      "flaggedPassesPerRegion": {
+        "0": 241,
+        "1": 38,
+        "2": 21,
+        "3": 15,
+        "4": 10,
+        "5": 13,
+        "6": 13,
+        "7": 5,
+        "8": 5,
+        "9": 7,
+        "10": 4,
+        "11": 16,
+        "12": 29
+      },
+      "anyBugAndAnyClean": 146,
+      "alwaysClean": 223,
+      "expectedDistinctFlaggedRegions": [
+        84.17,
+        108.91,
+        124.17,
+        135.15,
+        143.61,
+        150.45,
+        156.19,
+        161.13,
+        165.48,
+        169.35,
+        172.83,
+        176.0
+      ]
+    }
+  },
+  "history": {
+    "all": {
+      "inputTokens": 9465,
+      "outputTokens": 1842134,
+      "cacheWriteTokens": 3697804,
+      "cached": 0,
+      "tokens": 5549403,
+      "reasoningTokens": 1725014,
+      "httpResponses": 643,
+      "attempts": 643,
+      "metered": 643,
+      "statuses": {
+        "ok": 525,
+        "length": 118
+      },
+      "verdicts": {
+        "bug": 420,
+        "clean": 104,
+        "incomplete": 119
+      },
+      "seconds": {
+        "median": 21.591,
+        "p95": 69.472,
+        "max": 124.891
+      },
+      "cpuSeconds": {
+        "median": 1.14,
+        "p95": 1.28,
+        "max": 1.39
+      },
+      "peakPssMiB": {
+        "median": 101.66,
+        "p95": 105.18,
+        "max": 108.31
+      },
+      "peakRssMiB": {
+        "median": 154.87,
+        "p95": 158.51,
+        "max": 161.4
+      },
+      "elapsed": 1036.67
+    },
+    "initial": {
+      "inputTokens": 9120,
+      "outputTokens": 1069353,
+      "cacheWriteTokens": 2817654,
+      "cached": 0,
+      "tokens": 3896127,
+      "reasoningTokens": 990785,
+      "httpResponses": 528,
+      "attempts": 528,
+      "metered": 528,
+      "statuses": {
+        "ok": 422,
+        "length": 106
+      },
+      "verdicts": {
+        "bug": 323,
+        "clean": 98,
+        "incomplete": 107
+      },
+      "seconds": {
+        "median": 17.724,
+        "p95": 43.124,
+        "max": 53.827
+      },
+      "cpuSeconds": {
+        "median": 1.14,
+        "p95": 1.27,
+        "max": 1.36
+      },
+      "peakPssMiB": {
+        "median": 101.73,
+        "p95": 105.04,
+        "max": 107.09
+      },
+      "peakRssMiB": {
+        "median": 154.96,
+        "p95": 158.39,
+        "max": 160.53
+      },
+      "elapsed": 699.26
+    },
+    "retries": {
+      "inputTokens": 345,
+      "outputTokens": 772781,
+      "cacheWriteTokens": 880150,
+      "cached": 0,
+      "tokens": 1653276,
+      "reasoningTokens": 734229,
+      "httpResponses": 115,
+      "attempts": 115,
+      "metered": 115,
+      "statuses": {
+        "ok": 103,
+        "length": 12
+      },
+      "verdicts": {
+        "clean": 6,
+        "bug": 97,
+        "incomplete": 12
+      },
+      "seconds": {
+        "median": 55.958,
+        "p95": 102.743,
+        "max": 124.891
+      },
+      "cpuSeconds": {
+        "median": 1.06,
+        "p95": 1.33,
+        "max": 1.39
+      },
+      "peakPssMiB": {
+        "median": 101.25,
+        "p95": 106.35,
+        "max": 108.31
+      },
+      "peakRssMiB": {
+        "median": 154.0,
+        "p95": 159.27,
+        "max": 161.4
+      },
+      "elapsed": 337.1
+    },
+    "final": {
+      "bug": 420,
+      "clean": 104,
+      "incomplete": 4
+    },
+    "displacedTokens": [
+      0,
+      185939,
+      1228593
+    ],
+    "primary": [
+      {
+        "id": 1,
+        "effort": "low",
+        "usage": {
+          "inputTokens": 3040,
+          "outputTokens": 107728,
+          "cacheWriteTokens": 939218,
+          "cached": 0,
+          "tokens": 1049986,
+          "reasoningTokens": 78462,
+          "httpResponses": 176,
+          "attempts": 176,
+          "metered": 176,
+          "statuses": {
+            "ok": 176
+          },
+          "verdicts": {
+            "bug": 132,
+            "clean": 44
+          },
+          "seconds": {
+            "median": 9.389,
+            "p95": 19.596,
+            "max": 26.8
+          },
+          "cpuSeconds": {
+            "median": 1.11,
+            "p95": 1.19,
+            "max": 1.27
+          },
+          "peakPssMiB": {
+            "median": 101.585,
+            "p95": 105.27,
+            "max": 107.09
+          },
+          "peakRssMiB": {
+            "median": 154.765,
+            "p95": 158.75,
+            "max": 160.03
+          },
+          "elapsed": 660.25
+        },
+        "buggy": {
+          "localized": [
+            "Cli1",
+            "Cli27",
+            "Collections1",
+            "Collections11",
+            "Collections16",
+            "Collections21",
+            "Csv2",
+            "Csv6",
+            "Csv9",
+            "Gson12",
+            "Gson3",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup36",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Math57",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito27",
+            "Mockito9",
+            "Time15",
+            "Time7"
+          ],
+          "target": [
+            "Cli27",
+            "Collections1",
+            "Collections21",
+            "Csv2",
+            "Csv9",
+            "Gson12",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup20",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito27",
+            "Mockito9",
+            "Time15"
+          ],
+          "verdicts": {
+            "bug": 70,
+            "clean": 18
+          }
+        },
+        "fixed": {
+          "localized": [
+            "Cli22",
+            "Cli27",
+            "Collections16",
+            "Csv6",
+            "Gson5",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup36",
+            "JxPath8",
+            "Math46",
+            "Mockito35",
+            "Time6"
+          ],
+          "target": [],
+          "verdicts": {
+            "bug": 62,
+            "clean": 26
+          }
+        }
+      },
+      {
+        "id": 2,
+        "effort": "medium",
+        "usage": {
+          "inputTokens": 3040,
+          "outputTokens": 392013,
+          "cacheWriteTokens": 939218,
+          "cached": 0,
+          "tokens": 1334271,
+          "reasoningTokens": 355202,
+          "httpResponses": 176,
+          "attempts": 176,
+          "metered": 176,
+          "statuses": {
+            "ok": 164,
+            "length": 12
+          },
+          "verdicts": {
+            "clean": 32,
+            "bug": 131,
+            "incomplete": 13
+          },
+          "seconds": {
+            "median": 20.032,
+            "p95": 39.659,
+            "max": 53.223
+          },
+          "cpuSeconds": {
+            "median": 1.16,
+            "p95": 1.28,
+            "max": 1.36
+          },
+          "peakPssMiB": {
+            "median": 101.445,
+            "p95": 104.77,
+            "max": 106.16
+          },
+          "peakRssMiB": {
+            "median": 154.64,
+            "p95": 158.03,
+            "max": 159.17
+          },
+          "elapsed": 699.15
+        },
+        "buggy": {
+          "localized": [
+            "Cli1",
+            "Cli15",
+            "Cli17",
+            "Cli22",
+            "Cli27",
+            "Collections1",
+            "Collections16",
+            "Collections17",
+            "Collections21",
+            "Collections5",
+            "Collections8",
+            "Csv2",
+            "Csv6",
+            "Csv9",
+            "Gson12",
+            "Gson17",
+            "Gson2",
+            "Gson3",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup33",
+            "Jsoup36",
+            "Jsoup49",
+            "JxPath14",
+            "JxPath15",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Lang5",
+            "Lang51",
+            "Math57",
+            "Math64",
+            "Math70",
+            "Mockito23",
+            "Mockito27",
+            "Mockito9",
+            "Time15",
+            "Time7"
+          ],
+          "target": [
+            "Cli15",
+            "Cli17",
+            "Cli27",
+            "Collections1",
+            "Collections17",
+            "Collections21",
+            "Collections5",
+            "Collections8",
+            "Csv2",
+            "Csv9",
+            "Gson12",
+            "Gson17",
+            "Gson2",
+            "Gson3",
+            "Gson6",
+            "JacksonCore5",
+            "JxPath15",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Lang51",
+            "Math57",
+            "Math64",
+            "Math70",
+            "Mockito9",
+            "Time15"
+          ],
+          "verdicts": {
+            "clean": 13,
+            "bug": 69,
+            "incomplete": 6
+          }
+        },
+        "fixed": {
+          "localized": [
+            "Cli22",
+            "Cli27",
+            "Collections16",
+            "Collections18",
+            "Csv6",
+            "Gson5",
+            "JacksonCore15",
+            "JacksonCore21",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup33",
+            "Jsoup36",
+            "Jsoup69",
+            "JxPath14",
+            "JxPath8",
+            "Lang52",
+            "Mockito35"
+          ],
+          "target": [],
+          "verdicts": {
+            "bug": 62,
+            "clean": 19,
+            "incomplete": 7
+          }
+        }
+      },
+      {
+        "id": 3,
+        "effort": "high",
+        "usage": {
+          "inputTokens": 3040,
+          "outputTokens": 569612,
+          "cacheWriteTokens": 939218,
+          "cached": 0,
+          "tokens": 1511870,
+          "reasoningTokens": 557121,
+          "httpResponses": 176,
+          "attempts": 176,
+          "metered": 176,
+          "statuses": {
+            "ok": 82,
+            "length": 94
+          },
+          "verdicts": {
+            "bug": 60,
+            "incomplete": 94,
+            "clean": 22
+          },
+          "seconds": {
+            "median": 31.382,
+            "p95": 51.249,
+            "max": 53.827
+          },
+          "cpuSeconds": {
+            "median": 1.2,
+            "p95": 1.27,
+            "max": 1.3
+          },
+          "peakPssMiB": {
+            "median": 102.1,
+            "p95": 105.21,
+            "max": 106.88
+          },
+          "peakRssMiB": {
+            "median": 155.36,
+            "p95": 158.53,
+            "max": 160.53
+          },
+          "elapsed": 684.76
+        },
+        "buggy": {
+          "localized": [
+            "Cli1",
+            "Cli27",
+            "Collections1",
+            "Collections21",
+            "Csv2",
+            "Csv3",
+            "Csv6",
+            "Csv9",
+            "Gson12",
+            "Gson6",
+            "Gson8",
+            "JacksonCore13",
+            "JxPath8",
+            "Lang28",
+            "Math70",
+            "Mockito27",
+            "Mockito9"
+          ],
+          "target": [
+            "Cli27",
+            "Collections1",
+            "Collections21",
+            "Csv2",
+            "Csv3",
+            "Csv9",
+            "Gson12",
+            "Gson6",
+            "Gson8",
+            "JacksonCore13",
+            "JxPath8",
+            "Lang28",
+            "Math70",
+            "Mockito27",
+            "Mockito9"
+          ],
+          "verdicts": {
+            "bug": 31,
+            "incomplete": 48,
+            "clean": 9
+          }
+        },
+        "fixed": {
+          "localized": [
+            "Cli27",
+            "Csv6",
+            "Gson6",
+            "JacksonCore5",
+            "JxPath8",
+            "Lang5",
+            "Lang52",
+            "Mockito35"
+          ],
+          "target": [],
+          "verdicts": {
+            "incomplete": 46,
+            "bug": 29,
+            "clean": 13
+          }
+        }
+      }
+    ],
+    "recovered": [
+      {
+        "id": 1,
+        "effort": "low",
+        "usage": {
+          "inputTokens": 3040,
+          "outputTokens": 107728,
+          "cacheWriteTokens": 939218,
+          "cached": 0,
+          "tokens": 1049986,
+          "reasoningTokens": 78462,
+          "httpResponses": 176,
+          "attempts": 176,
+          "metered": 176,
+          "statuses": {
+            "ok": 176
+          },
+          "verdicts": {
+            "bug": 132,
+            "clean": 44
+          },
+          "seconds": {
+            "median": 9.389,
+            "p95": 19.596,
+            "max": 26.8
+          },
+          "cpuSeconds": {
+            "median": 1.11,
+            "p95": 1.19,
+            "max": 1.27
+          },
+          "peakPssMiB": {
+            "median": 101.585,
+            "p95": 105.27,
+            "max": 107.09
+          },
+          "peakRssMiB": {
+            "median": 154.765,
+            "p95": 158.75,
+            "max": 160.03
+          },
+          "elapsed": 660.25
+        },
+        "buggy": {
+          "localized": [
+            "Cli1",
+            "Cli27",
+            "Collections1",
+            "Collections11",
+            "Collections16",
+            "Collections21",
+            "Csv2",
+            "Csv6",
+            "Csv9",
+            "Gson12",
+            "Gson3",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup36",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Math57",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito27",
+            "Mockito9",
+            "Time15",
+            "Time7"
+          ],
+          "target": [
+            "Cli27",
+            "Collections1",
+            "Collections21",
+            "Csv2",
+            "Csv9",
+            "Gson12",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup20",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito27",
+            "Mockito9",
+            "Time15"
+          ],
+          "verdicts": {
+            "bug": 70,
+            "clean": 18
+          }
+        },
+        "fixed": {
+          "localized": [
+            "Cli22",
+            "Cli27",
+            "Collections16",
+            "Csv6",
+            "Gson5",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup36",
+            "JxPath8",
+            "Math46",
+            "Mockito35",
+            "Time6"
+          ],
+          "target": [],
+          "verdicts": {
+            "bug": 62,
+            "clean": 26
+          }
+        }
+      },
+      {
+        "id": 2,
+        "effort": "medium",
+        "usage": {
+          "inputTokens": 3040,
+          "outputTokens": 394795,
+          "cacheWriteTokens": 939218,
+          "cached": 0,
+          "tokens": 1337053,
+          "reasoningTokens": 354601,
+          "httpResponses": 176,
+          "attempts": 176,
+          "metered": 176,
+          "statuses": {
+            "ok": 176
+          },
+          "verdicts": {
+            "clean": 33,
+            "bug": 143
+          },
+          "seconds": {
+            "median": 20.032,
+            "p95": 44.487,
+            "max": 58.976
+          },
+          "cpuSeconds": {
+            "median": 1.15,
+            "p95": 1.28,
+            "max": 1.36
+          },
+          "peakPssMiB": {
+            "median": 101.31,
+            "p95": 104.67,
+            "max": 106.16
+          },
+          "peakRssMiB": {
+            "median": 154.475,
+            "p95": 157.98,
+            "max": 159.17
+          },
+          "elapsed": 876.3
+        },
+        "buggy": {
+          "localized": [
+            "Cli1",
+            "Cli15",
+            "Cli17",
+            "Cli22",
+            "Cli27",
+            "Collections1",
+            "Collections16",
+            "Collections17",
+            "Collections21",
+            "Collections5",
+            "Collections8",
+            "Csv2",
+            "Csv6",
+            "Csv9",
+            "Gson12",
+            "Gson17",
+            "Gson2",
+            "Gson3",
+            "Gson6",
+            "JacksonCore5",
+            "Jsoup33",
+            "Jsoup36",
+            "Jsoup49",
+            "JxPath14",
+            "JxPath15",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Lang5",
+            "Lang51",
+            "Math57",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito23",
+            "Mockito27",
+            "Mockito9",
+            "Time15",
+            "Time7"
+          ],
+          "target": [
+            "Cli15",
+            "Cli17",
+            "Cli27",
+            "Collections1",
+            "Collections17",
+            "Collections21",
+            "Collections5",
+            "Collections8",
+            "Csv2",
+            "Csv9",
+            "Gson12",
+            "Gson17",
+            "Gson2",
+            "Gson3",
+            "Gson6",
+            "JacksonCore5",
+            "JxPath15",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Lang51",
+            "Math57",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito9",
+            "Time15"
+          ],
+          "verdicts": {
+            "clean": 13,
+            "bug": 75
+          }
+        },
+        "fixed": {
+          "localized": [
+            "Cli22",
+            "Cli27",
+            "Collections16",
+            "Collections18",
+            "Csv6",
+            "Gson5",
+            "JacksonCore15",
+            "JacksonCore21",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup33",
+            "Jsoup36",
+            "Jsoup69",
+            "JxPath14",
+            "JxPath8",
+            "Lang52",
+            "Mockito35"
+          ],
+          "target": [],
+          "verdicts": {
+            "bug": 68,
+            "clean": 20
+          }
+        }
+      },
+      {
+        "id": 3,
+        "effort": "high",
+        "usage": {
+          "inputTokens": 3040,
+          "outputTokens": 805574,
+          "cacheWriteTokens": 939218,
+          "cached": 0,
+          "tokens": 1747832,
+          "reasoningTokens": 759650,
+          "httpResponses": 176,
+          "attempts": 176,
+          "metered": 176,
+          "statuses": {
+            "ok": 172,
+            "length": 4
+          },
+          "verdicts": {
+            "bug": 145,
+            "clean": 27,
+            "incomplete": 4
+          },
+          "seconds": {
+            "median": 33.614,
+            "p95": 95.424,
+            "max": 124.891
+          },
+          "cpuSeconds": {
+            "median": 1.14,
+            "p95": 1.33,
+            "max": 1.39
+          },
+          "peakPssMiB": {
+            "median": 101.995,
+            "p95": 106.06,
+            "max": 108.31
+          },
+          "peakRssMiB": {
+            "median": 155.27,
+            "p95": 158.95,
+            "max": 161.4
+          },
+          "elapsed": 1036.1
+        },
+        "buggy": {
+          "localized": [
+            "Cli1",
+            "Cli22",
+            "Cli27",
+            "Collections1",
+            "Collections16",
+            "Collections21",
+            "Collections5",
+            "Csv10",
+            "Csv12",
+            "Csv2",
+            "Csv3",
+            "Csv6",
+            "Csv9",
+            "Gson12",
+            "Gson17",
+            "Gson2",
+            "Gson6",
+            "Gson8",
+            "JacksonCore13",
+            "JacksonCore21",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup33",
+            "Jsoup36",
+            "Jsoup39",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Lang36",
+            "Math57",
+            "Math58",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito23",
+            "Mockito27",
+            "Mockito9",
+            "Time15"
+          ],
+          "target": [
+            "Cli27",
+            "Collections1",
+            "Collections21",
+            "Collections5",
+            "Csv10",
+            "Csv12",
+            "Csv2",
+            "Csv3",
+            "Csv9",
+            "Gson12",
+            "Gson17",
+            "Gson2",
+            "Gson6",
+            "Gson8",
+            "JacksonCore13",
+            "JacksonCore5",
+            "Jsoup20",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang33",
+            "Lang36",
+            "Math57",
+            "Math58",
+            "Math64",
+            "Math70",
+            "Math92",
+            "Mockito23",
+            "Mockito27",
+            "Mockito9",
+            "Time15"
+          ],
+          "verdicts": {
+            "bug": 74,
+            "clean": 10,
+            "incomplete": 4
+          }
+        },
+        "fixed": {
+          "localized": [
+            "Cli22",
+            "Cli27",
+            "Collections16",
+            "Csv6",
+            "Gson5",
+            "Gson6",
+            "JacksonCore15",
+            "JacksonCore21",
+            "JacksonCore5",
+            "Jsoup20",
+            "Jsoup33",
+            "Jsoup36",
+            "Jsoup49",
+            "Jsoup69",
+            "JxPath14",
+            "JxPath8",
+            "Lang28",
+            "Lang5",
+            "Lang52",
+            "Mockito23",
+            "Mockito35"
+          ],
+          "target": [],
+          "verdicts": {
+            "clean": 17,
+            "bug": 71
+          }
+        }
+      }
+    ]
+  }
+}

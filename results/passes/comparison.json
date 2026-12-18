@@ -1,0 +1,529 @@
+{
+  "known": {
+    "utf16": {
+      "primary": [
+        5,
+        6,
+        9,
+        12
+      ],
+      "recovered": [
+        5,
+        6,
+        9,
+        10,
+        12
+      ]
+    },
+    "repeatedCR": {
+      "primary": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ],
+      "recovered": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "negativeLength": {
+      "primary": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "recovered": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "bulkSeparators": {
+      "primary": [
+        9,
+        11
+      ],
+      "recovered": [
+        9,
+        11
+      ]
+    },
+    "closeFailure": {
+      "primary": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "recovered": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "listenerWrap": {
+      "primary": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "recovered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "nullHash": {
+      "primary": [
+        6,
+        7,
+        9,
+        11
+      ],
+      "recovered": [
+        6,
+        7,
+        9,
+        11
+      ]
+    },
+    "localTime": {
+      "primary": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "recovered": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "gcd": {
+      "primary": [
+        2,
+        5,
+        9,
+        12
+      ],
+      "recovered": [
+        2,
+        5,
+        6,
+        9,
+        12
+      ]
+    }
+  },
+  "primaryExpectedKnownHits": [
+    5.0,
+    6.439,
+    7.168,
+    7.564,
+    7.787,
+    7.909,
+    7.97,
+    7.994,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+  ],
+  "recoveredExpectedKnownHits": [
+    5.333,
+    6.758,
+    7.4,
+    7.715,
+    7.876,
+    7.955,
+    7.987,
+    7.998,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+  ],
+  "projects": {
+    "JodaOrg--joda-money": {
+      "clean": 753,
+      "bug": 175,
+      "uncertain": 8
+    },
+    "apache--commons-csv": {
+      "clean": 837,
+      "bug": 100,
+      "uncertain": 11
+    },
+    "exec": {
+      "clean": 1457,
+      "bug": 587,
+      "uncertain": 44
+    },
+    "fraction-after": {
+      "clean": 66,
+      "bug": 42
+    },
+    "fraction-before": {
+      "clean": 44,
+      "bug": 51,
+      "uncertain": 1
+    },
+    "generated": {
+      "clean": 148,
+      "bug": 140
+    },
+    "links": {
+      "clean": 104,
+      "uncertain": 39,
+      "bug": 1
+    },
+    "second": {
+      "clean": 869,
+      "bug": 148,
+      "uncertain": 15
+    },
+    "time-after": {
+      "clean": 153,
+      "bug": 38,
+      "uncertain": 1
+    },
+    "time-before": {
+      "clean": 147,
+      "bug": 44,
+      "uncertain": 1
+    }
+  },
+  "primary": {
+    "union": [
+      "Cli15",
+      "Cli17",
+      "Cli27",
+      "Collections1",
+      "Collections17",
+      "Collections21",
+      "Collections5",
+      "Collections8",
+      "Csv2",
+      "Csv3",
+      "Csv9",
+      "Gson12",
+      "Gson17",
+      "Gson2",
+      "Gson3",
+      "Gson6",
+      "Gson8",
+      "JacksonCore13",
+      "JacksonCore5",
+      "Jsoup20",
+      "JxPath14",
+      "JxPath15",
+      "JxPath8",
+      "Lang28",
+      "Lang33",
+      "Lang51",
+      "Math57",
+      "Math64",
+      "Math70",
+      "Math92",
+      "Mockito27",
+      "Mockito9",
+      "Time15"
+    ],
+    "intersection": [
+      "Cli27",
+      "Collections1",
+      "Collections21",
+      "Csv2",
+      "Csv9",
+      "Gson12",
+      "Gson6",
+      "JxPath8",
+      "Lang28",
+      "Math70",
+      "Mockito9"
+    ],
+    "exclusive": {
+      "low": [
+        "Jsoup20",
+        "JxPath14",
+        "Math92"
+      ],
+      "medium": [
+        "Cli15",
+        "Cli17",
+        "Collections17",
+        "Collections5",
+        "Collections8",
+        "Gson17",
+        "Gson2",
+        "Gson3",
+        "JxPath15",
+        "Lang51",
+        "Math57"
+      ],
+      "high": [
+        "Csv3",
+        "Gson8",
+        "JacksonCore13"
+      ]
+    },
+    "paired": [
+      {
+        "pair": [
+          "low",
+          "medium"
+        ],
+        "onlyFirst": 4,
+        "onlySecond": 11,
+        "both": 15,
+        "projectSignFlipP": 0.25
+      },
+      {
+        "pair": [
+          "low",
+          "high"
+        ],
+        "onlyFirst": 7,
+        "onlySecond": 3,
+        "both": 12,
+        "projectSignFlipP": 0.359375
+      },
+      {
+        "pair": [
+          "medium",
+          "high"
+        ],
+        "onlyFirst": 15,
+        "onlySecond": 4,
+        "both": 11,
+        "projectSignFlipP": 0.05859375
+      }
+    ]
+  },
+  "recovered": {
+    "union": [
+      "Cli15",
+      "Cli17",
+      "Cli27",
+      "Collections1",
+      "Collections17",
+      "Collections21",
+      "Collections5",
+      "Collections8",
+      "Csv10",
+      "Csv12",
+      "Csv2",
+      "Csv3",
+      "Csv9",
+      "Gson12",
+      "Gson17",
+      "Gson2",
+      "Gson3",
+      "Gson6",
+      "Gson8",
+      "JacksonCore13",
+      "JacksonCore5",
+      "Jsoup20",
+      "JxPath14",
+      "JxPath15",
+      "JxPath8",
+      "Lang28",
+      "Lang33",
+      "Lang36",
+      "Lang51",
+      "Math57",
+      "Math58",
+      "Math64",
+      "Math70",
+      "Math92",
+      "Mockito23",
+      "Mockito27",
+      "Mockito9",
+      "Time15"
+    ],
+    "intersection": [
+      "Cli27",
+      "Collections1",
+      "Collections21",
+      "Csv2",
+      "Csv9",
+      "Gson12",
+      "Gson6",
+      "JacksonCore5",
+      "JxPath8",
+      "Lang28",
+      "Lang33",
+      "Math64",
+      "Math70",
+      "Math92",
+      "Mockito9",
+      "Time15"
+    ],
+    "exclusive": {
+      "low": [],
+      "medium": [
+        "Cli15",
+        "Cli17",
+        "Collections17",
+        "Collections8",
+        "Gson3",
+        "JxPath15",
+        "Lang51"
+      ],
+      "high": [
+        "Csv10",
+        "Csv12",
+        "Csv3",
+        "Gson8",
+        "JacksonCore13",
+        "Lang36",
+        "Math58",
+        "Mockito23"
+      ]
+    },
+    "paired": [
+      {
+        "pair": [
+          "low",
+          "medium"
+        ],
+        "onlyFirst": 3,
+        "onlySecond": 11,
+        "both": 16,
+        "projectSignFlipP": 0.1875
+      },
+      {
+        "pair": [
+          "low",
+          "high"
+        ],
+        "onlyFirst": 0,
+        "onlySecond": 12,
+        "both": 19,
+        "projectSignFlipP": 0.015625
+      },
+      {
+        "pair": [
+          "medium",
+          "high"
+        ],
+        "onlyFirst": 7,
+        "onlySecond": 11,
+        "both": 20,
+        "projectSignFlipP": 0.5625
+      }
+    ]
+  },
+  "all": {
+    "inputTokens": 803744,
+    "outputTokens": 7150453,
+    "cacheWriteTokens": 15767675,
+    "cached": 0,
+    "tokens": 23721872,
+    "reasoningTokens": 6592857,
+    "httpResponses": 6820,
+    "attempts": 6820,
+    "metered": 6819,
+    "statuses": {
+      "ok": 6551,
+      "provider": 1,
+      "length": 268
+    },
+    "verdicts": {
+      "clean": 4682,
+      "bug": 1746,
+      "incomplete": 272,
+      "uncertain": 120
+    },
+    "seconds": {
+      "median": 7.189,
+      "p95": 33.681,
+      "max": 124.891
+    },
+    "cpuSeconds": {
+      "median": 1.09,
+      "p95": 1.23,
+      "max": 1.39
+    },
+    "peakPssMiB": {
+      "median": 94.655,
+      "p95": 103.62,
+      "max": 108.53
+    },
+    "peakRssMiB": {
+      "median": 148.27,
+      "p95": 157.02,
+      "max": 177.85
+    },
+    "elapsed": 1175.06
+  },
+  "measuredPlusPreflight": 23722592
+}

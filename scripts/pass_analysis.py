@@ -73,7 +73,7 @@ def paired(cells):
     }
 
 
-def known(plan, rows, labels):
+def known(rows, labels):
     lookup = {}
     for r in rows:
         for j, f in enumerate(r["result"].get("findings", []), 1):
@@ -107,7 +107,7 @@ def run(audit=False):
         ledger.extend(rows)
         if not prefix:
             labels = load(OUT / "reproduced.json")["matches"]
-            output["known"] = known(plan, rows, labels)
+            output["known"] = known(rows, labels)
             for kind in ("primary", "recovered"):
                 count = [
                     len(v[kind])

@@ -133,3 +133,29 @@ class Study(unittest.TestCase):
             self.assertEqual(
                 [(r["pass"], r["attempt"]) for r in rows], [(1, 1), (2, 1), (1, 2)]
             )
+
+
+class PairedResults(unittest.TestCase):
+    def test_project_is_the_sign_flip_unit(self):
+        from scripts.pass_analysis import paired
+
+        cells = [
+            {"effort": "low", "buggy": {"target": ["Csv1", "Csv2", "Time1"]}},
+            {"effort": "high", "buggy": {"target": ["Time1"]}},
+        ]
+        result = paired(cells)
+        self.assertEqual(result["paired"][0]["projectSignFlipP"], 1)
+        self.assertEqual(result["exclusive"]["low"], ["Csv1", "Csv2"])
+        self.assertEqual(result["intersection"], ["Time1"])
+
+    def test_recorded_targets_deduplicate_multiple_reports(self):
+        from scripts.pass_analysis import known
+
+        rows = [
+            {"item": i, "pass": 1, "attempt": 2, "result": {"findings": [{"line": 10}]}}
+            for i in (1, 2)
+        ]
+        result = known(rows, {"one": ["1.1.1", "2.1.1"]})
+        self.assertEqual(result, {"one": {"primary": [], "recovered": [1]}})
+        with self.assertRaises(ValueError):
+            known(rows, {"unknown": ["2.3.1"]})

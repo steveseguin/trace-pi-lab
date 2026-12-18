@@ -1,0 +1,92 @@
+{
+  "criteria": "Exploratory manual mapping of reports against eight previously reproduced behaviors and one supplemental bulk-write result. Identifiers refer to candidates.csv. Multiple reports of the same behavior in a pass count once. Credit requires the correct behavior and cause, with an applicable trigger. Claims of a fraction throwing instead of silently failing to reduce receive no credit. A zero-length-only counterexample receives no credit for negative lengths. Match at behavior level, without requiring the exact printed encoding artifacts. The bulkWrite control was originally identified manually and excluded from the eight.",
+  "matches": {
+    "utf16": [
+      "45.5.1",
+      "45.12.1",
+      "45.6.2",
+      "45.9.3",
+      "45.10.1"
+    ],
+    "repeatedCR": [
+      "45.8.1",
+      "45.4.1",
+      "45.7.2",
+      "45.3.1",
+      "45.11.2",
+      "45.6.1",
+      "45.2.1",
+      "45.9.2",
+      "45.10.2"
+    ],
+    "negativeLength": [
+      "45.8.2",
+      "45.5.2",
+      "45.7.1",
+      "45.3.2",
+      "45.6.3",
+      "45.1.1",
+      "45.9.4",
+      "45.10.3"
+    ],
+    "bulkSeparators": [
+      "45.11.1",
+      "45.9.1"
+    ],
+    "closeFailure": [
+      "57.12.1",
+      "56.7.2",
+      "56.11.1",
+      "56.8.1",
+      "56.6.1",
+      "57.4.1",
+      "57.11.1",
+      "57.2.1",
+      "57.7.1",
+      "57.9.1",
+      "57.10.1",
+      "56.10.1"
+    ],
+    "listenerWrap": [
+      "237.12.1",
+      "237.5.1",
+      "237.2.1",
+      "237.1.1",
+      "237.8.1",
+      "237.3.1",
+      "237.6.1",
+      "237.7.1",
+      "237.11.1",
+      "237.10.1",
+      "237.4.1",
+      "237.9.1"
+    ],
+    "nullHash": [
+      "237.6.2",
+      "237.7.2",
+      "237.11.2",
+      "237.9.2"
+    ],
+    "localTime": [
+      "432.1.1",
+      "432.8.1",
+      "432.4.1",
+      "432.6.1",
+      "432.5.1",
+      "432.2.1",
+      "432.9.1",
+      "432.12.1",
+      "432.10.1",
+      "432.3.1",
+      "432.11.1",
+      "432.7.1"
+    ],
+    "gcd": [
+      "465.12.1",
+      "466.5.1",
+      "466.9.1",
+      "466.2.1",
+      "466.6.1"
+    ]
+  }
+}
