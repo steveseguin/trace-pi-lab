@@ -16,7 +16,6 @@ from scripts.pass_history import BASE, LOCAL
 from scripts.pass_study import OUT, RUN
 
 KEYS = ["inputTokens", "outputTokens", "cacheWriteTokens", "cached"]
-EFFORTS = ("low", "medium", "high")
 
 
 def load(path):
@@ -322,6 +321,19 @@ def analyze(preview=False, replay=False):
             "retries": usage([r for r in rows if r["attempt"] > 1]),
             "final": counts(final),
         }
+        info["displacedTokens"] = [
+            sum(
+                r["result"].get("metrics", {}).get("tokens", 0)
+                for r in rows
+                if r["pass"] == cell["id"]
+            )
+            - sum(
+                r["result"].get("metrics", {}).get("tokens", 0)
+                for r in final
+                if r["pass"] == cell["id"]
+            )
+            for cell in plan["cells"]
+        ]
         lines = {}
         if name:
             lines = load(OUT / "changed-lines.json") if replay else derive_lines(plan)
@@ -337,6 +349,22 @@ def analyze(preview=False, replay=False):
             for phase, batch in (("primary", first), ("recovered", final)):
                 info[phase] = main_scores(plan, batch, oracles)
         reports = list(candidates(plan, final, lines))
+        if name and not preview:
+            adjudicated = {f["id"] for f in reports if f["distance"] <= 3}
+            require(
+                set(labels) <= adjudicated and len(labels) == len(set(labels)),
+                "invalid target credit",
+            )
+            require(
+                load(OUT / "review.json").get("reviewed") == sorted(adjudicated),
+                "unreviewed historical candidates",
+            )
+            with (OUT / "targets.tsv").open() as stream:
+                require(
+                    {r["case"] for r in csv.DictReader(stream, delimiter="\t")}
+                    == set(lines),
+                    "missing target",
+                )
         if reports:
             write_csv(dest / (name + "candidates.csv"), reports)
         summary[name.rstrip("-") or "matrix"] = info

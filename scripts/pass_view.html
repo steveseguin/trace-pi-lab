@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace · Repeated review study</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f3;color:#102f33;font:16px/1.5 system-ui;margin:0}main{margin:auto;max-width:1180px;padding:2rem 4% 4rem}h1,h2,p{margin:.35em 0 .6em}h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.05em;line-height:1.12}h2{letter-spacing:-.025em;font-size:1.45em}p{color:#44595b;max-width:88ch;font-size:15px}small,header{font-weight:680;font-size:12px;color:#26655f;text-transform:uppercase;letter-spacing:.12em}section{margin-top:1.2em;padding:1.35rem;border:1px solid #d6dfdd;background:white;border-radius:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:1.3rem}.cards div{background:#103e42;color:#e9ffff;padding:1.15em;border-radius:12px;font-size:.89em}.cards strong{font-size:2em;display:block;font-weight:580;letter-spacing:-.03em}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}.scroll{overflow:auto}td,th{padding:9px 11px;text-align:right;border-bottom:1px solid #e5ebea}th{color:#446567;font-size:13px;background:#f1f6f5}td:first-child,th:first-child{text-align:left}tr:hover{background:#f5f9f7}select,input{padding:10px 14px;color:#123f43;background:white;font:inherit;font-size:14px;border:1px solid #8ca8a6;border-radius:7px;max-width:100%}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}summary{cursor:pointer;padding:.65em 0;line-height:1.45;font-size:14px;overflow-wrap:anywhere}details{border-bottom:1px solid #dde6e7}article{padding:1em;background:#f2f7f6;margin:.5em 0;border-left:4px solid #839795;font-size:14px;overflow-wrap:anywhere}.match{border-color:#15907a;background:#e4f7f1}#bars{display:flex;gap:4px;align-items:end;height:175px;margin:.9rem 0 2rem}#bars div{flex:1;text-align:center;background:#218879;border-radius:5px 5px 0 0;color:white;font-size:13px;position:relative;padding:3px 0}#bars span{position:absolute;bottom:-24px;left:0;right:0;color:#466567}.pill{color:#136c5a;font-weight:bold}.muted{color:#607574}
+</style>
+<main>
+<header>Trace Pi Lab &nbsp; / &nbsp; Functional correctness &nbsp; / &nbsp; GPT-6 Luna</header>
+<h1>What changes on a second look?</h1>
+<p>Twelve passes over the same source inventory, plus a separate comparison of 88 historical Java regressions and their corrected counterparts. Every attempt, including failed ones, counts toward usage.</p>
+<div class="cards" id="stats"></div>
+<section>
+<div class="row"><h2>Historical defects by reasoning effort</h2><select id="phase" aria-label="Scoring stage"><option value="primary">First attempts only</option><option value="recovered">With incomplete retries</option></select></div>
+<p id="note"></p>
+<div id="history" class="scroll"></div>
+<p id="union"></p>
+<p>A target match requires a causal description consistent with the recorded failure within three lines of a change. Fixed-version claims can describe unrelated defects. These scores reflect an internal assessment of public cases. Independent enterprise validation remains open.</p>
+</section>
+<section>
+<h2>Distinct regions flagged as passes accumulate</h2>
+<div id="bars"></div>
+<p id="consistency"></p>
+<p>Each bar shows the expected number of distinct flagged regions for a uniformly chosen subset of that many passes, across the 417 regions in four project inventories. One underlying issue can span several regions. Candidate counts cannot establish defect recall.</p>
+</section>
+<section>
+<h2>All twelve settings</h2>
+<div class="scroll" id="matrix"></div>
+<p>Each pass has 478 public code assignments including proposed links, plus 12 generated defects and 12 valid controls. The exact example column requires a legal input and both outputs checked against Java and a separate calculation. Generated code is identical across the two context settings.</p>
+</section>
+<section>
+<div class="row"><h2>Inspect the historical judgments</h2><input id="filter" type="search" placeholder="Filter by project or behavior" aria-label="Filter targets"></div>
+<p>Expand a case to read every nearby candidate and see which claims received credit. The target description was withheld from Luna.</p>
+<div id="list"></div>
+</section>
+</main>
+<script>
+const data=__STUDY__, q=id=>document.getElementById(id), {matrix:m,history:h}=data.summary, fmt=x=>x.toLocaleString("en-US");
+function child(parent,tag,text,cls){let a=document.createElement(tag);a.textContent=text;if(cls)a.className=cls;parent.append(a);return a}
+function table(id,fields,rows){let a=q(id);a.replaceChildren();let t=child(a,'table',''),head=child(t,'tr','');for(let f of fields)child(head,'th',f);for(let row of rows){let tr=child(t,'tr','');for(let x of row)child(tr,'td',x)}}
+for(let [x,label] of [[m.all.attempts+h.all.attempts,'Study attempts'],[m.all.tokens+h.all.tokens,'Reported tokens'],[m.retries.attempts+h.retries.attempts,'Retry attempts'],[Object.keys(data.targets).length,'Historical pairs']]){let box=child(q('stats'),'div','');child(box,'strong',fmt(x));box.append(label)}
+function update(){
+ let stage=q('phase').value,first=stage==='primary',hist=h[stage],matrix=m[stage],unique=new Set(hist.flatMap(x=>x.buggy.target));
+ q('note').textContent=first?'All settings received the same 4,096-token output allowance. Incomplete attempts receive no detection credit.':'Incomplete requests received up to 12,288 output tokens on retry. Token counts below include the failed starts.';
+ table('history',['Effort','Target hits / 88','Nearby flags / 88','Same claim on fix','Incomplete / 176','Tokens'],hist.map((c,i)=>[c.effort,c.buggy.target.length,c.buggy.localized.length,c.fixed.target.length,(c.usage.verdicts.incomplete||0),fmt(c.usage.tokens+(first?0:h.displacedTokens[i]))]));
+ q('union').textContent=unique.size+' of 88 targets were found by at least one effort setting. '+(88-unique.size)+' were missed by all three.';
+ q('bars').replaceChildren();let values=matrix.expectedDistinctFlaggedRegions;
+ values.forEach((v,i)=>{let d=child(q('bars'),'div',Math.round(v));d.style.height=(100*v/values[11])+'%';child(d,'span',i+1);d.title=(i+1)+' passes · '+v+' regions'});
+ q('consistency').textContent=matrix.anyBugAndAnyClean+' regions received both a clean and a bug verdict. '+matrix.alwaysClean+' received clean answers in all 12 passes.';
+ table('matrix',['Pass','Effort','Context','Disproof check','Flagged','Uncertain','Incomplete','Exact / 12','Cleared / 12','Tokens'],matrix.cells.map((c,i)=>[c.id,c.effort,c.wide?'Wider':'Standard',c.check?'Yes':'No',c.sourceAndLinks.bug||0,c.sourceAndLinks.uncertain||0,c.usage.verdicts.incomplete||0,c.generated.exact||0,c.generated.cleared||0,fmt(c.usage.tokens+(first?0:m.displacedTokens[i]))]));
+ q('list').replaceChildren();
+ for(let [key,target] of Object.entries(data.targets)){
+  if(!(key+' '+target).toLowerCase().includes(q('filter').value.toLowerCase()))continue;
+  let rows=data.claims.filter(r=>r.case===key&&(!first||r.attempt===1)),d=child(q('list'),'details',''),label=child(d,'summary','');
+  child(label,'b',key+'  ');label.append(target+'  ');let n=hist.filter(c=>c.buggy.target.includes(key)).length;
+  child(label,'span',n+'/3',n?'pill':'muted');
+  if(!rows.length)child(d,'p','No nearby reports.');
+  for(let r of rows){let hit=data.labels.includes(r.id),box=child(d,'article','',hit?'match':'');
+   child(box,'b',hist[r.pass-1].effort+' · '+r.state+' · line '+r.line+' · '+(hit?'target match':'no credit')+' · '+r.title);
+   for(let k of ['trigger','expected','actual'])child(box,'p',k[0].toUpperCase()+k.slice(1)+' — '+r[k]);
+  }
+ }
+}
+q('phase').onchange=update;q('filter').oninput=update;update()
+</script></html>
