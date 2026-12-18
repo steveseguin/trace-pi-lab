@@ -1,0 +1,2822 @@
+[
+  {
+    "path": "exec/.github/workflows/dependency-review.yml",
+    "first": 1,
+    "last": 31,
+    "job": 2,
+    "attempt": 1,
+    "prompt": "7023db7447ff031fcf570f22976a66884fa9dcd8a83e2b09b05001cda551f147",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The action defaults to posting a PR summary, but `contents: read` leaves the token without `pull-requests: write`, so it cannot post the comment."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.689,
+          "cpuSeconds": 0.76,
+          "peakRssMiB": 153.3,
+          "peakPssMiB": 108.16,
+          "samples": 72,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 203,
+        "seconds": 5.702,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1403,
+        "inputTokens": 1014,
+        "outputTokens": 389,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 332,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "0a684a590b50c10c0e458724e0b997e4593b101687c1cb48e5135786e89bf6a4"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/pom.xml",
+    "first": 241,
+    "last": 277,
+    "job": 8,
+    "attempt": 1,
+    "prompt": "0ac3cbdb60b30bc0a12f64a6f17aea942f14b90bf22dcd5e096b52f1ca1fd2dd",
+    "result": {
+      "verdict": "uncertain",
+      "checks": [
+        {
+          "verdict": "uncertain",
+          "reason": "The value is not directly usable as an email address, but the POM alone does not establish whether this obfuscation is intentional."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 7.022,
+          "cpuSeconds": 0.75,
+          "peakRssMiB": 155.79,
+          "peakPssMiB": 110.16,
+          "samples": 89,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 201,
+        "seconds": 7.033,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4457,
+        "inputTokens": 3,
+        "outputTokens": 585,
+        "cached": 0,
+        "cacheWriteTokens": 3869,
+        "reasoningTokens": 532,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "9e553f582774ff696e2bd8c0dd05cbeeeaa8259f3d8454d64878d19639f3741a"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/CommandLine.java",
+    "first": 1,
+    "last": 120,
+    "job": 23,
+    "attempt": 1,
+    "prompt": "b4b4b7b2c826ffe231c2a14dde8b1beff7f885d0cc9ffea36352cfceb0a28af9",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Parsing preserves the quoted spaces through tokenization, but `Argument` trims the value before `getArguments()` returns it, changing the argument to `value`."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.405,
+          "cpuSeconds": 0.75,
+          "peakRssMiB": 142.16,
+          "peakPssMiB": 96.67,
+          "samples": 56,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 216,
+        "seconds": 4.416,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4613,
+        "inputTokens": 3,
+        "outputTokens": 207,
+        "cached": 0,
+        "cacheWriteTokens": 4403,
+        "reasoningTokens": 151,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "9a09dc4f6dc73ab00fb7bed2cb624c8e6446ec317c02cbb711b7f32909de32fd"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/CommandLine.java",
+    "first": 361,
+    "last": 430,
+    "job": 26,
+    "attempt": 1,
+    "prompt": "06ae8006808f436f09b0f6055d84796b43c47aea1470c1a777fc0de05bd151c3",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`toCleanExecutable` documents trimming, but only normalizes separators; `getExecutable()` therefore retains surrounding spaces and may target a different executable."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 7.131,
+          "cpuSeconds": 0.77,
+          "peakRssMiB": 155.5,
+          "peakPssMiB": 109.79,
+          "samples": 90,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 223,
+        "seconds": 7.142,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 5055,
+        "inputTokens": 3,
+        "outputTokens": 633,
+        "cached": 0,
+        "cacheWriteTokens": 4419,
+        "reasoningTokens": 580,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "468c60578fe7c1ac842c71a2bda8bb32901ff05be2effaed9973bd3fdc803fce"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/DefaultExecuteResultHandler.java",
+    "first": 121,
+    "last": 151,
+    "job": 29,
+    "attempt": 1,
+    "prompt": "77fa6c5162f841f4f4955384db8e8c215048ff40b06e0523a022f91068309531",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "A timeout shorter than the 50 ms sleep can return only after the timeout, violating the documented maximum wait."
+        },
+        {
+          "verdict": "bug",
+          "reason": "The deprecated overload has the same full-sleep overshoot and can return after its timeout."
+        },
+        {
+          "verdict": "bug",
+          "reason": "Adding Long.MAX_VALUE to the current epoch-millisecond value overflows, making the deadline negative and skipping the wait."
+        },
+        {
+          "verdict": "bug",
+          "reason": "A valid large Duration can exceed Instant\u2019s range, so deadline calculation throws instead of waiting for a result or timeout."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.06,
+          "cpuSeconds": 0.78,
+          "peakRssMiB": 148.39,
+          "peakPssMiB": 103.12,
+          "samples": 64,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 599,
+        "seconds": 5.072,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2900,
+        "inputTokens": 3,
+        "outputTokens": 417,
+        "cached": 0,
+        "cacheWriteTokens": 2480,
+        "reasoningTokens": 283,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "3e207e4ee66634424a6ac458dd5694161dc66e0881f4f6728c682c47ef48d852"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/DefaultExecutor.java",
+    "first": 241,
+    "last": 360,
+    "job": 32,
+    "attempt": 1,
+    "prompt": "35f65c3992c9cda3f670ca567247765fdf97d826911356adc51b40ebc6b50056",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "A successful execution reaches `onProcessComplete`; if that callback throws, the surrounding catch treats it as execution failure and calls `onProcessFailed` as a second terminal notification."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.125,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 141.72,
+          "peakPssMiB": 97.46,
+          "samples": 66,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 250,
+        "seconds": 5.137,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 6273,
+        "inputTokens": 3,
+        "outputTokens": 453,
+        "cached": 0,
+        "cacheWriteTokens": 5817,
+        "reasoningTokens": 394,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "7faf28aa2cb40571c32f71ad2361ea5319d46c9f56cc1eb4745b37a76c0f574a"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/DefaultExecutor.java",
+    "first": 361,
+    "last": 480,
+    "job": 33,
+    "attempt": 1,
+    "prompt": "b3700265a8571eca0cbff5f2f65ae0c31675a18c26241607ae0dad6cec2624ff",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "If `streams.start()` throws, execution exits before process registration and the cleanup `finally`; no destroy or stream-close compensation runs."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.661,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 148.33,
+          "peakPssMiB": 102.85,
+          "samples": 72,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 203,
+        "seconds": 5.675,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 6112,
+        "inputTokens": 3,
+        "outputTokens": 278,
+        "cached": 0,
+        "cacheWriteTokens": 5831,
+        "reasoningTokens": 228,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "8cad005b5dca0e531931a6ed8e120590f166b0922a02e220ec15958b8fc1dba5"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/ExecuteWatchdog.java",
+    "first": 121,
+    "last": 240,
+    "job": 39,
+    "attempt": 1,
+    "prompt": "7e69de25bd5e90fff3fa1080eac231bd7ec20ef39e3d260b95125527c212ef92",
+    "result": {
+      "verdict": "uncertain",
+      "checks": [
+        {
+          "verdict": "uncertain",
+          "reason": "The wait can be interrupted and clears the interrupt status, but no contract establishes that this method must restore it rather than report interruption via IllegalStateException."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.045,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 153.26,
+          "peakPssMiB": 108.03,
+          "samples": 64,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 250,
+        "seconds": 5.059,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3781,
+        "inputTokens": 3,
+        "outputTokens": 310,
+        "cached": 0,
+        "cacheWriteTokens": 3468,
+        "reasoningTokens": 254,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "a03f8ff0d64656b848713f4156a8a2521c74ada671ac9bb0f4e1592b76a98231"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/ExecuteWatchdog.java",
+    "first": 241,
+    "last": 329,
+    "job": 40,
+    "attempt": 1,
+    "prompt": "3e5bbc253650f8248de44b7d7934ca3571ee02425a7dbfad1d152f90ba683a0d",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With the default infinite timeout, stop() neither changes ensureStarted()\u2019s wait condition nor notifies waiters, so isWatching() can remain blocked indefinitely."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.962,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 159.91,
+          "peakPssMiB": 115.31,
+          "samples": 76,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 219,
+        "seconds": 5.973,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3758,
+        "inputTokens": 3,
+        "outputTokens": 287,
+        "cached": 0,
+        "cacheWriteTokens": 3468,
+        "reasoningTokens": 231,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "88cf450aa99e4c0021a86fd9f54c3560af16e8f21f355c78fb79f43ae7dae2fe"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/Executor.java",
+    "first": 121,
+    "last": 196,
+    "job": 42,
+    "attempt": 1,
+    "prompt": "a5c40b32e88f7b8da1cb04f335988bcd855fb377639aa6b1c999957acde3b370",
+    "result": {
+      "verdict": "uncertain",
+      "checks": [
+        {
+          "verdict": "uncertain",
+          "reason": "The default method throws if getWorkingDirectory() returns null, but this interface does not establish whether an unset directory can return null or what getWorkingDirectoryPath() should return then."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.296,
+          "cpuSeconds": 0.71,
+          "peakRssMiB": 158.51,
+          "peakPssMiB": 113.88,
+          "samples": 55,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 269,
+        "seconds": 4.308,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2987,
+        "inputTokens": 3,
+        "outputTokens": 301,
+        "cached": 0,
+        "cacheWriteTokens": 2683,
+        "reasoningTokens": 239,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "9cd6132a19b66fab10e1af896d57085e932769358c7dabcdd29ef205d9a0300d"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/InputStreamPumper.java",
+    "first": 1,
+    "last": 84,
+    "job": 43,
+    "attempt": 1,
+    "prompt": "0fd1041b46e5f6ad64aab1e51f921f05ddd120fce60a6dd2c03a93a2ac1d0033",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "When `available()` stays zero, the loop never calls `read()`, so readable data can be missed indefinitely and EOF cannot be detected."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 11.493,
+          "cpuSeconds": 0.8,
+          "peakRssMiB": 145.41,
+          "peakPssMiB": 101.99,
+          "samples": 146,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 191,
+        "seconds": 11.502,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2562,
+        "inputTokens": 3,
+        "outputTokens": 1193,
+        "cached": 0,
+        "cacheWriteTokens": 1366,
+        "reasoningTokens": 1141,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "4896dfaeea85795882c20a643135e6f8c8d704deb0fbbb9a5c511cafd21e7257"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/LogOutputStream.java",
+    "first": 121,
+    "last": 208,
+    "job": 45,
+    "attempt": 1,
+    "prompt": "091a041978f7f8057a4b459c811a8db8f183473701842df0778af312894e8381",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The configured charset is used only after byte-level separator scanning, so UTF-16 newline bytes can split encoded characters and corrupt decoded lines."
+        },
+        {
+          "verdict": "bug",
+          "reason": "After a CR, the next CR is suppressed by `skip`, losing the empty line between consecutive CR separators."
+        },
+        {
+          "verdict": "bug",
+          "reason": "A negative `len` skips the loop and returns normally instead of rejecting the invalid range with `IndexOutOfBoundsException`."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 6.915,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 161.01,
+          "peakPssMiB": 115.4,
+          "samples": 88,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 500,
+        "seconds": 6.928,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3153,
+        "inputTokens": 3,
+        "outputTokens": 453,
+        "cached": 0,
+        "cacheWriteTokens": 2697,
+        "reasoningTokens": 338,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "f11abe53a422bf441dc9512fb28552077d9024d61f28965934fecb2f56845b3b"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/PumpStreamHandler.java",
+    "first": 241,
+    "last": 360,
+    "job": 52,
+    "attempt": 1,
+    "prompt": "dc4ea241d8b0c4bdb91eb11a3ef04e111d63e8a8a28d17c6e80fa945e03e2c1a",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "stop() waits for each pumper sequentially, allowing up to timeout plus the two-second addition per thread, so total wait can exceed the configured maximum."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 7.479,
+          "cpuSeconds": 0.71,
+          "peakRssMiB": 156.23,
+          "peakPssMiB": 110.76,
+          "samples": 95,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 213,
+        "seconds": 7.491,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4645,
+        "inputTokens": 3,
+        "outputTokens": 465,
+        "cached": 0,
+        "cacheWriteTokens": 4177,
+        "reasoningTokens": 410,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "f48d75e61f92eff7c1df11076727703649afda53c0c29e6e723c34d57c281b43"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/PumpStreamHandler.java",
+    "first": 361,
+    "last": 377,
+    "job": 53,
+    "attempt": 1,
+    "prompt": "96268b87a4ec9808383daf14ce7ad97027c0bf76b3247e45ac818aa2c5748de9",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The join interruption clears the caller\u2019s interrupt status, and this catch interrupts only the pumper; `stop()` never restores the caller\u2019s status."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 6.055,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 160.21,
+          "peakPssMiB": 114.54,
+          "samples": 77,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 205,
+        "seconds": 6.068,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4530,
+        "inputTokens": 3,
+        "outputTokens": 367,
+        "cached": 0,
+        "cacheWriteTokens": 4160,
+        "reasoningTokens": 314,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "4f8e4c534ace30eedf0177ab8aa9716e0d3b7de87bcc790773e25835e2d6353b"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/ShutdownHookProcessDestroyer.java",
+    "first": 121,
+    "last": 193,
+    "job": 55,
+    "attempt": 1,
+    "prompt": "733364e6061cabf0574748386ed3040e024aba3819f982ababa6cf8e1a2e6293",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "clean",
+          "reason": "If JVM shutdown is already in progress, Runtime.removeShutdownHook throws IllegalStateException rather than returning false, so execution does not reach start()."
+        },
+        {
+          "verdict": "bug",
+          "reason": "size() reads the ArrayList without the lock used by add() and remove(), so concurrent callers can observe a stale count; isEmpty() inherits this."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 6.083,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 145.93,
+          "peakPssMiB": 101.04,
+          "samples": 77,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 396,
+        "seconds": 6.095,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3128,
+        "inputTokens": 3,
+        "outputTokens": 584,
+        "cached": 0,
+        "cacheWriteTokens": 2541,
+        "reasoningTokens": 493,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "7d6e862efad39ab7a952830e22617c39e5403e80b523118919c25b37a45d3b18"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/StreamPumper.java",
+    "first": 1,
+    "last": 120,
+    "job": 56,
+    "attempt": 1,
+    "prompt": "807d4bf0263fc870ef00dfd13ce1ea7b506a329d5b5fbc693e09ae65625e111a",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "If `os.close()` throws a `RuntimeException`, control skips the completion update and notification, so `waitFor()` can block indefinitely."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.164,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 153.67,
+          "peakPssMiB": 108.33,
+          "samples": 53,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 195,
+        "seconds": 4.179,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2179,
+        "inputTokens": 3,
+        "outputTokens": 208,
+        "cached": 0,
+        "cacheWriteTokens": 1968,
+        "reasoningTokens": 156,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "d9a6b76a4d4c09ff36c36bb7f1e646415eccbc3afac0e1e861ffa7b4982fc723"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/StreamPumper.java",
+    "first": 121,
+    "last": 145,
+    "job": 57,
+    "attempt": 1,
+    "prompt": "f578199073ad624fefed006ae3541549a653078a85986e8774038cbb097a5f8a",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "If close() throws a RuntimeException, it bypasses the IOException catch and the finished notification, so waitFor() can block indefinitely."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.582,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 148.02,
+          "peakPssMiB": 102.83,
+          "samples": 59,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 197,
+        "seconds": 4.593,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2151,
+        "inputTokens": 3,
+        "outputTokens": 170,
+        "cached": 0,
+        "cacheWriteTokens": 1978,
+        "reasoningTokens": 119,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "33a9d9069a0b9b6c1f894c89f7815bf75a2ccc65b7e35f7b7498c079985216b9"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/ThreadUtil.java",
+    "first": 1,
+    "last": 51,
+    "job": 58,
+    "attempt": 1,
+    "prompt": "bad9944a7d822ea23c66c5d0976ad3bbdc13ce8c2759bb072628a776dc036d04",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The method documents returning null when thread creation is rejected, but throws IllegalStateException when the factory returns null."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.381,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 146.53,
+          "peakPssMiB": 102.35,
+          "samples": 69,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 191,
+        "seconds": 5.394,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1447,
+        "inputTokens": 3,
+        "outputTokens": 302,
+        "cached": 0,
+        "cacheWriteTokens": 1142,
+        "reasoningTokens": 256,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "e5dc0b4764a4f19a6477dd8d9071bf40c1ef4817c44aab36bfc5e57ef91acb79"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/Watchdog.java",
+    "first": 121,
+    "last": 236,
+    "job": 61,
+    "attempt": 1,
+    "prompt": "d0f1357e1459d28842cf0a65ffffccd993defe4d75838e1a84181653f363f21e",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Positive sub-millisecond durations truncate to zero milliseconds, so the watchdog does not wait for the configured duration."
+        },
+        {
+          "verdict": "bug",
+          "reason": "The constructor accepts durations whose millisecond conversion overflows; run() then throws before notifying observers."
+        },
+        {
+          "verdict": "bug",
+          "reason": "Wall-clock adjustments affect the elapsed-time calculation and can delay timeout notification."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 7.638,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 150.23,
+          "peakPssMiB": 106.34,
+          "samples": 98,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 455,
+        "seconds": 7.648,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3262,
+        "inputTokens": 3,
+        "outputTokens": 594,
+        "cached": 0,
+        "cacheWriteTokens": 2665,
+        "reasoningTokens": 500,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "67bc1289443cb11283079f04c04c7ef99db09c3d799beb0959602abd50f5ccbd"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/launcher/OS2CommandLauncher.java",
+    "first": 1,
+    "last": 67,
+    "job": 72,
+    "attempt": 1,
+    "prompt": "01e16c26c4df5393d42b7f65a6cf0d27b3382cec817823e55f8cadec4e0ef711",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "For non-null `workingDir`, the method invokes the two-argument `exec` overload with only `cmd /c` and the command; it neither sets the process directory nor changes it in the shell."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.019,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 157.11,
+          "peakPssMiB": 111.55,
+          "samples": 64,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 239,
+        "seconds": 5.032,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1725,
+        "inputTokens": 3,
+        "outputTokens": 400,
+        "cached": 0,
+        "cacheWriteTokens": 1322,
+        "reasoningTokens": 334,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "6b7c2319bccd32629365e6f07d5df6fbd4c225d7dde603984f7e8c2a2ab916ee"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/launcher/VmsCommandLauncher.java",
+    "first": 1,
+    "last": 120,
+    "job": 73,
+    "attempt": 1,
+    "prompt": "c55d6b76860007d159560ae7b4b89a3b9a621da95adf2d2e6a42dd57e05ae654",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Arguments are emitted raw, so a space can split one intended argument when DCL parses the command line."
+        },
+        {
+          "verdict": "bug",
+          "reason": "A quote at index zero is not doubled, although it is embedded inside the generated quoted value."
+        },
+        {
+          "verdict": "bug",
+          "reason": "With a bare filename, splitting on `/` yields one part, so `parts[1]` throws."
+        },
+        {
+          "verdict": "bug",
+          "reason": "`PrintWriter` suppresses write and close I/O errors, and the method never checks `checkError()` before returning the script."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 9.449,
+          "cpuSeconds": 0.79,
+          "peakRssMiB": 154.0,
+          "peakPssMiB": 110.06,
+          "samples": 121,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 548,
+        "seconds": 9.459,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3379,
+        "inputTokens": 3,
+        "outputTokens": 979,
+        "cached": 0,
+        "cacheWriteTokens": 2397,
+        "reasoningTokens": 842,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "15698013f25e2490a0e8bd178a920b50b7d502aa140e1685fea80868d161e329"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/launcher/WinNTCommandLauncher.java",
+    "first": 1,
+    "last": 63,
+    "job": 75,
+    "attempt": 1,
+    "prompt": "16109cddbf4627f03e8203609c7e9c14730d87983169bba97309148a8547f172",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "For non-null workingDir, the wrapper launches cmd.exe via exec(cmd, env) without passing or applying workingDir, so the requested directory is not established."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.963,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 160.45,
+          "peakPssMiB": 115.04,
+          "samples": 38,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 217,
+        "seconds": 2.974,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1482,
+        "inputTokens": 3,
+        "outputTokens": 201,
+        "cached": 0,
+        "cacheWriteTokens": 1278,
+        "reasoningTokens": 145,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "e62c1a789f59fd8fbf4499b4f342a3f431f4e26d52e9ca83238cb9fc5de70387"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/util/StringUtils.java",
+    "first": 1,
+    "last": 120,
+    "job": 80,
+    "attempt": 1,
+    "prompt": "9ebcacef71b3e5358951322c486bf93b6d2230f0c4cb8435d4571e3d4dc11d20",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`trim()` removes significant whitespace before quoting, so inputs such as `\" foo \"` and `\" \"` are returned with different content, contrary to the documented quoting behavior."
+        },
+        {
+          "verdict": "bug",
+          "reason": "A one-character quote matches both `startsWith` and `endsWith`, then `substring(1, 0)` throws instead of quoting the character."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.565,
+          "cpuSeconds": 0.71,
+          "peakRssMiB": 154.17,
+          "peakPssMiB": 108.48,
+          "samples": 59,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 394,
+        "seconds": 4.576,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3585,
+        "inputTokens": 3,
+        "outputTokens": 428,
+        "cached": 0,
+        "cacheWriteTokens": 3154,
+        "reasoningTokens": 329,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "03be686dc023e59eeceb684c01e6c1ae682e0d6a9830df951f29beda32c50986"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/main/java/org/apache/commons/exec/util/StringUtils.java",
+    "first": 121,
+    "last": 240,
+    "job": 81,
+    "attempt": 1,
+    "prompt": "d1f5f6e2cea727e5a8b2f80f5ad62f6cad3c5f98f833726d30a34a9e822c1ec9",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With a nonempty vars map, a trailing `$` fails at the lookahead; an unterminated `${name` reaches the end before the intended `}` check, so both produce an index exception instead of the stated behavior."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.52,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 147.02,
+          "peakPssMiB": 102.11,
+          "samples": 45,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 261,
+        "seconds": 3.534,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 3431,
+        "inputTokens": 3,
+        "outputTokens": 307,
+        "cached": 0,
+        "cacheWriteTokens": 3121,
+        "reasoningTokens": 237,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "721173ccdc36b4fd0272e12816e70278377dfa37d67adfbf473960fedd9b71e6"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/site/resources/download_exec.cgi",
+    "first": 1,
+    "last": 4,
+    "job": 85,
+    "attempt": 1,
+    "prompt": "e3c3251536863b2176abed0a2d78a4e5e507a5e582738d8a95d4660904500fd9",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Unquoted `$*` performs word splitting and pathname expansion, so matching inputs can reach `mirrors.cgi` as different arguments."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.204,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 153.88,
+          "peakPssMiB": 108.25,
+          "samples": 54,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 186,
+        "seconds": 4.216,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1102,
+        "inputTokens": 691,
+        "outputTokens": 411,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 361,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "2389790a415b9d7c481f6fbc76c42e7d8a8a9dfe2418c45e63ea39a1239b88f9"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/bin/testme.sh",
+    "first": 1,
+    "last": 22,
+    "job": 98,
+    "attempt": 1,
+    "prompt": "755d671a14fec0d45056739feb29e40c0b606b07f8ff67d0823dd47a70ac5797",
+    "result": {
+      "verdict": "uncertain",
+      "checks": [
+        {
+          "verdict": "uncertain",
+          "reason": "`${project.version}` is invalid shell parameter expansion if run unchanged, but the `./lib` paths suggest this may be a template intended for preprocessing; whether direct execution is supported is not established."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 8.215,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 160.63,
+          "peakPssMiB": 115.27,
+          "samples": 104,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 284,
+        "seconds": 8.228,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1903,
+        "inputTokens": 939,
+        "outputTokens": 964,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 899,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "8fa3e798ff8432154dd6ebbef236cbfe55e69117df072d4a8e3b9bf426c4de8a"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/CommandLineTest.java",
+    "first": 121,
+    "last": 240,
+    "job": 101,
+    "attempt": 1,
+    "prompt": "c49e0708b0fe0eb80eb951473452cc5267218e87767eacb4aac6312157ce8938",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The executable is unrelated to `${file1}` and `${file2}`, so unresolved file arguments would still pass; no other shown test checks these `File` substitutions."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.9,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 146.75,
+          "peakPssMiB": 102.81,
+          "samples": 75,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 217,
+        "seconds": 5.913,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 6678,
+        "inputTokens": 3,
+        "outputTokens": 434,
+        "cached": 0,
+        "cacheWriteTokens": 6241,
+        "reasoningTokens": 377,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "baa9c436f5d58f4389c21f401281d9b604eb1a2de4eff185e1f6292b9276c684"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/DefaultExecutorTest.java",
+    "first": 121,
+    "last": 240,
+    "job": 105,
+    "attempt": 1,
+    "prompt": "9aa8c3c9655a190e18eef706f7593d6ae7aabb02f4c705e7fc811bec42fb2440",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With no explicit environment map, the subprocess inherits the host environment; if it contains NEW_VAR, the assertion fails even though this invocation did not add it."
+        },
+        {
+          "verdict": "bug",
+          "reason": "If the process has not finished within 2 seconds, waitFor returns and hasResult fails; the test has no cleanup for that still-running process."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 11.594,
+          "cpuSeconds": 0.78,
+          "peakRssMiB": 152.87,
+          "peakPssMiB": 107.34,
+          "samples": 148,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 397,
+        "seconds": 11.602,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 7810,
+        "inputTokens": 3,
+        "outputTokens": 969,
+        "cached": 0,
+        "cacheWriteTokens": 6838,
+        "reasoningTokens": 876,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "ae16e6a9a732ff1c75d4d12f2402088bac287381ac82e9ceebfaa68e86f6b438"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/LogOutputStreamTest.java",
+    "first": 1,
+    "last": 99,
+    "job": 112,
+    "attempt": 1,
+    "prompt": "4283143e374b766fe7593f1dd3acae57098e903773b34f6c9c976819139ee1da",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`testStdout` checks only the exit status; it never reads the captured output, so lost or corrupted output can pass."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 8.197,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 146.01,
+          "peakPssMiB": 101.95,
+          "samples": 104,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 173,
+        "seconds": 8.21,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2377,
+        "inputTokens": 3,
+        "outputTokens": 739,
+        "cached": 0,
+        "cacheWriteTokens": 1635,
+        "reasoningTokens": 689,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "de3a287e370114bf20993fd06a3ba4336caaf8e02c453c2e26abde08ca185dbc"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/StandAloneTest.java",
+    "first": 1,
+    "last": 106,
+    "job": 115,
+    "attempt": 1,
+    "prompt": "93d950d03e8c73734da95c735350dc75d3b63ba0d9701efbc27561b9e03cee78",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The test never removes or refreshes `./target/mybackup.gz`, so a pre-existing file makes the assertion pass even when this invocation produces nothing."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.143,
+          "cpuSeconds": 0.67,
+          "peakRssMiB": 146.18,
+          "peakPssMiB": 101.69,
+          "samples": 65,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 209,
+        "seconds": 5.157,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2044,
+        "inputTokens": 3,
+        "outputTokens": 243,
+        "cached": 0,
+        "cacheWriteTokens": 1798,
+        "reasoningTokens": 189,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "d07191ee6eb042b7ad4a1d60eb5c6aa95b663187abc03b0443e82a98c472bad5"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/environment/EnvironmentUtilsTest.java",
+    "first": 1,
+    "last": 120,
+    "job": 121,
+    "attempt": 1,
+    "prompt": "deab77bfd2c95e92c834a361e351a562aaeb02d8561f09a9824bc69427afc8ea",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "A process may validly have an empty environment, but line 67 unconditionally rejects it, so this test fails for that launch configuration."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.921,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 159.29,
+          "peakPssMiB": 113.85,
+          "samples": 38,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 196,
+        "seconds": 2.933,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2468,
+        "inputTokens": 3,
+        "outputTokens": 251,
+        "cached": 0,
+        "cacheWriteTokens": 2214,
+        "reasoningTokens": 199,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "553fb74878d032508b3c94c8720545f03d0dd2aed6b94b18e8f05972ff034cef"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/issues/Exec41Test.java",
+    "first": 1,
+    "last": 120,
+    "job": 127,
+    "attempt": 1,
+    "prompt": "cb7c8eb8b8386d439e878f4d14c25a48b9a7b3689ff4308fd76767c4344b4132",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "On unsupported OSes, the test prints a message and returns normally, so JUnit reports a pass without exercising the watchdog."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.819,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 153.55,
+          "peakPssMiB": 110.0,
+          "samples": 36,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 183,
+        "seconds": 2.832,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2416,
+        "inputTokens": 3,
+        "outputTokens": 221,
+        "cached": 0,
+        "cacheWriteTokens": 2192,
+        "reasoningTokens": 172,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "e697212473583c95924f0ea769b1e7c6dc6b94630f576444e8e8c2ec648ac58b"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/issues/Exec49Test.java",
+    "first": 1,
+    "last": 106,
+    "job": 130,
+    "attempt": 1,
+    "prompt": "de468833f9c2ffc23aa18e3d93b07f82012c6dd72bf5cabfa9e9701637476822",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Both tests read until EOF before calling `waitFor(WAIT)`, so a process or pump that never closes the pipe can block past the configured timeout."
+        },
+        {
+          "verdict": "bug",
+          "reason": "Execution starts before the reader connects; if the pump writes in that interval, the unconnected `PipedOutputStream` can fail instead of delivering the output."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 7.282,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 159.59,
+          "peakPssMiB": 113.92,
+          "samples": 93,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 392,
+        "seconds": 7.295,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2792,
+        "inputTokens": 3,
+        "outputTokens": 766,
+        "cached": 0,
+        "cacheWriteTokens": 2023,
+        "reasoningTokens": 671,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "4328d7c9d9d58d8de9fadaa7998259222db7c5ff9922e2057cee4dba42262edc"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/java/org/apache/commons/exec/util/MapUtilTest.java",
+    "first": 1,
+    "last": 75,
+    "job": 142,
+    "attempt": 1,
+    "prompt": "b6514007e09e778b221343311aaf387204b3a7895d31eaf93e88a76dc32a5757",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "If the process environment contains `appMainClass`, merging overwrites that entry, so the result size is the union size and the sum-of-sizes assertion fails."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.615,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 153.08,
+          "peakPssMiB": 109.32,
+          "samples": 46,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 215,
+        "seconds": 3.627,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1711,
+        "inputTokens": 3,
+        "outputTokens": 314,
+        "cached": 0,
+        "cacheWriteTokens": 1394,
+        "reasoningTokens": 257,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "cf9ced85cb25c3fcf97ce9e4e609643202711e5c4f82c10f71ff8890bdae8046"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/acrord32.sh",
+    "first": 1,
+    "last": 29,
+    "job": 145,
+    "attempt": 1,
+    "prompt": "d30d165b67c08722a206e8d00115eba87e856e21a6fd5c78d21c750e62760613",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With the declared /bin/sh interpreter, dash treats `{1..10}` literally, so the loop sleeps once rather than ten times."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.274,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 161.16,
+          "peakPssMiB": 115.17,
+          "samples": 30,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 176,
+        "seconds": 2.283,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1075,
+        "inputTokens": 928,
+        "outputTokens": 147,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 96,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "2de53435a852d1116bbe0069c10784a8a86609171d6525e5a3e90dba14e5a377"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/forever.sh",
+    "first": 1,
+    "last": 27,
+    "job": 154,
+    "attempt": 1,
+    "prompt": "26ec7d9e6e013076d6a49d12a0c09d491851397f82ccf10bdcc981b924b74e99",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The script promises to append a dot, but `echo` handling of `\\c` varies; shells that print it literally also append the backslash-c and a newline."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.325,
+          "cpuSeconds": 0.67,
+          "peakRssMiB": 143.03,
+          "peakPssMiB": 99.12,
+          "samples": 55,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 205,
+        "seconds": 4.337,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1304,
+        "inputTokens": 936,
+        "outputTokens": 368,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 309,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "3fb7ef9ed394333c1ed772d0dc7c1e653088d937b1f3764db98312a0b51cacbb"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/issues/exec-62.sh",
+    "first": 1,
+    "last": 23,
+    "job": 157,
+    "attempt": 1,
+    "prompt": "6f42de89554784af75f9f152fca55acce22fff9f69e0414f5abc6791d6f54035",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "In the stated POSIX environment, `Echo` is not the lowercase `echo` command, so the marker is omitted and a command-not-found error is emitted."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.083,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 145.81,
+          "peakPssMiB": 101.51,
+          "samples": 52,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 201,
+        "seconds": 4.094,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1224,
+        "inputTokens": 886,
+        "outputTokens": 338,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 281,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "403bbf83af8bc2f2c906611464984f316d7374335cdd558bf4c61242372a95db"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/ping.bat",
+    "first": 1,
+    "last": 24,
+    "job": 159,
+    "attempt": 1,
+    "prompt": "d94f0e73cc3d4a654c66db8df27d3bb3b7367788b17bc18bb8b1a3281d430c8f",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With `-n 1`, Windows ping sends one request immediately; loopback replies promptly, so this does not pause for the requested second."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.234,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 159.06,
+          "peakPssMiB": 113.32,
+          "samples": 42,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 190,
+        "seconds": 3.246,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1206,
+        "inputTokens": 943,
+        "outputTokens": 263,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 210,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "2f4854e98e3bce6ae4b363be6de3a33e581ca097a1e6f4e27ea5e0d89ae1e1c5"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/ping.sh",
+    "first": 1,
+    "last": 29,
+    "job": 161,
+    "attempt": 1,
+    "prompt": "e4b8ac7e099c826fd053923839d1cfe1c6baf06daff6ac7a13b1cae89db38894",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "On non-HP-UX, `ping -c 1` exits after one reply rather than blocking for one second, contradicting the helper\u2019s stated duration behavior."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.882,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 153.86,
+          "peakPssMiB": 108.7,
+          "samples": 37,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 195,
+        "seconds": 2.894,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1155,
+        "inputTokens": 968,
+        "outputTokens": 187,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 129,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "4ed4443ac1879431ad652f997199acd52f038128c5548104d1067f4feeb3fd4c"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/printargs.dcl",
+    "first": 1,
+    "last": 30,
+    "job": 163,
+    "attempt": 1,
+    "prompt": "6324a93183396e546dde28e05f5b762b4ef978f15ebd257644139a3774ec98d2",
+    "result": {
+      "verdict": "uncertain",
+      "checks": [
+        {
+          "verdict": "uncertain",
+          "reason": "The script skips empty parameters, but the provided context does not establish whether DCL invocation preserves an explicitly empty argument as a distinct parameter."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.74,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 161.46,
+          "peakPssMiB": 115.84,
+          "samples": 73,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 235,
+        "seconds": 5.754,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1673,
+        "inputTokens": 3,
+        "outputTokens": 569,
+        "cached": 0,
+        "cacheWriteTokens": 1101,
+        "reasoningTokens": 516,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "d6b46e976b6759041b80f29403819fd64fe0296d6b7cb0cb0f5d49c7adbcfae7"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/printargs.sh",
+    "first": 1,
+    "last": 27,
+    "job": 164,
+    "attempt": 1,
+    "prompt": "6627d06f45a0e400c4dfe8d7e26c9f28a8f871ae721a920047177358248a10fb",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With no input guard, `-n` or an interpreted escape can make `echo` suppress the newline or truncate output on shells that recognize them, violating one-line-per-argument behavior."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.32,
+          "cpuSeconds": 0.72,
+          "peakRssMiB": 157.57,
+          "peakPssMiB": 112.28,
+          "samples": 42,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 237,
+        "seconds": 3.333,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1229,
+        "inputTokens": 902,
+        "outputTokens": 327,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 265,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "c0e6dce910f5d81233163b0959150c3d0a695acf55351f6304f50e1d88bf7048"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/redirect.sh",
+    "first": 1,
+    "last": 30,
+    "job": 165,
+    "attempt": 1,
+    "prompt": "8bf861bf9d1a4fd8de0c7bb1d5a89434558d733f1210221bed732cd893d5f713",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Default `read` trims IFS whitespace and consumes backslash escapes, changing input before it is echoed."
+        },
+        {
+          "verdict": "bug",
+          "reason": "A non-newline-terminated final line makes `read` return nonzero, so the loop skips the data it assigned."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.262,
+          "cpuSeconds": 0.72,
+          "peakRssMiB": 141.95,
+          "peakPssMiB": 97.69,
+          "samples": 42,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 295,
+        "seconds": 3.274,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1271,
+        "inputTokens": 1022,
+        "outputTokens": 249,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 171,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "13cba031f1e9c7ca4d6f9f19b5d9a611f4cc052967f72af5297cbf480fb72fc9"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/standalone.sh",
+    "first": 1,
+    "last": 21,
+    "job": 168,
+    "attempt": 1,
+    "prompt": "c4b0396a75e76aba6c866e59118d9e5782c20f0928e7ca1d5f408e723f00f0a1",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "If `pom.xml` is unreadable but the output is writable, `cat` can fail while `gzip` succeeds on empty input; the pipeline then reports success and leaves an empty archive."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.936,
+          "cpuSeconds": 0.72,
+          "peakRssMiB": 152.53,
+          "peakPssMiB": 106.83,
+          "samples": 38,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 228,
+        "seconds": 2.95,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1095,
+        "inputTokens": 884,
+        "outputTokens": 211,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 148,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "5bf44cae659e78c81a9d5ee909156313ba0c9dbbb83d30dab715cef01bc64488"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/stdin.bat",
+    "first": 1,
+    "last": 19,
+    "job": 169,
+    "attempt": 1,
+    "prompt": "d290afb558d3d30402c749f8583edbc737ec11e9c9de539e7a83585e7a93d360",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "With `answer` inherited and a blank line entered, `set /p` leaves it unchanged, so the greeting uses the stale value instead of an empty response."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.975,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 149.71,
+          "peakPssMiB": 104.11,
+          "samples": 51,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 204,
+        "seconds": 3.988,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1290,
+        "inputTokens": 876,
+        "outputTokens": 414,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 357,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "e214fdf919ff951fc312bafbe107e57c5e875f2bd54715f9ba6b2d4b3b2863a6"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/stdin.sh",
+    "first": 1,
+    "last": 23,
+    "job": 171,
+    "attempt": 1,
+    "prompt": "13b9c3b30a4b132dd6b36cee0645792b1e537f62e4502434586df8143b642d14",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Without `-r`, `read` treats backslashes as escapes, so input such as `A\\B` can lose the backslash before the greeting is printed."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.179,
+          "cpuSeconds": 0.7,
+          "peakRssMiB": 153.2,
+          "peakPssMiB": 118.78,
+          "samples": 53,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 188,
+        "seconds": 4.192,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1256,
+        "inputTokens": 875,
+        "outputTokens": 381,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 323,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "26b4ff58168c933e73c87c731b3b6cb2d1492abc610b7553599137d6ce7e8996"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "exec/src/test/scripts/test.sh",
+    "first": 1,
+    "last": 23,
+    "job": 174,
+    "attempt": 1,
+    "prompt": "1122bd41c12acff62ee4f3174efefbf338fdb57dd73d31d9c22d7f20b6fba13e",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Unquoted expansion permits pathname expansion; a filename matching `FOO.<wildcard>.<argument>` replaces the supplied value, contrary to the script\u2019s stated purpose."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.001,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 145.61,
+          "peakPssMiB": 108.45,
+          "samples": 38,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 222,
+        "seconds": 3.014,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1115,
+        "inputTokens": 904,
+        "outputTokens": 211,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 154,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "7a3b3608d78aae02b59439fd2736e899c737256ef8b7468615bf40b962844296"
+      }
+    },
+    "edge": null
+  }
+]

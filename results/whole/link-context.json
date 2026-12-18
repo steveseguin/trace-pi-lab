@@ -1,0 +1,77 @@
+{
+  "1": [
+    {
+      "path": "apache--calcite/druid/src/main/java/org/apache/calcite/adapter/druid/DruidDateTimeUtils.java",
+      "first": 63,
+      "last": 82
+    },
+    {
+      "path": "apache--calcite/druid/src/main/java/org/apache/calcite/adapter/druid/DruidDateTimeUtils.java",
+      "first": 182,
+      "last": 273
+    },
+    {
+      "path": "apache--calcite/druid/src/main/java/org/apache/calcite/adapter/druid/DruidDateTimeUtils.java",
+      "first": 297,
+      "last": 359
+    }
+  ],
+  "7": [
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/base/AbstractPeriod.java",
+      "first": 220,
+      "last": 247
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/format/ISOPeriodFormat.java",
+      "first": 55,
+      "last": 86
+    }
+  ],
+  "9": [
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/base/AbstractPeriod.java",
+      "first": 220,
+      "last": 247
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/format/ISOPeriodFormat.java",
+      "first": 55,
+      "last": 86
+    }
+  ],
+  "10": [
+    {
+      "path": "apache--calcite/druid/src/main/java/org/apache/calcite/adapter/druid/DruidExpressions.java",
+      "first": 249,
+      "last": 273
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/base/AbstractPeriod.java",
+      "first": 220,
+      "last": 247
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/format/ISOPeriodFormat.java",
+      "first": 55,
+      "last": 86
+    }
+  ],
+  "11": [
+    {
+      "path": "apache--calcite/druid/src/main/java/org/apache/calcite/adapter/druid/DruidExpressions.java",
+      "first": 249,
+      "last": 273
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/base/AbstractPeriod.java",
+      "first": 220,
+      "last": 247
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/format/ISOPeriodFormat.java",
+      "first": 55,
+      "last": 86
+    }
+  ]
+}

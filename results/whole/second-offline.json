@@ -1,0 +1,32 @@
+{
+  "plan": "a08b57b7180beb4eb0cb324e0e716ba5448bdc37baa8dac44842bddf0d503c09",
+  "generation": "61c2f989f521960c27fd0b91394be43af98f6eb7dd5a91561e703e5fbc602bf7",
+  "current": true,
+  "files": 75,
+  "emptyFiles": 0,
+  "parserFailuresIncluded": 0,
+  "excludedGitPaths": 75,
+  "lines": 4206,
+  "linesWithValidReviews": 0,
+  "unresolvedLines": 4206,
+  "filesWithGaps": 75,
+  "regions": 86,
+  "states": {
+    "interrupted": 6,
+    "pending": 80
+  },
+  "allRegionsAnswered": false,
+  "attempts": 6,
+  "reportedTokens": 0,
+  "unmeteredOrInFlight": 6,
+  "candidateReports": 0,
+  "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+  "challengeAttempts": 0,
+  "challengeTokens": 0,
+  "totalTokens": 0,
+  "batch": {
+    "stop": "incomplete accounting",
+    "attempted": 6,
+    "tokens": 0
+  }
+}

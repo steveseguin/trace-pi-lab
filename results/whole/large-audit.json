@@ -1,0 +1,35 @@
+{
+  "plan": "f60b69bda70d4e5d5187501e0a06213b016d7a93feb06c69a046d19c6aa50138",
+  "generation": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+  "current": true,
+  "files": 60818,
+  "emptyFiles": 0,
+  "parserFailuresIncluded": 47,
+  "excludedGitPaths": 0,
+  "lines": 10715374,
+  "linesWithValidReviews": 0,
+  "unresolvedLines": 10715374,
+  "filesWithGaps": 60818,
+  "regions": 122320,
+  "states": {
+    "pending": 122320
+  },
+  "allRegionsAnswered": false,
+  "attempts": 0,
+  "reportedTokens": 0,
+  "unmeteredOrInFlight": 0,
+  "candidateReports": 0,
+  "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+  "challengeAttempts": 0,
+  "challengeTokens": 0,
+  "totalTokens": 0,
+  "audit": {
+    "files": 60818,
+    "lines": 10715374,
+    "characters": 395479250,
+    "regions": 122320,
+    "promptHashesChecked": 0,
+    "partitionVerified": true,
+    "challengeHashesChecked": 0
+  }
+}

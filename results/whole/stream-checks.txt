@@ -1,0 +1,10 @@
+UTF8 control expected [a, b], got [a, b]
+CRLF control expected [a, b], got [a, b]
+UTF16LE expected [a, b], got [a, 戀�, �]
+repeated CR expected [a, , b], got [a, b]
+mixed byte control expected [a, b, c], got [a, b, c]
+mixed bulk expected [a, b, c], got [a, bc]
+ByteArrayOutputStream negative length rejected true
+Recorder negative length rejected false
+close exception false, isFinished after run exits true
+close exception true, isFinished after run exits false

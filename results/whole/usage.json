@@ -1,0 +1,74 @@
+{
+  "comparison": {
+    "requests": 4,
+    "tokens": 2632,
+    "inputTokens": 2197,
+    "outputTokens": 435,
+    "cached": 0,
+    "cacheWriteTokens": 0,
+    "reasoningTokens": 320
+  },
+  "measured": {
+    "requests": 48,
+    "tokens": 32282,
+    "inputTokens": 26465,
+    "outputTokens": 5817,
+    "cached": 0,
+    "cacheWriteTokens": 0,
+    "reasoningTokens": 4440
+  },
+  "exec-sweep_results": {
+    "requests": 225,
+    "tokens": 503858,
+    "inputTokens": 59213,
+    "outputTokens": 180094,
+    "cached": 0,
+    "cacheWriteTokens": 264551,
+    "reasoningTokens": 157445
+  },
+  "exec-sweep_checks": {
+    "requests": 46,
+    "tokens": 128192,
+    "inputTokens": 12864,
+    "outputTokens": 19488,
+    "cached": 0,
+    "cacheWriteTokens": 95840,
+    "reasoningTokens": 16487
+  },
+  "links-sweep_results": {
+    "requests": 22,
+    "tokens": 38925,
+    "inputTokens": 8884,
+    "outputTokens": 10960,
+    "cached": 0,
+    "cacheWriteTokens": 19081,
+    "reasoningTokens": 9957
+  },
+  "second-sweep_results": {
+    "requests": 88,
+    "tokens": 150284,
+    "inputTokens": 30647,
+    "outputTokens": 37664,
+    "cached": 0,
+    "cacheWriteTokens": 81973,
+    "reasoningTokens": 31908
+  },
+  "second-sweep_checks": {
+    "requests": 14,
+    "tokens": 43591,
+    "inputTokens": 1973,
+    "outputTokens": 5080,
+    "cached": 0,
+    "cacheWriteTokens": 36538,
+    "reasoningTokens": 4221
+  },
+  "total": {
+    "requests": 447,
+    "tokens": 899764,
+    "inputTokens": 142243,
+    "outputTokens": 259538,
+    "cached": 0,
+    "cacheWriteTokens": 497983,
+    "reasoningTokens": 224778
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "generation": "9fc6df4b2af79f516e377c3442d05d6961c05bb1d4a7544ea606975c5ccbd4a6",
+  "files": 125,
+  "lines": 11894,
+  "parsedBlobs": 125,
+  "reused": 0,
+  "setupTokens": 0,
+  "readSeconds": 0.015143633005209267,
+  "parseSeconds": 0.13177237304626033,
+  "writeSeconds": 0.03081943906727247,
+  "excluded": {
+    "exec": [
+      ".asf.yaml",
+      ".gitattributes",
+      ".github/GH-ROBOTS.txt",
+      ".github/dependabot.yml",
+      ".github/pull_request_template.md",
+      ".gitignore",
+      "AGENTS.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "LICENSE.txt",
+      "NOTICE.txt",
+      "README.md",
+      "RELEASE-NOTES.txt",
+      "SECURITY.md",
+      "src/conf/checkstyle-header.txt",
+      "src/media/commons-logo-component-100.xcf",
+      "src/media/commons-logo-component.xcf",
+      "src/media/logo.png",
+      "src/site/apt/commandline.apt",
+      "src/site/apt/index.apt",
+      "src/site/apt/technical.apt",
+      "src/site/apt/tutorial.apt",
+      "src/site/fml/faq.fml",
+      "src/site/resources/images/logo.png",
+      "src/site/resources/profile.jacoco"
+    ]
+  },
+  "failures": [],
+  "seconds": 0.1967806510074297
+}

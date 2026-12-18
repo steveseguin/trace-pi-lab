@@ -1,0 +1,213 @@
+[
+  {
+    "case": [
+      "settlement",
+      true,
+      false
+    ],
+    "prompt": "40eb2e9f08c6b6169db9f00a0a9495daf4e40aba4e49b3e071a5d6f357c5fa6c",
+    "response": {
+      "verdict": "uncertain"
+    },
+    "metrics": {
+      "resources": {
+        "seconds": 2.476,
+        "cpuSeconds": 0.52,
+        "peakRssMiB": 137.95,
+        "peakPssMiB": 94.41,
+        "samples": 32,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 150,
+      "seconds": 2.487,
+      "turns": 1,
+      "httpResponses": 0,
+      "lastStatus": 0,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 614,
+      "inputTokens": 502,
+      "outputTokens": 112,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 71,
+      "budget": {
+        "seconds": 100,
+        "idle": 75,
+        "tools": 0,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 0
+      },
+      "promptHash": "6a51465a223181091ead87bdf240eed2bca5e40c279e39d107bc6d80d7729544"
+    }
+  },
+  {
+    "case": [
+      "voucher",
+      true,
+      false
+    ],
+    "prompt": "6f97c02992be42b292233a6069512f338f80c8d2286719b9347b89304922b7b5",
+    "response": {
+      "verdict": "uncertain"
+    },
+    "metrics": {
+      "resources": {
+        "seconds": 2.625,
+        "cpuSeconds": 0.51,
+        "peakRssMiB": 124.03,
+        "peakPssMiB": 97.88,
+        "samples": 33,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 164,
+      "seconds": 2.638,
+      "turns": 1,
+      "httpResponses": 0,
+      "lastStatus": 0,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 621,
+      "inputTokens": 504,
+      "outputTokens": 117,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 80,
+      "budget": {
+        "seconds": 100,
+        "idle": 75,
+        "tools": 0,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 0
+      },
+      "promptHash": "a96acbb3bdee73edbc94eaf2f2f3df84011385531c96d15eb31f9803beb21470"
+    }
+  },
+  {
+    "case": [
+      "packing",
+      false,
+      true
+    ],
+    "prompt": "81ba30474ed878c9b408c5b8e09e9e50e5fc497c7c0269b3142152343cc6338f",
+    "response": {
+      "verdict": "clean"
+    },
+    "metrics": {
+      "resources": {
+        "seconds": 2.458,
+        "cpuSeconds": 0.52,
+        "peakRssMiB": 130.8,
+        "peakPssMiB": 87.69,
+        "samples": 31,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 19,
+      "seconds": 2.472,
+      "turns": 1,
+      "httpResponses": 0,
+      "lastStatus": 0,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 705,
+      "inputTokens": 594,
+      "outputTokens": 111,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 99,
+      "budget": {
+        "seconds": 100,
+        "idle": 75,
+        "tools": 0,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 0
+      },
+      "promptHash": "6f4e6d18bae761dbe28392afc26854a07077db1010dbd2292e0dc66f2147082c"
+    }
+  },
+  {
+    "case": [
+      "inventory",
+      true,
+      true
+    ],
+    "prompt": "73a7ae8dcec893842e80a0303e9738ee56d749d7fe9698d8e9b791d89e47b2a3",
+    "response": {
+      "verdict": "bug",
+      "x": 0,
+      "expected": 0,
+      "actual": -4
+    },
+    "metrics": {
+      "resources": {
+        "seconds": 2.419,
+        "cpuSeconds": 0.52,
+        "peakRssMiB": 130.41,
+        "peakPssMiB": 86.88,
+        "samples": 31,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 48,
+      "seconds": 2.43,
+      "turns": 1,
+      "httpResponses": 0,
+      "lastStatus": 0,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 692,
+      "inputTokens": 597,
+      "outputTokens": 95,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 70,
+      "budget": {
+        "seconds": 100,
+        "idle": 75,
+        "tools": 0,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 0
+      },
+      "promptHash": "4dbb2d6006cd2703eff80c175e0639ad6775aac180eca0d44662ef4ab146a8ef"
+    }
+  }
+]

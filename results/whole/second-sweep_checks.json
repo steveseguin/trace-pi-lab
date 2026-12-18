@@ -1,0 +1,850 @@
+[
+  {
+    "path": "clean/src/it/dangling-symlinks/setup.groovy",
+    "first": 1,
+    "last": 36,
+    "job": 11,
+    "attempt": 1,
+    "prompt": "e4acbb025ce9a8d602fce8e155725c4eaff66ef1896b19716cd6b52cbe8362b6",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "On a provider that rejects symbolic links, `createSymbolicLink` can throw before the check at line 29; this script has no guard or catch to reach its skip message."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.144,
+          "cpuSeconds": 0.75,
+          "peakRssMiB": 146.09,
+          "peakPssMiB": 105.08,
+          "samples": 66,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 221,
+        "seconds": 5.157,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1624,
+        "inputTokens": 3,
+        "outputTokens": 577,
+        "cached": 0,
+        "cacheWriteTokens": 1044,
+        "reasoningTokens": 516,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "48e02f28541b77d80e50743c565f8b66ff2de04f3bbc97a72a5bc151651ddcb7"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/it/dangling-symlinks/verify.groovy",
+    "first": 1,
+    "last": 22,
+    "job": 12,
+    "attempt": 1,
+    "prompt": "017fd8b8d128a22063a12a9f0a598bc0ce3c6b5230eda8d7117bf5266e0e998d",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`File.exists()` follows symlinks, so a dangling `target` symlink returns false and lets the assertion pass despite the filesystem entry remaining."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.315,
+          "cpuSeconds": 0.72,
+          "peakRssMiB": 148.35,
+          "peakPssMiB": 104.76,
+          "samples": 30,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 204,
+        "seconds": 2.327,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1109,
+        "inputTokens": 912,
+        "outputTokens": 197,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 143,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "6cd31a11112012b0215c41b905f3ec81a7ec15b2fcad598cb9436e9fac8dc246"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/it/symlink-dont-follow/setup.groovy",
+    "first": 1,
+    "last": 40,
+    "job": 54,
+    "attempt": 1,
+    "prompt": "2929ebb488c6c10f54bb66193aa49a998229b69d2d51656a110762b88c76d226",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`createSymbolicLink` can throw before the subsequent existence check, so unsupported or denied symlink creation aborts setup instead of skipping."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.743,
+          "cpuSeconds": 0.74,
+          "peakRssMiB": 156.19,
+          "peakPssMiB": 112.23,
+          "samples": 35,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 203,
+        "seconds": 2.754,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1358,
+        "inputTokens": 3,
+        "outputTokens": 266,
+        "cached": 0,
+        "cacheWriteTokens": 1089,
+        "reasoningTokens": 214,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "8e51c8ee32483f0c3d61fafcaf4c3df2921986411cee234246a9212a4ae95cc1"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/it/symlink-dont-follow/verify.groovy",
+    "first": 1,
+    "last": 34,
+    "job": 55,
+    "attempt": 1,
+    "prompt": "363ae007e06b2a13fa48b7a97355ef9e38dc7beb55db845c586a0f956213a29f",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`File.exists()` follows symlinks, so a dangling symlink at an unexpected path returns false and passes the absence assertion."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.02,
+          "cpuSeconds": 0.73,
+          "peakRssMiB": 155.45,
+          "peakPssMiB": 111.28,
+          "samples": 39,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 183,
+        "seconds": 3.031,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1334,
+        "inputTokens": 1025,
+        "outputTokens": 309,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 259,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "4f0b39910eedc6e1ee0289c2bc9ae3a67f76c312ee9116d53257c5ea6d6bb1fc"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/main/java/org/apache/maven/plugins/clean/CleanMojo.java",
+    "first": 1,
+    "last": 120,
+    "job": 56,
+    "attempt": 1,
+    "prompt": "402a61ba94ff5e0d7dd4ae66d31175eb39d5857b3906ac307a435e7aca0257ab",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The parameter defaults to `${project.build.outputDirectory}`, so a distinct configured reporting output directory is not cleaned by this entry."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.105,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 142.46,
+          "peakPssMiB": 101.82,
+          "samples": 27,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 201,
+        "seconds": 2.117,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4549,
+        "inputTokens": 3,
+        "outputTokens": 173,
+        "cached": 0,
+        "cacheWriteTokens": 4373,
+        "reasoningTokens": 125,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "19bcfa2068d25386369d3f2e9b07b35e63ab0c417495c19c173370a77137f54b"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/main/java/org/apache/maven/plugins/clean/Cleaner.java",
+    "first": 121,
+    "last": 240,
+    "job": 60,
+    "attempt": 1,
+    "prompt": "b49c5630b99ef32a34fe25a3e619623e2c8c172356cd83c5553b908d84a017f2",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`toRealPath()` resolves the root symlink, so the no-follow path deletes the target directory instead of the link."
+        },
+        {
+          "verdict": "bug",
+          "reason": "If fast-directory setup fails after the sibling move, fallback uses the now-missing original path and leaves the contents in the temporary directory."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 8.04,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 142.31,
+          "peakPssMiB": 101.26,
+          "samples": 103,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 350,
+        "seconds": 8.051,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 7159,
+        "inputTokens": 3,
+        "outputTokens": 949,
+        "cached": 0,
+        "cacheWriteTokens": 6207,
+        "reasoningTokens": 865,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "62dcfa6d27154842cd37ca913d62c4973524c74b303d848b1be72c602a1aa2d6"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/main/java/org/apache/maven/plugins/clean/Cleaner.java",
+    "first": 241,
+    "last": 360,
+    "job": 61,
+    "attempt": 1,
+    "prompt": "6cf9c66675dbf07b06993e0b481400c51d8f1243ed9afa6dbddf932221444be9",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "For a dangling symlink, `exists(file)` follows the link and returns false even when `Files.delete` failed and the link remains, so both retry and non-retry paths can report success and bypass `failOnError`."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.833,
+          "cpuSeconds": 0.67,
+          "peakRssMiB": 153.41,
+          "peakPssMiB": 109.32,
+          "samples": 37,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 264,
+        "seconds": 2.844,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 6366,
+        "inputTokens": 3,
+        "outputTokens": 261,
+        "cached": 0,
+        "cacheWriteTokens": 6102,
+        "reasoningTokens": 190,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "629d94be8cf1533559d4213565e5a48adf69ae1c8ba64d21ffae610caf65c243"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/main/java/org/apache/maven/plugins/clean/Cleaner.java",
+    "first": 481,
+    "last": 547,
+    "job": 63,
+    "attempt": 1,
+    "prompt": "ffa1c55388b2ae3f5c09fd914dcb3b2753b81769243deb2e59efcbbe7b04f2ae",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`Method.invoke` wraps a delegated runtime exception in `InvocationTargetException`; the proxy then exposes it as `UndeclaredThrowableException` instead of the original exception."
+        },
+        {
+          "verdict": "bug",
+          "reason": "A null delegate is reachable when no listener is configured; proxy calls to `equals` or `hashCode` then return null, causing `NullPointerException` during primitive unboxing."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 5.43,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 154.28,
+          "peakPssMiB": 111.0,
+          "samples": 70,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 440,
+        "seconds": 5.441,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 5373,
+        "inputTokens": 3,
+        "outputTokens": 669,
+        "cached": 0,
+        "cacheWriteTokens": 4701,
+        "reasoningTokens": 566,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "6874c58cf80238eab72d6c279c68c1b94533e0cbcd5b89c2af4d02c4987f59c1"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/main/java/org/apache/maven/plugins/clean/Fileset.java",
+    "first": 1,
+    "last": 95,
+    "job": 64,
+    "attempt": 1,
+    "prompt": "17cc7e539bf7c8b0fecc3539315e2f8eac7ae90b042346be4b36dbdb591f1297",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "Every call returns the literal prefix `file set:`, contradicting the documented `file-set:` representation."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.454,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 162.07,
+          "peakPssMiB": 119.04,
+          "samples": 32,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 165,
+        "seconds": 2.466,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1719,
+        "inputTokens": 3,
+        "outputTokens": 202,
+        "cached": 0,
+        "cacheWriteTokens": 1514,
+        "reasoningTokens": 157,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "45c33317cff48708d6bdfffc4557af3a330ad3b4577ba2d7b05fdc7f6f1dc9a5"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/site/markdown/examples/delete_additional_files.md.vm",
+    "first": 1,
+    "last": 73,
+    "job": 68,
+    "attempt": 1,
+    "prompt": "b1094c14051bcfafaea40bf4aee9b70ee27922505bf292276368af95950c9162",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "The shown `<plugin>` is directly inside `<build>`, but Maven requires it inside `<build><plugins>`; copied as displayed, the POM cannot configure the plugin."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.784,
+          "cpuSeconds": 0.67,
+          "peakRssMiB": 156.6,
+          "peakPssMiB": 112.45,
+          "samples": 36,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 215,
+        "seconds": 2.795,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1604,
+        "inputTokens": 3,
+        "outputTokens": 240,
+        "cached": 0,
+        "cacheWriteTokens": 1361,
+        "reasoningTokens": 181,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "f12bdf57e17a83ce57ac0fe4e2a5ba6a7d954e83869ce10a28eaba34dcde23ab"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/site/markdown/usage.md.vm",
+    "first": 1,
+    "last": 81,
+    "job": 71,
+    "attempt": 1,
+    "prompt": "fa597c32d1aa9e7838b0f5ffe1605f592dd264932ae3b0df3a483b9e1655a516",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "`${project.version}` resolves to the consuming project\u2019s version, not the Clean Plugin\u2019s; if that plugin version is unavailable, Maven cannot resolve the configured goal."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.574,
+          "cpuSeconds": 0.67,
+          "peakRssMiB": 143.18,
+          "peakPssMiB": 100.6,
+          "samples": 33,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 228,
+        "seconds": 2.584,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 1642,
+        "inputTokens": 3,
+        "outputTokens": 250,
+        "cached": 0,
+        "cacheWriteTokens": 1389,
+        "reasoningTokens": 194,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "3a4ab81f8a22708f223b0866be08b214398ddcfce56aed2b6fbc9d4b1b57feb2"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/test/java/org/apache/maven/plugins/clean/CleanMojoTest.java",
+    "first": 241,
+    "last": 301,
+    "job": 77,
+    "attempt": 1,
+    "prompt": "c202e58817ee596ec98b5df085ab9d0f08af7e4d6fc1d86fe9b09e237b9c3293",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "At the `target/classes` emptiness check, `listFiles()` returning null is treated as empty, so an unreadable directory can make the test pass without verifying its contents."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 3.095,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 144.9,
+          "peakPssMiB": 101.56,
+          "samples": 40,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 230,
+        "seconds": 3.107,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4071,
+        "inputTokens": 3,
+        "outputTokens": 304,
+        "cached": 0,
+        "cacheWriteTokens": 3764,
+        "reasoningTokens": 244,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "fd90b83b174b315d4b34391632dece390c9ed188e3fdaa11e701544ae949901a"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/test/java/org/apache/maven/plugins/clean/CleanerTest.java",
+    "first": 1,
+    "last": 118,
+    "job": 78,
+    "attempt": 1,
+    "prompt": "c9a07ff656217912e79be4f9b53763ef7f52aa46e0ca16970f787ca9a56d3b05",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "On a non-root POSIX runner, the tests leave `basedir` without directory permissions needed for recursive cleanup, so `@TempDir` teardown can fail."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 4.004,
+          "cpuSeconds": 0.68,
+          "peakRssMiB": 146.06,
+          "peakPssMiB": 119.49,
+          "samples": 51,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 204,
+        "seconds": 4.017,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2950,
+        "inputTokens": 3,
+        "outputTokens": 440,
+        "cached": 0,
+        "cacheWriteTokens": 2507,
+        "reasoningTokens": 383,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "a5db38ca0c969aca269c0ac91bcb4a5fa9c9cc709ba83a947c04f98d4c5d390e"
+      }
+    },
+    "edge": null
+  },
+  {
+    "path": "clean/src/test/java/org/apache/maven/plugins/clean/CleanerTest.java",
+    "first": 119,
+    "last": 140,
+    "job": 79,
+    "attempt": 1,
+    "prompt": "2c5d8c2182241f5f715ca9ff09b312b65feeb155276c71b2e001c08c438412a5",
+    "result": {
+      "verdict": "bug",
+      "checks": [
+        {
+          "verdict": "bug",
+          "reason": "On POSIX, a process with permission-bypass privileges can delete both entries despite the cleared write bits, so the asserted two warnings are absent; the test only excludes Windows."
+        }
+      ],
+      "metered": true,
+      "metrics": {
+        "resources": {
+          "seconds": 2.549,
+          "cpuSeconds": 0.69,
+          "peakRssMiB": 159.8,
+          "peakPssMiB": 118.27,
+          "samples": 33,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 240,
+        "seconds": 2.561,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2733,
+        "inputTokens": 3,
+        "outputTokens": 243,
+        "cached": 0,
+        "cacheWriteTokens": 2487,
+        "reasoningTokens": 184,
+        "budget": {
+          "seconds": 180,
+          "idle": 75,
+          "tools": 0,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 1
+        },
+        "promptHash": "4e9035ff73b27c9e5b07a7fc47918c1b3360c33bd3dc7555a66c297a5bbb88fc"
+      }
+    },
+    "edge": null
+  }
+]

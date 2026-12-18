@@ -1,0 +1,5 @@
+Direct callback throws original IllegalStateException
+Proxy wraps original in UndeclaredThrowableException and InvocationTargetException
+Null delegate accepts a void callback
+Null delegate hashCode throws NullPointerException
+Fileset documented prefix 'file-set: ', observed 'file set: null (included: [], excluded: [])'
