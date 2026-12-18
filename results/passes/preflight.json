@@ -1,0 +1,1 @@
+{"case":["returns",true,true],"prompt":"da36a3dec99bd762b2270fa29ddb7dfe1097e8c196d2c4654be15f2d7fa1cfc4","response":{"verdict":"clean"},"model":"gpt-6-luna","effort":"medium","tokens":720,"inputTokens":616,"outputTokens":104,"reasoningTokens":92,"seconds":2.738,"httpResponses":1,"status":200,"purpose":"Check hosted runner before study. Excluded from grading."}
