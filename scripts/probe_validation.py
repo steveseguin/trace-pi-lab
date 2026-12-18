@@ -72,10 +72,10 @@ def java_expr(s):
     )
 
 
-def generated(folder, name, broken):
-    _, domain, first, variants, last, oracle = SPEC[name]
+def sources(name, broken):
+    _, _, first, variants, last, _ = SPEC[name]
     # Caller, translating adapter, final reader. Explicit Java integer operations.
-    src = {
+    return {
         "origin/Begin.java": f"""package origin;
 import middle.Translate;
 public class Begin {{
@@ -105,6 +105,11 @@ public class Translate {
 }
 """,
     }
+
+
+def generated(folder, name, broken):
+    _, domain, _, _, _, oracle = SPEC[name]
+    src = sources(name, broken)
     # Fixed grid includes the endpoints, irrespective of which implementation is tested.
     inputs = sorted({domain[i * (len(domain) - 1) // 31] for i in range(32)})
     rows = [{"input": [i], "expected": oracle(i)} for i in inputs]
