@@ -1,0 +1,2610 @@
+{
+  "generation": "46abc5f25cc1c10777b0e682214788d239b985038e58bbcac231038cc2f09ad9",
+  "ledger": "143f863de3958ad966fbb36df3100eb1569387c133c55ac656300869cda8304c",
+  "version": 3,
+  "providerCalls": 0,
+  "states": {
+    "unsupported": 23,
+    "matches": 44
+  },
+  "examples": 67,
+  "activeJavaFiles": 2477,
+  "unparsed": 0,
+  "citations": 71,
+  "anchors": 66,
+  "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+  "promptEvidence": true,
+  "audit": true,
+  "view": "examples",
+  "more": false,
+  "records": [
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 3",
+              "line": 28,
+              "path": "guava/guava-tests/test/com/google/common/collect/ImmutableCollectionTest.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 1,
+      "input": [
+        0,
+        1
+      ],
+      "method": "expandedCapacity",
+      "methods": [],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "ImmutableCollection.Builder"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 3",
+              "line": 29,
+              "path": "guava/guava-tests/test/com/google/common/collect/ImmutableCollectionTest.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 2,
+      "input": [
+        0,
+        2
+      ],
+      "method": "expandedCapacity",
+      "methods": [],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "ImmutableCollection.Builder"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 3",
+              "line": 30,
+              "path": "guava/guava-tests/test/com/google/common/collect/ImmutableCollectionTest.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 3,
+      "input": [
+        1,
+        2
+      ],
+      "method": "expandedCapacity",
+      "methods": [],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "ImmutableCollection.Builder"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 13,
+          "sources": [
+            {
+              "framework": "JUnit 3",
+              "line": 39,
+              "path": "guava/guava-tests/test/com/google/common/collect/ImmutableCollectionTest.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 13,
+      "id": 4,
+      "input": [
+        8,
+        9
+      ],
+      "method": "expandedCapacity",
+      "methods": [],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "ImmutableCollection.Builder"
+    },
+    {
+      "actual": 3,
+      "expectations": [
+        {
+          "expected": 3,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 376,
+              "path": "guava/guava/src/com/google/common/math/IntMath.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 3,
+      "id": 5,
+      "input": [
+        -1,
+        4
+      ],
+      "method": "mod",
+      "methods": [
+        {
+          "end": 391,
+          "path": "guava/guava/src/com/google/common/math/IntMath.java",
+          "revision": "5c71d2a15435399fa62508d807d5cc83506f7496",
+          "start": 385,
+          "symbol": "com.google.common.math.IntMath.mod"
+        }
+      ],
+      "status": "matches",
+      "target": "com.google.common.math.IntMath",
+      "trace": [
+        {
+          "line": 390,
+          "method": 0,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 375,
+              "path": "guava/guava/src/com/google/common/math/IntMath.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 6,
+      "input": [
+        -7,
+        4
+      ],
+      "method": "mod",
+      "methods": [
+        {
+          "end": 391,
+          "path": "guava/guava/src/com/google/common/math/IntMath.java",
+          "revision": "5c71d2a15435399fa62508d807d5cc83506f7496",
+          "start": 385,
+          "symbol": "com.google.common.math.IntMath.mod"
+        }
+      ],
+      "status": "matches",
+      "target": "com.google.common.math.IntMath",
+      "trace": [
+        {
+          "line": 390,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 377,
+              "path": "guava/guava/src/com/google/common/math/IntMath.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 7,
+      "input": [
+        -8,
+        4
+      ],
+      "method": "mod",
+      "methods": [
+        {
+          "end": 391,
+          "path": "guava/guava/src/com/google/common/math/IntMath.java",
+          "revision": "5c71d2a15435399fa62508d807d5cc83506f7496",
+          "start": 385,
+          "symbol": "com.google.common.math.IntMath.mod"
+        }
+      ],
+      "status": "matches",
+      "target": "com.google.common.math.IntMath",
+      "trace": [
+        {
+          "line": 390,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "actual": 3,
+      "expectations": [
+        {
+          "expected": 3,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 374,
+              "path": "guava/guava/src/com/google/common/math/IntMath.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 3,
+      "id": 8,
+      "input": [
+        7,
+        4
+      ],
+      "method": "mod",
+      "methods": [
+        {
+          "end": 391,
+          "path": "guava/guava/src/com/google/common/math/IntMath.java",
+          "revision": "5c71d2a15435399fa62508d807d5cc83506f7496",
+          "start": 385,
+          "symbol": "com.google.common.math.IntMath.mod"
+        }
+      ],
+      "status": "matches",
+      "target": "com.google.common.math.IntMath",
+      "trace": [
+        {
+          "line": 390,
+          "method": 0,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 378,
+              "path": "guava/guava/src/com/google/common/math/IntMath.java",
+              "revision": "5c71d2a15435399fa62508d807d5cc83506f7496"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 9,
+      "input": [
+        8,
+        4
+      ],
+      "method": "mod",
+      "methods": [
+        {
+          "end": 391,
+          "path": "guava/guava/src/com/google/common/math/IntMath.java",
+          "revision": "5c71d2a15435399fa62508d807d5cc83506f7496",
+          "start": 385,
+          "symbol": "com.google.common.math.IntMath.mod"
+        }
+      ],
+      "status": "matches",
+      "target": "com.google.common.math.IntMath",
+      "trace": [
+        {
+          "line": 390,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 106,
+              "path": "lang/src/test/java/org/apache/commons/lang3/BooleanUtilsTest.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 10,
+      "input": [
+        -1
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 415,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 413,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 414,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 424,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 11,
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 443,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 404,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            },
+            {
+              "framework": "JUnit 5",
+              "line": 107,
+              "path": "lang/src/test/java/org/apache/commons/lang3/BooleanUtilsTest.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 12,
+      "input": [
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 415,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 413,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 414,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 425,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 13,
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 440,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 426,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 14,
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 440,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 405,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            },
+            {
+              "framework": "JUnit 5",
+              "line": 105,
+              "path": "lang/src/test/java/org/apache/commons/lang3/BooleanUtilsTest.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 15,
+      "input": [
+        1
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 415,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 413,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 414,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 427,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 16,
+      "input": [
+        2,
+        1,
+        2
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 443,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 428,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 17,
+      "input": [
+        2,
+        2,
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 440,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 406,
+              "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 18,
+      "input": [
+        2
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 415,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 413,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 414,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 112,
+              "path": "lang/src/test/java/org/apache/commons/lang3/BooleanUtilsTest.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 19,
+      "input": [
+        6,
+        6,
+        7
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 440,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 113,
+              "path": "lang/src/test/java/org/apache/commons/lang3/BooleanUtilsTest.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 20,
+      "input": [
+        7,
+        6,
+        7
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 446,
+          "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 438,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 443,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "expectations": [
+        {
+          "expected": 42,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 412,
+              "path": "lang/src/test/java/org/apache/commons/lang3/RandomUtilsTest.java",
+              "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6"
+            }
+          ]
+        }
+      ],
+      "expected": 42,
+      "id": 21,
+      "input": [
+        42,
+        42
+      ],
+      "method": "nextInt",
+      "methods": [
+        {
+          "end": 213,
+          "path": "lang/src/main/java/org/apache/commons/lang3/RandomUtils.java",
+          "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+          "start": 210,
+          "symbol": "org.apache.commons.lang3.RandomUtils.nextInt"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.lang3.RandomUtils"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 34,
+              "path": "numbers/commons-numbers-combinatorics/src/test/java/org/apache/commons/numbers/combinatorics/FactorialTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 22,
+      "input": [
+        0
+      ],
+      "method": "value",
+      "methods": [
+        {
+          "end": 233,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Factorial.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 225,
+          "symbol": "org.apache.commons.numbers.combinatorics.Factorial.value"
+        }
+      ],
+      "reason": "outside supported Java semantics",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.combinatorics.Factorial"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 86,
+              "path": "numbers/commons-numbers-combinatorics/src/test/java/org/apache/commons/numbers/combinatorics/StirlingTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 23,
+      "input": [
+        0,
+        0
+      ],
+      "method": "stirlingS1",
+      "methods": [
+        {
+          "end": 177,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 125,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.stirlingS1"
+        },
+        {
+          "end": 263,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 251,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.checkArguments"
+        }
+      ],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.combinatorics.Stirling"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 233,
+              "path": "numbers/commons-numbers-combinatorics/src/test/java/org/apache/commons/numbers/combinatorics/StirlingTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 24,
+      "input": [
+        0,
+        0
+      ],
+      "method": "stirlingS2",
+      "methods": [
+        {
+          "end": 242,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 193,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.stirlingS2"
+        },
+        {
+          "end": 263,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 251,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.checkArguments"
+        }
+      ],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.combinatorics.Stirling"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 97,
+              "path": "numbers/commons-numbers-combinatorics/src/test/java/org/apache/commons/numbers/combinatorics/UserGuideTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 25,
+      "input": [
+        3,
+        1
+      ],
+      "method": "stirlingS2",
+      "methods": [
+        {
+          "end": 242,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 193,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.stirlingS2"
+        },
+        {
+          "end": 263,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 251,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.checkArguments"
+        }
+      ],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.combinatorics.Stirling"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 3,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 98,
+              "path": "numbers/commons-numbers-combinatorics/src/test/java/org/apache/commons/numbers/combinatorics/UserGuideTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 3,
+      "id": 26,
+      "input": [
+        3,
+        2
+      ],
+      "method": "stirlingS2",
+      "methods": [
+        {
+          "end": 242,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 193,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.stirlingS2"
+        },
+        {
+          "end": 263,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 251,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.checkArguments"
+        }
+      ],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.combinatorics.Stirling"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 99,
+              "path": "numbers/commons-numbers-combinatorics/src/test/java/org/apache/commons/numbers/combinatorics/UserGuideTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 27,
+      "input": [
+        3,
+        3
+      ],
+      "method": "stirlingS2",
+      "methods": [
+        {
+          "end": 242,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 193,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.stirlingS2"
+        },
+        {
+          "end": 263,
+          "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 251,
+          "symbol": "org.apache.commons.numbers.combinatorics.Stirling.checkArguments"
+        }
+      ],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.combinatorics.Stirling"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 576,
+              "path": "numbers/commons-numbers-complex/src/test/java/org/apache/commons/numbers/complex/ComplexEdgeCaseTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 28,
+      "input": [
+        0,
+        1
+      ],
+      "method": "atan2",
+      "methods": [],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.complex.Math"
+    },
+    {
+      "actual": 2,
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 694,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 29,
+      "input": [
+        -1,
+        2147483647
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "actual": 330382098,
+      "expectations": [
+        {
+          "expected": 330382098,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 692,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 330382098,
+      "id": 30,
+      "input": [
+        -16,
+        13
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 330382098
+        }
+      ]
+    },
+    {
+      "actual": 306783377,
+      "expectations": [
+        {
+          "expected": 306783377,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 693,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 306783377,
+      "id": 31,
+      "input": [
+        -16,
+        14
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 306783377
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 698,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 32,
+      "input": [
+        -16,
+        2147483646
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 697,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 33,
+      "input": [
+        -16,
+        2147483647
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 2,
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 695,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 34,
+      "input": [
+        -2,
+        2147483647
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "actual": 85899531,
+      "expectations": [
+        {
+          "expected": 85899531,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 690,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 85899531,
+      "id": 35,
+      "input": [
+        -2147479015,
+        25
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 85899531
+        }
+      ]
+    },
+    {
+      "actual": 34087115,
+      "expectations": [
+        {
+          "expected": 34087115,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 689,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 34087115,
+      "id": 36,
+      "input": [
+        -2147479015,
+        63
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 34087115
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 696,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 37,
+      "input": [
+        -3,
+        2147483647
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 2147483646,
+      "expectations": [
+        {
+          "expected": 2147483646,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 691,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2147483646,
+      "id": 38,
+      "input": [
+        -3,
+        2
+      ],
+      "method": "divideUnsigned",
+      "methods": [
+        {
+          "end": 600,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 598,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.divideUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 599,
+          "method": 0,
+          "value": 2147483646
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 43,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 39,
+      "input": [
+        0,
+        0
+      ],
+      "method": "gcd",
+      "methods": [
+        {
+          "end": 109,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 67,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.gcd"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 108,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 519,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 40,
+      "input": [
+        -1
+      ],
+      "method": "isPowerOfTwo",
+      "methods": [],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils"
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 183,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 41,
+      "input": [
+        0,
+        0
+      ],
+      "method": "lcm",
+      "methods": [
+        {
+          "end": 225,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 215,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.lcm"
+        },
+        {
+          "end": 109,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 67,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.gcd"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 217,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "expectations": [
+        {
+          "expected": 85766121,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 408,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 85766121,
+      "id": 42,
+      "input": [
+        -21,
+        6
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "reason": "outside supported Java semantics",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils"
+    },
+    {
+      "expectations": [
+        {
+          "expected": -1801088541,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 410,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": -1801088541,
+      "id": 43,
+      "input": [
+        -21,
+        7
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "reason": "outside supported Java semantics",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils"
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 504,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 44,
+      "input": [
+        0,
+        0
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 288,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 502,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 45,
+      "input": [
+        0,
+        1
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 288,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 500,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 46,
+      "input": [
+        0,
+        2
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 288,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 264,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            },
+            {
+              "framework": "JUnit 5",
+              "line": 268,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 47,
+      "input": [
+        21,
+        0
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "reason": "outside supported Java semantics",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 1801088541,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 263,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            },
+            {
+              "framework": "JUnit 5",
+              "line": 267,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1801088541,
+      "id": 48,
+      "input": [
+        21,
+        7
+      ],
+      "method": "pow",
+      "methods": [
+        {
+          "end": 320,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 281,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.pow"
+        }
+      ],
+      "reason": "outside supported Java semantics",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils"
+    },
+    {
+      "actual": 6,
+      "expectations": [
+        {
+          "expected": 6,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 642,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 6,
+      "id": 49,
+      "input": [
+        -2147479015,
+        25
+      ],
+      "method": "remainderUnsigned",
+      "methods": [
+        {
+          "end": 526,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 524,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.remainderUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 525,
+          "method": 0,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "actual": 36,
+      "expectations": [
+        {
+          "expected": 36,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 641,
+              "path": "numbers/commons-numbers-core/src/test/java/org/apache/commons/numbers/core/ArithmeticUtilsTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 36,
+      "id": 50,
+      "input": [
+        -2147479015,
+        63
+      ],
+      "method": "remainderUnsigned",
+      "methods": [
+        {
+          "end": 526,
+          "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 524,
+          "symbol": "org.apache.commons.numbers.core.ArithmeticUtils.remainderUnsigned"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.core.ArithmeticUtils",
+      "trace": [
+        {
+          "line": 525,
+          "method": 0,
+          "value": 36
+        }
+      ]
+    },
+    {
+      "actual": -1,
+      "expectations": [
+        {
+          "expected": -1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 551,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": -1,
+      "id": 51,
+      "input": [
+        0
+      ],
+      "method": "floorLog2",
+      "methods": [
+        {
+          "end": 10077,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10075,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.floorLog2"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10076,
+          "method": 0,
+          "value": -1
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 552,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 52,
+      "input": [
+        1
+      ],
+      "method": "floorLog2",
+      "methods": [
+        {
+          "end": 10077,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10075,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.floorLog2"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10076,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 570,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 53,
+      "input": [
+        0
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "actual": 0,
+      "expectations": [
+        {
+          "expected": 0,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 571,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 0,
+      "id": 54,
+      "input": [
+        1
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 572,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 55,
+      "input": [
+        2
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 573,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 56,
+      "input": [
+        3
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 574,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 57,
+      "input": [
+        4
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 575,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 58,
+      "input": [
+        5
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 576,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 59,
+      "input": [
+        6
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 1,
+      "expectations": [
+        {
+          "expected": 1,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 577,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 1,
+      "id": 60,
+      "input": [
+        7
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "actual": 2,
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 578,
+              "path": "numbers/commons-numbers-examples/examples-jmh/src/test/java/org/apache/commons/numbers/examples/jmh/arrays/PartitionTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 61,
+      "input": [
+        8
+      ],
+      "method": "log3",
+      "methods": [
+        {
+          "end": 10124,
+          "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 10117,
+          "symbol": "org.apache.commons.numbers.examples.jmh.arrays.Partition.log3"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.numbers.examples.jmh.arrays.Partition",
+      "trace": [
+        {
+          "line": 10123,
+          "method": 0,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 94,
+              "path": "numbers/commons-numbers-primes/src/test/java/org/apache/commons/numbers/primes/PrimesTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 62,
+      "input": [
+        0
+      ],
+      "method": "nextPrime",
+      "methods": [
+        {
+          "end": 99,
+          "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 68,
+          "symbol": "org.apache.commons.numbers.primes.Primes.nextPrime"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.primes.Primes"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 95,
+              "path": "numbers/commons-numbers-primes/src/test/java/org/apache/commons/numbers/primes/PrimesTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 63,
+      "input": [
+        1
+      ],
+      "method": "nextPrime",
+      "methods": [
+        {
+          "end": 99,
+          "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 68,
+          "symbol": "org.apache.commons.numbers.primes.Primes.nextPrime"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.primes.Primes"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 96,
+              "path": "numbers/commons-numbers-primes/src/test/java/org/apache/commons/numbers/primes/PrimesTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 64,
+      "input": [
+        2
+      ],
+      "method": "nextPrime",
+      "methods": [
+        {
+          "end": 99,
+          "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 68,
+          "symbol": "org.apache.commons.numbers.primes.Primes.nextPrime"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.primes.Primes"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 3,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 97,
+              "path": "numbers/commons-numbers-primes/src/test/java/org/apache/commons/numbers/primes/PrimesTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 3,
+      "id": 65,
+      "input": [
+        3
+      ],
+      "method": "nextPrime",
+      "methods": [
+        {
+          "end": 99,
+          "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 68,
+          "symbol": "org.apache.commons.numbers.primes.Primes.nextPrime"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.primes.Primes"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 5,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 98,
+              "path": "numbers/commons-numbers-primes/src/test/java/org/apache/commons/numbers/primes/PrimesTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 5,
+      "id": 66,
+      "input": [
+        4
+      ],
+      "method": "nextPrime",
+      "methods": [
+        {
+          "end": 99,
+          "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 68,
+          "symbol": "org.apache.commons.numbers.primes.Primes.nextPrime"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.primes.Primes"
+    },
+    {
+      "expectations": [
+        {
+          "expected": 5,
+          "sources": [
+            {
+              "framework": "JUnit 5",
+              "line": 99,
+              "path": "numbers/commons-numbers-primes/src/test/java/org/apache/commons/numbers/primes/PrimesTest.java",
+              "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+            }
+          ]
+        }
+      ],
+      "expected": 5,
+      "id": 67,
+      "input": [
+        5
+      ],
+      "method": "nextPrime",
+      "methods": [
+        {
+          "end": 99,
+          "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+          "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+          "start": 68,
+          "symbol": "org.apache.commons.numbers.primes.Primes.nextPrime"
+        }
+      ],
+      "reason": "missing owner",
+      "status": "unsupported",
+      "target": "org.apache.commons.numbers.primes.Primes"
+    }
+  ]
+}

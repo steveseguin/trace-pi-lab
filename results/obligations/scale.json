@@ -1,0 +1,511 @@
+{
+  "base": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+  "repositories": 113,
+  "files": 60818,
+  "lines": 10715374,
+  "contractSeconds": 12.22,
+  "generation": "6191e75727802a4ab1832aefd891d0f74e6fc713fa57d0ab22de42e004244705",
+  "ledger": "56a89eb04ad5a43cc9a4416226567445caa0ce70fb9672fce5cc1ebcadba59fa",
+  "version": 3,
+  "providerCalls": 0,
+  "states": {
+    "matches": 11,
+    "unsupported": 1
+  },
+  "examples": 12,
+  "activeJavaFiles": 60723,
+  "unparsed": 47,
+  "citations": 12,
+  "anchors": 12,
+  "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+  "promptEvidence": true,
+  "audit": false,
+  "more": false,
+  "records": [
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 434,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 1,
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 455,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 447,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 452,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 412,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 2,
+      "input": [
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 423,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 421,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 422,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 435,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 3,
+      "input": [
+        1,
+        1,
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 455,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 447,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 449,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 436,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 4,
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 455,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 447,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 449,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 413,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 5,
+      "input": [
+        1
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 423,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 421,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 422,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": false,
+      "expectations": [
+        {
+          "expected": false,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 437,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": false,
+      "id": 6,
+      "input": [
+        2,
+        1,
+        2
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 455,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 447,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 452,
+          "method": 0,
+          "value": false
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 438,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 7,
+      "input": [
+        2,
+        2,
+        0
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 455,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 447,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 449,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "actual": true,
+      "expectations": [
+        {
+          "expected": true,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 414,
+              "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+              "revision": "93e7a572b404ea135884fd167424e6aa209d9372"
+            }
+          ]
+        }
+      ],
+      "expected": true,
+      "id": 8,
+      "input": [
+        2
+      ],
+      "method": "toBoolean",
+      "methods": [
+        {
+          "end": 423,
+          "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+          "revision": "93e7a572b404ea135884fd167424e6aa209d9372",
+          "start": 421,
+          "symbol": "org.apache.commons.lang3.BooleanUtils.toBoolean"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.commons.lang3.BooleanUtils",
+      "trace": [
+        {
+          "line": 422,
+          "method": 0,
+          "value": true
+        }
+      ]
+    },
+    {
+      "expectations": [
+        {
+          "expected": 2,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 214,
+              "path": "apache--flink/flink-core/src/main/java/org/apache/flink/util/MathUtils.java",
+              "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856"
+            }
+          ]
+        }
+      ],
+      "expected": 2,
+      "id": 9,
+      "input": [
+        3,
+        2
+      ],
+      "method": "divideRoundUp",
+      "methods": [
+        {
+          "end": 225,
+          "path": "apache--flink/flink-core/src/main/java/org/apache/flink/util/MathUtils.java",
+          "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856",
+          "start": 221,
+          "symbol": "org.apache.flink.util.MathUtils.divideRoundUp"
+        }
+      ],
+      "reason": "no exact int signature",
+      "status": "unsupported",
+      "target": "org.apache.flink.util.MathUtils"
+    },
+    {
+      "actual": 3,
+      "expectations": [
+        {
+          "expected": 3,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 28,
+              "path": "apache--flink/flink-core/src/main/java/org/apache/flink/util/MathUtils.java",
+              "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856"
+            }
+          ]
+        }
+      ],
+      "expected": 3,
+      "id": 10,
+      "input": [
+        10
+      ],
+      "method": "log2floor",
+      "methods": [
+        {
+          "end": 40,
+          "path": "apache--flink/flink-core/src/main/java/org/apache/flink/util/MathUtils.java",
+          "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856",
+          "start": 34,
+          "symbol": "org.apache.flink.util.MathUtils.log2floor"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.flink.util.MathUtils",
+      "trace": [
+        {
+          "line": 39,
+          "method": 0,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "actual": 4,
+      "expectations": [
+        {
+          "expected": 4,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 27,
+              "path": "apache--flink/flink-core/src/main/java/org/apache/flink/util/MathUtils.java",
+              "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856"
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "id": 11,
+      "input": [
+        16
+      ],
+      "method": "log2floor",
+      "methods": [
+        {
+          "end": 40,
+          "path": "apache--flink/flink-core/src/main/java/org/apache/flink/util/MathUtils.java",
+          "revision": "11f4089a796a250746e1e00a8402ddf50a0a8856",
+          "start": 34,
+          "symbol": "org.apache.flink.util.MathUtils.log2floor"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.flink.util.MathUtils",
+      "trace": [
+        {
+          "line": 39,
+          "method": 0,
+          "value": 4
+        }
+      ]
+    },
+    {
+      "actual": 64,
+      "expectations": [
+        {
+          "expected": 64,
+          "sources": [
+            {
+              "framework": "Javadoc",
+              "line": 465,
+              "path": "apache--kafka/storage/src/main/java/org/apache/kafka/storage/internals/log/AbstractIndex.java",
+              "revision": "f023f1460d59417c4aad9962931a5bccece5b214"
+            }
+          ]
+        }
+      ],
+      "expected": 64,
+      "id": 12,
+      "input": [
+        67,
+        8
+      ],
+      "method": "roundDownToExactMultiple",
+      "methods": [
+        {
+          "end": 469,
+          "path": "apache--kafka/storage/src/main/java/org/apache/kafka/storage/internals/log/AbstractIndex.java",
+          "revision": "f023f1460d59417c4aad9962931a5bccece5b214",
+          "start": 467,
+          "symbol": "org.apache.kafka.storage.internals.log.AbstractIndex.roundDownToExactMultiple"
+        }
+      ],
+      "status": "matches",
+      "target": "org.apache.kafka.storage.internals.log.AbstractIndex",
+      "trace": [
+        {
+          "line": 468,
+          "method": 0,
+          "value": 64
+        }
+      ]
+    }
+  ]
+}

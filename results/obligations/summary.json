@@ -1,0 +1,388 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "usage": {
+    "inputTokens": 97862,
+    "outputTokens": 73724,
+    "cacheWriteTokens": 0,
+    "cached": 0,
+    "tokens": 171586,
+    "reasoningTokens": 62403,
+    "httpResponses": 61,
+    "attempts": 61,
+    "metered": 61,
+    "statuses": {
+      "ok": 52,
+      "format": 9
+    },
+    "verdicts": {
+      "bug": 25,
+      "clean": 18,
+      "incomplete": 16,
+      "uncertain": 2
+    },
+    "seconds": {
+      "median": 11.32,
+      "p95": 17.36,
+      "max": 26.393
+    },
+    "cpuSeconds": {
+      "median": 0.99,
+      "p95": 1.04,
+      "max": 1.17
+    },
+    "peakPssMiB": {
+      "median": 105.82,
+      "p95": 116.07,
+      "max": 128.1
+    },
+    "peakRssMiB": {
+      "median": 152.75,
+      "p95": 160.94,
+      "max": 161.89
+    },
+    "elapsed": 159.46
+  },
+  "verifiedPrompts": 61,
+  "first": {
+    "connected": {
+      "usage": {
+        "inputTokens": 33079,
+        "outputTokens": 28745,
+        "cacheWriteTokens": 0,
+        "cached": 0,
+        "tokens": 61824,
+        "reasoningTokens": 24552,
+        "httpResponses": 24,
+        "attempts": 24,
+        "metered": 24,
+        "statuses": {
+          "ok": 19,
+          "format": 5
+        },
+        "verdicts": {
+          "clean": 9,
+          "bug": 9,
+          "incomplete": 6
+        },
+        "seconds": {
+          "median": 11.082,
+          "p95": 17.36,
+          "max": 26.393
+        },
+        "cpuSeconds": {
+          "median": 0.985,
+          "p95": 1.02,
+          "max": 1.03
+        },
+        "peakPssMiB": {
+          "median": 105.215,
+          "p95": 113.98,
+          "max": 114.36
+        },
+        "peakRssMiB": {
+          "median": 152.44,
+          "p95": 161.11,
+          "max": 161.39
+        },
+        "elapsed": 102.95
+      },
+      "hits": [
+        "connections",
+        "repayment",
+        "rotation",
+        "appointments",
+        "recovery"
+      ],
+      "exact": [
+        "appointments"
+      ],
+      "alerts": [
+        "connections",
+        "rotation",
+        "appointments"
+      ],
+      "resolvedControls": [
+        "telemetry",
+        "concurrency",
+        "lottery",
+        "repayment",
+        "recovery",
+        "parcels",
+        "queues",
+        "dilution"
+      ],
+      "openControls": [
+        "auctions"
+      ],
+      "misses": [
+        "telemetry",
+        "concurrency",
+        "lottery",
+        "parcels",
+        "queues",
+        "auctions",
+        "dilution"
+      ]
+    },
+    "connected-contracts": {
+      "usage": {
+        "inputTokens": 43697,
+        "outputTokens": 29206,
+        "cacheWriteTokens": 0,
+        "cached": 0,
+        "tokens": 72903,
+        "reasoningTokens": 24552,
+        "httpResponses": 24,
+        "attempts": 24,
+        "metered": 24,
+        "statuses": {
+          "ok": 21,
+          "format": 3
+        },
+        "verdicts": {
+          "bug": 10,
+          "incomplete": 7,
+          "clean": 6,
+          "uncertain": 1
+        },
+        "seconds": {
+          "median": 12.049,
+          "p95": 17.75,
+          "max": 22.449
+        },
+        "cpuSeconds": {
+          "median": 0.99,
+          "p95": 1.12,
+          "max": 1.17
+        },
+        "peakPssMiB": {
+          "median": 106.1,
+          "p95": 123.99,
+          "max": 125.98
+        },
+        "peakRssMiB": {
+          "median": 152.805,
+          "p95": 160.7,
+          "max": 161.89
+        },
+        "elapsed": 123.21
+      },
+      "hits": [
+        "connections",
+        "telemetry",
+        "concurrency",
+        "repayment",
+        "rotation",
+        "appointments",
+        "queues",
+        "auctions",
+        "dilution"
+      ],
+      "exact": [
+        "connections",
+        "telemetry",
+        "concurrency",
+        "rotation",
+        "queues",
+        "auctions",
+        "dilution"
+      ],
+      "alerts": [],
+      "resolvedControls": [
+        "concurrency",
+        "repayment",
+        "rotation",
+        "appointments",
+        "recovery",
+        "dilution"
+      ],
+      "openControls": [
+        "connections",
+        "telemetry",
+        "lottery",
+        "parcels",
+        "queues",
+        "auctions"
+      ],
+      "misses": [
+        "lottery",
+        "recovery",
+        "parcels"
+      ]
+    }
+  },
+  "recovered": {
+    "connected": {
+      "usage": {
+        "inputTokens": 41374,
+        "outputTokens": 36038,
+        "cacheWriteTokens": 0,
+        "cached": 0,
+        "tokens": 77412,
+        "reasoningTokens": 30690,
+        "httpResponses": 30,
+        "attempts": 30,
+        "metered": 30,
+        "statuses": {
+          "ok": 24,
+          "format": 6
+        },
+        "verdicts": {
+          "clean": 9,
+          "bug": 13,
+          "incomplete": 7,
+          "uncertain": 1
+        },
+        "seconds": {
+          "median": 11.082,
+          "p95": 17.36,
+          "max": 26.393
+        },
+        "cpuSeconds": {
+          "median": 0.99,
+          "p95": 1.03,
+          "max": 1.04
+        },
+        "peakPssMiB": {
+          "median": 106.09,
+          "p95": 113.98,
+          "max": 114.36
+        },
+        "peakRssMiB": {
+          "median": 153.31,
+          "p95": 161.11,
+          "max": 161.39
+        },
+        "elapsed": 151.6
+      },
+      "hits": [
+        "connections",
+        "telemetry",
+        "lottery",
+        "repayment",
+        "rotation",
+        "appointments",
+        "recovery",
+        "queues"
+      ],
+      "exact": [
+        "telemetry",
+        "lottery",
+        "appointments",
+        "queues"
+      ],
+      "alerts": [
+        "connections",
+        "rotation",
+        "appointments"
+      ],
+      "resolvedControls": [
+        "telemetry",
+        "concurrency",
+        "lottery",
+        "repayment",
+        "recovery",
+        "parcels",
+        "queues",
+        "dilution"
+      ],
+      "openControls": [
+        "auctions"
+      ],
+      "misses": [
+        "concurrency",
+        "parcels",
+        "auctions",
+        "dilution"
+      ]
+    },
+    "connected-contracts": {
+      "usage": {
+        "inputTokens": 56488,
+        "outputTokens": 37686,
+        "cacheWriteTokens": 0,
+        "cached": 0,
+        "tokens": 94174,
+        "reasoningTokens": 31713,
+        "httpResponses": 31,
+        "attempts": 31,
+        "metered": 31,
+        "statuses": {
+          "ok": 28,
+          "format": 3
+        },
+        "verdicts": {
+          "bug": 12,
+          "incomplete": 9,
+          "clean": 9,
+          "uncertain": 1
+        },
+        "seconds": {
+          "median": 12.01,
+          "p95": 17.75,
+          "max": 22.449
+        },
+        "cpuSeconds": {
+          "median": 0.99,
+          "p95": 1.12,
+          "max": 1.17
+        },
+        "peakPssMiB": {
+          "median": 105.34,
+          "p95": 125.98,
+          "max": 128.1
+        },
+        "peakRssMiB": {
+          "median": 151.91,
+          "p95": 160.7,
+          "max": 161.89
+        },
+        "elapsed": 159.46
+      },
+      "hits": [
+        "connections",
+        "telemetry",
+        "concurrency",
+        "lottery",
+        "repayment",
+        "rotation",
+        "appointments",
+        "parcels",
+        "queues",
+        "auctions",
+        "dilution"
+      ],
+      "exact": [
+        "connections",
+        "telemetry",
+        "concurrency",
+        "lottery",
+        "rotation",
+        "parcels",
+        "queues",
+        "auctions",
+        "dilution"
+      ],
+      "alerts": [],
+      "resolvedControls": [
+        "connections",
+        "telemetry",
+        "concurrency",
+        "lottery",
+        "repayment",
+        "rotation",
+        "appointments",
+        "recovery",
+        "dilution"
+      ],
+      "openControls": [
+        "parcels",
+        "queues",
+        "auctions"
+      ],
+      "misses": [
+        "recovery"
+      ]
+    }
+  }
+}

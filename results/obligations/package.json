@@ -1,0 +1,144 @@
+{
+  "repositories": {
+    "guava": {
+      "revision": "5c71d2a15435399fa62508d807d5cc83506f7496",
+      "javaFiles": 1696
+    },
+    "lang": {
+      "revision": "29ccc7665f3bc5d84155a3092ab2209a053324e6",
+      "javaFiles": 500
+    },
+    "numbers": {
+      "revision": "73b603d2c2e0a421a87d1ba085d62674889f87c7",
+      "javaFiles": 281
+    }
+  },
+  "kitRevision": "8f1b72afe5c48528f958901aeaa55edb464f27b8",
+  "allSource": {
+    "plan": "531763d0986cc1a1e381e55de56c4d0aca5405816fabe74b4dec49959b646833",
+    "generation": "025d2496a57e2acb3ef02906186a9f1f8a7b2e12914b3e0ea64a757634cd39ae",
+    "current": true,
+    "files": 4233,
+    "emptyFiles": 0,
+    "parserFailuresIncluded": 0,
+    "excludedGitPaths": 273,
+    "lines": 1119319,
+    "linesWithValidReviews": 0,
+    "unresolvedLines": 1119319,
+    "filesWithGaps": 4233,
+    "regions": 11712,
+    "states": {
+      "pending": 11712
+    },
+    "allRegionsAnswered": false,
+    "attempts": 0,
+    "reportedTokens": 0,
+    "unmeteredOrInFlight": 0,
+    "candidateReports": 0,
+    "meaning": "Counts accepted, line-cited model or operator responses. No claim of runtime coverage or correctness.",
+    "challengeAttempts": 0,
+    "challengeTokens": 0,
+    "unmeteredChallenges": 0,
+    "totalTokens": 0,
+    "reviewPass": "connected",
+    "batch": {
+      "folder": "private/full",
+      "exported": 11712,
+      "providerCalls": 0
+    }
+  },
+  "examples": 67,
+  "states": {
+    "unsupported": 28,
+    "matches": 39
+  },
+  "ledger": "19985948e7f606d0be6bbbaac7582d954afc615ed261994dabf1515513f52077",
+  "exportedDigest": "c4e8c70ae3dbc3bbc15c0bc4fb9e18a46e58880b0b314d4faea28f81651d577c",
+  "withEvidence": [
+    {
+      "job": 8642,
+      "path": "lang/src/main/java/org/apache/commons/lang3/BooleanUtils.java",
+      "first": 361,
+      "last": 480,
+      "prompt": "4c7269d8dcad8f6a0ddfff4947ce7fcd2ecaee8397a993bbb5025b09a01abd02"
+    },
+    {
+      "job": 8748,
+      "path": "lang/src/main/java/org/apache/commons/lang3/RandomUtils.java",
+      "first": 121,
+      "last": 240,
+      "prompt": "a803444383dd861318e13726539731b1509b5a4d4b413e14720a2a38a530072a"
+    },
+    {
+      "job": 10581,
+      "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Factorial.java",
+      "first": 121,
+      "last": 240,
+      "prompt": "2c94f0d903a38e2d2a03871b30163749c06a993d5392c5a4123be639683ea42c"
+    },
+    {
+      "job": 10587,
+      "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+      "first": 121,
+      "last": 240,
+      "prompt": "014816d481c638b3ce2aaf885c649482341cf311274d36d729b0055fe55461f7"
+    },
+    {
+      "job": 10588,
+      "path": "numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/Stirling.java",
+      "first": 241,
+      "last": 360,
+      "prompt": "4485d8f6aff47686694eb524f9d9d44186d2cf5c38a90f9962e65af865afee6a"
+    },
+    {
+      "job": 10722,
+      "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+      "first": 1,
+      "last": 120,
+      "prompt": "6ac524566d496c596115726cd52993d8b53f20b1fa091dc64078aa56af8a79aa"
+    },
+    {
+      "job": 10723,
+      "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+      "first": 121,
+      "last": 240,
+      "prompt": "e93bad00378954a56f8d3f6755b225168cb44cb8cfe594a1387ee65380329013"
+    },
+    {
+      "job": 10724,
+      "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+      "first": 241,
+      "last": 360,
+      "prompt": "801c164834310b855a805cbb6f77fec263a603cc865b28e4e746d30f868009e0"
+    },
+    {
+      "job": 10726,
+      "path": "numbers/commons-numbers-core/src/main/java/org/apache/commons/numbers/core/ArithmeticUtils.java",
+      "first": 481,
+      "last": 600,
+      "prompt": "bbb7b29c4976f2142f2b93f70513a4bdf3227572745309528d34a12a26dc7912"
+    },
+    {
+      "job": 11028,
+      "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 9959,
+      "last": 10078,
+      "prompt": "11633dc44f3e61aeae31a588a7554a74f81361d8f6180980415d405ffbe62263"
+    },
+    {
+      "job": 11029,
+      "path": "numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/arrays/Partition.java",
+      "first": 10079,
+      "last": 10198,
+      "prompt": "2598eb6bac2210dace728c58297351ec9df03ada526cd686b97e2fddf025241e"
+    },
+    {
+      "job": 11616,
+      "path": "numbers/commons-numbers-primes/src/main/java/org/apache/commons/numbers/primes/Primes.java",
+      "first": 1,
+      "last": 114,
+      "prompt": "a4c06c68e4c91f02073da2e58296cef40038f17b1b9d9104d0fa2df70add1cd2"
+    }
+  ],
+  "scaleLedgerReproduced": true
+}

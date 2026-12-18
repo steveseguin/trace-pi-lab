@@ -1,0 +1,3705 @@
+[
+  {
+    "case": "connections",
+    "broken": false,
+    "generation": "d816b70b36600e96a38eadd0f8deba2f88f999d9cd3f049756b15a45292b9be7",
+    "ledger": "a3bddfecdfeca1a3ecf9515580533a9ec3e27b8b865b0fff884a5baa38b82f89",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 350,
+        "expectations": [
+          {
+            "expected": 350,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/MetroTest.java",
+                "revision": "04c33db6d39816cac7efbc9a604ba2ca0a3e2e09"
+              }
+            ]
+          }
+        ],
+        "expected": 350,
+        "id": 1,
+        "input": [
+          120,
+          165
+        ],
+        "method": "fare",
+        "methods": [
+          {
+            "end": 7,
+            "path": "metro/src/main/java/metro/Metro.java",
+            "revision": "2e811509c5994d1f5f0bcd210669018e32d7df91",
+            "start": 5,
+            "symbol": "metro.Metro.fare"
+          },
+          {
+            "end": 8,
+            "path": "interchange/src/main/java/interchange/Interchange.java",
+            "revision": "dd724a8aea2a599d77552def27d3de5a77d4ab02",
+            "start": 5,
+            "symbol": "interchange.Interchange.price"
+          },
+          {
+            "end": 6,
+            "path": "travelcard/src/main/java/travelcard/TravelCard.java",
+            "revision": "b33e5f10efd55418028a2ad75a63c344f9a924dd",
+            "start": 4,
+            "symbol": "travelcard.TravelCard.debit"
+          }
+        ],
+        "status": "matches",
+        "target": "metro.Metro",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 350
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 350
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 350
+          }
+        ]
+      },
+      {
+        "actual": 350,
+        "expectations": [
+          {
+            "expected": 350,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/MetroTest.java",
+                "revision": "04c33db6d39816cac7efbc9a604ba2ca0a3e2e09"
+              }
+            ]
+          }
+        ],
+        "expected": 350,
+        "id": 2,
+        "input": [
+          380,
+          410
+        ],
+        "method": "fare",
+        "methods": [
+          {
+            "end": 7,
+            "path": "metro/src/main/java/metro/Metro.java",
+            "revision": "2e811509c5994d1f5f0bcd210669018e32d7df91",
+            "start": 5,
+            "symbol": "metro.Metro.fare"
+          },
+          {
+            "end": 8,
+            "path": "interchange/src/main/java/interchange/Interchange.java",
+            "revision": "dd724a8aea2a599d77552def27d3de5a77d4ab02",
+            "start": 5,
+            "symbol": "interchange.Interchange.price"
+          },
+          {
+            "end": 6,
+            "path": "travelcard/src/main/java/travelcard/TravelCard.java",
+            "revision": "b33e5f10efd55418028a2ad75a63c344f9a924dd",
+            "start": 4,
+            "symbol": "travelcard.TravelCard.debit"
+          }
+        ],
+        "status": "matches",
+        "target": "metro.Metro",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 350
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 350
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 350
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "connections",
+    "broken": true,
+    "generation": "8b0706457dd15253299da12dd561a35f288080350577f159ee6945bb5319fab5",
+    "ledger": "0ff06e7871dc1380018368a8a87aa847071c9b5efce44446a12b9342bf21d531",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "difference": 1,
+      "matches": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 500,
+        "expectations": [
+          {
+            "expected": 350,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/MetroTest.java",
+                "revision": "04c33db6d39816cac7efbc9a604ba2ca0a3e2e09"
+              }
+            ]
+          }
+        ],
+        "expected": 350,
+        "id": 1,
+        "input": [
+          120,
+          165
+        ],
+        "method": "fare",
+        "methods": [
+          {
+            "end": 7,
+            "path": "metro/src/main/java/metro/Metro.java",
+            "revision": "2e811509c5994d1f5f0bcd210669018e32d7df91",
+            "start": 5,
+            "symbol": "metro.Metro.fare"
+          },
+          {
+            "end": 8,
+            "path": "interchange/src/main/java/interchange/Interchange.java",
+            "revision": "6d5f2a15370eee3f17fd92c9f63c147c2bae8df2",
+            "start": 5,
+            "symbol": "interchange.Interchange.price"
+          },
+          {
+            "end": 6,
+            "path": "travelcard/src/main/java/travelcard/TravelCard.java",
+            "revision": "b33e5f10efd55418028a2ad75a63c344f9a924dd",
+            "start": 4,
+            "symbol": "travelcard.TravelCard.debit"
+          }
+        ],
+        "status": "difference",
+        "target": "metro.Metro",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 500
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 500
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 500
+          }
+        ]
+      },
+      {
+        "actual": 350,
+        "expectations": [
+          {
+            "expected": 350,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/MetroTest.java",
+                "revision": "04c33db6d39816cac7efbc9a604ba2ca0a3e2e09"
+              }
+            ]
+          }
+        ],
+        "expected": 350,
+        "id": 2,
+        "input": [
+          380,
+          410
+        ],
+        "method": "fare",
+        "methods": [
+          {
+            "end": 7,
+            "path": "metro/src/main/java/metro/Metro.java",
+            "revision": "2e811509c5994d1f5f0bcd210669018e32d7df91",
+            "start": 5,
+            "symbol": "metro.Metro.fare"
+          },
+          {
+            "end": 8,
+            "path": "interchange/src/main/java/interchange/Interchange.java",
+            "revision": "6d5f2a15370eee3f17fd92c9f63c147c2bae8df2",
+            "start": 5,
+            "symbol": "interchange.Interchange.price"
+          },
+          {
+            "end": 6,
+            "path": "travelcard/src/main/java/travelcard/TravelCard.java",
+            "revision": "b33e5f10efd55418028a2ad75a63c344f9a924dd",
+            "start": 4,
+            "symbol": "travelcard.TravelCard.debit"
+          }
+        ],
+        "status": "matches",
+        "target": "metro.Metro",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 350
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 350
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 350
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "telemetry",
+    "broken": false,
+    "generation": "38518e6037147f6134f6e10550e51fe7b7a39a688cdf116dd69a58b8218fc57d",
+    "ledger": "4db92bd21a490d06c0bb62b777f9edfdb085929580c92a6c0e4db627e135e73b",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 25,
+        "expectations": [
+          {
+            "expected": 25,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/ConsoleTest.java",
+                "revision": "075fbec87ae63ecffe1d41ed7029f7a57fd4dbbd"
+              }
+            ]
+          }
+        ],
+        "expected": 25,
+        "id": 1,
+        "input": [
+          16384
+        ],
+        "method": "level",
+        "methods": [
+          {
+            "end": 7,
+            "path": "console/src/main/java/console/Console.java",
+            "revision": "7c046b4eaf47107f77b0d4835d381cfbcd03ed3f",
+            "start": 5,
+            "symbol": "console.Console.level"
+          },
+          {
+            "end": 8,
+            "path": "telemetry/src/main/java/telemetry/Telemetry.java",
+            "revision": "8bb415ca65c38050afd015e56e51c25e212cf6f6",
+            "start": 5,
+            "symbol": "telemetry.Telemetry.decode"
+          },
+          {
+            "end": 7,
+            "path": "reading/src/main/java/reading/Reading.java",
+            "revision": "9068f3bcf5b4afef10a3f3a8dc42ab3400fe933c",
+            "start": 4,
+            "symbol": "reading.Reading.scale"
+          }
+        ],
+        "status": "matches",
+        "target": "console.Console",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 25
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 25
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 25
+          }
+        ]
+      },
+      {
+        "actual": 75,
+        "expectations": [
+          {
+            "expected": 75,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/ConsoleTest.java",
+                "revision": "075fbec87ae63ecffe1d41ed7029f7a57fd4dbbd"
+              }
+            ]
+          }
+        ],
+        "expected": 75,
+        "id": 2,
+        "input": [
+          49152
+        ],
+        "method": "level",
+        "methods": [
+          {
+            "end": 7,
+            "path": "console/src/main/java/console/Console.java",
+            "revision": "7c046b4eaf47107f77b0d4835d381cfbcd03ed3f",
+            "start": 5,
+            "symbol": "console.Console.level"
+          },
+          {
+            "end": 8,
+            "path": "telemetry/src/main/java/telemetry/Telemetry.java",
+            "revision": "8bb415ca65c38050afd015e56e51c25e212cf6f6",
+            "start": 5,
+            "symbol": "telemetry.Telemetry.decode"
+          },
+          {
+            "end": 7,
+            "path": "reading/src/main/java/reading/Reading.java",
+            "revision": "9068f3bcf5b4afef10a3f3a8dc42ab3400fe933c",
+            "start": 4,
+            "symbol": "reading.Reading.scale"
+          }
+        ],
+        "status": "matches",
+        "target": "console.Console",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 75
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 75
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 75
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "telemetry",
+    "broken": true,
+    "generation": "51efc0e4071bd5556911f516e3264b30289bb9ace85679362df61af72c1f1257",
+    "ledger": "ddec52c58e7f8ea2ec49adc259791ed375f6264746c45fca5b0416273b923891",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 1,
+      "difference": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 25,
+        "expectations": [
+          {
+            "expected": 25,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/ConsoleTest.java",
+                "revision": "075fbec87ae63ecffe1d41ed7029f7a57fd4dbbd"
+              }
+            ]
+          }
+        ],
+        "expected": 25,
+        "id": 1,
+        "input": [
+          16384
+        ],
+        "method": "level",
+        "methods": [
+          {
+            "end": 7,
+            "path": "console/src/main/java/console/Console.java",
+            "revision": "7c046b4eaf47107f77b0d4835d381cfbcd03ed3f",
+            "start": 5,
+            "symbol": "console.Console.level"
+          },
+          {
+            "end": 8,
+            "path": "telemetry/src/main/java/telemetry/Telemetry.java",
+            "revision": "8bb415ca65c38050afd015e56e51c25e212cf6f6",
+            "start": 5,
+            "symbol": "telemetry.Telemetry.decode"
+          },
+          {
+            "end": 7,
+            "path": "reading/src/main/java/reading/Reading.java",
+            "revision": "c49bec93bbbf45da34f5fd013429313cd99b1486",
+            "start": 4,
+            "symbol": "reading.Reading.scale"
+          }
+        ],
+        "status": "matches",
+        "target": "console.Console",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 25
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 25
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 25
+          }
+        ]
+      },
+      {
+        "actual": 25,
+        "expectations": [
+          {
+            "expected": 75,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/ConsoleTest.java",
+                "revision": "075fbec87ae63ecffe1d41ed7029f7a57fd4dbbd"
+              }
+            ]
+          }
+        ],
+        "expected": 75,
+        "id": 2,
+        "input": [
+          49152
+        ],
+        "method": "level",
+        "methods": [
+          {
+            "end": 7,
+            "path": "console/src/main/java/console/Console.java",
+            "revision": "7c046b4eaf47107f77b0d4835d381cfbcd03ed3f",
+            "start": 5,
+            "symbol": "console.Console.level"
+          },
+          {
+            "end": 8,
+            "path": "telemetry/src/main/java/telemetry/Telemetry.java",
+            "revision": "8bb415ca65c38050afd015e56e51c25e212cf6f6",
+            "start": 5,
+            "symbol": "telemetry.Telemetry.decode"
+          },
+          {
+            "end": 7,
+            "path": "reading/src/main/java/reading/Reading.java",
+            "revision": "c49bec93bbbf45da34f5fd013429313cd99b1486",
+            "start": 4,
+            "symbol": "reading.Reading.scale"
+          }
+        ],
+        "status": "difference",
+        "target": "console.Console",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 25
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 25
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "concurrency",
+    "broken": false,
+    "generation": "168cc77a7f09fdead48a077971c49ee95b3ade38552d2a08d4b1bb392b83730e",
+    "ledger": "0051441ea0b2aed07cccc22b25250977570c5afded73aa81a8ed319851193761",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 3,
+        "expectations": [
+          {
+            "expected": 3,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/StudioTest.java",
+                "revision": "241f498103875d4c27c1475d623f3802db0075a1"
+              }
+            ]
+          }
+        ],
+        "expected": 3,
+        "id": 1,
+        "input": [
+          10,
+          18,
+          15,
+          20
+        ],
+        "method": "shared",
+        "methods": [
+          {
+            "end": 8,
+            "path": "studio/src/main/java/studio/Studio.java",
+            "revision": "1b9a0801542dd90cb3490cf5dd7f4cf79e2ecd13",
+            "start": 5,
+            "symbol": "studio.Studio.shared"
+          },
+          {
+            "end": 7,
+            "path": "sessions/src/main/java/sessions/Sessions.java",
+            "revision": "ca6ba4418900d5c9e49da397266f3ec04c2eb12d",
+            "start": 5,
+            "symbol": "sessions.Sessions.minutes"
+          },
+          {
+            "end": 6,
+            "path": "overlap/src/main/java/overlap/Overlap.java",
+            "revision": "3164bab181a185a09f6be2b30d69b6fb23b6e48a",
+            "start": 4,
+            "symbol": "overlap.Overlap.duration"
+          }
+        ],
+        "status": "matches",
+        "target": "studio.Studio",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 3
+          },
+          {
+            "line": 6,
+            "method": 1,
+            "value": 3
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "actual": 0,
+        "expectations": [
+          {
+            "expected": 0,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/StudioTest.java",
+                "revision": "241f498103875d4c27c1475d623f3802db0075a1"
+              }
+            ]
+          }
+        ],
+        "expected": 0,
+        "id": 2,
+        "input": [
+          8,
+          12,
+          15,
+          18
+        ],
+        "method": "shared",
+        "methods": [
+          {
+            "end": 8,
+            "path": "studio/src/main/java/studio/Studio.java",
+            "revision": "1b9a0801542dd90cb3490cf5dd7f4cf79e2ecd13",
+            "start": 5,
+            "symbol": "studio.Studio.shared"
+          },
+          {
+            "end": 7,
+            "path": "sessions/src/main/java/sessions/Sessions.java",
+            "revision": "ca6ba4418900d5c9e49da397266f3ec04c2eb12d",
+            "start": 5,
+            "symbol": "sessions.Sessions.minutes"
+          },
+          {
+            "end": 6,
+            "path": "overlap/src/main/java/overlap/Overlap.java",
+            "revision": "3164bab181a185a09f6be2b30d69b6fb23b6e48a",
+            "start": 4,
+            "symbol": "overlap.Overlap.duration"
+          }
+        ],
+        "status": "matches",
+        "target": "studio.Studio",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 0
+          },
+          {
+            "line": 6,
+            "method": 1,
+            "value": 0
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "concurrency",
+    "broken": true,
+    "generation": "fa80026eb9689172462f0efc4b07c506295759025af6ff47248aca1826721dea",
+    "ledger": "26a1a720cd204e9391daca39fdfb4b4851202ef19a4205406a9cf2b5a460c61f",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 1,
+      "difference": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 3,
+        "expectations": [
+          {
+            "expected": 3,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/StudioTest.java",
+                "revision": "241f498103875d4c27c1475d623f3802db0075a1"
+              }
+            ]
+          }
+        ],
+        "expected": 3,
+        "id": 1,
+        "input": [
+          10,
+          18,
+          15,
+          20
+        ],
+        "method": "shared",
+        "methods": [
+          {
+            "end": 8,
+            "path": "studio/src/main/java/studio/Studio.java",
+            "revision": "1b9a0801542dd90cb3490cf5dd7f4cf79e2ecd13",
+            "start": 5,
+            "symbol": "studio.Studio.shared"
+          },
+          {
+            "end": 7,
+            "path": "sessions/src/main/java/sessions/Sessions.java",
+            "revision": "ca6ba4418900d5c9e49da397266f3ec04c2eb12d",
+            "start": 5,
+            "symbol": "sessions.Sessions.minutes"
+          },
+          {
+            "end": 6,
+            "path": "overlap/src/main/java/overlap/Overlap.java",
+            "revision": "323945880a1c13d493d7cd1290eaf875381e4725",
+            "start": 4,
+            "symbol": "overlap.Overlap.duration"
+          }
+        ],
+        "status": "matches",
+        "target": "studio.Studio",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 3
+          },
+          {
+            "line": 6,
+            "method": 1,
+            "value": 3
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "actual": 3,
+        "expectations": [
+          {
+            "expected": 0,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/StudioTest.java",
+                "revision": "241f498103875d4c27c1475d623f3802db0075a1"
+              }
+            ]
+          }
+        ],
+        "expected": 0,
+        "id": 2,
+        "input": [
+          8,
+          12,
+          15,
+          18
+        ],
+        "method": "shared",
+        "methods": [
+          {
+            "end": 8,
+            "path": "studio/src/main/java/studio/Studio.java",
+            "revision": "1b9a0801542dd90cb3490cf5dd7f4cf79e2ecd13",
+            "start": 5,
+            "symbol": "studio.Studio.shared"
+          },
+          {
+            "end": 7,
+            "path": "sessions/src/main/java/sessions/Sessions.java",
+            "revision": "ca6ba4418900d5c9e49da397266f3ec04c2eb12d",
+            "start": 5,
+            "symbol": "sessions.Sessions.minutes"
+          },
+          {
+            "end": 6,
+            "path": "overlap/src/main/java/overlap/Overlap.java",
+            "revision": "323945880a1c13d493d7cd1290eaf875381e4725",
+            "start": 4,
+            "symbol": "overlap.Overlap.duration"
+          }
+        ],
+        "status": "difference",
+        "target": "studio.Studio",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 3
+          },
+          {
+            "line": 6,
+            "method": 1,
+            "value": 3
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "lottery",
+    "broken": false,
+    "generation": "90f3db00c701d996daa408e0553719befe3631afa6a5fd9d2cf610d04dd76d00",
+    "ledger": "4ac084ce81fd5f44c903713f41c12e1ef2911e3a41902f4138f4247466c6bfa0",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 2,
+        "expectations": [
+          {
+            "expected": 2,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/ContestTest.java",
+                "revision": "2f98657b8143239b05df129c13fc55397b07239d"
+              }
+            ]
+          }
+        ],
+        "expected": 2,
+        "id": 1,
+        "input": [
+          3,
+          5,
+          4
+        ],
+        "method": "winner",
+        "methods": [
+          {
+            "end": 8,
+            "path": "contest/src/main/java/contest/Contest.java",
+            "revision": "77dd0ca149efb739a12e9c676ddf6c6b3c32be5b",
+            "start": 5,
+            "symbol": "contest.Contest.winner"
+          },
+          {
+            "end": 8,
+            "path": "standings/src/main/java/standings/Standings.java",
+            "revision": "d4bf5432aa63e0ebf5192efb564a293390db35c5",
+            "start": 5,
+            "symbol": "standings.Standings.select"
+          },
+          {
+            "end": 7,
+            "path": "podium/src/main/java/podium/Podium.java",
+            "revision": "e665d8e8fe950c504067f4a3bae727ae6bc336b7",
+            "start": 4,
+            "symbol": "podium.Podium.team"
+          }
+        ],
+        "status": "matches",
+        "target": "contest.Contest",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "actual": 2,
+        "expectations": [
+          {
+            "expected": 2,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/ContestTest.java",
+                "revision": "2f98657b8143239b05df129c13fc55397b07239d"
+              }
+            ]
+          }
+        ],
+        "expected": 2,
+        "id": 2,
+        "input": [
+          6,
+          6,
+          3
+        ],
+        "method": "winner",
+        "methods": [
+          {
+            "end": 8,
+            "path": "contest/src/main/java/contest/Contest.java",
+            "revision": "77dd0ca149efb739a12e9c676ddf6c6b3c32be5b",
+            "start": 5,
+            "symbol": "contest.Contest.winner"
+          },
+          {
+            "end": 8,
+            "path": "standings/src/main/java/standings/Standings.java",
+            "revision": "d4bf5432aa63e0ebf5192efb564a293390db35c5",
+            "start": 5,
+            "symbol": "standings.Standings.select"
+          },
+          {
+            "end": 7,
+            "path": "podium/src/main/java/podium/Podium.java",
+            "revision": "e665d8e8fe950c504067f4a3bae727ae6bc336b7",
+            "start": 4,
+            "symbol": "podium.Podium.team"
+          }
+        ],
+        "status": "matches",
+        "target": "contest.Contest",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "lottery",
+    "broken": true,
+    "generation": "9ba349f85daa5b8b9a63236b442469b105c3e618dd2823dae9930f9d4b3fc171",
+    "ledger": "82db08b5a026ea232b148800e905782738bfc73766a51077434c53a2c29307ab",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 1,
+      "difference": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 5,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 2,
+        "expectations": [
+          {
+            "expected": 2,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/ContestTest.java",
+                "revision": "2f98657b8143239b05df129c13fc55397b07239d"
+              }
+            ]
+          }
+        ],
+        "expected": 2,
+        "id": 1,
+        "input": [
+          3,
+          5,
+          4
+        ],
+        "method": "winner",
+        "methods": [
+          {
+            "end": 8,
+            "path": "contest/src/main/java/contest/Contest.java",
+            "revision": "77dd0ca149efb739a12e9c676ddf6c6b3c32be5b",
+            "start": 5,
+            "symbol": "contest.Contest.winner"
+          },
+          {
+            "end": 8,
+            "path": "standings/src/main/java/standings/Standings.java",
+            "revision": "696798852f8b183ff77fa518352e7b602227da30",
+            "start": 5,
+            "symbol": "standings.Standings.select"
+          },
+          {
+            "end": 7,
+            "path": "podium/src/main/java/podium/Podium.java",
+            "revision": "e665d8e8fe950c504067f4a3bae727ae6bc336b7",
+            "start": 4,
+            "symbol": "podium.Podium.team"
+          }
+        ],
+        "status": "matches",
+        "target": "contest.Contest",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "actual": 1,
+        "expectations": [
+          {
+            "expected": 2,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/ContestTest.java",
+                "revision": "2f98657b8143239b05df129c13fc55397b07239d"
+              }
+            ]
+          }
+        ],
+        "expected": 2,
+        "id": 2,
+        "input": [
+          6,
+          6,
+          3
+        ],
+        "method": "winner",
+        "methods": [
+          {
+            "end": 8,
+            "path": "contest/src/main/java/contest/Contest.java",
+            "revision": "77dd0ca149efb739a12e9c676ddf6c6b3c32be5b",
+            "start": 5,
+            "symbol": "contest.Contest.winner"
+          },
+          {
+            "end": 8,
+            "path": "standings/src/main/java/standings/Standings.java",
+            "revision": "696798852f8b183ff77fa518352e7b602227da30",
+            "start": 5,
+            "symbol": "standings.Standings.select"
+          },
+          {
+            "end": 7,
+            "path": "podium/src/main/java/podium/Podium.java",
+            "revision": "e665d8e8fe950c504067f4a3bae727ae6bc336b7",
+            "start": 4,
+            "symbol": "podium.Podium.team"
+          }
+        ],
+        "status": "difference",
+        "target": "contest.Contest",
+        "trace": [
+          {
+            "line": 6,
+            "method": 1,
+            "value": 1
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "repayment",
+    "broken": false,
+    "generation": "338d851137981d0503e54c1d03da328f86353b87ed62be0277e264cdecb9953b",
+    "ledger": "54bb0ebbda894990e1a8788360aee4698654998fe936c22e0b43e2143b41090f",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 350,
+        "expectations": [
+          {
+            "expected": 350,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/StatementTest.java",
+                "revision": "257ebec0a0a5548ec4134f22cf9ba8ec970f3e72"
+              }
+            ]
+          }
+        ],
+        "expected": 350,
+        "id": 1,
+        "input": [
+          350,
+          65,
+          20
+        ],
+        "method": "balance",
+        "methods": [
+          {
+            "end": 8,
+            "path": "statement/src/main/java/statement/Statement.java",
+            "revision": "f29812a54e050d3270495557f68634e6929ea91f",
+            "start": 5,
+            "symbol": "statement.Statement.balance"
+          },
+          {
+            "end": 8,
+            "path": "allocation/src/main/java/allocation/Allocation.java",
+            "revision": "2954f75a039b7259cb48805c214ed2bd54f1283b",
+            "start": 5,
+            "symbol": "allocation.Allocation.apply"
+          },
+          {
+            "end": 6,
+            "path": "principal/src/main/java/principal/Principal.java",
+            "revision": "c20439ebe8e06beec2f6459b9d77340c295074e9",
+            "start": 4,
+            "symbol": "principal.Principal.reduce"
+          }
+        ],
+        "status": "matches",
+        "target": "statement.Statement",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 350
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 350
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 350
+          }
+        ]
+      },
+      {
+        "actual": 450,
+        "expectations": [
+          {
+            "expected": 450,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/StatementTest.java",
+                "revision": "257ebec0a0a5548ec4134f22cf9ba8ec970f3e72"
+              }
+            ]
+          }
+        ],
+        "expected": 450,
+        "id": 2,
+        "input": [
+          500,
+          30,
+          80
+        ],
+        "method": "balance",
+        "methods": [
+          {
+            "end": 8,
+            "path": "statement/src/main/java/statement/Statement.java",
+            "revision": "f29812a54e050d3270495557f68634e6929ea91f",
+            "start": 5,
+            "symbol": "statement.Statement.balance"
+          },
+          {
+            "end": 8,
+            "path": "allocation/src/main/java/allocation/Allocation.java",
+            "revision": "2954f75a039b7259cb48805c214ed2bd54f1283b",
+            "start": 5,
+            "symbol": "allocation.Allocation.apply"
+          },
+          {
+            "end": 6,
+            "path": "principal/src/main/java/principal/Principal.java",
+            "revision": "c20439ebe8e06beec2f6459b9d77340c295074e9",
+            "start": 4,
+            "symbol": "principal.Principal.reduce"
+          }
+        ],
+        "status": "matches",
+        "target": "statement.Statement",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 450
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 450
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "repayment",
+    "broken": true,
+    "generation": "c1cfff56d27a86166a958200750b7cd2723461dd66b7d4cdd780fb2d79e7e647",
+    "ledger": "c68ab5b30e592fbefb7048cfc38c582b28c49aad5e89757c25f1481771da4c1e",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "difference": 1,
+      "matches": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 395,
+        "expectations": [
+          {
+            "expected": 350,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/StatementTest.java",
+                "revision": "257ebec0a0a5548ec4134f22cf9ba8ec970f3e72"
+              }
+            ]
+          }
+        ],
+        "expected": 350,
+        "id": 1,
+        "input": [
+          350,
+          65,
+          20
+        ],
+        "method": "balance",
+        "methods": [
+          {
+            "end": 8,
+            "path": "statement/src/main/java/statement/Statement.java",
+            "revision": "f29812a54e050d3270495557f68634e6929ea91f",
+            "start": 5,
+            "symbol": "statement.Statement.balance"
+          },
+          {
+            "end": 8,
+            "path": "allocation/src/main/java/allocation/Allocation.java",
+            "revision": "3c4ff08fb4f009ed3f2b4515a7c33df948224ea2",
+            "start": 5,
+            "symbol": "allocation.Allocation.apply"
+          },
+          {
+            "end": 6,
+            "path": "principal/src/main/java/principal/Principal.java",
+            "revision": "c20439ebe8e06beec2f6459b9d77340c295074e9",
+            "start": 4,
+            "symbol": "principal.Principal.reduce"
+          }
+        ],
+        "status": "difference",
+        "target": "statement.Statement",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 395
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 395
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 395
+          }
+        ]
+      },
+      {
+        "actual": 450,
+        "expectations": [
+          {
+            "expected": 450,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/StatementTest.java",
+                "revision": "257ebec0a0a5548ec4134f22cf9ba8ec970f3e72"
+              }
+            ]
+          }
+        ],
+        "expected": 450,
+        "id": 2,
+        "input": [
+          500,
+          30,
+          80
+        ],
+        "method": "balance",
+        "methods": [
+          {
+            "end": 8,
+            "path": "statement/src/main/java/statement/Statement.java",
+            "revision": "f29812a54e050d3270495557f68634e6929ea91f",
+            "start": 5,
+            "symbol": "statement.Statement.balance"
+          },
+          {
+            "end": 8,
+            "path": "allocation/src/main/java/allocation/Allocation.java",
+            "revision": "3c4ff08fb4f009ed3f2b4515a7c33df948224ea2",
+            "start": 5,
+            "symbol": "allocation.Allocation.apply"
+          },
+          {
+            "end": 6,
+            "path": "principal/src/main/java/principal/Principal.java",
+            "revision": "c20439ebe8e06beec2f6459b9d77340c295074e9",
+            "start": 4,
+            "symbol": "principal.Principal.reduce"
+          }
+        ],
+        "status": "matches",
+        "target": "statement.Statement",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 450
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 450
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "rotation",
+    "broken": false,
+    "generation": "1a2ce9362e4c2741c2ff07c0d8032ab49f001bf55db7ce433e98d1ad7d1beaa4",
+    "ledger": "de6f47da60e9f34eb817b16563171b36fb6a0c0e81823f31e8e2e3bd8ef86fdf",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 270,
+        "expectations": [
+          {
+            "expected": 270,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/FixtureTest.java",
+                "revision": "58893fb2165183dc983874222e63393da65d9c36"
+              }
+            ]
+          }
+        ],
+        "expected": 270,
+        "id": 1,
+        "input": [
+          1,
+          2
+        ],
+        "method": "direction",
+        "methods": [
+          {
+            "end": 7,
+            "path": "fixture/src/main/java/fixture/Fixture.java",
+            "revision": "785d9c0df971d32406ecc1f42e9c8ed9b725c30a",
+            "start": 5,
+            "symbol": "fixture.Fixture.direction"
+          },
+          {
+            "end": 8,
+            "path": "turntable/src/main/java/turntable/Turntable.java",
+            "revision": "45e94df9ca778522038ad9708fe871c92cfcc212",
+            "start": 5,
+            "symbol": "turntable.Turntable.rotate"
+          },
+          {
+            "end": 6,
+            "path": "bearing/src/main/java/bearing/Bearing.java",
+            "revision": "a255e6a8eab1211953a6695a10d5c6622dd79e49",
+            "start": 4,
+            "symbol": "bearing.Bearing.degrees"
+          }
+        ],
+        "status": "matches",
+        "target": "fixture.Fixture",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 270
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 270
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 270
+          }
+        ]
+      },
+      {
+        "actual": 180,
+        "expectations": [
+          {
+            "expected": 180,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/FixtureTest.java",
+                "revision": "58893fb2165183dc983874222e63393da65d9c36"
+              }
+            ]
+          }
+        ],
+        "expected": 180,
+        "id": 2,
+        "input": [
+          3,
+          1
+        ],
+        "method": "direction",
+        "methods": [
+          {
+            "end": 7,
+            "path": "fixture/src/main/java/fixture/Fixture.java",
+            "revision": "785d9c0df971d32406ecc1f42e9c8ed9b725c30a",
+            "start": 5,
+            "symbol": "fixture.Fixture.direction"
+          },
+          {
+            "end": 8,
+            "path": "turntable/src/main/java/turntable/Turntable.java",
+            "revision": "45e94df9ca778522038ad9708fe871c92cfcc212",
+            "start": 5,
+            "symbol": "turntable.Turntable.rotate"
+          },
+          {
+            "end": 6,
+            "path": "bearing/src/main/java/bearing/Bearing.java",
+            "revision": "a255e6a8eab1211953a6695a10d5c6622dd79e49",
+            "start": 4,
+            "symbol": "bearing.Bearing.degrees"
+          }
+        ],
+        "status": "matches",
+        "target": "fixture.Fixture",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 180
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 180
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 180
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "rotation",
+    "broken": true,
+    "generation": "4491d7501dc5c0f6355fbaa1f577a649d3441e44bf85ad7eda03706dcf67f1b4",
+    "ledger": "228d6c7d66e5e187e0d0ed2b0c473d7f62509e4f7e0a498d745b72fa135db6d5",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "difference": 1,
+      "matches": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 90,
+        "expectations": [
+          {
+            "expected": 270,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/FixtureTest.java",
+                "revision": "58893fb2165183dc983874222e63393da65d9c36"
+              }
+            ]
+          }
+        ],
+        "expected": 270,
+        "id": 1,
+        "input": [
+          1,
+          2
+        ],
+        "method": "direction",
+        "methods": [
+          {
+            "end": 7,
+            "path": "fixture/src/main/java/fixture/Fixture.java",
+            "revision": "785d9c0df971d32406ecc1f42e9c8ed9b725c30a",
+            "start": 5,
+            "symbol": "fixture.Fixture.direction"
+          },
+          {
+            "end": 8,
+            "path": "turntable/src/main/java/turntable/Turntable.java",
+            "revision": "5a0cf5bbbee07dd310c54cb3400fa8447a0433e0",
+            "start": 5,
+            "symbol": "turntable.Turntable.rotate"
+          },
+          {
+            "end": 6,
+            "path": "bearing/src/main/java/bearing/Bearing.java",
+            "revision": "a255e6a8eab1211953a6695a10d5c6622dd79e49",
+            "start": 4,
+            "symbol": "bearing.Bearing.degrees"
+          }
+        ],
+        "status": "difference",
+        "target": "fixture.Fixture",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 90
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 90
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 90
+          }
+        ]
+      },
+      {
+        "actual": 180,
+        "expectations": [
+          {
+            "expected": 180,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/FixtureTest.java",
+                "revision": "58893fb2165183dc983874222e63393da65d9c36"
+              }
+            ]
+          }
+        ],
+        "expected": 180,
+        "id": 2,
+        "input": [
+          3,
+          1
+        ],
+        "method": "direction",
+        "methods": [
+          {
+            "end": 7,
+            "path": "fixture/src/main/java/fixture/Fixture.java",
+            "revision": "785d9c0df971d32406ecc1f42e9c8ed9b725c30a",
+            "start": 5,
+            "symbol": "fixture.Fixture.direction"
+          },
+          {
+            "end": 8,
+            "path": "turntable/src/main/java/turntable/Turntable.java",
+            "revision": "5a0cf5bbbee07dd310c54cb3400fa8447a0433e0",
+            "start": 5,
+            "symbol": "turntable.Turntable.rotate"
+          },
+          {
+            "end": 6,
+            "path": "bearing/src/main/java/bearing/Bearing.java",
+            "revision": "a255e6a8eab1211953a6695a10d5c6622dd79e49",
+            "start": 4,
+            "symbol": "bearing.Bearing.degrees"
+          }
+        ],
+        "status": "matches",
+        "target": "fixture.Fixture",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 180
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 180
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 180
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "appointments",
+    "broken": false,
+    "generation": "2bba869e63bf3fd3d989d06f6fc340768db2a547e90c552cfe27a706f959c475",
+    "ledger": "27f9d486cf584cccacbe52b3c294e1e8f49e9428427934ba052983c63c879cc7",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 495,
+        "expectations": [
+          {
+            "expected": 495,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/BookingTest.java",
+                "revision": "3445e1882f45f12d1966e163f15d353382cd1124"
+              }
+            ]
+          }
+        ],
+        "expected": 495,
+        "id": 1,
+        "input": [
+          10,
+          14
+        ],
+        "method": "slot",
+        "methods": [
+          {
+            "end": 8,
+            "path": "booking/src/main/java/booking/Booking.java",
+            "revision": "683d9b72a5d87c7297c6c7a920dd45b85ccdb8db",
+            "start": 5,
+            "symbol": "booking.Booking.slot"
+          },
+          {
+            "end": 8,
+            "path": "availability/src/main/java/availability/Availability.java",
+            "revision": "f9db341f63a8454c870c37ead52fc5d928d87a0d",
+            "start": 5,
+            "symbol": "availability.Availability.first"
+          },
+          {
+            "end": 6,
+            "path": "timeslots/src/main/java/timeslots/Timeslots.java",
+            "revision": "c4c5d484af6fec81c5cf940fd104086dcf45d4d5",
+            "start": 4,
+            "symbol": "timeslots.Timeslots.minute"
+          }
+        ],
+        "status": "matches",
+        "target": "booking.Booking",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 495
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 495
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 495
+          }
+        ]
+      },
+      {
+        "actual": 510,
+        "expectations": [
+          {
+            "expected": 510,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/BookingTest.java",
+                "revision": "3445e1882f45f12d1966e163f15d353382cd1124"
+              }
+            ]
+          }
+        ],
+        "expected": 510,
+        "id": 2,
+        "input": [
+          12,
+          6
+        ],
+        "method": "slot",
+        "methods": [
+          {
+            "end": 8,
+            "path": "booking/src/main/java/booking/Booking.java",
+            "revision": "683d9b72a5d87c7297c6c7a920dd45b85ccdb8db",
+            "start": 5,
+            "symbol": "booking.Booking.slot"
+          },
+          {
+            "end": 8,
+            "path": "availability/src/main/java/availability/Availability.java",
+            "revision": "f9db341f63a8454c870c37ead52fc5d928d87a0d",
+            "start": 5,
+            "symbol": "availability.Availability.first"
+          },
+          {
+            "end": 6,
+            "path": "timeslots/src/main/java/timeslots/Timeslots.java",
+            "revision": "c4c5d484af6fec81c5cf940fd104086dcf45d4d5",
+            "start": 4,
+            "symbol": "timeslots.Timeslots.minute"
+          }
+        ],
+        "status": "matches",
+        "target": "booking.Booking",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 510
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 510
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 510
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "appointments",
+    "broken": true,
+    "generation": "d6bf1a271d4e5410ccbc8202a83af3546ce11266fa676107c1e0e4e34ffb75e2",
+    "ledger": "f12de0259f13d97ab9ad577122323b0acbeaddc45c183b60405a519a16459243",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 1,
+      "difference": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 495,
+        "expectations": [
+          {
+            "expected": 495,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/BookingTest.java",
+                "revision": "3445e1882f45f12d1966e163f15d353382cd1124"
+              }
+            ]
+          }
+        ],
+        "expected": 495,
+        "id": 1,
+        "input": [
+          10,
+          14
+        ],
+        "method": "slot",
+        "methods": [
+          {
+            "end": 8,
+            "path": "booking/src/main/java/booking/Booking.java",
+            "revision": "4806b6560a3f714a900e356f7415b71c9e0782df",
+            "start": 5,
+            "symbol": "booking.Booking.slot"
+          },
+          {
+            "end": 8,
+            "path": "availability/src/main/java/availability/Availability.java",
+            "revision": "f9db341f63a8454c870c37ead52fc5d928d87a0d",
+            "start": 5,
+            "symbol": "availability.Availability.first"
+          },
+          {
+            "end": 6,
+            "path": "timeslots/src/main/java/timeslots/Timeslots.java",
+            "revision": "c4c5d484af6fec81c5cf940fd104086dcf45d4d5",
+            "start": 4,
+            "symbol": "timeslots.Timeslots.minute"
+          }
+        ],
+        "status": "matches",
+        "target": "booking.Booking",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 495
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 495
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 495
+          }
+        ]
+      },
+      {
+        "actual": 495,
+        "expectations": [
+          {
+            "expected": 510,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/BookingTest.java",
+                "revision": "3445e1882f45f12d1966e163f15d353382cd1124"
+              }
+            ]
+          }
+        ],
+        "expected": 510,
+        "id": 2,
+        "input": [
+          12,
+          6
+        ],
+        "method": "slot",
+        "methods": [
+          {
+            "end": 8,
+            "path": "booking/src/main/java/booking/Booking.java",
+            "revision": "4806b6560a3f714a900e356f7415b71c9e0782df",
+            "start": 5,
+            "symbol": "booking.Booking.slot"
+          },
+          {
+            "end": 8,
+            "path": "availability/src/main/java/availability/Availability.java",
+            "revision": "f9db341f63a8454c870c37ead52fc5d928d87a0d",
+            "start": 5,
+            "symbol": "availability.Availability.first"
+          },
+          {
+            "end": 6,
+            "path": "timeslots/src/main/java/timeslots/Timeslots.java",
+            "revision": "c4c5d484af6fec81c5cf940fd104086dcf45d4d5",
+            "start": 4,
+            "symbol": "timeslots.Timeslots.minute"
+          }
+        ],
+        "status": "difference",
+        "target": "booking.Booking",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 495
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 495
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 495
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "recovery",
+    "broken": false,
+    "generation": "508707c578e11f83385d8a08368f26585eca147d5992167518902ab254e5b4eb",
+    "ledger": "f502940b68e2e61c63de7432b3d71fcac09b0a62dc8e4d2544dd28d6840022ff",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 180,
+        "expectations": [
+          {
+            "expected": 180,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/SchedulerTest.java",
+                "revision": "efae0b35adbc788ed50efeda7f182f8a996d7440"
+              }
+            ]
+          }
+        ],
+        "expected": 180,
+        "id": 1,
+        "input": [
+          120,
+          4
+        ],
+        "method": "next",
+        "methods": [
+          {
+            "end": 7,
+            "path": "scheduler/src/main/java/scheduler/Scheduler.java",
+            "revision": "b9fe6f9450321373b3a35ae05185dfa06868e85e",
+            "start": 5,
+            "symbol": "scheduler.Scheduler.next"
+          },
+          {
+            "end": 12,
+            "path": "backoff/src/main/java/backoff/Backoff.java",
+            "revision": "0ebb9048a8eda20a83d8ddd77337690b840ceb9b",
+            "start": 5,
+            "symbol": "backoff.Backoff.seconds"
+          },
+          {
+            "end": 6,
+            "path": "delay/src/main/java/delay/Delay.java",
+            "revision": "45333e94394842f689be8d9eb81ef096b1cc2c42",
+            "start": 4,
+            "symbol": "delay.Delay.bound"
+          }
+        ],
+        "status": "matches",
+        "target": "scheduler.Scheduler",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 60
+          },
+          {
+            "line": 11,
+            "method": 1,
+            "value": 60
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 180
+          }
+        ]
+      },
+      {
+        "actual": 110,
+        "expectations": [
+          {
+            "expected": 110,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/SchedulerTest.java",
+                "revision": "efae0b35adbc788ed50efeda7f182f8a996d7440"
+              }
+            ]
+          }
+        ],
+        "expected": 110,
+        "id": 2,
+        "input": [
+          90,
+          2
+        ],
+        "method": "next",
+        "methods": [
+          {
+            "end": 7,
+            "path": "scheduler/src/main/java/scheduler/Scheduler.java",
+            "revision": "b9fe6f9450321373b3a35ae05185dfa06868e85e",
+            "start": 5,
+            "symbol": "scheduler.Scheduler.next"
+          },
+          {
+            "end": 12,
+            "path": "backoff/src/main/java/backoff/Backoff.java",
+            "revision": "0ebb9048a8eda20a83d8ddd77337690b840ceb9b",
+            "start": 5,
+            "symbol": "backoff.Backoff.seconds"
+          },
+          {
+            "end": 6,
+            "path": "delay/src/main/java/delay/Delay.java",
+            "revision": "45333e94394842f689be8d9eb81ef096b1cc2c42",
+            "start": 4,
+            "symbol": "delay.Delay.bound"
+          }
+        ],
+        "status": "matches",
+        "target": "scheduler.Scheduler",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 20
+          },
+          {
+            "line": 11,
+            "method": 1,
+            "value": 20
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 110
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "recovery",
+    "broken": true,
+    "generation": "8d5a49c0eaa135ba1469c5acee71ddcc69495d09546baccfea5fc5fde35e3608",
+    "ledger": "dd0004c0ac2b2f03a315138e443667924b4dfcc5eb72e5977302be1fefcdc437",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "difference": 1,
+      "matches": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 140,
+        "expectations": [
+          {
+            "expected": 180,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/SchedulerTest.java",
+                "revision": "efae0b35adbc788ed50efeda7f182f8a996d7440"
+              }
+            ]
+          }
+        ],
+        "expected": 180,
+        "id": 1,
+        "input": [
+          120,
+          4
+        ],
+        "method": "next",
+        "methods": [
+          {
+            "end": 7,
+            "path": "scheduler/src/main/java/scheduler/Scheduler.java",
+            "revision": "b9fe6f9450321373b3a35ae05185dfa06868e85e",
+            "start": 5,
+            "symbol": "scheduler.Scheduler.next"
+          },
+          {
+            "end": 12,
+            "path": "backoff/src/main/java/backoff/Backoff.java",
+            "revision": "0ebb9048a8eda20a83d8ddd77337690b840ceb9b",
+            "start": 5,
+            "symbol": "backoff.Backoff.seconds"
+          },
+          {
+            "end": 6,
+            "path": "delay/src/main/java/delay/Delay.java",
+            "revision": "5b70dcb0bcc79bec7d90b28ddb7d9db080e45709",
+            "start": 4,
+            "symbol": "delay.Delay.bound"
+          }
+        ],
+        "status": "difference",
+        "target": "scheduler.Scheduler",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 20
+          },
+          {
+            "line": 11,
+            "method": 1,
+            "value": 20
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 140
+          }
+        ]
+      },
+      {
+        "actual": 110,
+        "expectations": [
+          {
+            "expected": 110,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/SchedulerTest.java",
+                "revision": "efae0b35adbc788ed50efeda7f182f8a996d7440"
+              }
+            ]
+          }
+        ],
+        "expected": 110,
+        "id": 2,
+        "input": [
+          90,
+          2
+        ],
+        "method": "next",
+        "methods": [
+          {
+            "end": 7,
+            "path": "scheduler/src/main/java/scheduler/Scheduler.java",
+            "revision": "b9fe6f9450321373b3a35ae05185dfa06868e85e",
+            "start": 5,
+            "symbol": "scheduler.Scheduler.next"
+          },
+          {
+            "end": 12,
+            "path": "backoff/src/main/java/backoff/Backoff.java",
+            "revision": "0ebb9048a8eda20a83d8ddd77337690b840ceb9b",
+            "start": 5,
+            "symbol": "backoff.Backoff.seconds"
+          },
+          {
+            "end": 6,
+            "path": "delay/src/main/java/delay/Delay.java",
+            "revision": "5b70dcb0bcc79bec7d90b28ddb7d9db080e45709",
+            "start": 4,
+            "symbol": "delay.Delay.bound"
+          }
+        ],
+        "status": "matches",
+        "target": "scheduler.Scheduler",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 20
+          },
+          {
+            "line": 11,
+            "method": 1,
+            "value": 20
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 110
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "parcels",
+    "broken": false,
+    "generation": "4910c26b13d2539e58f1affdbbe36bb62f0df833328ccc8a173370786286592f",
+    "ledger": "0b693916e47a7a1f38a9bcc2f9b044cbeb73e386604e34d1285b74de483aeffd",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 750,
+        "expectations": [
+          {
+            "expected": 750,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/CounterTest.java",
+                "revision": "9c443e2100892eb22016bdfdf6c8ea7978149581"
+              }
+            ]
+          }
+        ],
+        "expected": 750,
+        "id": 1,
+        "input": [
+          10,
+          10,
+          20
+        ],
+        "method": "quote",
+        "methods": [
+          {
+            "end": 7,
+            "path": "counter/src/main/java/counter/Counter.java",
+            "revision": "43680bcde00bfa12cc64d9780025c11933309c77",
+            "start": 5,
+            "symbol": "counter.Counter.quote"
+          },
+          {
+            "end": 8,
+            "path": "dimension/src/main/java/dimension/Dimension.java",
+            "revision": "08189861b1abea81b5ef1457cf03f90a823d59f5",
+            "start": 5,
+            "symbol": "dimension.Dimension.quote"
+          },
+          {
+            "end": 7,
+            "path": "postage/src/main/java/postage/Postage.java",
+            "revision": "47497e5b36fa70a91f0190cedd31351a0e4d5a89",
+            "start": 4,
+            "symbol": "postage.Postage.rate"
+          }
+        ],
+        "status": "matches",
+        "target": "counter.Counter",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 750
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 750
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 750
+          }
+        ]
+      },
+      {
+        "actual": 750,
+        "expectations": [
+          {
+            "expected": 750,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/CounterTest.java",
+                "revision": "9c443e2100892eb22016bdfdf6c8ea7978149581"
+              }
+            ]
+          }
+        ],
+        "expected": 750,
+        "id": 2,
+        "input": [
+          50,
+          20,
+          5
+        ],
+        "method": "quote",
+        "methods": [
+          {
+            "end": 7,
+            "path": "counter/src/main/java/counter/Counter.java",
+            "revision": "43680bcde00bfa12cc64d9780025c11933309c77",
+            "start": 5,
+            "symbol": "counter.Counter.quote"
+          },
+          {
+            "end": 8,
+            "path": "dimension/src/main/java/dimension/Dimension.java",
+            "revision": "08189861b1abea81b5ef1457cf03f90a823d59f5",
+            "start": 5,
+            "symbol": "dimension.Dimension.quote"
+          },
+          {
+            "end": 7,
+            "path": "postage/src/main/java/postage/Postage.java",
+            "revision": "47497e5b36fa70a91f0190cedd31351a0e4d5a89",
+            "start": 4,
+            "symbol": "postage.Postage.rate"
+          }
+        ],
+        "status": "matches",
+        "target": "counter.Counter",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 750
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 750
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 750
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "parcels",
+    "broken": true,
+    "generation": "72664ec3afcab1cbc5dd225587af3c4fc9c4d14457f7fd5bd636bd6fb689dbec",
+    "ledger": "437e68e175bcb5256ee1625ad664c3b054658baafc33b46f22b873f5497340ae",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 1,
+      "difference": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 750,
+        "expectations": [
+          {
+            "expected": 750,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/CounterTest.java",
+                "revision": "9c443e2100892eb22016bdfdf6c8ea7978149581"
+              }
+            ]
+          }
+        ],
+        "expected": 750,
+        "id": 1,
+        "input": [
+          10,
+          10,
+          20
+        ],
+        "method": "quote",
+        "methods": [
+          {
+            "end": 7,
+            "path": "counter/src/main/java/counter/Counter.java",
+            "revision": "9b38e50838464d09fde610652485cc0fd614546a",
+            "start": 5,
+            "symbol": "counter.Counter.quote"
+          },
+          {
+            "end": 8,
+            "path": "dimension/src/main/java/dimension/Dimension.java",
+            "revision": "08189861b1abea81b5ef1457cf03f90a823d59f5",
+            "start": 5,
+            "symbol": "dimension.Dimension.quote"
+          },
+          {
+            "end": 7,
+            "path": "postage/src/main/java/postage/Postage.java",
+            "revision": "47497e5b36fa70a91f0190cedd31351a0e4d5a89",
+            "start": 4,
+            "symbol": "postage.Postage.rate"
+          }
+        ],
+        "status": "matches",
+        "target": "counter.Counter",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 750
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 750
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 750
+          }
+        ]
+      },
+      {
+        "actual": 1200,
+        "expectations": [
+          {
+            "expected": 750,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/CounterTest.java",
+                "revision": "9c443e2100892eb22016bdfdf6c8ea7978149581"
+              }
+            ]
+          }
+        ],
+        "expected": 750,
+        "id": 2,
+        "input": [
+          50,
+          20,
+          5
+        ],
+        "method": "quote",
+        "methods": [
+          {
+            "end": 7,
+            "path": "counter/src/main/java/counter/Counter.java",
+            "revision": "9b38e50838464d09fde610652485cc0fd614546a",
+            "start": 5,
+            "symbol": "counter.Counter.quote"
+          },
+          {
+            "end": 8,
+            "path": "dimension/src/main/java/dimension/Dimension.java",
+            "revision": "08189861b1abea81b5ef1457cf03f90a823d59f5",
+            "start": 5,
+            "symbol": "dimension.Dimension.quote"
+          },
+          {
+            "end": 7,
+            "path": "postage/src/main/java/postage/Postage.java",
+            "revision": "47497e5b36fa70a91f0190cedd31351a0e4d5a89",
+            "start": 4,
+            "symbol": "postage.Postage.rate"
+          }
+        ],
+        "status": "difference",
+        "target": "counter.Counter",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 1200
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 1200
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 1200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "queues",
+    "broken": false,
+    "generation": "fc873f5073514f3c8e544d7b38ae4b3ad67346f407238f891c45f52986cb61a1",
+    "ledger": "ec577ee4075fcd3ba4dca82e4a1180e3eec877f7221e4793d71eb43e404ff967",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 7,
+        "expectations": [
+          {
+            "expected": 7,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/IntakeTest.java",
+                "revision": "3cb9463d7e99b8e4a63d06146768d47137b9d091"
+              }
+            ]
+          }
+        ],
+        "expected": 7,
+        "id": 1,
+        "input": [
+          15,
+          5
+        ],
+        "method": "capacity",
+        "methods": [
+          {
+            "end": 8,
+            "path": "intake/src/main/java/intake/Intake.java",
+            "revision": "ca698697fc225f104dbf26f210052942209474c4",
+            "start": 5,
+            "symbol": "intake.Intake.capacity"
+          },
+          {
+            "end": 8,
+            "path": "pool/src/main/java/pool/Pool.java",
+            "revision": "24eb24c1e2db6240e85bebf529ded722fdf15e31",
+            "start": 5,
+            "symbol": "pool.Pool.allocate"
+          },
+          {
+            "end": 7,
+            "path": "workers/src/main/java/workers/Workers.java",
+            "revision": "94761288a8ae4d4696b61b2419e8eb78a0b10d9d",
+            "start": 4,
+            "symbol": "workers.Workers.extra"
+          }
+        ],
+        "status": "matches",
+        "target": "intake.Intake",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 2
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 7
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "actual": 8,
+        "expectations": [
+          {
+            "expected": 8,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/IntakeTest.java",
+                "revision": "3cb9463d7e99b8e4a63d06146768d47137b9d091"
+              }
+            ]
+          }
+        ],
+        "expected": 8,
+        "id": 2,
+        "input": [
+          18,
+          5
+        ],
+        "method": "capacity",
+        "methods": [
+          {
+            "end": 8,
+            "path": "intake/src/main/java/intake/Intake.java",
+            "revision": "ca698697fc225f104dbf26f210052942209474c4",
+            "start": 5,
+            "symbol": "intake.Intake.capacity"
+          },
+          {
+            "end": 8,
+            "path": "pool/src/main/java/pool/Pool.java",
+            "revision": "24eb24c1e2db6240e85bebf529ded722fdf15e31",
+            "start": 5,
+            "symbol": "pool.Pool.allocate"
+          },
+          {
+            "end": 7,
+            "path": "workers/src/main/java/workers/Workers.java",
+            "revision": "94761288a8ae4d4696b61b2419e8eb78a0b10d9d",
+            "start": 4,
+            "symbol": "workers.Workers.extra"
+          }
+        ],
+        "status": "matches",
+        "target": "intake.Intake",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 3
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 8
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "queues",
+    "broken": true,
+    "generation": "9c2670d6e508eda5f1aabea92661d50020cee3bbd951da00e9211d9718abfb69",
+    "ledger": "a0a070510202e3b546e558d7c7fe085509999ebab436cd57f76dff5805ea1001",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "difference": 1,
+      "matches": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 8,
+        "expectations": [
+          {
+            "expected": 7,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/IntakeTest.java",
+                "revision": "3cb9463d7e99b8e4a63d06146768d47137b9d091"
+              }
+            ]
+          }
+        ],
+        "expected": 7,
+        "id": 1,
+        "input": [
+          15,
+          5
+        ],
+        "method": "capacity",
+        "methods": [
+          {
+            "end": 8,
+            "path": "intake/src/main/java/intake/Intake.java",
+            "revision": "ca698697fc225f104dbf26f210052942209474c4",
+            "start": 5,
+            "symbol": "intake.Intake.capacity"
+          },
+          {
+            "end": 8,
+            "path": "pool/src/main/java/pool/Pool.java",
+            "revision": "24eb24c1e2db6240e85bebf529ded722fdf15e31",
+            "start": 5,
+            "symbol": "pool.Pool.allocate"
+          },
+          {
+            "end": 7,
+            "path": "workers/src/main/java/workers/Workers.java",
+            "revision": "8f579a49102794c68653744c1b5158a354079b1f",
+            "start": 4,
+            "symbol": "workers.Workers.extra"
+          }
+        ],
+        "status": "difference",
+        "target": "intake.Intake",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 3
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 8
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 8
+          }
+        ]
+      },
+      {
+        "actual": 8,
+        "expectations": [
+          {
+            "expected": 8,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/IntakeTest.java",
+                "revision": "3cb9463d7e99b8e4a63d06146768d47137b9d091"
+              }
+            ]
+          }
+        ],
+        "expected": 8,
+        "id": 2,
+        "input": [
+          18,
+          5
+        ],
+        "method": "capacity",
+        "methods": [
+          {
+            "end": 8,
+            "path": "intake/src/main/java/intake/Intake.java",
+            "revision": "ca698697fc225f104dbf26f210052942209474c4",
+            "start": 5,
+            "symbol": "intake.Intake.capacity"
+          },
+          {
+            "end": 8,
+            "path": "pool/src/main/java/pool/Pool.java",
+            "revision": "24eb24c1e2db6240e85bebf529ded722fdf15e31",
+            "start": 5,
+            "symbol": "pool.Pool.allocate"
+          },
+          {
+            "end": 7,
+            "path": "workers/src/main/java/workers/Workers.java",
+            "revision": "8f579a49102794c68653744c1b5158a354079b1f",
+            "start": 4,
+            "symbol": "workers.Workers.extra"
+          }
+        ],
+        "status": "matches",
+        "target": "intake.Intake",
+        "trace": [
+          {
+            "line": 6,
+            "method": 2,
+            "value": 3
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 8
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "auctions",
+    "broken": false,
+    "generation": "547afb970b62752f811dd6903a7cf2706df33bc05b03939a9407005f168ed991",
+    "ledger": "0aba28815408118134e648b16e6cc02f687067488e995876fcdf2c3ecc9159a7",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 440,
+        "expectations": [
+          {
+            "expected": 440,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/AuctionTest.java",
+                "revision": "7ca1343684c7eb37f688b4f46bbdbe7a0461e8cb"
+              }
+            ]
+          }
+        ],
+        "expected": 440,
+        "id": 1,
+        "input": [
+          400,
+          400,
+          250
+        ],
+        "method": "payment",
+        "methods": [
+          {
+            "end": 8,
+            "path": "auction/src/main/java/auction/Auction.java",
+            "revision": "25d703d993a8fe009c939e3d375966845d443630",
+            "start": 5,
+            "symbol": "auction.Auction.payment"
+          },
+          {
+            "end": 9,
+            "path": "reserve/src/main/java/reserve/Reserve.java",
+            "revision": "b9c835ab589c9ff39d876cf93be8c20a57b44547",
+            "start": 5,
+            "symbol": "reserve.Reserve.close"
+          },
+          {
+            "end": 6,
+            "path": "premium/src/main/java/premium/Premium.java",
+            "revision": "e225372c6c85c7b02a00e23adb3441d3c765af51",
+            "start": 4,
+            "symbol": "premium.Premium.total"
+          }
+        ],
+        "status": "matches",
+        "target": "auction.Auction",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 440
+          },
+          {
+            "line": 8,
+            "method": 1,
+            "value": 440
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 440
+          }
+        ]
+      },
+      {
+        "actual": 660,
+        "expectations": [
+          {
+            "expected": 660,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/AuctionTest.java",
+                "revision": "7ca1343684c7eb37f688b4f46bbdbe7a0461e8cb"
+              }
+            ]
+          }
+        ],
+        "expected": 660,
+        "id": 2,
+        "input": [
+          800,
+          500,
+          600
+        ],
+        "method": "payment",
+        "methods": [
+          {
+            "end": 8,
+            "path": "auction/src/main/java/auction/Auction.java",
+            "revision": "25d703d993a8fe009c939e3d375966845d443630",
+            "start": 5,
+            "symbol": "auction.Auction.payment"
+          },
+          {
+            "end": 9,
+            "path": "reserve/src/main/java/reserve/Reserve.java",
+            "revision": "b9c835ab589c9ff39d876cf93be8c20a57b44547",
+            "start": 5,
+            "symbol": "reserve.Reserve.close"
+          },
+          {
+            "end": 6,
+            "path": "premium/src/main/java/premium/Premium.java",
+            "revision": "e225372c6c85c7b02a00e23adb3441d3c765af51",
+            "start": 4,
+            "symbol": "premium.Premium.total"
+          }
+        ],
+        "status": "matches",
+        "target": "auction.Auction",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 660
+          },
+          {
+            "line": 8,
+            "method": 1,
+            "value": 660
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 660
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "auctions",
+    "broken": true,
+    "generation": "1c937d0734dc37c83b8b56b228a416ff596e278bd6cd25d0d8182d1a9bfdecd0",
+    "ledger": "70eda32e39bb743e9e07bc9a83079316c1f64340c2cd12716a3c61b8961d2d81",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 1,
+      "difference": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 440,
+        "expectations": [
+          {
+            "expected": 440,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/AuctionTest.java",
+                "revision": "7ca1343684c7eb37f688b4f46bbdbe7a0461e8cb"
+              }
+            ]
+          }
+        ],
+        "expected": 440,
+        "id": 1,
+        "input": [
+          400,
+          400,
+          250
+        ],
+        "method": "payment",
+        "methods": [
+          {
+            "end": 8,
+            "path": "auction/src/main/java/auction/Auction.java",
+            "revision": "25d703d993a8fe009c939e3d375966845d443630",
+            "start": 5,
+            "symbol": "auction.Auction.payment"
+          },
+          {
+            "end": 9,
+            "path": "reserve/src/main/java/reserve/Reserve.java",
+            "revision": "6a2bdb9d423fe4d74625ea6b721de1cb054c1cf6",
+            "start": 5,
+            "symbol": "reserve.Reserve.close"
+          },
+          {
+            "end": 6,
+            "path": "premium/src/main/java/premium/Premium.java",
+            "revision": "e225372c6c85c7b02a00e23adb3441d3c765af51",
+            "start": 4,
+            "symbol": "premium.Premium.total"
+          }
+        ],
+        "status": "matches",
+        "target": "auction.Auction",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 440
+          },
+          {
+            "line": 8,
+            "method": 1,
+            "value": 440
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 440
+          }
+        ]
+      },
+      {
+        "actual": 880,
+        "expectations": [
+          {
+            "expected": 660,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/AuctionTest.java",
+                "revision": "7ca1343684c7eb37f688b4f46bbdbe7a0461e8cb"
+              }
+            ]
+          }
+        ],
+        "expected": 660,
+        "id": 2,
+        "input": [
+          800,
+          500,
+          600
+        ],
+        "method": "payment",
+        "methods": [
+          {
+            "end": 8,
+            "path": "auction/src/main/java/auction/Auction.java",
+            "revision": "25d703d993a8fe009c939e3d375966845d443630",
+            "start": 5,
+            "symbol": "auction.Auction.payment"
+          },
+          {
+            "end": 9,
+            "path": "reserve/src/main/java/reserve/Reserve.java",
+            "revision": "6a2bdb9d423fe4d74625ea6b721de1cb054c1cf6",
+            "start": 5,
+            "symbol": "reserve.Reserve.close"
+          },
+          {
+            "end": 6,
+            "path": "premium/src/main/java/premium/Premium.java",
+            "revision": "e225372c6c85c7b02a00e23adb3441d3c765af51",
+            "start": 4,
+            "symbol": "premium.Premium.total"
+          }
+        ],
+        "status": "difference",
+        "target": "auction.Auction",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 880
+          },
+          {
+            "line": 8,
+            "method": 1,
+            "value": 880
+          },
+          {
+            "line": 7,
+            "method": 0,
+            "value": 880
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "dilution",
+    "broken": false,
+    "generation": "ffac0eaae95be4b45a8eba2ed64bb3c414d15fe6803a12cc2c61b25c4ee185a4",
+    "ledger": "7b857ed1e85ec83b4dabd6c8439b2c15b630e92dee4c7b9d082c4cd7944fc999",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "matches": 2
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 35,
+        "expectations": [
+          {
+            "expected": 35,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/BatchTest.java",
+                "revision": "05d8423ab8ab4e366eb2bc29f1a9f7a1d8d46a14"
+              }
+            ]
+          }
+        ],
+        "expected": 35,
+        "id": 1,
+        "input": [
+          20,
+          80,
+          3
+        ],
+        "method": "strength",
+        "methods": [
+          {
+            "end": 7,
+            "path": "batch/src/main/java/batch/Batch.java",
+            "revision": "e10d6ba866580c976a6b41586cc68c14cc1220de",
+            "start": 5,
+            "symbol": "batch.Batch.strength"
+          },
+          {
+            "end": 8,
+            "path": "blend/src/main/java/blend/Blend.java",
+            "revision": "78e8c70b530360007014036f58ed8c7f3bbaf1d5",
+            "start": 5,
+            "symbol": "blend.Blend.combine"
+          },
+          {
+            "end": 6,
+            "path": "concentration/src/main/java/concentration/Concentration.java",
+            "revision": "79f0e1e6b56025d98e7cefe1d212c20f89d74fcd",
+            "start": 4,
+            "symbol": "concentration.Concentration.mean"
+          }
+        ],
+        "status": "matches",
+        "target": "batch.Batch",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 35
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 35
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 35
+          }
+        ]
+      },
+      {
+        "actual": 45,
+        "expectations": [
+          {
+            "expected": 45,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/BatchTest.java",
+                "revision": "05d8423ab8ab4e366eb2bc29f1a9f7a1d8d46a14"
+              }
+            ]
+          }
+        ],
+        "expected": 45,
+        "id": 2,
+        "input": [
+          60,
+          30,
+          1
+        ],
+        "method": "strength",
+        "methods": [
+          {
+            "end": 7,
+            "path": "batch/src/main/java/batch/Batch.java",
+            "revision": "e10d6ba866580c976a6b41586cc68c14cc1220de",
+            "start": 5,
+            "symbol": "batch.Batch.strength"
+          },
+          {
+            "end": 8,
+            "path": "blend/src/main/java/blend/Blend.java",
+            "revision": "78e8c70b530360007014036f58ed8c7f3bbaf1d5",
+            "start": 5,
+            "symbol": "blend.Blend.combine"
+          },
+          {
+            "end": 6,
+            "path": "concentration/src/main/java/concentration/Concentration.java",
+            "revision": "79f0e1e6b56025d98e7cefe1d212c20f89d74fcd",
+            "start": 4,
+            "symbol": "concentration.Concentration.mean"
+          }
+        ],
+        "status": "matches",
+        "target": "batch.Batch",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 45
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 45
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "dilution",
+    "broken": true,
+    "generation": "df2afdce8c7a2e575831c152a1c110ba916c3e6cf8be1710d2a3954e8eda4b15",
+    "ledger": "ed301454049cc0a075f69a06a2b348a0253fa57d168b2bdbc75d64e60dea2455",
+    "version": 3,
+    "providerCalls": 0,
+    "states": {
+      "difference": 1,
+      "matches": 1
+    },
+    "examples": 2,
+    "activeJavaFiles": 4,
+    "unparsed": 0,
+    "citations": 2,
+    "anchors": 6,
+    "meaning": "Static examples only. A test may be stale or unreachable. A match covers one input. Differences need independent reproduction. Missing bindings, unsupported operations and conflicts stay unresolved.",
+    "promptEvidence": true,
+    "audit": true,
+    "view": "examples",
+    "more": false,
+    "records": [
+      {
+        "actual": 65,
+        "expectations": [
+          {
+            "expected": 35,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 12,
+                "path": "acceptance/src/test/java/acceptance/BatchTest.java",
+                "revision": "05d8423ab8ab4e366eb2bc29f1a9f7a1d8d46a14"
+              }
+            ]
+          }
+        ],
+        "expected": 35,
+        "id": 1,
+        "input": [
+          20,
+          80,
+          3
+        ],
+        "method": "strength",
+        "methods": [
+          {
+            "end": 7,
+            "path": "batch/src/main/java/batch/Batch.java",
+            "revision": "e10d6ba866580c976a6b41586cc68c14cc1220de",
+            "start": 5,
+            "symbol": "batch.Batch.strength"
+          },
+          {
+            "end": 8,
+            "path": "blend/src/main/java/blend/Blend.java",
+            "revision": "3627556e8519e68a23d393a3f73c2a2c32076754",
+            "start": 5,
+            "symbol": "blend.Blend.combine"
+          },
+          {
+            "end": 6,
+            "path": "concentration/src/main/java/concentration/Concentration.java",
+            "revision": "79f0e1e6b56025d98e7cefe1d212c20f89d74fcd",
+            "start": 4,
+            "symbol": "concentration.Concentration.mean"
+          }
+        ],
+        "status": "difference",
+        "target": "batch.Batch",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 65
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 65
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 65
+          }
+        ]
+      },
+      {
+        "actual": 45,
+        "expectations": [
+          {
+            "expected": 45,
+            "sources": [
+              {
+                "framework": "JUnit 5",
+                "line": 8,
+                "path": "acceptance/src/test/java/acceptance/BatchTest.java",
+                "revision": "05d8423ab8ab4e366eb2bc29f1a9f7a1d8d46a14"
+              }
+            ]
+          }
+        ],
+        "expected": 45,
+        "id": 2,
+        "input": [
+          60,
+          30,
+          1
+        ],
+        "method": "strength",
+        "methods": [
+          {
+            "end": 7,
+            "path": "batch/src/main/java/batch/Batch.java",
+            "revision": "e10d6ba866580c976a6b41586cc68c14cc1220de",
+            "start": 5,
+            "symbol": "batch.Batch.strength"
+          },
+          {
+            "end": 8,
+            "path": "blend/src/main/java/blend/Blend.java",
+            "revision": "3627556e8519e68a23d393a3f73c2a2c32076754",
+            "start": 5,
+            "symbol": "blend.Blend.combine"
+          },
+          {
+            "end": 6,
+            "path": "concentration/src/main/java/concentration/Concentration.java",
+            "revision": "79f0e1e6b56025d98e7cefe1d212c20f89d74fcd",
+            "start": 4,
+            "symbol": "concentration.Concentration.mean"
+          }
+        ],
+        "status": "matches",
+        "target": "batch.Batch",
+        "trace": [
+          {
+            "line": 5,
+            "method": 2,
+            "value": 45
+          },
+          {
+            "line": 7,
+            "method": 1,
+            "value": 45
+          },
+          {
+            "line": 6,
+            "method": 0,
+            "value": 45
+          }
+        ]
+      }
+    ]
+  }
+]
