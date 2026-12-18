@@ -9,6 +9,7 @@ import tempfile
 import time
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from dataclasses import replace
 from pathlib import Path
 
 from lab import engine
@@ -142,7 +143,7 @@ def build():
     return plan, prompts
 
 
-def run_one(meta, prompt, cell):
+def run_one(meta, prompt, cell, attempt=1):
     profile = {"provider": "openai", "model": MODEL, "effort": cell["effort"]}
 
     def numeric(reply, _):
@@ -161,8 +162,13 @@ def run_one(meta, prompt, cell):
             },
         }
 
+    def trial(work, text, until, budget, **options):
+        if attempt > 1:
+            budget = replace(budget, output=12288)
+        return engine.trial(work, text, until, budget, **options)
+
     return sweep.call(
-        engine.trial,
+        trial,
         profile,
         prompt,
         meta,
@@ -173,7 +179,7 @@ def run_one(meta, prompt, cell):
 
 def compact(result):
     metrics = result.get("metrics", {})
-    metrics.pop("budget", None)
+    metrics["outputLimit"] = metrics.pop("budget", {}).get("output")
     return result
 
 
@@ -227,7 +233,11 @@ def run(plan, prompts, workers, limit, attempt, folder=RUN):
                     break
                 p, i, h = job
                 fut = pool.submit(
-                    run_one, plan["items"][i - 1], prompts[p, i], plan["cells"][p - 1]
+                    run_one,
+                    plan["items"][i - 1],
+                    prompts[p, i],
+                    plan["cells"][p - 1],
+                    attempt,
                 )
                 pending[fut] = dict(
                     item=i,
