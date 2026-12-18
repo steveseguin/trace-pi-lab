@@ -1,0 +1,59 @@
+name: Mac installation and dashboard
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.21.0'
+      - name: Install from checkout and run Pi against synthetic local endpoints
+        run: |
+          uname -sm
+          ./install.sh --manual
+          ./install.sh
+          .venv/bin/python -m unittest -v tests.test_mac_worker tests.test_operator_live tests.test_operator_scheduling tests.test_monitor
+      - name: Build and reinstall the exact native kit
+        run: |
+          scripts/enterprise_bundle.sh
+          cd artifacts
+          shasum -a 256 -c *.sha256
+          tar -xzf *.tar.gz
+          cd trace-*-macos-*/
+          ./install.sh
+          ./trace doctor --config examples/enterprise/inventory.json
+      - name: Check controls and demo in Chrome
+        run: |
+          .venv/bin/python -m pip install --disable-pip-version-check playwright
+          mkdir -p "$RUNNER_TEMP/browser"
+          browser="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          if ! test -x "$browser"; then
+            .venv/bin/python -m playwright install chromium
+            browser=$(.venv/bin/python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')
+          fi
+          test -x "$browser"
+          ln -s "$browser" "$RUNNER_TEMP/browser/google-chrome"
+          export PATH="$RUNNER_TEMP/browser:$PATH"
+          .venv/bin/python -m unittest -v tests.test_operator_browser
+          .venv/bin/python scripts/check_first_run.py artifacts/trace-*-macos-*/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trace-${{ matrix.runner }}
+          path: |
+            artifacts/*.tar.gz
+            artifacts/*.sha256
+          if-no-files-found: error
+          retention-days: 5

@@ -20,10 +20,12 @@ Open [Trace on this computer](http://127.0.0.1:8732/). The page uses JavaScript.
 
 Keep the local server on a trusted machine. Its database, browser downloads and source excerpts can contain proprietary information. Only use a model endpoint whose routing has been approved for that source.
 
+For a MacBook connected to a Linux host, follow [remote setup](INSTALL.md#viewing-a-linux-server-from-a-macbook). The dashboard and database stay on the server.
+
 ## 1. Confirm scope and configure Pi
 
-1. In **Setup & Pi**, check the inventory file and repository root. Inspect the actual file list and deployment assumptions in that JSON file. An active repository in a snapshot does not establish which version runs in production.
-2. For automatic reviews, check **Pi runtime**. Trace expects Pi 1.10.0, Node 22.19 or later at `/usr/bin/node`, Bubblewrap and fd. **Test Pi offline** sends a synthetic example to a temporary local fixture. A pass confirms the Pi path and transport. The real model still needs a pilot.
+1. In **Setup & Pi**, check the inventory file and repository root. Choose **Inspect approved files** to search the draft file list and check revisions. Edit the JSON file to change approved paths or deployment assumptions. An active repository in a snapshot does not establish which version runs in production.
+2. For automatic reviews, check **Pi runtime**. Trace expects Pi 1.10.0 and Node 22.19 or newer. macOS uses Node on PATH with a native tool-free Pi worker. Linux uses `/usr/bin/node`, Bubblewrap and fd. **Test Pi offline** sends a synthetic example to a temporary local fixture. A pass confirms the Pi path and transport. The real model still needs a pilot.
 3. Under **Local inference**, enter the exact model identifier and loopback port. Port 8000 targets `http://127.0.0.1:8000/v1/chat/completions`. The model server must accept streaming requests and report token usage. Trace supplies a dummy credential. Keep API keys out of the inventory. Leave the model blank for offline preparation.
 4. Select **Use supported Java test examples** if the inventory includes approved tests. Trace can add cited examples to connected and behavioral reviews. It never executes the application. Inspect unsupported examples and contradictory expectations using [the contract commands](WORK-COMPUTER.md#recover-contracts-from-java-tests).
 5. Choose **Save settings**. This edits the inventory file. **Build index & queues** applies the changed settings to the database. A new model, revision or evidence setting can create a new generation, which is a distinct snapshot with its own review history.
@@ -43,6 +45,10 @@ In **Coverage**, filter **Pinned repositories** by name and check revisions, exc
 A campaign starts with connected work, then behavioral, then general. Each pass alternates source and link work while both are available. A missing static link can hide a real integration. Auditing partitions cannot establish that every such link was found.
 
 ## 3. Run one assignment
+
+**Manual route.** Choose **Manual review**, then **Copy prompt**. Give it to a fresh approved chat and paste the JSON response into **JSON reply**. Choose **Save answer**. If the citation or format is invalid, correct the response and retry. Valid manual replies appear in **Results → Attempted assignments** with unknown token cost. Select **Next assignment** for another prompt. Do not start an automatic batch on the same queue while answering. Trace rejects answers for stale assignments.
+
+**Automatic route.** Use a configured local model.
 
 In **Processing**, leave the initial limits at one assignment, one worker, 180 seconds, 64,000 tokens and 4,096 output tokens. Choose **Review launch settings**, inspect the destination and limits, then choose **Start local review** only if sending those excerpts to this endpoint is appropriate.
 

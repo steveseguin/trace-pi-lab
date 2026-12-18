@@ -4,6 +4,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -68,36 +69,41 @@ class LocalModel(BaseHTTPRequestHandler):
 
 @unittest.skipUnless(
     (pi.PI / "dist/bundle/cli.js").is_file()
-    and pi.FD.is_file()
-    and Path("/usr/bin/node").is_file()
-    and shutil.which("bwrap"),
-    "Requires installed Pi, fd, Node and Bubblewrap",
+    and (
+        shutil.which("node")
+        if sys.platform == "darwin"
+        else pi.FD.is_file()
+        and Path("/usr/bin/node").is_file()
+        and shutil.which("bwrap")
+    ),
+    "Requires installed Pi and Node, plus fd and Bubblewrap on Linux",
 )
 class OperatorLoopbackTest(unittest.TestCase):
     origin = "http://127.0.0.1:8732"
 
     def setUp(self):
-        probe = subprocess.run(
-            [
-                "bwrap",
-                "--unshare-pid",
-                "--ro-bind",
-                "/usr",
-                "/usr",
-                "--symlink",
-                "usr/lib",
-                "/lib",
-                "--symlink",
-                "usr/lib64",
-                "/lib64",
-                "/usr/bin/true",
-            ],
-            check=False,
-            capture_output=True,
-            timeout=5,
-        )
-        if probe.returncode:
-            self.skipTest("Bubblewrap isolation unavailable")
+        if sys.platform != "darwin":
+            probe = subprocess.run(
+                [
+                    "bwrap",
+                    "--unshare-pid",
+                    "--ro-bind",
+                    "/usr",
+                    "/usr",
+                    "--symlink",
+                    "usr/lib",
+                    "/lib",
+                    "--symlink",
+                    "usr/lib64",
+                    "/lib64",
+                    "/usr/bin/true",
+                ],
+                check=False,
+                capture_output=True,
+                timeout=5,
+            )
+            if probe.returncode:
+                self.skipTest("Bubblewrap isolation unavailable")
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         try:
             server = ThreadingHTTPServer(("127.0.0.1", 0), LocalModel)

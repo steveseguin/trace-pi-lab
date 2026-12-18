@@ -25,7 +25,13 @@
         <a href="#inventory" data-icon="M3 6l9-4 9 4-9 4z M3 11l9 4 9-4 M3 16l9 4 9-4">Coverage</a>
         <a href="#models" data-icon="M4 20v-8M12 20V4M20 20V9">Models</a>
         <a href="#setup" data-icon="M3 7h18 M3 17h18 M8 4v6 M16 14v6">Setup &amp; Pi</a>
-        <a id="advanced" hidden href="advanced" data-icon="M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14M15 15l6 6"
+        <a id="manual" hidden href="manual" data-icon="M4 4h16v13H9l-5 4z M8 9h8 M8 13h5"
+          >Manual review ↗</a
+        ><a
+          id="advanced"
+          hidden
+          href="advanced"
+          data-icon="M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14M15 15l6 6"
           >Targeted review ↗</a
         >
       </nav>
@@ -48,6 +54,10 @@
         <code>./trace serve --config private/site.json</code> and open
         <a href="http://127.0.0.1:8732/">127.0.0.1:8732</a> on that computer.
         <a href="/">TrainTicket map ↗</a>
+      </div>
+      <div id="demo" class="notice" hidden>
+        Practice workspace · two example repositories. To review your own files, stop the server with
+        Ctrl+C and run setup with your checkout path. Your real inventory stays separate.
       </div>
       <div id="session" hidden></div>
       <div class="headline">
@@ -103,6 +113,7 @@
       </section>
       <section id="activity" hidden>
         <div id="live"></div>
+        <div id="handoff"></div>
         <div class="layout">
           <article>
             <div class="spread">
@@ -288,8 +299,23 @@
         <div id="guide"></div>
         <div class="layout">
           <div>
+            <article id="prepare-box" hidden>
+              <h2>1. Review your inventory</h2>
+              <p>
+                Check the selected repositories, file paths and revisions. A source snapshot alone cannot
+                establish what is deployed. Edit the inventory JSON to remove unapproved files, then
+                refresh the dashboard.
+              </p>
+              <div id="paths"></div>
+              <button type="button" id="scope-list">Inspect approved files</button>
+            </article>
             <article id="profile-box" hidden>
-              <h2>Local inference</h2>
+              <h2>2. Choose how to review</h2>
+              <p>
+                For manual chat or exploration, leave the model ID empty and continue to step 3. For
+                automated reviews, install Pi with <code>./install.sh</code> and enter your approved
+                local endpoint details.
+              </p>
               <form id="profile">
                 <label
                   >Model ID<input
@@ -312,46 +338,26 @@
               </form>
               <p id="saved" role="status"></p>
             </article>
-            <article>
-              <h2>Setup checklist</h2>
-              <ol>
-                <li>
-                  <b>Install on the review computer</b>
-                  <p>
-                    Use the Linux kit or clone the project. Follow docs/INSTALL.md. Codex and paid models
-                    are optional.
-                  </p>
-                  <code>./setup.sh --manual /path/to/repos --all-source --contracts</code>
-                </li>
-                <li>
-                  <b>Check scope</b>
-                  <p>
-                    Review the pinned revisions, file list and deployment assumptions in your inventory
-                    before processing. A source snapshot alone cannot prove which services run together.
-                  </p>
-                  <div id="paths"></div>
-                </li>
-                <li>
-                  <b>Build the index and six queues</b>
-                  <p>
-                    Trace parses approved files, links operations, collects supported examples and
-                    partitions source. This step uses disk and CPU. It makes no model requests.
-                  </p>
-                  <button hidden data-action="refresh">Build index &amp; queues</button>
-                  <button hidden data-action="prepare">Prepare queues</button>
-                </li>
-                <li>
-                  <b>Audit and run a pilot</b>
-                  <p>
-                    Check the partitions in Coverage, then try one assignment in Processing. Only use an
-                    approved endpoint. For manual reviews, follow docs/WORK-COMPUTER.md.
-                  </p>
-                  <a href="#inventory">Inspect coverage →</a>
-                </li>
-              </ol>
-            </article>
           </div>
           <div>
+            <article>
+              <h2>3. Build the index and queues</h2>
+              <p>
+                Trace reads committed files, links operations and prepares six review queues. This uses
+                local CPU, memory and disk. It sends no model requests.
+              </p>
+              <button data-action="refresh" class="primary" hidden>Build index &amp; queues</button>
+              <button data-action="prepare" hidden>Prepare queues</button>
+              <p id="build-help"></p>
+            </article>
+            <article>
+              <h2>4. Check coverage</h2>
+              <p>
+                After the build, choose <b>Audit coverage</b>. Check all six queues before your first
+                review.
+              </p>
+              <a href="#inventory">Inspect coverage →</a>
+            </article>
             <article>
               <h2>Pi runtime</h2>
               <div id="runtime"></div>

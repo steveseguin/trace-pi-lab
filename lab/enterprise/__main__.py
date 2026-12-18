@@ -3,7 +3,11 @@
 import argparse
 import json
 import os
+import platform
+import re
 import shutil
+import sqlite3
+import subprocess
 import sys
 from pathlib import Path
 
@@ -22,16 +26,45 @@ def load(path):
 
 def doctor(config):
     validate(config)
-    checks = {tool: shutil.which(tool) for tool in ("git", "bwrap", "node")}
+    mac = sys.platform == "darwin"
+    node = shutil.which("node") if mac else "/usr/bin/node"
+    checks = {
+        "git": shutil.which("git"),
+        "node": node if node and os.access(node, os.X_OK) else None,
+    }
+    if not mac:
+        checks.update(
+            bwrap=shutil.which("bwrap"),
+            fd=str(pi.FD) if os.access(pi.FD, os.X_OK) else None,
+        )
     checks["pi"] = str(pi.PI) if (pi.PI / "dist/bundle/cli.js").is_file() else None
-    checks["fd"] = str(pi.FD) if pi.FD.is_file() else None
+    try:
+        pi_version = load(pi.PI / "package.json")["version"]
+    except (OSError, ValueError, KeyError):
+        pi_version = None
+    try:
+        node_version = (
+            subprocess.check_output([node, "--version"], timeout=3, text=True).strip()
+            if checks["node"]
+            else None
+        )
+    except (OSError, subprocess.SubprocessError):
+        node_version = None
+    match = re.match(r"v(\d+)\.(\d+)\.", node_version or "")
+    compatible = bool(match and tuple(map(int, match.groups())) >= (22, 19))
     return {
+        "platform": "macOS" if mac else platform.system(),
+        "architecture": platform.machine(),
         "dependencies": checks,
-        "available": all(checks.values()),
+        "piVersion": pi_version,
+        "nodeVersion": node_version,
+        "available": bool(
+            all(checks.values()) and compatible and pi_version == "1.10.0"
+        ),
         "approvedFiles": sum(len(m["paths"]) for m in config["repos"].values()),
         "repositories": len(config["repos"]),
         "setupTokens": 0,
-        "model": config.get("profile", {}).get("model", pi.DEFAULT),
+        "model": config.get("profile", {}).get("model", ""),
         "provider": config.get("profile", {}).get("provider", "local"),
         "python": sys.version.split()[0],
     }
@@ -128,6 +161,10 @@ def main():
         "--db", type=Path, default=Path("private/enterprise/trace.sqlite")
     )
     sub = parser.add_subparsers(dest="op", required=True)
+    demo = sub.add_parser(
+        "demo", help="start an isolated two-repository example without inference"
+    )
+    demo.add_argument("--port", type=int, default=8732)
     onsite.configure(sub)
     from . import campaign, contracts, sweep, triage
 
@@ -138,7 +175,11 @@ def main():
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):
         p = sub.add_parser(op)
-        p.add_argument("--config", required=True)
+        p.add_argument(
+            "--config",
+            default="private/site.json",
+            help="approved inventory (default private/site.json)",
+        )
         if op == "serve":
             p.add_argument("--port", type=int, default=8732)
     from .probes import RULES
@@ -215,6 +256,48 @@ def main():
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
     args = vars(parser.parse_args())
     db = args.pop("db")
+    if args["op"] == "demo":
+        from .web import serve
+
+        # Always use a dedicated demo root. It must never reuse the main inventory.
+        folder = Path("private/trace-demo")
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        demo_config = folder / "inventory.json"
+        if not demo_config.exists():
+            demo_data = load(pi.ROOT / "examples/enterprise/inventory.json")
+            demo_data.update(
+                root=str((pi.ROOT / "examples/enterprise").resolve()),
+                environment="Trace demo",
+                profile={"provider": "local", "port": 8000},
+            )
+            onsite.write(demo_config, demo_data)
+        demo_db = folder / "example.sqlite"
+        conn = connect(demo_db)
+        try:
+            apply(conn, "init", config=demo_config)
+            result = campaign.apply(conn)
+        finally:
+            conn.close()
+        print(
+            f"Trace demo · two repositories · {result['assignments']} assignments · no model requests. Your workspace is separate.",
+            flush=True,
+        )
+        return serve(demo_db, demo_config, args["port"])
+    if args["op"] in {"serve", "init", "refresh", "onsite", "doctor"}:
+        config = Path(args["config"])
+        if not config.is_file():
+            raise ValueError(
+                f"No inventory at {config}. Run ./setup.sh --manual /path/to/repos --all-source --contracts or pass --config with an existing file."
+            )
+        try:
+            data = load(config)
+            validate(data)
+            require(
+                isinstance(data.get("root"), str) and data["root"],
+                "missing root directory",
+            )
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise ValueError(f"Check {config} before continuing. {error}") from error
     if args["op"] == "prepare":
         args.pop("op")
         print(json.dumps(onsite.prepare(**args), indent=2))
@@ -235,4 +318,16 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except (ValueError, OSError, sqlite3.Error, subprocess.CalledProcessError) as error:
+        message = str(error)
+        if message == "no published index":
+            message = "No index yet. Open ./trace serve and choose Setup & Pi → Build index & queues, or run ./trace init."
+        if isinstance(error, FileExistsError):
+            message = (
+                f"{error.filename} exists. Use a new output path to preserve your work."
+            )
+        sys.exit(f"Trace could not continue. {message}")

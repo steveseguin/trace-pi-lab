@@ -2,7 +2,7 @@
 # Install the checkout or the offline kit. Neither sends source to a model.
 set -eu
 umask 077
-cd "$(dirname "$0")"
+CDPATH= cd "$(dirname "$0")"
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }
 help() {
@@ -11,7 +11,8 @@ Usage: ./install.sh [--manual] [--check]
   --manual   Skip Pi and Node. Index, inspect and export prompts offline.
   --check    Check prerequisites only. No installation or downloads.
 
-A clone uses pip and, if Pi is missing, npm. The offline kit uses bundled files.
+Supports Linux x86-64 and macOS on Apple silicon or Intel.
+A clone uses pip and, if Pi is missing, npm. Use an offline kit for your platform.
 No Codex or model account is required. See docs/INSTALL.md.
 EOF
 }
@@ -26,52 +27,77 @@ for option in "$@"; do
     esac
 done
 
+platform=$(uname -sm)
+case "$platform" in
+    'Linux x86_64') mac=no ;;
+    'Darwin arm64'|'Darwin x86_64') mac=yes ;;
+    *) fail "Unsupported platform $platform. Use Linux x86-64 or macOS on Apple silicon or Intel." ;;
+esac
+
 # Only a source checkout contains this layout. Never fall back to online
 # installation for an incomplete or damaged distribution.
 source_install=no
 if [ -L install.sh ] && [ -f packaging/enterprise/install.sh ]; then
     source_install=yes
-    echo 'Trace · source install (pip, plus npm if Pi is missing)'
+    echo "Trace · source install · $platform"
 else
-    echo 'Trace · offline kit'
+    echo "Trace · offline kit · $platform"
     [ -f SHA256SUMS ] && [ -d wheels ] && [ -f REVISION ] ||
         fail 'Incomplete kit. Extract a fresh archive or run ./install.sh from the clone root.'
-    sha256sum --quiet -c SHA256SUMS ||
-        fail 'Kit checksum mismatch. Extract a fresh copy from the verified archive.'
+    if [ "$mac" = yes ]; then
+        shasum -a 256 -c SHA256SUMS >/dev/null
+    else
+        sha256sum --quiet -c SHA256SUMS
+    fi || fail 'Kit checksum mismatch. Extract a fresh copy from the verified archive.'
+    # Kits predating PLATFORM were only built for Linux x86-64.
+    target='Linux x86_64'
+    if [ -f PLATFORM ]; then target=$(cat PLATFORM); fi
+    [ "$target" = "$platform" ] ||
+        fail "This kit targets $target. Use a kit built for $platform or install from a clone."
     printf 'Revision %s\n' "$(cat REVISION)"
 fi
 echo '1/3  Checking this computer'
-[ "$(uname -sm)" = 'Linux x86_64' ] ||
-    fail 'The enterprise installer targets Linux x86-64.'
-command -v git >/dev/null || fail 'Install Git to read local snapshots.'
+git --version >/dev/null 2>&1 || fail 'Install Git to read local snapshots.'
 python3.12 -c 'import ensurepip, venv' 2>/dev/null ||
-    fail 'Install Python 3.12 and its venv module (python3.12-venv on Ubuntu).'
+    fail 'Install Python 3.12 with venv and put python3.12 on PATH (python3.12-venv on Ubuntu).'
 
 bootstrap=no
 if [ "$manual" = no ]; then
-    command -v bwrap >/dev/null ||
-        fail 'Install Bubblewrap for isolated Pi, or use --manual.'
-    /usr/bin/node -e 'const [m,n]=process.versions.node.split(".").map(Number); process.exit(m>22 || m===22 && n>=19 ? 0 : 1)' 2>/dev/null ||
-        fail 'Pi needs Node 22.19+ at /usr/bin/node. Use --manual without Node.'
+    if [ "$mac" = yes ]; then
+        node_bin=node
+        location='on PATH'
+        runtime='Pi 1.10.0'
+        echo '     On macOS Pi runs as your user with model tools disabled and no filesystem sandbox.'
+    else
+        command -v bwrap >/dev/null ||
+            fail 'Install Bubblewrap for isolated Pi, or use --manual.'
+        node_bin=/usr/bin/node
+        location='at /usr/bin/node'
+        runtime='Pi 1.10.0 and fd'
+    fi
+    "$node_bin" -e 'const [m,n]=process.versions.node.split(".").map(Number); process.exit(m>22 || m===22 && n>=19 ? 0 : 1)' 2>/dev/null ||
+        fail "Pi needs Node 22.19+ $location. Use --manual without Node."
     pi_version() {
         [ -f "$1/dist/bundle/cli.js" ] &&
-            [ "$(/usr/bin/node -p 'require(process.argv[1]).version' "$1/package.json" 2>/dev/null)" = '1.10.0' ]
+            [ "$("$node_bin" -p 'require(process.argv[1]).version' "$1/package.json" 2>/dev/null)" = '1.10.0' ]
     }
-    if [ -d runtime ]; then
-        pi_version "$PWD/runtime/pi" && [ -x runtime/fd ] ||
-            fail 'Expected Pi 1.10.0 and fd under runtime/. Use a fresh checkout or kit.'
-        echo '     Pi 1.10.0 and fd in runtime/'
+    if [ -e runtime ]; then
+        pi_version "$PWD/runtime/pi" && { [ "$mac" = yes ] || [ -x runtime/fd ]; } ||
+            fail "Expected $runtime under runtime/. Use a fresh checkout or kit."
+        echo "     $runtime in runtime/"
     elif [ "$source_install" = no ]; then
         fail 'Missing bundled runtime. Extract the verified archive again.'
-    elif pi_version "$HOME/.local/lib/node_modules/@earendil-works/pi-coding-agent" && [ -x "$HOME/.local/bin/fd" ]; then
+    elif [ "$mac" = no ] && pi_version "$HOME/.local/lib/node_modules/@earendil-works/pi-coding-agent" && [ -x "$HOME/.local/bin/fd" ]; then
         echo '     Pi 1.10.0 and fd in ~/.local'
     else
         command -v npm >/dev/null ||
             fail 'Install npm to obtain Pi, or use the offline kit or --manual.'
-        fd_bin=$(command -v fd || command -v fdfind || true)
-        [ -x "$fd_bin" ] || fail 'Install fd (fd-find on Ubuntu), or use --manual.'
+        if [ "$mac" = no ]; then
+            fd_bin=$(command -v fd || command -v fdfind || true)
+            [ -x "$fd_bin" ] || fail 'Install fd (fd-find on Ubuntu), or use --manual.'
+        fi
         bootstrap=yes
-        echo '     Will install Pi 1.10.0 locally in runtime/ and copy fd.'
+        echo "     Will install $runtime locally in runtime/."
     fi
 fi
 if [ "$check" = yes ]; then
@@ -91,10 +117,13 @@ scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 if [ "$bootstrap" = yes ]; then
     npm install --global --prefix "$scratch/node" --ignore-scripts --no-fund --no-audit \
-        @earendil-works/pi-coding-agent@1.10.0
+        @earendil-works/pi-coding-agent@1.10.0 ||
+        fail 'Pi installation failed. Check npm and registry access, or use the offline kit or --manual.'
+    package="$scratch/node/lib/node_modules/@earendil-works/pi-coding-agent"
+    pi_version "$package" || fail 'npm did not install the expected Pi 1.10.0 package.'
     mkdir "$scratch/runtime"
-    mv "$scratch/node/lib/node_modules/@earendil-works/pi-coding-agent" "$scratch/runtime/pi"
-    cp "$fd_bin" "$scratch/runtime/fd"
+    mv "$package" "$scratch/runtime/pi"
+    if [ "$mac" = no ]; then cp "$fd_bin" "$scratch/runtime/fd"; fi
     mv "$scratch/runtime" runtime
 fi
 echo '3/3  Checking a synthetic example (no real model calls)'
@@ -103,8 +132,12 @@ if [ "$manual" = yes ]; then
     test -s "$scratch/preview/00001.txt"
     echo 'Ready for indexing and manual review. Pi was skipped.'
 else
-    .venv/bin/python -m lab.enterprise.selfcheck ||
+    if ! .venv/bin/python -m lab.enterprise.selfcheck; then
+        if [ "$mac" = yes ]; then
+            fail 'Pi loopback test failed. Check Node on PATH and local networking, or use --manual.'
+        fi
         fail 'Pi loopback test failed. Check Bubblewrap user namespace support and local networking, or use --manual.'
+    fi
     echo 'Pi passed the loopback test. This does not test your model endpoint.'
 fi
 echo 'Next, use ./trace prepare or follow docs/INSTALL.md to open a demo.'

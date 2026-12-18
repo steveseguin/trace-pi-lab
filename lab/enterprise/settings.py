@@ -4,11 +4,9 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import tempfile
 from pathlib import Path
 
-import pi_harness as pi
 from lab.v2.index import digest, require
 
 from .catalog import VERSION, validate
@@ -21,30 +19,10 @@ def profile(path):
     data = json.loads(raw)
     check = doctor(data)
     config = data.get("profile", {})
-    node = Path("/usr/bin/node")
-    check["dependencies"]["node"] = str(node) if node.is_file() else None
-    try:
-        pi_version = json.loads((pi.PI / "package.json").read_text())["version"]
-    except (OSError, ValueError, KeyError):
-        pi_version = None
-    try:
-        node_version = subprocess.check_output(
-            [node, "--version"], timeout=3, text=True
-        ).strip()
-    except (OSError, subprocess.SubprocessError):
-        node_version = None
-    match = re.match(r"v(\d+)\.(\d+)\.", node_version or "")
-    compatible = bool(match and tuple(map(int, match.groups())) >= (22, 19))
     return {
         **check,
-        "available": bool(
-            all(check["dependencies"].values())
-            and pi_version == "1.10.0"
-            and compatible
-        ),
-        "piVersion": pi_version,
-        "nodeVersion": node_version,
-        "inventory": str(path),
+        "demo": data.get("environment") == "Trace demo",
+        "inventory": str(path.resolve()),
         "root": str((path.resolve().parent / data["root"]).resolve()),
         "fingerprint": hashlib.sha256(raw).hexdigest(),
         "generation": digest([VERSION, {k: v for k, v in data.items() if k != "root"}]),

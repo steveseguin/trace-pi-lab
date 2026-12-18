@@ -6,27 +6,9 @@ Use this build for local evaluation of functional regressions. Lab qualification
 
 ## Install without contacting a provider
 
-The kit targets Linux x86-64 with Python 3.12 and venv, Git, Node 22.19 or later at `/usr/bin/node`, Bubblewrap with user namespaces, tar and coreutils. Use a private directory on a single-user machine. It includes Pi 1.10.0, fd, pinned Python wheels, the license notices, an example inventory and a local test endpoint. The installer uses no package registry. Compare the archive digest with the separately delivered checksum before extracting it.
+Check the [Mac or Linux prerequisites](INSTALL.md) and choose a kit matching the computer. After extraction, run `./setup.sh --demo`. Open the address printed in the terminal to see the shipping example with two files and six queues. The demo inventory stays under `private/trace-demo`. No inference starts. Stop the demo with Ctrl+C.
 
-```sh
-sha256sum -c trace-enterprise-*.tar.gz.sha256
-tar -xzf trace-enterprise-*.tar.gz
-cd trace-enterprise-*-linux-x86_64
-./install.sh
-mkdir -p private
-[ -d private/demo ] || cp -R examples/enterprise private/demo
-./trace --db private/demo.sqlite init --config private/demo/inventory.json
-./trace --db private/demo.sqlite coverage
-./trace --db private/demo.sqlite query dispatch/Dispatch.java 4
-./trace --db private/demo.sqlite explore --count 3 --seed 40721 > private/demo/dry.json
-./trace --db private/demo.sqlite verify --bundle private/demo/dry.json
-./trace --db private/demo.sqlite campaign
-./trace --db private/demo.sqlite serve --config private/demo/inventory.json
-```
-
-The installer checks its file list, creates a private venv and sends one self-check through an isolated Pi process to a short-lived loopback fixture. Expect two files, a loopback success and synthetic token accounting. No model weights are bundled. The shipping example demonstrates a unit disagreement between a Java sender working in grams and a JavaScript inventory consumer expecting kilograms. A 1,000 gram shipment should deduct one kilogram. The fixture only tests transport and replay.
-
-Open [Trace](http://127.0.0.1:8732/) on the same computer. The demo uses a private copy so saving a profile leaves the distributed inventory unchanged. The sample `explore` run appears under **Targeted review** at `/advanced`. The six campaign queues remain pending. Keep the console on loopback. It assumes other users on the host are trusted. It binds to one configuration selected at startup. The CLI and console share the current directory’s private/enterprise/trace.sqlite by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before any command. Run the kit from a directory under your control.
+For live local reviews install Pi with `./install.sh`. Trace tests the runtime with a temporary loopback fixture and synthetic token usage. The optional `explore` CLI and **Targeted review** at /advanced keep separate coverage from full campaigns. The CLI and console share `private/enterprise/trace.sqlite` by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before the command name.
 
 ## Prepare an approved inventory
 

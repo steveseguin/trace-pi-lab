@@ -591,6 +591,7 @@ def dispatch(
     output_tokens=4096,
     schedule=None,
     observer=None,
+    campaign_deadline=None,
 ):
     profile = pin(db, gen)[1].get("profile", {})
     provider = profile.get("provider")
@@ -618,6 +619,8 @@ def dispatch(
         "invalid output token limit",
     )
     deadline = time.time() + seconds
+    if campaign_deadline is not None:
+        deadline = min(deadline, campaign_deadline)
     make_prompt, select, store, review = (
         (challenge.render, challenge.tasks, challenge.save, challenge.validate)
         if countercheck

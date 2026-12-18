@@ -88,6 +88,10 @@ def inventory(root, names, model, port, all_source=False):
         profile["model"] = model
     repos, skipped = {}, []
     selected = set(names or [])
+    if (root / ".git").exists() and not selected:
+        # A direct checkout must never expand scope to its siblings.
+        selected = {root.name}
+        root = root.parent
     for repo in sorted(root.iterdir()):
         if selected and repo.name not in selected:
             continue
@@ -126,9 +130,12 @@ def inventory(root, names, model, port, all_source=False):
             skipped.append(repo.name)
     require(
         not selected.difference(repos),
-        "requested repository missing or has no eligible files",
+        "requested repository missing or has no eligible files. Check its name and committed source, or try --all-source",
     )
-    require(repos, "no supported source in direct child Git checkouts")
+    require(
+        repos,
+        "No supported files found. Point setup at a Git checkout with committed source or the directory immediately containing your checkouts. Try --all-source for additional file types.",
+    )
     config = {
         "root": str(root.resolve()),
         "repos": repos,
@@ -376,7 +383,8 @@ def configure(sub):
     config = Path("private/site.json")
     folder = Path("private/pilot")
     p = sub.add_parser(
-        "prepare", help="draft a source inventory from direct child Git checkouts"
+        "prepare",
+        help="draft an inventory from a Git checkout or a parent of checkouts",
     )
     p.add_argument("root", type=Path)
     p.add_argument(

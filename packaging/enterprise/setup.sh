@@ -4,7 +4,9 @@ set -eu
 umask 077
 usage() {
     cat <<'EOF'
-Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]
+Usage: ./setup.sh --demo [--port DASHBOARD_PORT]
+       ./setup.sh [--manual] CHECKOUT_OR_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]
+  --demo       Set up two bundled example files and open a local server. No model.
   --manual     No Pi required. Use a chat interface or inspect without a model.
   --all-source Include supported tests, scripts and configurations.
   --contracts  Include recovered Java examples in assisted reviews.
@@ -24,11 +26,27 @@ if [ "${1:-}" = "--manual" ]; then
 fi
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
+    --demo)
+        shift
+        if [ "$#" -gt 0 ]; then
+            [ "$#" -eq 2 ] && [ "$1" = --port ] || { usage >&2; exit 2; }
+        fi
+        cd "$(dirname "$0")"
+        ./install.sh --manual
+        exec ./trace demo "$@"
+        ;;
     '') usage >&2; exit 2 ;;
 esac
-[ -d "$1" ] || { echo 'Expected the parent directory containing Git checkouts.' >&2; exit 2; }
+[ -d "$1" ] || { echo 'Expected a Git checkout or a parent directory containing Git checkouts.' >&2; exit 2; }
 root=$(CDPATH= cd -- "$1" && pwd -P)
 shift
+for option in "$@"; do
+case "$option" in
+    --config|--config=*)
+    echo 'Use ./trace prepare for custom inventory paths. Setup writes private/site.json.' >&2
+    exit 2 ;;
+esac
+done
 cd "$(dirname "$0")"
 [ -x ./trace ] && [ -f requirements.txt ] || { echo 'Run ./setup.sh from the clone or kit root.' >&2; exit 1; }
 [ ! -e private/site.json ] || {

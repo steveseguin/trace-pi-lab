@@ -4,7 +4,7 @@ For the first deployment, follow [Install Trace](INSTALL.md) and the [dashboard 
 
 Keep the framework development and generated tests outside the enterprise. Bring in the approved kit through the organization's software transfer process. Source, excerpts, replies, databases and reports stay at work. No Astra subscription, premium API key, prior Luna results or training on enterprise code is needed.
 
-This kit targets **Linux x86-64**. It contains the framework and dependencies for Pi and Python. It does not include model weights, a model account or a connection to an enterprise provider. Choose the mode that matches the work computer.
+Choose a kit matching your host. Trace supports native installation paths for macOS and Linux x86-64. It contains the framework and dependencies for Pi and Python. It does not include model weights, a model account or a connection to an enterprise provider. Choose the mode that matches the work computer.
 
 | Basic model access | Installation | What runs automatically |
 |---|---|---|
@@ -12,20 +12,11 @@ This kit targets **Linux x86-64**. It contains the framework and dependencies fo
 | Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
 | No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
 
-Both modes need Git, Python 3.12 with venv, tar and coreutils. Automated Pi inference additionally needs Node 22.19 or later at `/usr/bin/node` and Bubblewrap with working user namespaces. The chat mode skips both runtime checks. Use a private working directory. Installation verifies internal checksums and installs bundled wheels offline.
+Both modes need Git and Python 3.12 with venv. Check the [platform prerequisites](INSTALL.md) for Node and worker setup. Mac workers run as your account with tools disabled. Linux workers use Bubblewrap. Process memory and CPU sampling use Linux /proc and are unavailable on macOS.
 
 ## First run
 
-Place one archive and its separate checksum in an empty directory. Check the digest against the approved transfer record. Replace BASIC_MODEL_ID with the approved local model name. For chat-only use, substitute `./setup.sh --manual /path/to/approved-checkouts --all-source` for the last line.
-
-```sh
-sha256sum -c trace-enterprise-*.tar.gz.sha256
-tar -xzf trace-enterprise-*.tar.gz
-cd trace-enterprise-*-linux-x86_64
-./setup.sh /path/to/approved-checkouts --all-source --contracts --model BASIC_MODEL_ID --port 8000
-```
-
-The setup script installs the kit and drafts an inventory of the Git checkouts under that directory. The standard installer sends one synthetic test through Pi to a temporary loopback fixture. The manual installer checks a generated prompt. Neither contacts the configured model. To run the steps separately, use the installer in the table, then `./trace prepare /path/to/approved-checkouts` with the same model and port options as applicable.
+Follow [Install Trace](INSTALL.md) to choose the correct archive or clone, verify it and try `./setup.sh --demo`. For your own projects, run `./setup.sh --manual /path/to/approved-checkouts --all-source --contracts`. For automated reviews omit `--manual` and supply `--model MODEL_ID --port 8000` or configure these in the dashboard.
 
 Inspect the generated `private/site.json` once before indexing. To include only specific checkouts supply repeated `--repo billing --repo ledger` options to prepare. The command only drafts an inventory. A previous configuration is never overwritten.
 

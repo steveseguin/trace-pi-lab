@@ -1,30 +1,26 @@
-# Install Trace on a work computer
+# Install Trace and run your first review
 
-**You can set up and operate Trace without Codex.** An ordinary user can inventory approved Git checkouts, build the index and explore the dashboard without a model. Only live reviews require a model service. The kit contains no model weights, enterprise source or hosted credentials.
+Trace reviews committed source across one or more Git repositories. You can try it without Codex, an API key, a model server or access to your work code. **Start with the demo** to check the installation. Use Terminal on macOS or a shell on Linux. Run commands on the machine that holds the code.
 
-## 1. Choose where and how to install
+## 1. Pick a machine and get Trace
 
-Use a private directory on **Linux x86-64**. Keep the Trace installation separate from the directory of checkouts you want to review. The dashboard opens only on this computer at [127.0.0.1:8732](http://127.0.0.1:8732/). The older TrainTicket site on port 8080 has a different queue.
+Run `uname -sm`, `git --version` and `python3.12 --version`. Use Python 3.12 with venv. Trace creates its own virtual environment. You do not need to activate it. Keep the installation in a private directory outside the projects you will review.
 
-| Mode | You need | What gets tested |
-|---|---|---|
-| Inventory, dashboard or manual chat | Git, Python 3.12 with venv, coreutils | Trace generates a prompt from two bundled example files |
-| Automatic reviews | The above, Node 22.19+ at `/usr/bin/node`, Bubblewrap with user namespaces, an approved local model endpoint | A real Pi process sends a synthetic prompt to a temporary loopback fixture |
-| Offline archive | Also tar and gzip | The installer verifies the internal checksum list and uses bundled Python wheels, Pi and fd |
-| Git clone | Access to approved package registries for pip and, for automatic reviews, npm plus fd or fdfind on PATH | The installer uses pinned Python requirements and Pi 1.10.0 |
+| Output of `uname -sm` | Machine | Additional requirements for automated Pi reviews |
+| --- | --- | --- |
+| `Darwin arm64` | Apple silicon Mac | Node 22.19 or newer on PATH |
+| `Darwin x86_64` | Intel Mac | Node 22.19 or newer on PATH |
+| `Linux x86_64` | Linux workstation or server | Node 22.19 or newer at `/usr/bin/node`, Bubblewrap with user namespaces |
 
-On Ubuntu, the relevant packages include `python3.12-venv`, `git`, `bubblewrap` and `fd-find`. Confirm the Node version with `/usr/bin/node --version`. No application build, JDK, GPU or IDE extension is required for indexing. A separate model server can have its own hardware requirements.
+**Mac.** Use a native Terminal session. On Apple silicon, open Terminal without Rosetta and check that `uname -m` prints `arm64`. If Homebrew is already approved, `brew install git python@3.12` provides the basic prerequisites. For automated reviews, install a supported Node version, for example `brew install node@22` followed by `export PATH="$(brew --prefix node@22)/bin:$PATH"` in that terminal. Verify `node --version` and `npm --version`. Your organization can provide equivalent packages. Mac Pi runs locally under your own account with temporary settings, an empty working directory, no model tools and only the bundled timing extension. It does not have a filesystem sandbox. Use a Linux host if you require Bubblewrap.
 
-**Offline transfer.** Place one approved archive and its checksum in an empty directory. Verify the digest against the transfer record. Stop if any check fails.
+**Linux.** On Ubuntu 24.04 the basic packages include `git`, `python3.12`, `python3.12-venv` and `coreutils`. Automated reviews also need `bubblewrap` and a compatible Node. Check `/usr/bin/node --version`. The Git installation also needs npm and `fd` or `fdfind` from `fd-find` if installing Pi. For a remote server, see the tunnel instructions below. You can use manual mode without Node, Pi, fd or Bubblewrap.
 
-```sh
-umask 077
-sha256sum -c trace-enterprise-*.tar.gz.sha256
-tar -xzf trace-enterprise-*.tar.gz
-cd trace-enterprise-*-linux-x86_64
-```
+Choose **one** installation route.
 
-**From the private repository.** Use your normal approved Git authentication. Install from the clone root.
+### A. From the private GitHub repository
+
+Use this route when you have approved access to GitHub and the Python package registry. Automatic setup also uses npm to install Pi 1.10.0 when needed. A Mac clone installs Pi inside the project. Linux can reuse the expected Pi and fd in your home directory.
 
 ```sh
 umask 077
@@ -32,28 +28,55 @@ git clone https://github.com/steveseguin/trace-pi-lab.git
 cd trace-pi-lab
 ```
 
-The clone creates a project-local `.venv`. For automatic mode, Trace reuses Pi 1.10.0 under `~/.local/lib/node_modules/@earendil-works/pi-coding-agent` with `~/.local/bin/fd` if both are installed. Otherwise setup installs Pi and copies fd under `runtime/` inside the clone. It leaves global Pi settings alone. Use the offline kit on a machine without package registry access.
+### B. From an offline kit
 
-## 2. Check prerequisites and pick a starting point
-
-Run `./install.sh --check` for automatic mode or `./install.sh --manual --check` to skip Pi. This only checks prerequisites. The installer tests the runtime during installation.
-
-**Optional two-file demo.** To learn the interface before selecting any real source, run the following once. Use the demo database only for the example. The commands copy the example into a private directory so **Save settings** leaves the distributed files untouched.
+Already inside an extracted kit? Skip to step 2. Otherwise, get the uploaded `.tar.gz` and matching `.tar.gz.sha256` for your system from the [private releases page](https://github.com/steveseguin/trace-pi-lab/releases/latest). Look for `macos-arm64`, `macos-x86_64` or `linux-x86_64`. If your platform is absent, use route A. GitHub's automatically generated source archives lack the runtime. Keep exactly one pair in an empty directory. Compare the checksum against the approved transfer record.
 
 ```sh
-./install.sh --manual
-mkdir -p private
-[ -d private/demo ] || cp -R examples/enterprise private/demo
-./trace --db private/demo.sqlite init --config private/demo/inventory.json
-./trace --db private/demo.sqlite campaign
-./trace --db private/demo.sqlite serve --config private/demo/inventory.json
+umask 077
+if [ "$(uname -s)" = Darwin ]; then
+  shasum -a 256 -c trace-enterprise-*.tar.gz.sha256
+else
+  sha256sum -c trace-enterprise-*.tar.gz.sha256
+fi
 ```
 
-Open [the dashboard](http://127.0.0.1:8732/). Expect the dispatch and stock repositories, planned work and zero inference. The bundled example describes a grams versus kilograms mismatch. Planning alone will produce no model findings. Stop the demo with Ctrl+C in the terminal.
+Continue only after you see `OK`. The archive provides Python wheels, Pi and the guides. It uses no package registry during installation. It contains no model weights or company data.
+
+```sh
+tar -xzf trace-enterprise-*.tar.gz
+cd trace-enterprise-*/
+```
+
+## 2. Try the demo
+
+Run from the clone or extracted kit directory. The first command checks prerequisites. The second installs the basic software and starts the dashboard.
+
+```sh
+./install.sh --manual --check
+./setup.sh --demo
+```
+
+Open [http://127.0.0.1:8732/](http://127.0.0.1:8732/). Keep the terminal open. If the port is busy, use `./trace demo --port 8733` and open the URL printed by that command.
+
+1. Check for the practice banner, **2 repositories**, **9 assignments** and initially **0 attempts**. The sample includes a Java sender and a JavaScript receiver. No model was contacted.
+2. Select **Coverage → Audit coverage**. After a few seconds, **Processing** should report six passing queues. Zero checked prompt hashes is expected before any review.
+3. Open **Manual review** to see a real prompt with the sample source. You can read it without submitting anything. The example sends grams to a receiver that expects kilograms. Planning alone produces no finding.
+4. Stop with Ctrl+C in the terminal. Reopen the example with `./trace demo`. Its database lives under `private/trace-demo/`. The real workspace uses a different database.
+
+### Viewing a Linux server from a MacBook
+
+Keep the server terminal running. From a **second Terminal on your Mac**, replace `USER@SERVER` with your approved SSH login. Use the same port on both ends.
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8732:127.0.0.1:8732 USER@SERVER
+```
+
+Open [Trace on the Mac](http://127.0.0.1:8732/). Leave both sessions open. If the Mac already uses this port, start Trace with `--port 8733`, replace both instances of 8732 in the tunnel command and open port 8733. Trace checks the exact browser address. Use `127.0.0.1` in the URL. Keep the server on loopback. The model endpoint also runs on the review host. The dashboard tunnel does not forward a Mac model to Linux. Close the tunnel with Ctrl+C when finished.
 
 ## 3. Install and draft the inventory
 
-Pass the **parent** of the approved Git repositories. For example, if the checkouts are `/work/apps/orders` and `/work/apps/payments`, pass `/work/apps`. Run one of the following from the installation directory.
+Pass a single Git checkout or the **parent** of several approved Git repositories. For example, if the checkouts are `/work/apps/orders` and `/work/apps/payments`, pass `/work/apps`. Run one of the following from the installation directory.
 
 **No model yet or chat only**
 
@@ -67,7 +90,7 @@ Pass the **parent** of the approved Git repositories. For example, if the checko
 ./setup.sh /work/apps --all-source --contracts --model MODEL_ID --port 8000
 ```
 
-Add `--repo orders --repo payments` to select those two checkouts only. These commands install dependencies, test the runtime and draft `private/site.json`. They never send your source to a model. A successful Pi loopback test checks the harness and synthetic usage accounting. It cannot confirm an actual endpoint, its routing or model quality.
+When supplying the parent, add `--repo orders --repo payments` to select those two checkouts only. These commands install dependencies, test the runtime and draft `private/site.json`. They never send your source to a model. A successful Pi loopback test checks the harness and synthetic usage accounting. It cannot confirm an actual endpoint, its routing or model quality.
 
 **Inspect the inventory before proceeding.** Verify repository names, revision pins, file lists and skipped repositories. Remove unapproved files and data, especially sensitive configurations. Trace uses files committed at HEAD. Changes in your working tree, submodules, symlinks, unsupported names, Markdown and files over 1 MB can be absent. The broader `--all-source` mode includes supported tests, scripts, generated code, dependencies and configuration. The default narrower selection excludes most tests.
 
@@ -113,7 +136,9 @@ On **Processing**, keep the one-assignment defaults, choose **Review launch sett
 
 Inspect the queue, assigned target, verdict, elapsed time and metering. A failed, incomplete or uncertain result still needs work. A finding needs independent reproduction before escalation. Inspect missing usage before retrying. Budgets govern admissions, with 64,000 tokens reserved per start. Enforce hard spending limits at your endpoint. Increase parallelism only after confirming model capacity and local memory headroom.
 
-**Chat only.** Run `./trace onsite --mapped --count 1`. Use a fresh approved chat to review `private/pilot/00001.txt`, then save its JSON response in `private/pilot/00001.json` and run `./trace batch`. Read `private/pilot/manual-report.json`. Manual responses are a separate pilot and do not advance the six campaign queues. If you have no model access, stop at the preview.
+**Manual chat, counted in the dashboard.** After building the index, open **Manual review**. Select **Copy prompt**. Use a fresh approved chat and paste the response into **JSON reply**. Select **Save answer**, then **View results** and choose **Attempted assignments**. Trace checks the response format and records an unmetered attempt. An uncertain response remains outstanding. For a terminal batch use `./trace sweep export --count 1 --folder private/review1`, save a matching numbered JSON reply beside the text file, then run `./trace sweep collect --folder private/review1`.
+
+**Separate optional pilot.** Run `./trace onsite --mapped --count 1`. Use a fresh approved chat to review `private/pilot/00001.txt`, then save its JSON response in `private/pilot/00001.json` and run `./trace batch`. Read `private/pilot/manual-report.json`. Manual responses are a separate pilot and do not advance the six campaign queues. If you have no model access, stop at the preview.
 
 ## 6. Resume, update and troubleshoot
 
@@ -121,7 +146,7 @@ Inspect the queue, assigned target, verdict, elapsed time and metering. A failed
 - **New code.** Stop active work. Use `./trace prepare /work/apps --all-source --contracts --config private/site-next.json` with the same repository and model options as before. Restore any approved exclusions, deployment facts and profile changes. Review the new file. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence.
 - **New Trace build.** Stop workers and the server. Retain the original installation and its complete private directory for replay. Install in a fresh directory. Review the inventory and reindex into a fresh database, especially after an analyzer change. Keep databases, prompts, exports and logs within the approved environment.
 - **Setup finds no checkouts.** Check the parent directory, child names, committed files, selected repositories and Git availability. A non-Git source export needs explicit hashes in the inventory.
-- **Pi loopback test fails.** Check `/usr/bin/node --version`, Bubblewrap availability, user namespace policy and loopback access. Use manual mode if isolation is unavailable. An administrator can help with machine policy.
+- **Pi loopback test fails.** Check Node and loopback access. On Linux also check `/usr/bin/node --version`, Bubblewrap availability and user namespace policy. Use manual mode if isolation is unavailable. An administrator can help with machine policy.
 - **No results.** Check the selected database, current generation and whether you started a live batch. Planning, a manual pilot, the demo and the legacy TrainTicket queue are separate activities.
 
 See [dashboard controls](DASHBOARD.md), [workflows and CLI reference](WORK-COMPUTER.md), [worker limits and cost controls](WORKER-POOL.md) and the [enterprise transfer criteria](ENTERPRISE-TRANSFER.md). Independent enterprise qualification remains inconclusive.

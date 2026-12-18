@@ -2,15 +2,23 @@
 
 Review a collection of Git repositories for functional bugs with [Pi](https://github.com/earendil-works/pi). Trace indexes pinned source, follows possible connections between projects and schedules separate general, connected and behavioral reviews. The dashboard shows unfinished work, model usage and the evidence behind each candidate.
 
-**[Install in six steps](docs/INSTALL.md) · [Use the dashboard](docs/DASHBOARD.md) · [Download the Linux kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Project goals](NORTH-STAR.md)**
+**[Install in six steps](docs/INSTALL.md) · [Use the dashboard](docs/DASHBOARD.md) · [Download the latest kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Project goals](NORTH-STAR.md)**
 
 ## Start on a work computer
 
-1. Choose a Linux x86-64 computer with Python 3.12, venv and Git. Extract the verified offline kit or clone this private repository. No Codex session is required.
-2. From the installation directory, run `./setup.sh --manual /work/apps --all-source --contracts`. Replace `/work/apps` with the parent of the approved checkouts. For local Pi inference, omit `--manual` and follow the [automatic prerequisites](docs/INSTALL.md).
-3. Inspect the file list and deployment assumptions in `private/site.json`. Start `./trace serve --config private/site.json`. Open [Trace on this computer](http://127.0.0.1:8732/).
-4. In **Setup & Pi**, build the index and queues. Check the pinned files and audit coverage. Indexing uses local CPU, disk and memory without model calls.
-5. For automated reviews, configure an approved local model, rebuild after settings changes and test one assignment under **Processing**. Watch the workers, then check usage and inspect the evidence. The [manual workflow](docs/INSTALL.md#5-run-one-review-and-check-the-outcome) also works without a model API.
+**MacBook or Linux server?** Start with the [platform checklist and remote access instructions](docs/INSTALL.md). You need Git and Python 3.12 with venv. The demo uses two example repositories. You can try it without Codex, credentials or a model.
+
+```sh
+git clone https://github.com/steveseguin/trace-pi-lab.git
+cd trace-pi-lab
+./setup.sh --demo
+```
+
+Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and nine planned assignments. Choose **Coverage → Audit coverage**, then open **Manual review** to see a source prompt. Stop the demo with Ctrl+C.
+
+1. For your own projects, run `./setup.sh --manual /work/apps --all-source --contracts`. Replace `/work/apps` with a single checkout or the parent directory of approved checkouts. For automatic reviews, follow [the Pi prerequisites](docs/INSTALL.md) and omit `--manual`.
+2. Run `./trace serve`. In **Setup & Pi**, inspect the approved files and settings before selecting **Build index & queues**. Open **Coverage** and audit the six queues. Preparation makes no model calls.
+3. Use **Manual review** with an approved chat or configure a local model, rebuild after settings changes and try one assignment in **Processing**. Use the [operator guide](docs/DASHBOARD.md) to monitor reviews and inspect evidence.
 
 ![Trace dashboard showing historical Apache results](docs/trace-dashboard.png)
 

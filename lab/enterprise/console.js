@@ -164,17 +164,32 @@ function stats() {
     ),
   );
   const configChanged = profile && profile.generation !== report.generation;
+  $("manage").hidden = current !== "overview" || !profile;
+  const configured = profile && complete && !configChanged;
+  $("manage").href = !configured ? "#setup" : profile.model ? "#activity" : "manual";
+  $("manage").textContent = !configured
+    ? "Open setup →"
+    : profile.model
+      ? "Run reviews →"
+      : "Manual review ↗";
+  $("manual").hidden = !configured || profile.provider !== "local";
   const next = $("next");
   next.replaceChildren();
   if (!report.example && (!complete || configChanged || !profile?.model)) {
     const message = !report.generation
-      ? "No inventory indexed yet."
+      ? "No inventory indexed yet. Review the file list in Setup & Pi, then build the index and queues."
       : configChanged
         ? "The saved inventory differs from this index."
         : !complete
           ? "Some queues have not been prepared."
-          : "Offline review mode. Set a local model to use Pi.";
-    next.append(box("notice spread", message, link("Open setup →", "#setup")));
+          : "Offline review mode. Inspect the source in Results → All assignments, or copy a prompt from Manual review into approved chat.";
+    next.append(
+      box(
+        "notice spread",
+        message,
+        link(configured ? "Check coverage →" : "Setup & Pi →", configured ? "#inventory" : "#setup"),
+      ),
+    );
   }
   const meter = (q) => {
     const m = node("progress");
@@ -319,8 +334,20 @@ function renderJob() {
     status = j?.state || "idle";
   const live = report.example ? "Snapshot" : cap(status);
   set("run-state", chip(live, running ? "good dot" : status === "failed" ? "attention" : ""));
+  const outcomes = {
+    refresh: "Index and six queues built",
+    prepare: "Six queues prepared",
+    audit: "All six queues passed the coverage audit",
+  };
+  const why = {
+    count: "Assignment limit reached",
+    deadline: "Time limit reached",
+    budget: "Token budget or reservation limit reached",
+    paused: "New assignments paused",
+    "batch exhausted": "No more eligible assignments",
+  };
   const activity = j
-    ? j.error || (running ? j.stage : cap(j.action) + " · " + (j.stop || status))
+    ? j.error || (running ? j.stage : outcomes[j.action] || why[j.stop] || j.stop || status)
     : report.example
       ? "Archived public results. No workers are running here."
       : "No batch started from this server session.";
@@ -331,6 +358,28 @@ function renderJob() {
     kv("Active workers", fmt(j?.active.length || 0)),
     kv("Indexed model", model || "—"),
   );
+  $("handoff").hidden = !j || status !== "done";
+  if (j && status === "done") {
+    const handoff =
+      j.action === "audit"
+        ? [
+            para(
+              "The audit checks file and link coverage. It does not call a model. Zero prompt hashes is normal before any reviews.",
+            ),
+            profile?.model
+              ? button("Review launch settings ↓", () => $("schedule").scrollIntoView())
+              : link("Start a manual review ↗", "manual"),
+          ]
+        : j.action === "run"
+          ? [link("Inspect attempts →", "#results")]
+          : [link("Next, audit coverage →", "#inventory")];
+    if (j.action === "run")
+      handoff[0].onclick = () => {
+        $("kind").value = "activity";
+        $("queue").value = "";
+      };
+    set("handoff", box("notice spread", ...handoff));
+  }
   $("session").hidden = !j || (!running && status !== "failed" && current === "activity");
   if (j) {
     $("session").className = status;
@@ -388,7 +437,11 @@ function renderJob() {
           ...j.audit.map((a) =>
             kv(
               queueName(a),
-              fmt(a.promptHashesChecked) +
+              (a.scope === "source"
+                ? fmt(a.regions) + " regions"
+                : fmt(a.proposedLinks) + " proposed links") +
+                " · " +
+                fmt(a.promptHashesChecked) +
                 " prompt hashes · " +
                 fmt(a.challengeHashesChecked) +
                 " reviewer checks",
@@ -400,11 +453,28 @@ function renderJob() {
   $("pause").hidden = j?.action !== "run" || status !== "running";
   if (!profile) return;
   for (const b of document.querySelectorAll("[data-action]")) {
-    b.hidden = false;
+    b.hidden =
+      b.dataset.action === "prepare" &&
+      (!report.generation ||
+        report.generation !== profile.generation ||
+        report.queues.every((q) => q.prepared));
     b.disabled = running || saving || (!report.generation && b.dataset.action !== "refresh");
   }
   $("save").disabled = running || saving || profile.provider !== "local";
-  $("selfcheck").disabled = running || saving;
+  $("selfcheck").disabled = running || saving || !profile.available;
+  const dirty =
+    $("model").value.trim() !== profile.model ||
+    Number($("port").value) !== profile.port ||
+    $("contracts").checked !== profile.contracts;
+  if (dirty) document.querySelector('[data-action="refresh"]').disabled = true;
+  set(
+    "build-help",
+    dirty
+      ? "Save your changes before building."
+      : report.generation === profile.generation
+        ? "This inventory is indexed. Rebuild to check the same pinned revisions."
+        : "Build after you approve the selected files.",
+  );
   const reason =
     profile.provider !== "local"
       ? "Hosted profiles are read only here."
@@ -434,6 +504,8 @@ function configView() {
     );
     return;
   }
+  $("demo").hidden = !c.demo;
+  $("prepare-box").hidden = false;
   for (const k of ["schedule", "profile-box", "advanced", "selfcheck", "studies"]) $(k).hidden = false;
   $("model").value = c.model;
   $("port").value = c.port;
@@ -451,12 +523,20 @@ function configView() {
       c.available ? "Dependencies detected" : "Check required software",
       c.available ? "good" : "attention",
     ),
+    kv("System", c.platform + " · " + c.architecture),
     kv("Python", c.python),
     kv("Pi version", c.piVersion || "Missing"),
     kv("Node", c.nodeVersion || "Missing"),
     ...Object.entries(c.dependencies).map(([key, path]) => kv(key, path || "Missing")),
     para(
-      "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model.",
+      c.platform === "macOS"
+        ? "On Mac, Pi runs under your user account in temporary folders with model tools disabled. Linux process sampling and Bubblewrap are unavailable."
+        : "On Linux, Pi runs under Bubblewrap. Check user namespace support if the self-test fails.",
+    ),
+    para(
+      c.available
+        ? "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model."
+        : "Manual review and indexing work without Pi. For automatic review run ./install.sh --check, then ./install.sh and restart this dashboard.",
     ),
   );
   destination();
@@ -769,7 +849,38 @@ function init() {
     return records(false);
   });
   $("filter").oninput = repos;
-  $("port").oninput = destination;
+  $("profile").oninput = () => {
+    destination();
+    renderJob();
+    set("saved", "");
+  };
+  $("scope-list").onclick = wrap(async () => {
+    const data = await api("scope");
+    const field = node("input");
+    field.type = "search";
+    field.placeholder = "Search by repository or path";
+    field.setAttribute("aria-label", field.placeholder);
+    const output = box("");
+    const paths = data.repositories.flatMap((r) =>
+      r.paths.map((path) => [r.name + "/" + path, r.revision]),
+    );
+    function filter() {
+      const term = field.value.toLowerCase(),
+        found = paths.filter(([p]) => p.toLowerCase().includes(term));
+      output.replaceChildren(
+        para(fmt(found.length) + " matching files · first 100 shown"),
+        ...found.slice(0, 100).map(([p, r]) => kv(p, r.slice(0, 12))),
+      );
+    }
+    field.oninput = filter;
+    filter();
+    modal(
+      "Approved files",
+      para(data.deployment || "Review the pinned revisions before indexing."),
+      field,
+      output,
+    );
+  });
   $("limits").oninput = capacity;
   capacity();
   document

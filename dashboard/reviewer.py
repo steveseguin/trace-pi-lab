@@ -86,14 +86,15 @@ class ReviewStop(threading.Event):
             if self.process is not None:
                 terminate(self.process)
 
-    def launch(self, cmd, env):
+    def launch(self, cmd, env, *, cwd=None, stdin=subprocess.DEVNULL):
         with self.lock:
             if self.is_set():
                 raise ReviewError("Cancelled")
             self.process = subprocess.Popen(
                 cmd,
                 env=env,
-                stdin=subprocess.DEVNULL,
+                cwd=cwd,
+                stdin=stdin,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,

@@ -1,5 +1,6 @@
 """Loopback-only operator console bound to one operator-selected configuration."""
 
+import errno
 import sqlite3
 import subprocess
 import sys
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request
 
+from . import manual_web
 from .catalog import connect, pin
 from .monitor import pages
 from .operations import Operations
@@ -25,6 +27,7 @@ def app_for(db, config, port):
     connect(db).close()
     ops = Operations(db, config)
     app.register_blueprint(pages(db))
+    manual_web.register(app, db, config, ops)
 
     @app.before_request
     def boundary():
@@ -63,6 +66,19 @@ def app_for(db, config, port):
     def pulse():
         return ops.snapshot()
 
+    @app.get("/scope")
+    def scope():
+        from .__main__ import load
+
+        data = load(config)
+        return {
+            "deployment": data.get("deployment"),
+            "repositories": [
+                {"name": name, "revision": repo["revision"], "paths": repo["paths"]}
+                for name, repo in data["repos"].items()
+            ],
+        }
+
     @app.get("/settings")
     def settings():
         return profile(config)
@@ -99,7 +115,7 @@ def app_for(db, config, port):
                 )
                 if run.returncode:
                     raise ValueError(
-                        "Pi check failed. Check Node, Bubblewrap and the Pi installation. Run python -m lab.enterprise.selfcheck in the installed environment for diagnostics."
+                        "Pi check failed. Run ./install.sh --check and .venv/bin/python -m lab.enterprise.selfcheck in the installation directory for details."
                     )
                 return {
                     "message": "Pi completed the synthetic loopback review. Your configured model was not contacted."
@@ -185,7 +201,24 @@ def app_for(db, config, port):
 
 
 def serve(db, config, port):
-    from waitress import serve as listen
+    from waitress import create_server
 
-    print(f"Open http://127.0.0.1:{port}", flush=True)
-    listen(app_for(db, config, port), host="127.0.0.1", port=port)
+    if not 1 <= port <= 65535:
+        raise ValueError("Choose a dashboard port between 1 and 65535.")
+    try:
+        server = create_server(app_for(db, config, port), host="127.0.0.1", port=port)
+    except OSError as error:
+        if error.errno == errno.EADDRINUSE:
+            other = 8733 if port == 8732 else 8732
+            raise ValueError(
+                f"Dashboard port {port} is busy. Stop the other server or retry with --port {other} and open that same port in your browser."
+            ) from error
+        raise
+    print(
+        f"Open http://127.0.0.1:{port}/ on this computer. Leave this terminal open. Press Ctrl+C to stop.",
+        flush=True,
+    )
+    try:
+        server.run()
+    finally:
+        server.close()

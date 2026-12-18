@@ -5,6 +5,7 @@ import json
 import os
 import queue
 import re
+import sys
 import threading
 import time
 from collections import Counter, defaultdict, deque
@@ -15,6 +16,8 @@ from dashboard.reviewer import ReviewStop, terminate
 
 from .output import parse
 from .skill import MOUNT, with_skill
+
+DARWIN = sys.platform == "darwin"
 
 
 @dataclass(frozen=True)
@@ -202,10 +205,18 @@ def trial(
     deadline = min(start + budget.seconds, start + until - time.time())
     if start >= deadline:
         raise TimeoutError
-    folder = work / "pi"
-    folder.mkdir(exist_ok=True)
+    if DARWIN:
+        if not packet_only or local_port is None or mount_skill or luna_effort is not None:
+            raise ValueError("macOS supports local, tool-free packet reviews only")
+        from lab.enterprise import mac_worker
+
+        folder = mac_worker.agent_dir(work)
+        provider_id = mac_worker.PROVIDER
+    else:
+        folder = work / "pi"
+        folder.mkdir(exist_ok=True)
+        provider_id = "nvidia"
     conf = folder / "models.json"
-    provider_id = "nvidia"
     if luna_effort is not None:
         if (luna_effort not in PACKET_MODELS.get(model, ())
                 or not packet_only or local_port is not None or sampling is not None):
@@ -234,7 +245,7 @@ def trial(
             "apiKey": "${NVIDIA_API_KEY}",
             "models": [{"id": model, "compat": {"supportsUsageInStreaming": True}}],
         }
-        conf.write_text(json.dumps({"providers": {"nvidia": provider}}))
+        conf.write_text(json.dumps({"providers": {provider_id: provider}}))
     config = json.loads(conf.read_text())
     selected = config["providers"][provider_id]["models"][0]
     selected["maxTokens"] = min(selected.get("maxTokens", budget.output), budget.output)
@@ -264,47 +275,52 @@ def trial(
         "compaction": {"enabled": False},
     }
     (folder / "settings.json").write_text(json.dumps(settings))
-    cmd = pi.command(folder, model, "review", sources=work / "src")
-    if luna_effort is not None:
-        cmd[cmd.index("--provider") + 1] = provider_id
-        cmd[-1:-1] = ["--thinking", "off" if luna_effort=="default" else luna_effort]
-    if packet_only:
-        if mount_skill:
-            raise ValueError("A skill requires a read tool")
-        start_tools = cmd.index("--tools")
-        cmd[start_tools : start_tools + 2] = ["--no-tools"]
-    if budget.interval_ms:
-        if type(budget.interval_ms) is not int or not 1 <= budget.interval_ms <= 60000:
-            raise ValueError("Bad request interval")
-        extension = "/trace-extensions/pace.ts"
-        node = cmd.index("/usr/bin/node")
-        cmd[node:node] = ["--ro-bind", str(pi.ROOT / "pi/extensions/pace.ts"), extension]
-        cmd[-1:-1] = ["--extension", extension]
-    if mount_skill:
-        cmd = with_skill(cmd)
-    cmd[-1:] = ["--mode", "json", prompt]
-    env = {
-        "HOME": "/home/pi",
-        "PATH": "/tools:/usr/bin",
-        "LANG": "C.UTF-8",
-    }
-    if luna_effort is not None:
-        secret = pi.ROOT / ".secret"
-        if secret.is_symlink() or secret.stat().st_mode & 0o077:
-            raise ValueError("Expected a private Luna key file")
-        credential = secret.read_text().strip()
-        if not re.fullmatch(r"sk-proj-[A-Za-z0-9_-]+", credential):
-            raise ValueError("Unexpected Luna key format")
-        env["OPENAI_API_KEY"] = credential
-    else:
-        credential = pi.load_key() if local_port is None else "trace-local-no-credential"
-        env["NVIDIA_API_KEY"] = credential
-    if budget.interval_ms:
-        env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)
+    if budget.interval_ms and (type(budget.interval_ms) is not int or not 1 <= budget.interval_ms <= 60000):
+        raise ValueError("Bad request interval")
     control = ReviewStop()
     events = queue.Queue()
     from lab.enterprise.resources import WorkerMeter
-    proc = control.launch(cmd, env)
+
+    if DARWIN:
+        credential = "trace-local-no-credential"
+        proc = mac_worker.launch(control, folder, model, prompt, budget.interval_ms, credential)
+    else:
+        cmd = pi.command(folder, model, "review", sources=work / "src")
+        if luna_effort is not None:
+            cmd[cmd.index("--provider") + 1] = provider_id
+            cmd[-1:-1] = ["--thinking", "off" if luna_effort=="default" else luna_effort]
+        if packet_only:
+            if mount_skill:
+                raise ValueError("A skill requires a read tool")
+            start_tools = cmd.index("--tools")
+            cmd[start_tools : start_tools + 2] = ["--no-tools"]
+        if budget.interval_ms:
+            extension = "/trace-extensions/pace.ts"
+            node = cmd.index("/usr/bin/node")
+            cmd[node:node] = ["--ro-bind", str(pi.ROOT / "pi/extensions/pace.ts"), extension]
+            cmd[-1:-1] = ["--extension", extension]
+        if mount_skill:
+            cmd = with_skill(cmd)
+        cmd[-1:] = ["--mode", "json", prompt]
+        env = {
+            "HOME": "/home/pi",
+            "PATH": "/tools:/usr/bin",
+            "LANG": "C.UTF-8",
+        }
+        if luna_effort is not None:
+            secret = pi.ROOT / ".secret"
+            if secret.is_symlink() or secret.stat().st_mode & 0o077:
+                raise ValueError("Expected a private Luna key file")
+            credential = secret.read_text().strip()
+            if not re.fullmatch(r"sk-proj-[A-Za-z0-9_-]+", credential):
+                raise ValueError("Unexpected Luna key format")
+            env["OPENAI_API_KEY"] = credential
+        else:
+            credential = pi.load_key() if local_port is None else "trace-local-no-credential"
+            env["NVIDIA_API_KEY"] = credential
+        if budget.interval_ms:
+            env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)
+        proc = control.launch(cmd, env)
     meter = WorkerMeter(proc.pid) if packet_only else None
     actions = {}
     tools = Counter()

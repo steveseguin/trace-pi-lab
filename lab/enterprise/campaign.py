@@ -137,7 +137,7 @@ def apply(
         if not output:
             break
         remaining = deadline - time.time()
-        if finished >= count or tokens - spent < sweep.RESERVE or remaining < 1:
+        if finished >= count or tokens - spent < sweep.RESERVE or remaining <= 0:
             break
         if pin(db)[0] != gen:
             break
@@ -151,7 +151,8 @@ def apply(
             workers=workers,
             count=count - finished,
             tokens=tokens - spent,
-            seconds=remaining,
+            seconds=seconds,
+            campaign_deadline=deadline,
             hosted=hosted,
             output_tokens=output,
             retry=False,
@@ -171,12 +172,12 @@ def apply(
         if batch["stop"] != "batch exhausted":
             break
     stop = rounds[-1]["stop"] if rounds else "deadline"
-    if stop == "batch exhausted":
-        if finished >= count:
-            stop = "count"
-        elif tokens - spent < sweep.RESERVE:
+    if stop in ("batch exhausted", "budget") and finished >= count and spent <= tokens:
+        stop = "count"
+    elif stop == "batch exhausted":
+        if tokens - spent < sweep.RESERVE:
             stop = "budget"
-        elif time.time() + 1 > deadline:
+        elif time.time() >= deadline:
             stop = "deadline"
     switched = pin(db)[0] != gen
     # The operator dashboard already maintains counts from the database.
