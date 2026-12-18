@@ -96,6 +96,10 @@ def setup(db, gen, links=False, review_pass="general"):
         from . import neighbors
 
         neighbors.prepare(db, gen)
+        if pin(db, gen)[1].get("contractEvidence"):
+            from . import contracts
+
+            contracts.prepare(db, gen)
         if db.execute("select 1 from sweep_plans where id=?", (plan,)).fetchone():
             return plan
         # Share only the partition. A clean answer on any pass earns no credit here.
@@ -326,6 +330,9 @@ def render(db, gen, job, attempt=None):
         )
         require(review_pass, "incompatible pass or evidence version")
         prompt += neighbors.render(db, gen, job)
+        from . import contracts
+
+        prompt += contracts.render(db, gen, job)
         prompt += (
             "\n"
             + INSTRUCTIONS[review_pass]

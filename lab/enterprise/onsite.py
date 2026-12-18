@@ -145,8 +145,10 @@ def write(path, data):
         file.write(data if isinstance(data, str) else json.dumps(data, indent=2) + "\n")
 
 
-def prepare(root, config, repo, model, port, all_source=False):
+def prepare(root, config, repo, model, port, all_source=False, contracts=False):
     c, skipped = inventory(root.resolve(), repo, model, port, all_source)
+    if contracts:
+        c["contractEvidence"] = 1
     config.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     write(config, c)
     return {
@@ -377,6 +379,11 @@ def configure(sub):
         "prepare", help="draft a source inventory from direct child Git checkouts"
     )
     p.add_argument("root", type=Path)
+    p.add_argument(
+        "--contracts",
+        action="store_true",
+        help="add deterministic Java contract evidence to connected and behavioral reviews",
+    )
     p.add_argument(
         "--all-source",
         action="store_true",

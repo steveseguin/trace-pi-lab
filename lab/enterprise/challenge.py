@@ -52,6 +52,9 @@ def render(db, gen, job):
         from . import neighbors
 
         context += neighbors.render(db, gen, job)
+        from . import contracts
+
+        context += contracts.render(db, gen, job)
         context += (
             "\nCheck whether the reported trigger is supported by the supplied calling code or an explicit public contract. "
             "Follow the complete transaction and any correcting adapter to the final observable output. "

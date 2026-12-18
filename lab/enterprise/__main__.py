@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "contracts":
+        from . import contracts
+
+        return contracts.apply(conn, **values)
     if op == "triage":
         from . import triage
 
@@ -125,8 +129,9 @@ def main():
     )
     sub = parser.add_subparsers(dest="op", required=True)
     onsite.configure(sub)
-    from . import campaign, sweep, triage
+    from . import campaign, contracts, sweep, triage
 
+    contracts.configure(sub)
     triage.configure(sub)
     campaign.configure(sub)
     sweep.configure(sub)

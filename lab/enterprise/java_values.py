@@ -1,8 +1,10 @@
 """Bounded interpretation of a small Java subset. Never load application classes."""
 
 import operator
+import re
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import PurePosixPath
 
 from tree_sitter import Language, Parser
 
@@ -24,7 +26,13 @@ OPS = {
     ">": operator.gt,
     ">=": operator.ge,
 }
-CONSTANTS = {"Integer.MIN_VALUE": MIN, "Integer.MAX_VALUE": MAX}
+CONSTANTS = {"MIN_VALUE": MIN, "MAX_VALUE": MAX, "SIZE": 32, "BYTES": 4}
+RADIX = {
+    "hex_integer_literal": 16,
+    "octal_integer_literal": 8,
+    "binary_integer_literal": 2,
+}
+MASK = (1 << 32) - 1
 
 
 class Unsupported(Exception):
@@ -63,10 +71,16 @@ def wrap(x):
 
 def binary(op, a, b):
     if op in ("==", "!="):
-        check(type(a) is type(b) or a is None or b is None)
+        check(
+            type(a) is type(b)
+            or (a is None and type(b) in (datetime, str))
+            or (b is None and type(a) in (datetime, str))
+        )
         # Calendar reference identity is unknown, even with identical timestamps.
         check(not (type(a) is datetime and type(b) is datetime))
         return (a == b) == (op == "==")
+    if type(a) is bool and type(b) is bool and op in ("&", "|", "^"):
+        return OPS[op](a, b)
     check(type(a) is int and type(b) is int)
     if op in OPS:
         r = OPS[op](a, b)
@@ -79,6 +93,68 @@ def binary(op, a, b):
         if op == "<<":
             return wrap(a << (b & 31))
         return wrap((a if op == ">>" else a & 0xFFFFFFFF) >> (b & 31))
+    raise Unsupported
+
+
+def integral(owner, name, values):
+    """Only operations whose selected overload takes and returns Java ints."""
+    check(len(values) in (1, 2) and all(type(x) is int for x in values))
+    a = values[0]
+    if len(values) == 1:
+        if owner == "Integer":
+            u = a & MASK
+            if name == "numberOfTrailingZeros":
+                return (u & -u).bit_length() - 1 if u else 32
+            if name == "numberOfLeadingZeros":
+                return 32 - u.bit_length()
+            if name == "bitCount":
+                return u.bit_count()
+            if name == "signum":
+                return (a > 0) - (a < 0)
+            if name == "lowestOneBit":
+                return wrap(u & -u)
+            if name == "highestOneBit":
+                return wrap(1 << (u.bit_length() - 1)) if u else 0
+        elif name == "abs":
+            return wrap(abs(a))
+        elif name in ("incrementExact", "decrementExact", "negateExact", "absExact"):
+            value = {
+                "incrementExact": a + 1,
+                "decrementExact": a - 1,
+                "negateExact": -a,
+                "absExact": abs(a),
+            }[name]
+            check(MIN <= value <= MAX)
+            return value
+        raise Unsupported
+    b = values[1]
+    if name in ("min", "max"):
+        return (min if name == "min" else max)(a, b)
+    if owner == "Integer":
+        if name == "sum":
+            return wrap(a + b)
+        if name in ("compare", "compareUnsigned"):
+            if name == "compareUnsigned":
+                a, b = a & MASK, b & MASK
+            return (a > b) - (a < b)
+        if name in ("divideUnsigned", "remainderUnsigned"):
+            check(b != 0)
+            q, r = divmod(a & MASK, b & MASK)
+            return wrap(q if name == "divideUnsigned" else r)
+        if name in ("rotateLeft", "rotateRight"):
+            distance = (b if name == "rotateLeft" else -b) & 31
+            return wrap((a << distance) | ((a & MASK) >> (32 - distance)))
+    elif name in ("floorDiv", "floorMod"):
+        check(b != 0)
+        return wrap(a // b if name == "floorDiv" else a % b)
+    elif name in ("addExact", "subtractExact", "multiplyExact"):
+        value = {
+            "addExact": operator.add,
+            "subtractExact": operator.sub,
+            "multiplyExact": operator.mul,
+        }[name](a, b)
+        check(MIN <= value <= MAX)
+        return value
     raise Unsupported
 
 
@@ -122,6 +198,8 @@ def snippet_source(e):
 def parse(e):
     check(e["active"] is True and not e["clipped"] and e["status"] == "parsed")
     check(e["path"].endswith(".java") and len(e["text"]) <= 4800)
+    # Java processes Unicode escapes before it tokenizes even comments.
+    check(not re.search(r"\\u+[\da-fA-F]{4}", e["text"]))
     code = ("class Snippet {\n" + snippet_source(e) + "\n}").encode()
     root = Parser(LANGUAGE).parse(code).root_node
     check(not root.has_error)
@@ -142,9 +220,15 @@ def parse(e):
         )
         kind = text(field(p, "type"))
         check(kind in ("int", "Calendar", "java.util.Calendar"))
-        params.append((text(field(p, "name")), int if kind == "int" else datetime))
+        name = text(field(p, "name"))
+        check(all(previous != name for previous, _ in params))
+        params.append((name, int if kind == "int" else datetime))
     ret = text(field(method, "type"))
-    check(ret in ("int", "boolean") and 1 <= len(params) <= 4)
+    check(
+        ret in ("int", "boolean")
+        and len(params) <= 4
+        and method.child_by_field_name("dimensions") is None
+    )
     return Method(
         field(method, "body"), params, int if ret == "int" else bool, e["start"] - 1
     )
@@ -158,14 +242,17 @@ class Machine:
     """Independent call frames, one budget shared by all frames of an input."""
 
     def __init__(self, excerpts, links):
-        self.sources = {e["id"]: e for e in excerpts}
+        self.sources = {}
+        for e in excerpts:
+            ref = e["id"]
+            self.sources[ref] = None if ref in self.sources else e
         self.links = links
         self.methods = {}
         self.total = 60000
 
     def method(self, ref):
         if ref not in self.methods:
-            check(ref in self.sources)
+            check(self.sources.get(ref) is not None)
             self.methods[ref] = parse(self.sources[ref])
         return self.methods[ref]
 
@@ -239,6 +326,7 @@ class Frame:
             check(text(field(n, "type")) == "int")
             for child in parts(n):
                 if child.type == "variable_declarator":
+                    check(child.child_by_field_name("dimensions") is None)
                     name = text(field(child, "name"))
                     init = child.child_by_field_name("value")
                     value = UNSET if init is None else self.expr(init)
@@ -252,7 +340,7 @@ class Frame:
                 obj = text(field(exp, "object"))
                 check(
                     obj in ("Objects", "java.util.Objects")
-                    and obj not in self.env
+                    and obj.split(".")[0] not in self.env
                     and text(field(exp, "name")) == "requireNonNull"
                 )
                 args = parts(field(exp, "arguments"))
@@ -301,9 +389,26 @@ class Frame:
             val = text(n).replace("_", "")
             check(len(val) <= 10 and val.isdigit() and int(val) <= MAX)
             return int(val)
+        if tag in RADIX:
+            val = text(n).replace("_", "")
+            check(not val.endswith(("l", "L")))
+            number = int(val, RADIX[tag])
+            check(number <= MASK)
+            return wrap(number)
+        if tag == "cast_expression":
+            check(text(field(n, "type")) == "int")
+            value = self.expr(field(n, "value"))
+            check(type(value) is int)
+            return value
         if tag == "field_access":
-            check(text(n) in CONSTANTS and "Integer" not in self.env)
-            return CONSTANTS[text(n)]
+            obj = text(field(n, "object"))
+            name = text(field(n, "field"))
+            check(
+                obj in ("Integer", "java.lang.Integer")
+                and obj.split(".")[0] not in self.env
+                and name in CONSTANTS
+            )
+            return CONSTANTS[name]
         if tag == "binary_expression":
             a = self.expr(field(n, "left"))
             op = text(field(n, "operator"))
@@ -318,7 +423,11 @@ class Frame:
         if tag == "unary_expression":
             op = text(field(n, "operator"))
             operand = field(n, "operand")
-            if op == "-" and text(operand).replace("_", "") == "2147483648":
+            if (
+                op == "-"
+                and operand.type == "decimal_integer_literal"
+                and text(operand).replace("_", "") == "2147483648"
+            ):
                 return MIN
             a = self.expr(operand)
             if op == "!":
@@ -334,11 +443,31 @@ class Frame:
             return self.invoke(n)
         raise Unsupported
 
+    def owner(self, ref, arity):
+        source = self.vm.sources.get(ref)
+        check(source is not None)
+        declarations = source.get("details", {}).get("implements")
+        if declarations is None:
+            return PurePosixPath(source["path"]).stem
+        check(
+            isinstance(declarations, list)
+            and declarations
+            and isinstance(declarations[0], str)
+        )
+        owner, _, member = declarations[0].partition(".")
+        check(owner and member == f"{source['name']}/{arity}")
+        return owner
+
     def invoke(self, n):
-        obj = text(field(n, "object"))
+        receiver = n.child_by_field_name("object")
+        obj = (
+            text(receiver)
+            if receiver is not None
+            else self.owner(self.ref, len(self.method.params))
+        )
         name = text(field(n, "name"))
         args = parts(field(n, "arguments"))
-        if type(self.env.get(obj)) is datetime:
+        if receiver is not None and type(self.env.get(obj)) is datetime:
             if name == "getClass" and not args:
                 return "GregorianCalendar"
             check(name == "get" and len(args) == 1 and "Calendar" not in self.env)
@@ -348,37 +477,50 @@ class Frame:
                     [self.ref, self.line(n), obj, text(args[0]), v]
                 )
             return v
-        check(obj not in self.env)
+        check(obj.split(".")[0] not in self.env)
         values = [self.expr(x) for x in args]
-        if obj in ("Math", "java.lang.Math", "Integer", "java.lang.Integer"):
-            check(all(type(x) is int for x in values))
-            if obj.endswith("Math") and name == "abs" and len(values) == 1:
-                v = wrap(abs(values[0]))
-                if v < 0 and len(self.vm.observations) < 16:
-                    self.vm.observations.append(
-                        [self.ref, self.line(n), "Math.abs", values[0], v]
-                    )
-                return v
-            if name in ("min", "max") and len(values) == 2:
-                return (min if name == "min" else max)(values)
+        signature = f"{obj}.{name}/{len(args)}"
+        targets = []
+        for link in self.vm.links:
             if (
-                obj.endswith("Integer")
-                and name == "numberOfTrailingZeros"
-                and len(values) == 1
+                link.get("from") != self.ref
+                or link.get("via") != "call"
+                or link.get("line") != self.line(n)
             ):
-                x = values[0]
-                return (x & -x).bit_length() - 1 if x else 32
-            if obj.endswith("Integer") and name == "compare" and len(values) == 2:
-                return (values[0] > values[1]) - (values[0] < values[1])
-            raise Unsupported
-        suffix = f".{obj}.{name}/{len(args)}"
-        targets = [
-            link["to"]
-            for link in self.vm.links
-            if link["from"] == self.ref
-            and link["via"] == "call"
-            and link["binding"].endswith(suffix)
-            and link["line"] == self.line(n)
-        ]
-        check(len(targets) == 1)
-        return Frame(self.vm, targets[0], self.stack).call(values)
+                continue
+            binding = link.get("binding")
+            check(isinstance(binding, str))
+            if (
+                binding == signature
+                if "." in obj
+                else binding.endswith("." + signature)
+            ):
+                targets.append(link.get("to"))
+        # An explicit project edge takes precedence over short java.lang names.
+        if (
+            not targets
+            and receiver is not None
+            and obj
+            in (
+                "Math",
+                "java.lang.Math",
+                "StrictMath",
+                "java.lang.StrictMath",
+                "Integer",
+                "java.lang.Integer",
+            )
+        ):
+            value = integral(obj.rsplit(".", 1)[-1], name, values)
+            if name == "abs" and value < 0 and len(self.vm.observations) < 16:
+                self.vm.observations.append(
+                    [self.ref, self.line(n), "Math.abs", values[0], value]
+                )
+            return value
+        check(len(targets) == 1 and isinstance(targets[0], str))
+        target = targets[0]
+        check(self.owner(target, len(args)) == obj.rsplit(".", 1)[-1])
+        source = self.vm.sources[target]
+        check(source["name"] == name)
+        if receiver is None:
+            check(source["path"] == self.vm.sources[self.ref]["path"])
+        return Frame(self.vm, target, self.stack).call(values)

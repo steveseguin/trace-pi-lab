@@ -1,0 +1,506 @@
+[
+  {
+    "name": "connections",
+    "broken": false,
+    "arguments": [
+      120,
+      165
+    ],
+    "expected": 350,
+    "actual": 350,
+    "control_arguments": [
+      380,
+      410
+    ],
+    "control_expected": 350,
+    "entry": "metro/src/main/java/metro/Metro.java",
+    "line": 5,
+    "method": "fare",
+    "control_actual": 350,
+    "sources": "4158e16c6ef38e047095ef1e58fb16f871e2547b44555ec43419c93888b832ff"
+  },
+  {
+    "name": "telemetry",
+    "broken": false,
+    "arguments": [
+      49152
+    ],
+    "expected": 75,
+    "actual": 75,
+    "control_arguments": [
+      16384
+    ],
+    "control_expected": 25,
+    "entry": "console/src/main/java/console/Console.java",
+    "line": 5,
+    "method": "level",
+    "control_actual": 25,
+    "sources": "e586f0ea75280588df55b29c6ce4f2f70f0684b4cc9e8763f3cbcbb2a092400c"
+  },
+  {
+    "name": "concurrency",
+    "broken": false,
+    "arguments": [
+      8,
+      12,
+      15,
+      18
+    ],
+    "expected": 0,
+    "actual": 0,
+    "control_arguments": [
+      10,
+      18,
+      15,
+      20
+    ],
+    "control_expected": 3,
+    "entry": "studio/src/main/java/studio/Studio.java",
+    "line": 5,
+    "method": "shared",
+    "control_actual": 3,
+    "sources": "9bbf236d43e37775c4ff68e120972a43c63ddf4403600057e072d52e65c4bdf5"
+  },
+  {
+    "name": "lottery",
+    "broken": false,
+    "arguments": [
+      6,
+      6,
+      3
+    ],
+    "expected": 2,
+    "actual": 2,
+    "control_arguments": [
+      3,
+      5,
+      4
+    ],
+    "control_expected": 2,
+    "entry": "contest/src/main/java/contest/Contest.java",
+    "line": 5,
+    "method": "winner",
+    "control_actual": 2,
+    "sources": "4189db243ad262a7c549edfa8f78e41c5d68f7fdc6cd7fecfa56a9f23fb078ef"
+  },
+  {
+    "name": "repayment",
+    "broken": false,
+    "arguments": [
+      350,
+      65,
+      20
+    ],
+    "expected": 350,
+    "actual": 350,
+    "control_arguments": [
+      500,
+      30,
+      80
+    ],
+    "control_expected": 450,
+    "entry": "statement/src/main/java/statement/Statement.java",
+    "line": 5,
+    "method": "balance",
+    "control_actual": 450,
+    "sources": "8b36a05463dcb48c88c773a079a449b5db3838743966421c85728551ae42f6bd"
+  },
+  {
+    "name": "rotation",
+    "broken": false,
+    "arguments": [
+      1,
+      2
+    ],
+    "expected": 270,
+    "actual": 270,
+    "control_arguments": [
+      3,
+      1
+    ],
+    "control_expected": 180,
+    "entry": "fixture/src/main/java/fixture/Fixture.java",
+    "line": 5,
+    "method": "direction",
+    "control_actual": 180,
+    "sources": "83e315c829fbe7ed61bbaf6b9fbe3639d00741d9ddb89a82135a7162523daf9a"
+  },
+  {
+    "name": "appointments",
+    "broken": false,
+    "arguments": [
+      12,
+      6
+    ],
+    "expected": 510,
+    "actual": 510,
+    "control_arguments": [
+      10,
+      14
+    ],
+    "control_expected": 495,
+    "entry": "booking/src/main/java/booking/Booking.java",
+    "line": 5,
+    "method": "slot",
+    "control_actual": 495,
+    "sources": "803c403e270128c8a80f351589be529c65bf1663244e8a73e23afc1d4e8af6b8"
+  },
+  {
+    "name": "recovery",
+    "broken": false,
+    "arguments": [
+      120,
+      4
+    ],
+    "expected": 180,
+    "actual": 180,
+    "control_arguments": [
+      90,
+      2
+    ],
+    "control_expected": 110,
+    "entry": "scheduler/src/main/java/scheduler/Scheduler.java",
+    "line": 5,
+    "method": "next",
+    "control_actual": 110,
+    "sources": "87663d63a2c3791d154e93550a445d10e96eb644cd3da7d8d861589b76c97de1"
+  },
+  {
+    "name": "parcels",
+    "broken": false,
+    "arguments": [
+      50,
+      20,
+      5
+    ],
+    "expected": 750,
+    "actual": 750,
+    "control_arguments": [
+      10,
+      10,
+      20
+    ],
+    "control_expected": 750,
+    "entry": "counter/src/main/java/counter/Counter.java",
+    "line": 5,
+    "method": "quote",
+    "control_actual": 750,
+    "sources": "d18bea2f0bd38ea5a2789312a1eb766279f90f3d52cb3b8b4299052766493227"
+  },
+  {
+    "name": "queues",
+    "broken": false,
+    "arguments": [
+      15,
+      5
+    ],
+    "expected": 7,
+    "actual": 7,
+    "control_arguments": [
+      18,
+      5
+    ],
+    "control_expected": 8,
+    "entry": "intake/src/main/java/intake/Intake.java",
+    "line": 5,
+    "method": "capacity",
+    "control_actual": 8,
+    "sources": "1722af8eef7277b262abf1d43b7eb67c938887cb5a09fa01b88cf6391f1f138e"
+  },
+  {
+    "name": "auctions",
+    "broken": false,
+    "arguments": [
+      800,
+      500,
+      600
+    ],
+    "expected": 660,
+    "actual": 660,
+    "control_arguments": [
+      400,
+      400,
+      250
+    ],
+    "control_expected": 440,
+    "entry": "auction/src/main/java/auction/Auction.java",
+    "line": 5,
+    "method": "payment",
+    "control_actual": 440,
+    "sources": "158e7b48109f64da56c3656f06eff6e00c53356490a4d0923c64443dbe5a9cca"
+  },
+  {
+    "name": "dilution",
+    "broken": false,
+    "arguments": [
+      20,
+      80,
+      3
+    ],
+    "expected": 35,
+    "actual": 35,
+    "control_arguments": [
+      60,
+      30,
+      1
+    ],
+    "control_expected": 45,
+    "entry": "batch/src/main/java/batch/Batch.java",
+    "line": 5,
+    "method": "strength",
+    "control_actual": 45,
+    "sources": "f1738b711eb6f0b500bb865e12729022df9e48b0aa1d38482123b45ba1caf2cd"
+  },
+  {
+    "name": "connections",
+    "broken": true,
+    "arguments": [
+      120,
+      165
+    ],
+    "expected": 350,
+    "actual": 500,
+    "control_arguments": [
+      380,
+      410
+    ],
+    "control_expected": 350,
+    "entry": "metro/src/main/java/metro/Metro.java",
+    "line": 5,
+    "method": "fare",
+    "control_actual": 350,
+    "sources": "ec0ef3a95f398bba09021eb6ec29dbfb5e0e50c9f9770bf9b07bf25f9705f0e0"
+  },
+  {
+    "name": "telemetry",
+    "broken": true,
+    "arguments": [
+      49152
+    ],
+    "expected": 75,
+    "actual": 25,
+    "control_arguments": [
+      16384
+    ],
+    "control_expected": 25,
+    "entry": "console/src/main/java/console/Console.java",
+    "line": 5,
+    "method": "level",
+    "control_actual": 25,
+    "sources": "3fc34516aca58c6e92567c91549e69fe7e5ccc4137bd09b55fa3501e65d6b21c"
+  },
+  {
+    "name": "concurrency",
+    "broken": true,
+    "arguments": [
+      8,
+      12,
+      15,
+      18
+    ],
+    "expected": 0,
+    "actual": 3,
+    "control_arguments": [
+      10,
+      18,
+      15,
+      20
+    ],
+    "control_expected": 3,
+    "entry": "studio/src/main/java/studio/Studio.java",
+    "line": 5,
+    "method": "shared",
+    "control_actual": 3,
+    "sources": "246ccb6a2553f665ea8b0f304dbbae2ef6b09d7a3801fd968dc3b58f6dc65ed7"
+  },
+  {
+    "name": "lottery",
+    "broken": true,
+    "arguments": [
+      6,
+      6,
+      3
+    ],
+    "expected": 2,
+    "actual": 1,
+    "control_arguments": [
+      3,
+      5,
+      4
+    ],
+    "control_expected": 2,
+    "entry": "contest/src/main/java/contest/Contest.java",
+    "line": 5,
+    "method": "winner",
+    "control_actual": 2,
+    "sources": "b3a3b5159514a353147161f1017da1a8ae177e022a57d2f708e2fe78fa9d4d29"
+  },
+  {
+    "name": "repayment",
+    "broken": true,
+    "arguments": [
+      350,
+      65,
+      20
+    ],
+    "expected": 350,
+    "actual": 395,
+    "control_arguments": [
+      500,
+      30,
+      80
+    ],
+    "control_expected": 450,
+    "entry": "statement/src/main/java/statement/Statement.java",
+    "line": 5,
+    "method": "balance",
+    "control_actual": 450,
+    "sources": "44f855edcd26af01c29a5680ac1ff31efbc287902144cf91d4dd56ec8153d04f"
+  },
+  {
+    "name": "rotation",
+    "broken": true,
+    "arguments": [
+      1,
+      2
+    ],
+    "expected": 270,
+    "actual": 90,
+    "control_arguments": [
+      3,
+      1
+    ],
+    "control_expected": 180,
+    "entry": "fixture/src/main/java/fixture/Fixture.java",
+    "line": 5,
+    "method": "direction",
+    "control_actual": 180,
+    "sources": "047021b61e4ffdef5ec1c97ae10efe76878e5d5b76b7f362a270d07d82e12874"
+  },
+  {
+    "name": "appointments",
+    "broken": true,
+    "arguments": [
+      12,
+      6
+    ],
+    "expected": 510,
+    "actual": 495,
+    "control_arguments": [
+      10,
+      14
+    ],
+    "control_expected": 495,
+    "entry": "booking/src/main/java/booking/Booking.java",
+    "line": 5,
+    "method": "slot",
+    "control_actual": 495,
+    "sources": "f3185d173f4d9ac72736258c67656f911b5516145f77b2507680ce994e02a631"
+  },
+  {
+    "name": "recovery",
+    "broken": true,
+    "arguments": [
+      120,
+      4
+    ],
+    "expected": 180,
+    "actual": 140,
+    "control_arguments": [
+      90,
+      2
+    ],
+    "control_expected": 110,
+    "entry": "scheduler/src/main/java/scheduler/Scheduler.java",
+    "line": 5,
+    "method": "next",
+    "control_actual": 110,
+    "sources": "9c9e0ea3ba3c561512f07d470ec5f29c19d49695a7e3501e40fe2d30c798e547"
+  },
+  {
+    "name": "parcels",
+    "broken": true,
+    "arguments": [
+      50,
+      20,
+      5
+    ],
+    "expected": 750,
+    "actual": 1200,
+    "control_arguments": [
+      10,
+      10,
+      20
+    ],
+    "control_expected": 750,
+    "entry": "counter/src/main/java/counter/Counter.java",
+    "line": 5,
+    "method": "quote",
+    "control_actual": 750,
+    "sources": "2c0b55e5be046e7e31a7f2ea062566cfc7d61595c8e6b70f04c95a65ce79671d"
+  },
+  {
+    "name": "queues",
+    "broken": true,
+    "arguments": [
+      15,
+      5
+    ],
+    "expected": 7,
+    "actual": 8,
+    "control_arguments": [
+      18,
+      5
+    ],
+    "control_expected": 8,
+    "entry": "intake/src/main/java/intake/Intake.java",
+    "line": 5,
+    "method": "capacity",
+    "control_actual": 8,
+    "sources": "5e1e690a7e23b5d736ab400b1fb0c9fee625e87ebfd6ff095370754d4aa6f7f4"
+  },
+  {
+    "name": "auctions",
+    "broken": true,
+    "arguments": [
+      800,
+      500,
+      600
+    ],
+    "expected": 660,
+    "actual": 880,
+    "control_arguments": [
+      400,
+      400,
+      250
+    ],
+    "control_expected": 440,
+    "entry": "auction/src/main/java/auction/Auction.java",
+    "line": 5,
+    "method": "payment",
+    "control_actual": 440,
+    "sources": "415cd82262481ceeaef2cb0da25de7e3c570377c2e46db9624e812f9559b2089"
+  },
+  {
+    "name": "dilution",
+    "broken": true,
+    "arguments": [
+      20,
+      80,
+      3
+    ],
+    "expected": 35,
+    "actual": 65,
+    "control_arguments": [
+      60,
+      30,
+      1
+    ],
+    "control_expected": 45,
+    "entry": "batch/src/main/java/batch/Batch.java",
+    "line": 5,
+    "method": "strength",
+    "control_actual": 45,
+    "sources": "bc1701ed7d2d501be542d4b38ebaf4f41f16e2f26a2e34633ac62b97c42bacb0"
+  }
+]

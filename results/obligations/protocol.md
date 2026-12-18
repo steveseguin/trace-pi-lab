@@ -1,0 +1,9 @@
+# Test-backed contract review
+
+Development experiment on twelve newly authored pairs. Each snapshot pins three Java production repositories and a fourth repository containing ordinary JUnit examples. Keep the tests identical across each pair. Verify the designated inputs and separate controls against compiled Java before inference. No production code from a private site is part of this evaluation.
+
+Compare the same entry region in a standard connected review and in a connected review with contract evidence. This is targeted diagnosis with the operation supplied. It cannot measure unhinted discovery. Both arms have the same inventory. Existing retrieval can use the tests in either arm. Only the assisted arm adds recovered expectations and static return values. Neither arm receives the variant, oracle outcomes, patch, grading notes or prior model answers.
+
+Use shuffled single-turn Pi assignments with NVIDIA Nemotron, 4,096 output tokens on the first attempt and 8,192 for one retry of incomplete responses. Score both first and recovered attempts. For each faulty workflow require the correct cause and observable discrepancy. Count exact corresponding expected and actual outputs separately. Count any flagged valid snapshot as an alert. Retain uncertain and incomplete answers in all denominators. Inspect all claims and disclose internal grading. Compare total reported tokens, including failures and retries. The primary outcome is target hits on the 12 faulty entry assignments. Report control alerts and resolved controls alongside it. No change to prompts or acceptance rules during this run.
+
+Separately measure extraction and replay on unmodified public snapshots. Without an independent oracle for every method, report counts and exclusions rather than defect precision. The synthetic tests were designed to exercise the supported Java subset and are unsuitable for transfer qualification.

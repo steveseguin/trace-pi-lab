@@ -171,6 +171,7 @@ def validate(config):
             "root",
             "facts",
             "numericFlows",
+            "contractEvidence",
         }
         and config.get("repos"),
         "inventory only, no review hints",
@@ -211,6 +212,11 @@ def validate(config):
                 reviewable(p),
                 "unapproved file path",
             )
+    if "contractEvidence" in config:
+        require(
+            type(config["contractEvidence"]) is int and config["contractEvidence"] == 1,
+            "unsupported contract evidence version",
+        )
     validate_flows(config)
     questions = config.get("facts", [])
     require(

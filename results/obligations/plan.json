@@ -1,0 +1,522 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "cap": 2000000,
+  "cells": [
+    {
+      "id": 1,
+      "name": "connected"
+    },
+    {
+      "id": 2,
+      "name": "connected-contracts"
+    }
+  ],
+  "items": [
+    {
+      "project": "connections",
+      "state": "fixed",
+      "links": false,
+      "generation": "0d7d286ddd3d1c7f2d2c931c612ea4bef76293c08dbb88b4c3fd060a68d915b9",
+      "assistedGeneration": "d816b70b36600e96a38eadd0f8deba2f88f999d9cd3f049756b15a45292b9be7",
+      "job": 3,
+      "path": "metro/src/main/java/metro/Metro.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "connections",
+      "state": "buggy",
+      "links": false,
+      "generation": "97c5d44e06e4846ae8c181eaa3339fc1331c586855cf7bd440e5e120b98552a8",
+      "assistedGeneration": "8b0706457dd15253299da12dd561a35f288080350577f159ee6945bb5319fab5",
+      "job": 3,
+      "path": "metro/src/main/java/metro/Metro.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "telemetry",
+      "state": "fixed",
+      "links": false,
+      "generation": "d877299dc67632a6220e51abee9fd07455ad373168a986cd2df576d280840801",
+      "assistedGeneration": "38518e6037147f6134f6e10550e51fe7b7a39a688cdf116dd69a58b8218fc57d",
+      "job": 2,
+      "path": "console/src/main/java/console/Console.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "telemetry",
+      "state": "buggy",
+      "links": false,
+      "generation": "0a62db3e1b8f80470bd2b9366bc1376fb6e6c3c837f0445641706e93541dcc91",
+      "assistedGeneration": "51efc0e4071bd5556911f516e3264b30289bb9ace85679362df61af72c1f1257",
+      "job": 2,
+      "path": "console/src/main/java/console/Console.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "concurrency",
+      "state": "fixed",
+      "links": false,
+      "generation": "aa37209f2875a11992a1cc39b82988c927d0d69c75263125797811ef9bfba139",
+      "assistedGeneration": "168cc77a7f09fdead48a077971c49ee95b3ade38552d2a08d4b1bb392b83730e",
+      "job": 4,
+      "path": "studio/src/main/java/studio/Studio.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "concurrency",
+      "state": "buggy",
+      "links": false,
+      "generation": "d31e831c86c687a8d9f3cdd4f237592d74acb2a095dbe7295a17cc57e0a7bff1",
+      "assistedGeneration": "fa80026eb9689172462f0efc4b07c506295759025af6ff47248aca1826721dea",
+      "job": 4,
+      "path": "studio/src/main/java/studio/Studio.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "lottery",
+      "state": "fixed",
+      "links": false,
+      "generation": "014f792d18062a93abce576515e907134d5098300e9ae0ccc7afddaaa000b028",
+      "assistedGeneration": "90f3db00c701d996daa408e0553719befe3631afa6a5fd9d2cf610d04dd76d00",
+      "job": 2,
+      "path": "contest/src/main/java/contest/Contest.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "lottery",
+      "state": "buggy",
+      "links": false,
+      "generation": "5ea049561511f3bc3a41aafdb10646ff4df32df48d280cbdbefc6c80ddabdab4",
+      "assistedGeneration": "9ba349f85daa5b8b9a63236b442469b105c3e618dd2823dae9930f9d4b3fc171",
+      "job": 2,
+      "path": "contest/src/main/java/contest/Contest.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "repayment",
+      "state": "fixed",
+      "links": false,
+      "generation": "d30fa75b09798418a24ec1717f31fa47bb2fb6e0e899efa68b12afea924f8fce",
+      "assistedGeneration": "338d851137981d0503e54c1d03da328f86353b87ed62be0277e264cdecb9953b",
+      "job": 4,
+      "path": "statement/src/main/java/statement/Statement.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "repayment",
+      "state": "buggy",
+      "links": false,
+      "generation": "72d0d1faaa37020fa8d5f3f5bda79b1ec1e6a6a46f6e0e1708777ccaeb51f952",
+      "assistedGeneration": "c1cfff56d27a86166a958200750b7cd2723461dd66b7d4cdd780fb2d79e7e647",
+      "job": 4,
+      "path": "statement/src/main/java/statement/Statement.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "rotation",
+      "state": "fixed",
+      "links": false,
+      "generation": "4416fca45b7b665c3ca06177948f13281e6725a404f36702a552794b9b9f4205",
+      "assistedGeneration": "1a2ce9362e4c2741c2ff07c0d8032ab49f001bf55db7ce433e98d1ad7d1beaa4",
+      "job": 3,
+      "path": "fixture/src/main/java/fixture/Fixture.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "rotation",
+      "state": "buggy",
+      "links": false,
+      "generation": "c572aed5e116dcfcffe069c86e4f5b86f0aa0ae0185ebd12b7b50c25432125ea",
+      "assistedGeneration": "4491d7501dc5c0f6355fbaa1f577a649d3441e44bf85ad7eda03706dcf67f1b4",
+      "job": 3,
+      "path": "fixture/src/main/java/fixture/Fixture.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "appointments",
+      "state": "fixed",
+      "links": false,
+      "generation": "7a38a4228e7c6a76a31bcc684877b0ba96a6959e4c2a14f08e8f4e0240d9debb",
+      "assistedGeneration": "2bba869e63bf3fd3d989d06f6fc340768db2a547e90c552cfe27a706f959c475",
+      "job": 3,
+      "path": "booking/src/main/java/booking/Booking.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "appointments",
+      "state": "buggy",
+      "links": false,
+      "generation": "dd043c83bf8ba1dafe20002212da606f60db08afaca16524a129fb6f55b70439",
+      "assistedGeneration": "d6bf1a271d4e5410ccbc8202a83af3546ce11266fa676107c1e0e4e34ffb75e2",
+      "job": 3,
+      "path": "booking/src/main/java/booking/Booking.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "recovery",
+      "state": "fixed",
+      "links": false,
+      "generation": "cb4ac1aa202b0b4077919b42b63af2d0d06e520349b7632a20bae68c3776c666",
+      "assistedGeneration": "508707c578e11f83385d8a08368f26585eca147d5992167518902ab254e5b4eb",
+      "job": 4,
+      "path": "scheduler/src/main/java/scheduler/Scheduler.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "recovery",
+      "state": "buggy",
+      "links": false,
+      "generation": "bda30f969078ad75681fcc309329fad6930e76e972d87a4bcc30007b3bab676a",
+      "assistedGeneration": "8d5a49c0eaa135ba1469c5acee71ddcc69495d09546baccfea5fc5fde35e3608",
+      "job": 4,
+      "path": "scheduler/src/main/java/scheduler/Scheduler.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "parcels",
+      "state": "fixed",
+      "links": false,
+      "generation": "92177fb0cd2407da4f1cb36507f27cd9f7a3d419e44a3d7322ca38d2f61dca33",
+      "assistedGeneration": "4910c26b13d2539e58f1affdbbe36bb62f0df833328ccc8a173370786286592f",
+      "job": 2,
+      "path": "counter/src/main/java/counter/Counter.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "parcels",
+      "state": "buggy",
+      "links": false,
+      "generation": "eae62573f9860f0ddaf551714226409a5db102523c1621e40a03e4e6d149b12b",
+      "assistedGeneration": "72664ec3afcab1cbc5dd225587af3c4fc9c4d14457f7fd5bd636bd6fb689dbec",
+      "job": 2,
+      "path": "counter/src/main/java/counter/Counter.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "queues",
+      "state": "fixed",
+      "links": false,
+      "generation": "17a173f6a8405980f54726720b7bd7938eaa9c45e7c90291425e0392ba360480",
+      "assistedGeneration": "fc873f5073514f3c8e544d7b38ae4b3ad67346f407238f891c45f52986cb61a1",
+      "job": 2,
+      "path": "intake/src/main/java/intake/Intake.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "queues",
+      "state": "buggy",
+      "links": false,
+      "generation": "b8eddabf02c9494f4cc9c0719c0f259ec674a6cdd956e88be72a368ff42f0372",
+      "assistedGeneration": "9c2670d6e508eda5f1aabea92661d50020cee3bbd951da00e9211d9718abfb69",
+      "job": 2,
+      "path": "intake/src/main/java/intake/Intake.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "auctions",
+      "state": "fixed",
+      "links": false,
+      "generation": "d3f74556834751c8d966a4204c7e05a9c9b44813870540264167d433b081f762",
+      "assistedGeneration": "547afb970b62752f811dd6903a7cf2706df33bc05b03939a9407005f168ed991",
+      "job": 2,
+      "path": "auction/src/main/java/auction/Auction.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "auctions",
+      "state": "buggy",
+      "links": false,
+      "generation": "e9312d775b0e981fc526fa618f2c6bf23e2b3f990add9ca92781d1577bc6a53b",
+      "assistedGeneration": "1c937d0734dc37c83b8b56b228a416ff596e278bd6cd25d0d8182d1a9bfdecd0",
+      "job": 2,
+      "path": "auction/src/main/java/auction/Auction.java",
+      "first": 1,
+      "last": 9
+    },
+    {
+      "project": "dilution",
+      "state": "fixed",
+      "links": false,
+      "generation": "4896ed44d306b3dce1ee59b7d0dd7e6cf2a107bbf918ae84da56481e2880ec02",
+      "assistedGeneration": "ffac0eaae95be4b45a8eba2ed64bb3c414d15fe6803a12cc2c61b25c4ee185a4",
+      "job": 2,
+      "path": "batch/src/main/java/batch/Batch.java",
+      "first": 1,
+      "last": 8
+    },
+    {
+      "project": "dilution",
+      "state": "buggy",
+      "links": false,
+      "generation": "2379e1d786a16227b9424b27617edf76a3663c847faeb19b2e119c343e80fdbf",
+      "assistedGeneration": "df2afdce8c7a2e575831c152a1c110ba916c3e6cf8be1710d2a3954e8eda4b15",
+      "job": 2,
+      "path": "batch/src/main/java/batch/Batch.java",
+      "first": 1,
+      "last": 8
+    }
+  ],
+  "jobs": [
+    [
+      2,
+      16,
+      "a996d12d02cb9525d6716c5680df39e591e56ed4f19b0cd9b6f31c1267eff143"
+    ],
+    [
+      2,
+      3,
+      "78ab1000dd7af3be44243c26c01aecba743e21ab50105818a2d982b3eec674d2"
+    ],
+    [
+      1,
+      5,
+      "c4d6b99e53547579419ee230168d5ba18a729e9249fd4915d9c0157bb4d24ec0"
+    ],
+    [
+      1,
+      10,
+      "4023ec0a44f73877c0351d162b9c7859f31b2e78aedf4a08a32652a4ff953c5e"
+    ],
+    [
+      2,
+      12,
+      "b14d0f6372ff2d05902537a5edc19af70a75bdaf988ad0d50be7787bc793365a"
+    ],
+    [
+      1,
+      9,
+      "13fdf5a471a76d0360791fa27715d1b446ebcf89dd10a394e49fe365fc012c6e"
+    ],
+    [
+      1,
+      21,
+      "ecf8e52b6cd071e2cb0fc894ac57833d7db4699e8c7955b2cb3e5af7ccf6d8e7"
+    ],
+    [
+      1,
+      16,
+      "fe0b46e8eddb9bb58842fc3fff852be8eec6a9a29d12c3e3f4de50c5fe8698ee"
+    ],
+    [
+      1,
+      22,
+      "4fb12a7b2061dcdd9c43dec335103430d57980eb87d101448371215312a1c74f"
+    ],
+    [
+      2,
+      21,
+      "9fe43baa45bb813e35616d0076bca4cab46bc90988064b44779973da4cad38c4"
+    ],
+    [
+      2,
+      22,
+      "71603ed18c4a5f4f48b7b244eed9458601c257b52449630d855a542b2fc86717"
+    ],
+    [
+      2,
+      4,
+      "075d3b3be1053db90e8166f59d125323803757c4710b1706886980b912bc9515"
+    ],
+    [
+      1,
+      12,
+      "32724c5bcddc72fc332ca3d842f3db7714fbf879be57b46928e07027eb7f0154"
+    ],
+    [
+      2,
+      20,
+      "3e7609657ffec115a8ed6bbf359b6458e63a3fcfe55dc6249348183a50090d2c"
+    ],
+    [
+      1,
+      13,
+      "2899cd71ae9aa41c5cb543866f4d3f187a3a12344bdebd48e414961303265059"
+    ],
+    [
+      1,
+      3,
+      "31c175c9959ec5fba51fa527ff069ceef783db05339da66259fcf222d354878f"
+    ],
+    [
+      2,
+      18,
+      "5d0eeaecfc1458650d409c787f5b2802e70a75782795aaeb2501f94f83d7eae1"
+    ],
+    [
+      2,
+      1,
+      "043d497d570212b303fddd965636b6e4d96d02739a020d4a6274feec9fd10383"
+    ],
+    [
+      2,
+      24,
+      "064f7852979e62617c75a5824d3ab30fee1297bb18db65a0346f7eead3bf2d3c"
+    ],
+    [
+      2,
+      8,
+      "7fc5fc6576182f2a1b90025f54eaed57e6d5d527a9db8c1500f9664debb1c3dc"
+    ],
+    [
+      1,
+      4,
+      "eaeb443c8ce10d45f813c2bf113418cfbcc817b62bb174e97e07f4e929165a8e"
+    ],
+    [
+      2,
+      10,
+      "bd1d3514f8f888e2f03ead8feda20a2ed167af21cc95b5a9df0a1b004342f001"
+    ],
+    [
+      1,
+      24,
+      "4c988e0bc5ae7a1c1f41681c079d9c595eceb48a6d321d1b18f509b35a9637c0"
+    ],
+    [
+      1,
+      15,
+      "ddd58aa4b5d1b99e0408561d941c8365a7e230ab2d546f381492b91dfd3897e0"
+    ],
+    [
+      1,
+      2,
+      "d435f1eb9551dd03bb13b718f641c3919cb469a51659194b7048f80231b83f70"
+    ],
+    [
+      2,
+      17,
+      "53200b155a252c55fb735686bccc949f70c8c318898891ac7acdd1cb4e30910d"
+    ],
+    [
+      2,
+      6,
+      "9e056c2dd3563b929d589c5f86c1a2b5fdf47460d33db23ec46651952bf9565b"
+    ],
+    [
+      1,
+      6,
+      "d849764649e15091641b302bd64348633f6002a6bf8bdd2ce7b71dd0f1984bb3"
+    ],
+    [
+      2,
+      23,
+      "1b20d8255bfea04f34bfc2efb007ccb1ec714d852b24fe9fea0d38cd211b3f8c"
+    ],
+    [
+      2,
+      2,
+      "ad88d09bd8ff2f33671c58dce3be321ff98c62fd9e1a2ed0fd7c7c53fbd9a6a2"
+    ],
+    [
+      2,
+      14,
+      "c3bf2e1d5d465a8263854282ed39c81ad2ce3538bd423f002e1473293cd0c370"
+    ],
+    [
+      1,
+      17,
+      "91757e0e0938d793ecc418324fe81b6e7a5528ce28828aad3f3f31217e47c156"
+    ],
+    [
+      1,
+      7,
+      "0c7478af61e82ab8e8fecc053893596ea51de942a08cac01d9f2c6bfa586e855"
+    ],
+    [
+      1,
+      11,
+      "fb3daf54c0190e2cb04ce11e89e891766a2ae07408fb0b59b60d7730a4788b8a"
+    ],
+    [
+      2,
+      19,
+      "96d7c08788db72e0c984b3994c3a3746a4d274e36318c36e342412cfef3da607"
+    ],
+    [
+      1,
+      18,
+      "c7719f38201ba5cee59298199b68bc00a6c6f0d5b7d18e254e27f7df9a9b7e2a"
+    ],
+    [
+      1,
+      23,
+      "f8e09d42a17cec979519a57b048287bc770e6f8e6170c2b1d57fd45fa4c23994"
+    ],
+    [
+      2,
+      11,
+      "c4d7e5d11bfb2900ecd8d6564819ed0a442b36c6d29561414d39e51a78b80d4c"
+    ],
+    [
+      1,
+      1,
+      "12c34224f3c2730506d562971550763104377b7936de6036e6ed2309cdf3572b"
+    ],
+    [
+      2,
+      9,
+      "59e2060d46d9ec812e0b352d98225f778b5200fe0a809feb8ba631f4eaa30767"
+    ],
+    [
+      1,
+      20,
+      "c98121426bcee60ae0a7ffee9fbb02151e5c073b16478c53a6768d3950076b5b"
+    ],
+    [
+      1,
+      14,
+      "a42998ad071f2f63a39e6c3a05a985ddd965286b40cd6bab37ad96763ab21365"
+    ],
+    [
+      1,
+      19,
+      "f73f78c80a20d9e42aa0f310960ac835d7782af0128ae263218b59c6c4702cab"
+    ],
+    [
+      2,
+      13,
+      "0797c13fe20ef8a9024629b2ebbae3608f4079be0bfb4e8b8124960e4a03580c"
+    ],
+    [
+      1,
+      8,
+      "33810e5806bca8c1147e459dcda513cc037d3e355051c261b600ab39b5136eac"
+    ],
+    [
+      2,
+      15,
+      "30ce62ed1360766a9a53d5e209a742bb0324fbee49ee934770aedb7f7fdcc4b1"
+    ],
+    [
+      2,
+      5,
+      "c329a6ef8b849babff86a00e2aa27ee7c89d49839d0ff5b157373f0ebaca91a3"
+    ],
+    [
+      2,
+      7,
+      "0b59b3d5a8d403a5f133319383763b6f1b700fda459d5c3ee101a6a7472bed9e"
+    ]
+  ]
+}
