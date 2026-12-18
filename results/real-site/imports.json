@@ -1,0 +1,337 @@
+{
+  "starts": 100,
+  "multiRepository": 82,
+  "directImportPackets": 34,
+  "matches": [
+    {
+      "packet": "00004",
+      "imports": [
+        [
+          "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/cfg/JacksonJodaDateFormat.java",
+          "FasterXML--jackson-annotations/src/main/java/com/fasterxml/jackson/annotation/JsonFormat.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00007",
+      "imports": [
+        [
+          "apache--maven-deploy-plugin/src/main/java/org/apache/maven/plugins/deploy/DeployMojo.java",
+          "apache--maven/compat/maven-artifact/src/main/java/org/apache/maven/artifact/ArtifactUtils.java"
+        ],
+        [
+          "apache--maven-deploy-plugin/src/main/java/org/apache/maven/plugins/deploy/DeployMojo.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/RepositoryUtils.java"
+        ],
+        [
+          "apache--maven-deploy-plugin/src/main/java/org/apache/maven/plugins/deploy/DeployMojo.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00008",
+      "imports": [
+        [
+          "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/analysis/solvers/LaguerreSolver.java",
+          "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java"
+        ],
+        [
+          "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/util/ComplexFormat.java",
+          "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00012",
+      "imports": [
+        [
+          "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00013",
+      "imports": [
+        [
+          "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/analysis/interpolation/InterpolatingMicrosphere.java",
+          "apache--commons-rng/commons-rng-sampling/src/main/java/org/apache/commons/rng/sampling/UnitSphereSampler.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00016",
+      "imports": [
+        [
+          "apache--commons-configuration/src/main/java/org/apache/commons/configuration2/tree/xpath/AbstractConfigurationNodeIterator.java",
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/StringUtils.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00017",
+      "imports": [
+        [
+          "FasterXML--jackson-dataformats-text/csv/src/main/java/tools/jackson/dataformat/csv/impl/CsvDecoder.java",
+          "FasterXML--jackson-core/src/main/java/tools/jackson/core/io/IOContext.java"
+        ],
+        [
+          "FasterXML--jackson-dataformats-text/csv/src/main/java/tools/jackson/dataformat/csv/impl/CsvDecoder.java",
+          "FasterXML--jackson-core/src/main/java/tools/jackson/core/util/TextBuffer.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00019",
+      "imports": [
+        [
+          "spring-projects--spring-data-jpa/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/PartTreeQueryCache.java",
+          "spring-projects--spring-data-commons/src/main/java/org/springframework/data/domain/Sort.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00021",
+      "imports": [
+        [
+          "FasterXML--jackson-dataformats-binary/avro/src/main/java/tools/jackson/dataformat/avro/ser/ObjectWriteContext.java",
+          "apache--avro/lang/java/avro/src/main/java/org/apache/avro/generic/GenericRecord.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00022",
+      "imports": [
+        [
+          "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00024",
+      "imports": [
+        [
+          "spring-projects--spring-data-redis/src/main/java/org/springframework/data/redis/stream/DefaultStreamReceiver.java",
+          "reactor--reactor-core/reactor-core/src/main/java/reactor/core/publisher/Flux.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00032",
+      "imports": [
+        [
+          "apache--maven-javadoc-plugin/src/main/java/org/apache/maven/plugins/javadoc/JavadocUtil.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00036",
+      "imports": [
+        [
+          "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/deser/JodaDeserializerBase.java",
+          "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/DeserializationContext.java"
+        ],
+        [
+          "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/deser/JodaDeserializerBase.java",
+          "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/util/ClassUtil.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00040",
+      "imports": [
+        [
+          "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00042",
+      "imports": [
+        [
+          "apache--flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/rules/logical/CalcSnapshotTransposeRule.java",
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/core/Calc.java"
+        ],
+        [
+          "apache--flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/rules/logical/CalcSnapshotTransposeRule.java",
+          "apache--calcite/core/src/main/java/org/apache/calcite/rex/RexOver.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00044",
+      "imports": [
+        [
+          "apache--maven-install-plugin/src/main/java/org/apache/maven/plugins/install/InstallMojo.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00053",
+      "imports": [
+        [
+          "spring-projects--spring-webflow/spring-webflow/src/main/java/org/springframework/webflow/engine/ActionList.java",
+          "spring-projects--spring-framework/spring-core/src/main/java/org/springframework/core/style/StylerUtils.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00056",
+      "imports": [
+        [
+          "apache--lucene/build-tools/build-infra/src/main/java/org/apache/lucene/gradle/plugins/licenses/ComputeJarInfos.java",
+          "apache--commons-codec/src/main/java/org/apache/commons/codec/digest/DigestUtils.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00059",
+      "imports": [
+        [
+          "apache--maven-javadoc-plugin/src/main/java/org/apache/maven/plugins/javadoc/AbstractJavadocMojo.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00063",
+      "imports": [
+        [
+          "FasterXML--jackson-dataformats-binary/avro/src/main/java/tools/jackson/dataformat/avro/apacheimpl/ApacheAvroParserImpl.java",
+          "apache--avro/lang/java/avro/src/main/java/org/apache/avro/io/BinaryDecoder.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00066",
+      "imports": [
+        [
+          "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/ser/bean/UnrolledBeanAsArraySerializer.java",
+          "FasterXML--jackson-core/src/main/java/tools/jackson/core/JsonGenerator.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00069",
+      "imports": [
+        [
+          "apache--maven-assembly-plugin/src/main/java/org/apache/maven/plugins/assembly/artifact/DefaultDependencyResolver.java",
+          "apache--maven-resolver/maven-resolver-api/src/main/java/org/eclipse/aether/graph/DefaultDependencyNode.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00073",
+      "imports": [
+        [
+          "openfeign--feign/example-wikipedia-with-springboot/src/main/java/example/wikipedia/ResponseAdapter.java",
+          "google--gson/gson/src/main/java/com/google/gson/TypeAdapter.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00075",
+      "imports": [
+        [
+          "spring-projects--spring-data-redis/src/main/java/org/springframework/data/redis/stream/DefaultStreamReceiver.java",
+          "reactor--reactor-core/reactor-core/src/main/java/reactor/core/publisher/Flux.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00076",
+      "imports": [
+        [
+          "apache--commons-vfs/commons-vfs2/src/main/java/org/apache/commons/vfs2/provider/tar/TarFileObject.java",
+          "apache--commons-compress/src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00077",
+      "imports": [
+        [
+          "spring-projects--spring-data-jpa/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/QueryUtils.java",
+          "spring-projects--spring-data-commons/src/main/java/org/springframework/data/core/PropertyPath.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00078",
+      "imports": [
+        [
+          "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/deser/JodaDateDeserializerBase.java",
+          "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/util/ClassUtil.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00082",
+      "imports": [
+        [
+          "reactor--reactor-netty/reactor-netty-core/src/main/java/reactor/netty/udp/UdpResources.java",
+          "reactor--reactor-core/reactor-core/src/main/java/reactor/core/publisher/Mono.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00086",
+      "imports": [
+        [
+          "reactor--reactor-netty/reactor-netty-examples/src/main/java/reactor/netty/examples/tcp/securechat/SecureChatServer.java",
+          "reactor--reactor-core/reactor-core/src/main/java/reactor/core/publisher/Flux.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00088",
+      "imports": [
+        [
+          "apache--maven-archiver/src/main/java/org/apache/maven/archiver/BuildHelper.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/project/MavenProject.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00092",
+      "imports": [
+        [
+          "apache--maven-compiler-plugin/src/main/java/org/apache/maven/plugin/compiler/IncrementalBuildHelper.java",
+          "apache--maven/impl/maven-core/src/main/java/org/apache/maven/execution/MavenSession.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00095",
+      "imports": [
+        [
+          "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/analysis/polynomials/PolynomialsUtils.java",
+          "apache--commons-numbers/commons-numbers-combinatorics/src/main/java/org/apache/commons/numbers/combinatorics/BinomialCoefficient.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00099",
+      "imports": [
+        [
+          "spring-projects--spring-kafka/spring-kafka/src/main/java/org/springframework/kafka/core/KafkaAdmin.java",
+          "apache--kafka/clients/src/main/java/org/apache/kafka/clients/admin/Admin.java"
+        ]
+      ]
+    },
+    {
+      "packet": "00100",
+      "imports": [
+        [
+          "reactor--reactor-netty/reactor-netty-core/src/main/java/reactor/netty/udp/UdpServer.java",
+          "reactor--reactor-core/reactor-core/src/main/java/reactor/core/publisher/Mono.java"
+        ]
+      ]
+    }
+  ]
+}

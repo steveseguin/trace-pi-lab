@@ -1,0 +1,1392 @@
+{
+  "provider": "nvidia",
+  "kind": "public development data only",
+  "totalReportedTokens": 118886,
+  "missingMeters": 1,
+  "runs": {
+    "jackson-run.json": {
+      "run": "093891d6089730be20f10964deae0d60db957647de026b1e3b114876527f273c",
+      "generation": "4925a317db1c7a66183d979ad51733e849cc17325f20b2ae2662829e9c434757",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 4,
+        "policy": "linked",
+        "tokens": 256000,
+        "seconds": 420,
+        "live": true,
+        "change": null,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null,
+        "workers": 1,
+        "startsPerMinute": 3,
+        "poolMiB": 2048
+      },
+      "tokens": 23059,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "uncertain",
+          "tokens": 7253,
+          "metered": true,
+          "start": {
+            "target": "FasterXML--jackson-modules-java8/datetime/src/main/java/com/fasterxml/jackson/datatype/jsr310/deser/key/Jsr310KeyDeserializer.java",
+            "line": 12,
+            "name": "deserializeKey",
+            "specialty": "inconsistent",
+            "intent": "uniform",
+            "fallback": false
+          },
+          "seconds": 19.522,
+          "stages": [
+            {
+              "status": "format",
+              "format": "invalid",
+              "tokens": 7253,
+              "inputTokens": 5927,
+              "outputTokens": 1326,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 19.516,
+              "promptHash": "80c59032e1ad3734c397a57605422e256e04043ea7cf43dd96373d2ee5aed7a4"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "FasterXML--jackson-core",
+            "FasterXML--jackson-databind",
+            "FasterXML--jackson-datatype-joda",
+            "FasterXML--jackson-modules-java8"
+          ],
+          "findings": []
+        },
+        {
+          "verdict": "incomplete",
+          "tokens": 7040,
+          "metered": true,
+          "start": {
+            "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/deser/jdk/PrimitiveArrayDeserializers.java",
+            "line": 789,
+            "name": "deserialize",
+            "specialty": "failure",
+            "intent": "linked",
+            "fallback": false
+          },
+          "seconds": 11.274,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 7040,
+              "inputTokens": 5850,
+              "outputTokens": 1190,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 11.271,
+              "promptHash": "3c56484265288fc96e0ee7a7000b68b1b1477ed50ab5321938d8345e98798d4b"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "FasterXML--jackson-core",
+            "FasterXML--jackson-databind"
+          ],
+          "findings": [],
+          "modelSummary": "float[] deserialize branch analysis complete - no defects found in traced operation"
+        },
+        {
+          "verdict": "incomplete",
+          "tokens": 3873,
+          "metered": true,
+          "start": {
+            "target": "FasterXML--jackson-core/src/main/java/tools/jackson/core/util/JsonGeneratorDelegate.java",
+            "line": 299,
+            "name": "writeRaw",
+            "specialty": "inconsistent",
+            "intent": "linked",
+            "fallback": false
+          },
+          "seconds": 11.797,
+          "stages": [
+            {
+              "status": "format",
+              "format": "invalid",
+              "tokens": 3873,
+              "inputTokens": 2112,
+              "outputTokens": 1761,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 11.794,
+              "promptHash": "89eb7c15123050aeebf3624f4996a7fe42fb418e34dd0786ba61009dc1f9752f"
+            }
+          ],
+          "excerptCount": 9,
+          "repositories": [
+            "FasterXML--jackson-core",
+            "FasterXML--jackson-databind",
+            "FasterXML--jackson-dataformat-xml"
+          ],
+          "findings": []
+        },
+        {
+          "verdict": "uncertain",
+          "tokens": 4893,
+          "metered": true,
+          "start": {
+            "target": "FasterXML--jackson-core/src/main/java/tools/jackson/core/util/JsonGeneratorDelegate.java",
+            "line": 498,
+            "name": "writeEmbeddedObject",
+            "specialty": "inconsistent",
+            "intent": "linked",
+            "fallback": false
+          },
+          "seconds": 22.003,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 4893,
+              "inputTokens": 3567,
+              "outputTokens": 1326,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 21.999,
+              "promptHash": "d46e1f5cb29002c622578adad172147a23c95840f309b9a539d5ef95a1a5125b"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "FasterXML--jackson-core",
+            "FasterXML--jackson-databind",
+            "FasterXML--jackson-dataformats-binary"
+          ],
+          "findings": [],
+          "modelSummary": "Behavior of writeEmbeddedObject varies across implementations; null and byte[] handled consistently, other types diverge between core JsonGenerator (throws), TreeBuildingGenerator (writes POJO), and TokenBuffer (appends VALUE_EMBEDDED_OBJECT token). No single definitive outcome derivable without knowing target generator type."
+        }
+      ]
+    },
+    "v4-flink-run.json": {
+      "run": "aa2078c4c0ea70d0be08fafe0593dca122a388d1c5ea2249170a18aecfea0eec",
+      "generation": "3a2b10838f00ee5577c68364cbaacfe2364bce499c7fda1e45fcc4372a72c121",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40722,
+        "count": 4,
+        "policy": "linked",
+        "tokens": 256000,
+        "seconds": 420,
+        "live": true,
+        "change": null,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null,
+        "workers": 1,
+        "startsPerMinute": 3,
+        "poolMiB": 2048
+      },
+      "tokens": 13380,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "incomplete",
+          "tokens": 2270,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-libraries/flink-state-processing-api/src/main/java/org/apache/flink/state/api/output/BootstrapStreamTaskRunner.java",
+            "line": 175,
+            "name": "endInput",
+            "specialty": "inconsistent",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 27.101,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 2270,
+              "inputTokens": 1042,
+              "outputTokens": 1228,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 27.096,
+              "promptHash": "2572eb27426a0a3927b833b9e88a1d10feeb3a363ff63210b94cb573da05e684"
+            }
+          ],
+          "excerptCount": 2,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "Cannot determine outcome without knowing taskFailure state. failIfTaskFailed() only throws when taskFailure != null, but this state is unknown from the snapshot. Legal input test: if taskFailure is null, no exception occurs; if non-null, FlinkException is thrown. Second test value: different taskFailure states produce different outcomes. Path E1@179 calls failIfTaskFailed/0 which checks taskFailure field."
+        },
+        {
+          "verdict": "incomplete",
+          "tokens": 1689,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/nodes/physical/common/CommonPhysicalMLPredictTableFunction.java",
+            "line": 79,
+            "name": "deriveRowType",
+            "specialty": "inconsistent",
+            "intent": "uniform",
+            "fallback": false
+          },
+          "seconds": 7.372,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 1689,
+              "inputTokens": 874,
+              "outputTokens": 815,
+              "cached": 0,
+              "reasoningTokens": 633,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 7.368,
+              "promptHash": "36fba0842ccdd8eeb5c12820b0cd7bff82e8205c3207aa98a225a27bd5063ab3"
+            }
+          ],
+          "excerptCount": 1,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "Insufficient context to evaluate deriveRowType functionality. The excerpt shows only return outputRowType with no definition, computation logic, or expected type specification. Missing facts prevent determination of whether outputRowType is correctly derived or if validation is absent."
+        },
+        {
+          "verdict": "uncertain",
+          "tokens": 4522,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/rules/logical/FlinkSemiAntiJoinJoinTransposeRule.java",
+            "line": 231,
+            "name": "setJoinAdjustments",
+            "specialty": "invariants",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 12.193,
+          "stages": [
+            {
+              "status": "format",
+              "format": "invalid",
+              "tokens": 4522,
+              "inputTokens": 3277,
+              "outputTokens": 1245,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 12.189,
+              "promptHash": "f27deefbab949150287a2a6a3f92d6d0cbf04a1be393178a7519a32a0e14fcff"
+            }
+          ],
+          "excerptCount": 3,
+          "repositories": [
+            "flink"
+          ],
+          "findings": []
+        },
+        {
+          "verdict": "uncertain",
+          "tokens": 4899,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-libraries/flink-state-processing-api/src/main/java/org/apache/flink/state/api/input/operator/WindowReaderOperator.java",
+            "line": 120,
+            "name": "evictingWindow",
+            "specialty": "state",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 10.24,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 4899,
+              "inputTokens": 3846,
+              "outputTokens": 1053,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 10.232,
+              "promptHash": "eebb7f3cde4d9e1e8879c8f8088bc67c7e9a8d5bf3a04f6bd8980cbcd016dc6a"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "Insufficient trace context to derive concrete behavioral outcome without execution"
+        }
+      ]
+    },
+    "public-run.json": {
+      "run": "341037e83125fbbdb38f847b2ad9e00e04b45a8e08e35cdc747600de82776fd9",
+      "generation": "a8128f522a6cf62934d7221a740f0dece25c381a1118db52dc46a4526f69fbb7",
+      "parameters": {
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 4,
+        "policy": "linked",
+        "tokens": 256000,
+        "seconds": 420,
+        "live": true,
+        "change": null,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 20269,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "incomplete",
+          "tokens": 3755,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-table/flink-table-common/src/main/java/org/apache/flink/table/factories/TableSinkFactoryContextImpl.java",
+            "line": 73,
+            "name": "isTemporary",
+            "specialty": "inconsistent",
+            "intent": "uniform",
+            "fallback": false
+          },
+          "seconds": 9.923,
+          "stages": [
+            {
+              "status": "format",
+              "format": "invalid",
+              "tokens": 3755,
+              "inputTokens": 2486,
+              "outputTokens": 1269,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 9.915,
+              "promptHash": "01f5572b8032c9abeeb42de2f26e2763f9c4130272823e77561cb95c47202986"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": []
+        },
+        {
+          "verdict": "bug",
+          "tokens": 7850,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/nodes/exec/serde/ContextResolvedModelJsonDeserializer.java",
+            "line": 165,
+            "name": "lookupDisabled",
+            "specialty": "invariants",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 13.893,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 7850,
+              "inputTokens": 6495,
+              "outputTokens": 1355,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 13.887,
+              "promptHash": "d7137a8c8b0a1ade06b2160fbcb0f34f9d436254dff9edd28cf94e78070d79f0"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [
+            {
+              "title": "Missing temporary function handling in ALL_ENFORCED case",
+              "priority": "P2",
+              "state": "candidate",
+              "lines": [
+                [
+                  "flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/nodes/exec/serde/RexNodeJsonDeserializer.java",
+                  581
+                ]
+              ]
+            }
+          ],
+          "modelSummary": "Potential logic defect in RexNodeJsonDeserializer deserializeCatalogFunction for ALL_ENFORCED restore strategy missing temporary function handling when identifier lookup succeeds but function is marked temporary, causing unexpected exception or incorrect deserialization"
+        },
+        {
+          "verdict": "uncertain",
+          "tokens": 5491,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-clients/src/main/java/org/apache/flink/client/deployment/application/executors/WebSubmissionExecutor.java",
+            "line": 36,
+            "name": "WebSubmissionExecutor",
+            "specialty": "invariants",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 13.29,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 5491,
+              "inputTokens": 4414,
+              "outputTokens": 1077,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 13.283,
+              "promptHash": "d37853da06352bbee58e42607236a8a29f12fc833d3b2f98120949ef9aa88b11"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "Insufficient information to determine functional behavior without configuration context and InstantiationUtil implementation details. Missing facts about JOB_STATUS_CHANGED_LISTENERS values and class loading outcomes."
+        },
+        {
+          "verdict": "uncertain",
+          "tokens": 3173,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-state-backends/flink-statebackend-changelog/src/main/java/org/apache/flink/state/changelog/ChangelogAggregatingState.java",
+            "line": 103,
+            "name": "create",
+            "specialty": "state",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 7.523,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 3173,
+              "inputTokens": 2334,
+              "outputTokens": 839,
+              "cached": 0,
+              "reasoningTokens": 738,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 7.519,
+              "promptHash": "aabf5a6def666fe813f14ddb1e8b76627d1019e63b14571c427d55cebc7d5b74"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "The provided code excerpt contains static factory methods (lines 103-113, 119-129, 232-242, etc.) that create state objects but lacks context about expected inputs, transformations, or final user-visible values. No concrete example with legal inputs or derived outcomes is available from the snippets alone."
+        }
+      ]
+    },
+    "focused-run.json": {
+      "run": "5367abb8d26e1fcc962539fcea76f3a15136377e038ec41804511b31617908d0",
+      "generation": "f46ffcc860279edcbb55f6716c5e5344d56f2caddf544beee1ae7989c0c89266",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 4,
+        "policy": "linked",
+        "tokens": 256000,
+        "seconds": 420,
+        "live": true,
+        "change": null,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null,
+        "workers": 1,
+        "startsPerMinute": 3,
+        "poolMiB": 2048
+      },
+      "tokens": 13809,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "clean",
+          "tokens": 3644,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-table/flink-table-common/src/main/java/org/apache/flink/table/factories/TableSinkFactoryContextImpl.java",
+            "line": 73,
+            "name": "isTemporary",
+            "specialty": "inconsistent",
+            "intent": "uniform",
+            "fallback": false
+          },
+          "seconds": 9.925,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 3644,
+              "inputTokens": 2516,
+              "outputTokens": 1128,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 9.918,
+              "promptHash": "202a4e7a60e58a1ebd1e9e4b4779708a728b6bd06a6381bea9d5ac7cda07d8bf"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "isTemporary() at E1 (TableSinkFactoryContextImpl.java:74-75) simply returns the isTemporary field value with no transformation, conditional logic, or side effects. The other excerpts (E2-E3) trace its usage as a parameter passed to FactoryUtil.createDynamicTableSource/Sink, but the method itself is a straightforward getter. No demonstrated bug, security issue, or unexpected behavior observed."
+        },
+        {
+          "verdict": "incomplete",
+          "tokens": 5917,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/nodes/exec/serde/ContextResolvedModelJsonDeserializer.java",
+            "line": 165,
+            "name": "lookupDisabled",
+            "specialty": "invariants",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 17.709,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 5917,
+              "inputTokens": 4458,
+              "outputTokens": 1459,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 17.703,
+              "promptHash": "903e32e231653c11ef61e184529ae63effab79df20881e3a07b3a45f2143c9c4"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "Insufficient context to definitively determine bug or clean behavior; condition depends on isPlanEnforced logic and CatalogPlanRestore enum values not fully exposed."
+        },
+        {
+          "verdict": "uncertain",
+          "tokens": 1964,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-clients/src/main/java/org/apache/flink/client/deployment/application/executors/WebSubmissionExecutor.java",
+            "line": 36,
+            "name": "WebSubmissionExecutor",
+            "specialty": "invariants",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 14.99,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 1964,
+              "inputTokens": 910,
+              "outputTokens": 1054,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 14.986,
+              "promptHash": "d6b57bf86df3a4069ba1f2ced2d0320cc1d5689aabf87ab8200bf5b3c4a0dce6"
+            }
+          ],
+          "excerptCount": 1,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "required context absent - only constructor excerpt provided, parent class implementation unknown"
+        },
+        {
+          "verdict": "incomplete",
+          "tokens": 2284,
+          "metered": true,
+          "start": {
+            "target": "flink/flink-state-backends/flink-statebackend-changelog/src/main/java/org/apache/flink/state/changelog/ChangelogAggregatingState.java",
+            "line": 103,
+            "name": "create",
+            "specialty": "state",
+            "intent": "linked",
+            "fallback": true
+          },
+          "seconds": 17.614,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 2284,
+              "inputTokens": 995,
+              "outputTokens": 1289,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 17.611,
+              "promptHash": "7bf19359f5b1ae6be4d1c8c9bd1a71174c5d5db76322be79c15e5a66bafb7d1b"
+            }
+          ],
+          "excerptCount": 1,
+          "repositories": [
+            "flink"
+          ],
+          "findings": [],
+          "modelSummary": "The create method correctly constructs a ChangelogAggregatingState and casts to IS with suppressed warning. No logical bugs observed."
+        }
+      ]
+    },
+    "historical/before/result.json": {
+      "run": "135a07b0333a821c4c7cf4dba9966793d74ae9a3294495d5b75f7c6572cc6f48",
+      "generation": "04f524db7baf4c0a56003948118f0dde9fdeac6e3c64d9054bd97e000bb25c7b",
+      "parameters": {
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/DateUtils.java",
+          "line": 258,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 5754,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "bug",
+          "tokens": 5754,
+          "metered": true,
+          "start": {
+            "target": "lang/DateUtils.java",
+            "line": 258,
+            "diff": ""
+          },
+          "seconds": 13.168,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 5754,
+              "inputTokens": 4142,
+              "outputTokens": 1612,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 13.166,
+              "promptHash": "862d9bcbf1ce1fc047a0baa1711958823ab0eae5bb6319a03d00ba9cf5778eff"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "lang"
+          ],
+          "findings": [
+            {
+              "title": "Fragment double-counting in getFragment",
+              "priority": "P2",
+              "state": "candidate",
+              "lines": [
+                [
+                  "lang/DateUtils.java",
+                  1682
+                ]
+              ]
+            },
+            {
+              "title": "DAY_OF_YEAR vs DAY_OF_MONTH inconsistency",
+              "priority": "P3",
+              "state": "candidate",
+              "lines": [
+                [
+                  "lang/DateUtils.java",
+                  205
+                ]
+              ]
+            }
+          ],
+          "modelSummary": "getFragment double-counts day-boundary fragments across two switch blocks, producing inflated results at month/year boundaries with legal inputs"
+        }
+      ],
+      "witness": [
+        "true",
+        "true",
+        "false"
+      ],
+      "revision": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+      "sha256": "161a74890481a592a64d41749e64db305881e8245be4d0c654082e0a35fcf0d6"
+    },
+    "historical/after/result.json": {
+      "run": "7d8719e7502fad7cb627f7e0455850d84a5014d1dca3d292c41a3e9d8d386288",
+      "generation": "badca161ef0307651b64875dd4299a9cb4f3d771d66353e88e9b4f9b61947a13",
+      "parameters": {
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/DateUtils.java",
+          "line": 258,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 5660,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "bug",
+          "tokens": 5660,
+          "metered": true,
+          "start": {
+            "target": "lang/DateUtils.java",
+            "line": 258,
+            "diff": ""
+          },
+          "seconds": 12.785,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 5660,
+              "inputTokens": 4148,
+              "outputTokens": 1512,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 12.782,
+              "promptHash": "e6adb7870bc1c7ac4f7ebb4765ec5cd0438fdc565792f50785ad5fd52d9358b2"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "lang"
+          ],
+          "findings": [
+            {
+              "title": "isSameDay(Calendar) omits ERA comparison despite isSameLocalTime including it",
+              "priority": "P3",
+              "state": "candidate",
+              "lines": [
+                [
+                  "lang/DateUtils.java",
+                  199
+                ]
+              ]
+            },
+            {
+              "title": "getFragment(Date,fragment,unit) DAY_OF_MONTH calculation uses DAY_OF_MONTH field without lenient=false guard",
+              "priority": "P3",
+              "state": "candidate",
+              "lines": [
+                [
+                  "lang/DateUtils.java",
+                  1683
+                ]
+              ]
+            }
+          ],
+          "modelSummary": "isSameDay(Date) delegates to Calendar version that only checks DAY_OF_YEAR, missing era comparison and potentially misaligning year boundaries across eras, causing incorrect same-day detection for dates spanning era transitions or different era assignments"
+        }
+      ],
+      "witness": [
+        "true",
+        "false",
+        "false"
+      ],
+      "revision": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+      "sha256": "e8edfaf16d37f23c852071feedc7df6569511fd3362f614d7bae1b86cf2398c1"
+    },
+    "focused-pair/before/result.json": {
+      "run": "b6a5748b058fa71d743e603d1745077dff9c8f6cf1917dbeb410f6dc823474e9",
+      "generation": "47de5a278818d84fe9785cc67bba4441e155e15b6acc6aeec53a9d7e08f74bc5",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/DateUtils.java",
+          "line": 258,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 2293,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "bug",
+          "tokens": 2293,
+          "metered": true,
+          "start": {
+            "target": "lang/DateUtils.java",
+            "line": 258,
+            "diff": ""
+          },
+          "seconds": 10.351,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 2293,
+              "inputTokens": 1203,
+              "outputTokens": 1090,
+              "cached": 0,
+              "reasoningTokens": 930,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 10.349,
+              "promptHash": "19d8f491f45be552485ad6a8674e3cdf7aa6734a3a28a56cd67bdc691ecf42c2"
+            }
+          ],
+          "excerptCount": 1,
+          "repositories": [
+            "lang"
+          ],
+          "findings": [
+            {
+              "title": "HOUR field ignores AM/PM distinction",
+              "priority": "P2",
+              "state": "candidate",
+              "lines": [
+                [
+                  "lang/DateUtils.java",
+                  265
+                ]
+              ]
+            }
+          ],
+          "modelSummary": "isSameLocalTime uses Calendar.HOUR (12-hour format) instead of Calendar.HOUR_OF_DAY (24-hour format), causing AM/PM to be ignored in time comparison"
+        }
+      ],
+      "witness": [
+        "true",
+        "true",
+        "false"
+      ],
+      "revision": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+      "sha256": "161a74890481a592a64d41749e64db305881e8245be4d0c654082e0a35fcf0d6"
+    },
+    "focused-pair/after/result.json": {
+      "run": "4254e527ac482e5d64b2a3f72faffe26506acb0f400bdc5944358d59af0e5ded",
+      "generation": "f562c413dfc695bfae5c6879c9ce53bcaf73e364174ed572e8b1333d732ba78a",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/DateUtils.java",
+          "line": 258,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 0,
+      "accounted": false,
+      "stop": "incomplete accounting",
+      "rows": [
+        {
+          "verdict": "incomplete",
+          "tokens": 0,
+          "metered": false,
+          "start": {
+            "target": "lang/DateUtils.java",
+            "line": 258,
+            "diff": ""
+          },
+          "seconds": 1.613,
+          "stages": [
+            {
+              "status": "rate",
+              "format": "none",
+              "tokens": 0,
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "cached": 0,
+              "reasoningTokens": 0,
+              "lastStatus": 429,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 1.611,
+              "promptHash": "6bd058bfc1bf5b8c3c4ab87e37bb72347317133a93aff1eaa6c4639a05494b86"
+            }
+          ],
+          "excerptCount": 1,
+          "repositories": [
+            "lang"
+          ],
+          "findings": []
+        }
+      ],
+      "witness": [
+        "true",
+        "false",
+        "false"
+      ],
+      "revision": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+      "sha256": "e8edfaf16d37f23c852071feedc7df6569511fd3362f614d7bae1b86cf2398c1"
+    },
+    "retry-pair/after/result.json": {
+      "run": "4254e527ac482e5d64b2a3f72faffe26506acb0f400bdc5944358d59af0e5ded",
+      "generation": "f562c413dfc695bfae5c6879c9ce53bcaf73e364174ed572e8b1333d732ba78a",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/DateUtils.java",
+          "line": 258,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 2522,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "bug",
+          "tokens": 2522,
+          "metered": true,
+          "start": {
+            "target": "lang/DateUtils.java",
+            "line": 258,
+            "diff": ""
+          },
+          "seconds": 11.779,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 2522,
+              "inputTokens": 1209,
+              "outputTokens": 1313,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 11.777,
+              "promptHash": "6bd058bfc1bf5b8c3c4ab87e37bb72347317133a93aff1eaa6c4639a05494b86"
+            }
+          ],
+          "excerptCount": 1,
+          "repositories": [
+            "lang"
+          ],
+          "findings": [
+            {
+              "title": "DAY_OF_YEAR used instead of DAY_OF_MONTH",
+              "priority": "P2",
+              "state": "candidate",
+              "lines": [
+                [
+                  "lang/DateUtils.java",
+                  266
+                ]
+              ]
+            }
+          ],
+          "modelSummary": "field comparison mismatch between DAY_OF_YEAR and DAY_OF_MONTH"
+        }
+      ],
+      "witness": [
+        "true",
+        "false",
+        "false"
+      ],
+      "revision": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+      "sha256": "e8edfaf16d37f23c852071feedc7df6569511fd3362f614d7bae1b86cf2398c1"
+    },
+    "fraction-standard/before/result.json": {
+      "run": "4cc2a83490cecf07e85c4fa782c706201ca640a81bc6dcab21d4bd550e36f4b3",
+      "generation": "1d0946e5516acfcff6265b36c423f1e419b2550f1d5ef501b40a4c1e8a2987a0",
+      "parameters": {
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/Fraction.java",
+          "line": 581,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 7300,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "incomplete",
+          "tokens": 7300,
+          "metered": true,
+          "start": {
+            "target": "lang/Fraction.java",
+            "line": 581,
+            "diff": ""
+          },
+          "seconds": 25.914,
+          "stages": [
+            {
+              "status": "format",
+              "format": "invalid",
+              "tokens": 7300,
+              "inputTokens": 5293,
+              "outputTokens": 2007,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 25.912,
+              "promptHash": "2f80a598bd520fa874b8e9b8721debc7a41f4882908148ff4c4e996bfaaed5a0"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "lang"
+          ],
+          "findings": []
+        }
+      ],
+      "witness": [
+        "3/1",
+        "-2147483648/2",
+        "-4/1"
+      ],
+      "revision": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+      "sha256": "e892a61c1439e7ac6ff645a44c903189e09db8af84d7207ffb3aee7e8919e54b"
+    },
+    "fraction-standard/after/result.json": {
+      "run": "dfead3c8153d865e74385deb888ffbd2a79b6cb87563fed231f6fa49ece46924",
+      "generation": "ff6b1eebbd1c268f4fd772a0547545f53b2db87670496302658cb413bd419345",
+      "parameters": {
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/Fraction.java",
+          "line": 581,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 9486,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "incomplete",
+          "tokens": 9486,
+          "metered": true,
+          "start": {
+            "target": "lang/Fraction.java",
+            "line": 581,
+            "diff": ""
+          },
+          "seconds": 37.023,
+          "stages": [
+            {
+              "status": "length",
+              "format": "none",
+              "tokens": 9486,
+              "inputTokens": 5390,
+              "outputTokens": 4096,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 37.021,
+              "promptHash": "ffc7f572cd108a52a96ec752a53add0f10cd0fa41ff47f6226d4b76ebe4cdaf8"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "lang"
+          ],
+          "findings": []
+        }
+      ],
+      "witness": [
+        "3/1",
+        "-1073741824/1",
+        "-4/1"
+      ],
+      "revision": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+      "sha256": "f2f36409f36e4128e82680734cf94f439646a4941bc2bcd37f0008bdff8ecddd"
+    },
+    "fraction-focused/before/result.json": {
+      "run": "5912b24b49bd9d4f66a241e42b78f883c71a5057899269ab169f501f431d6b93",
+      "generation": "1d0946e5516acfcff6265b36c423f1e419b2550f1d5ef501b40a4c1e8a2987a0",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/Fraction.java",
+          "line": 581,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 7769,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "incomplete",
+          "tokens": 7769,
+          "metered": true,
+          "start": {
+            "target": "lang/Fraction.java",
+            "line": 581,
+            "diff": ""
+          },
+          "seconds": 13.421,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 7769,
+              "inputTokens": 6408,
+              "outputTokens": 1361,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 13.419,
+              "promptHash": "05b493c233017e342e07970a6f8dd788e1d88b3232c05e5f5c3043285e1d00cf"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "lang"
+          ],
+          "findings": [],
+          "modelSummary": "The greatestCommonDivisor method correctly computes the GCD for all legal non‑zero integer inputs using the binary GCD algorithm. All branches are exercised by the traced examples; no defects were found."
+        }
+      ],
+      "witness": [
+        "3/1",
+        "-2147483648/2",
+        "-4/1"
+      ],
+      "revision": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+      "sha256": "e892a61c1439e7ac6ff645a44c903189e09db8af84d7207ffb3aee7e8919e54b"
+    },
+    "fraction-focused/after/result.json": {
+      "run": "cc8054f354f05cdb3f5556ee2d79d2d186df88666f917b4c299c60aeb793718d",
+      "generation": "ff6b1eebbd1c268f4fd772a0547545f53b2db87670496302658cb413bd419345",
+      "parameters": {
+        "focused": true,
+        "policyVersion": 5,
+        "memory": false,
+        "challenge": false,
+        "compact": true,
+        "seed": 40721,
+        "count": 1,
+        "policy": "targeted",
+        "tokens": 64000,
+        "seconds": 180,
+        "live": true,
+        "change": {
+          "target": "lang/Fraction.java",
+          "line": 581,
+          "diff": ""
+        },
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "port": null
+      },
+      "tokens": 7585,
+      "accounted": true,
+      "stop": "exhausted",
+      "rows": [
+        {
+          "verdict": "clean",
+          "tokens": 7585,
+          "metered": true,
+          "start": {
+            "target": "lang/Fraction.java",
+            "line": 581,
+            "diff": ""
+          },
+          "seconds": 13.523,
+          "stages": [
+            {
+              "status": "ok",
+              "format": "strict",
+              "tokens": 7585,
+              "inputTokens": 6505,
+              "outputTokens": 1080,
+              "cached": 0,
+              "reasoningTokens": 1023,
+              "lastStatus": 200,
+              "httpResponses": 1,
+              "turns": 1,
+              "seconds": 13.52,
+              "promptHash": "8917a5fa40061e13d6155f1c8cf120a8c297d852c3eb8d578e9ac0ff50308bcc"
+            }
+          ],
+          "excerptCount": 10,
+          "repositories": [
+            "lang"
+          ],
+          "findings": [],
+          "modelSummary": "The greatestCommonDivisor implementation follows the binary GCD algorithm correctly for all legal int inputs (non‑zero, not MIN_VALUE overflow cases). No defects were found in the traced excerpts."
+        }
+      ],
+      "witness": [
+        "3/1",
+        "-1073741824/1",
+        "-4/1"
+      ],
+      "revision": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+      "sha256": "f2f36409f36e4128e82680734cf94f439646a4941bc2bcd37f0008bdff8ecddd"
+    }
+  }
+}
