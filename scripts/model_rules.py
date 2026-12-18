@@ -88,8 +88,8 @@ def compare(name, values):
     }
 
 
-def run(family, delay):
-    folder = OUT / ("rules-" + family)
+def run(family, delay, locked=False):
+    folder = OUT / ("rules-" + family + ("-fixed" if locked else ""))
     folder.mkdir(exist_ok=False)
 
     def save(name, row):
@@ -140,6 +140,34 @@ def run(family, delay):
         time.sleep(delay)
         return record
 
+    if locked:
+        choice = json.loads((OUT / family / "selection.json").read_text())["profile"]
+        require(
+            choice in (0, 1) and family in ("nemotron", "qwen"),
+            "direct selection required",
+        )
+        save(
+            "plan",
+            {
+                "revision": subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], text=True
+                ).strip(),
+                "model": MODELS[family],
+                "lockedEffort": choice,
+                "style": 0,
+                "delay": delay,
+                "diagnostic": ["returns"],
+                "comparison": FRESH,
+            },
+        )
+        for name in ["returns", *FRESH]:
+            call(
+                name,
+                choice,
+                0,
+                ("diagnostic-" if name == "returns" else "test-") + name,
+            )
+        return
     # Fully cross prompt and effort during tuning. Reserve six other arithmetic rules for comparison.
     profiles = [
         (e, s)
@@ -177,5 +205,6 @@ if __name__ == "__main__":
     p.add_argument("family", choices=MODELS)
     p.add_argument("--delay", type=int, default=1)
     p.add_argument("--live", action="store_true", required=True)
+    p.add_argument("--locked", action="store_true")
     a = p.parse_args()
-    run(a.family, a.delay)
+    run(a.family, a.delay, a.locked)
