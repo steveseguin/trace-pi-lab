@@ -1,0 +1,29 @@
+case	target
+Cli25	An option longer than the help width leaves only one column for the wrapped description, printing one character per line.
+Cli5	Stripping leading hyphens from null throws NullPointerException instead of returning null.
+Cli9	The missing-options exception concatenates required option names without the comma and space separator.
+Csv1	Reading a standalone carriage return fails to increment the CSV line counter.
+Collections23	Wrapping an already unmodifiable trie creates a second wrapper and loses object identity.
+Collections14	Lowercasing keys with the default locale causes case-insensitive lookups to miss equivalent keys such as the two lowercase Greek sigma forms.
+Collections20	After previous() and remove(), the tree list iterator retains a stale node and a further previous() returns the wrong element.
+Lang6	CSV escaping of a surrogate pair advances through both UTF-16 units and then reads past the input while counting consumed characters.
+Lang45	Abbreviating text with a lower bound beyond its length throws a substring bounds exception instead of returning the original text.
+Lang12	The default random index range ignores the supplied character array length, causing out-of-bounds access even for a singleton array and failing to reject an empty array cleanly.
+Math82	The simplex ratio test admits pivot entries that compare equal to zero within tolerance, yielding an infeasible objective value of 11.5 instead of 10.
+Math106	The mixed-number parser accepts a minus sign on the fractional numerator or denominator after the whole part.
+Math74	Initial step sizing omits the relative tolerance term scaled by the state magnitude, causing excess derivative evaluations in polynomial integration.
+JxPath18	The attribute axis ignores the node() type test and returns no values for matching attributes.
+JxPath21	A null-valued map entry is treated as having zero elements, so inequality against a non-null entry incorrectly evaluates to false.
+Time14	Adding or subtracting months on a yearless February 29 fails with an invalid day exception, including a one-month step back to January 29.
+Gson15	Lenient JSON writing still rejects NaN and infinities supplied as doubles.
+Gson1	A concrete subclass inheriting a parameterized superclass cannot round-trip its generic fields because inherited type variables are left unresolved.
+Gson10	Runtime adapter selection overrides a field-level JsonAdapter during serialization, writing a primitive as a number when its adapter requires a string.
+Mockito5	Catching the JUnit-specific argument mismatch exception makes the core verification class fail to load without JUnit.
+Mockito7	A deep stub through a raw nested generic bound fails because the return type variable is unregistered and resolves to null.
+Mockito22	Equality checking calls equals even on identical references, propagating an exception from an object whose equals method throws.
+JacksonCore16	Chaining an already positioned parser skips its current token, so the sequence advances to the next parser prematurely.
+JacksonCore14	Releasing an undersized replacement buffer reports an ownership error instead of identifying the smaller size. The size check also rejects equal-length replacements.
+JacksonCore7	The generator accepts an object value before a field name and writes malformed JSON.
+Jsoup51	ASCII-only tag letter recognition prevents a non-ASCII element name from being parsed and selected.
+Jsoup26	Cleaning a frameset document dereferences a missing body instead of returning an empty body.
+Jsoup86	A pseudo-declaration inside script text has child nodes but no element children, causing the XML parser to index an empty element list.

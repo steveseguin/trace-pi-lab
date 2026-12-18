@@ -183,7 +183,9 @@ def compact(result):
     return result
 
 
-def run(plan, prompts, workers, limit, attempt, folder=RUN):
+def run(
+    plan, prompts, workers, limit, attempt, folder=RUN, *, reviewer=None, interval=0.055
+):
     require(1 <= workers <= 96 and 1 <= attempt <= 3, "invalid settings")
     path = folder / "attempts.jsonl"
     old = (
@@ -233,7 +235,7 @@ def run(plan, prompts, workers, limit, attempt, folder=RUN):
                     break
                 p, i, h = job
                 fut = pool.submit(
-                    run_one,
+                    reviewer or run_one,
                     plan["items"][i - 1],
                     prompts[p, i],
                     plan["cells"][p - 1],
@@ -246,7 +248,7 @@ def run(plan, prompts, workers, limit, attempt, folder=RUN):
                     started=time.time(),
                     **{"pass": p},
                 )
-                time.sleep(0.055)
+                time.sleep(interval)
             if not pending:
                 if not stop:
                     time.sleep(0.5)

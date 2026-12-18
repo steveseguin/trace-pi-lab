@@ -63,7 +63,8 @@ def main():
     args = p.parse_args()
     ROOT.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    db = connect(ROOT / "study.sqlite")
+    location = "study" if args.name in ("prepare", "general") else args.name
+    db = connect(ROOT / (location + ".sqlite"))
     pinfile = OUT / "source.json"
     if args.name == "prepare":
         receipt = prepare(db)
@@ -77,6 +78,9 @@ def main():
         print(receipt)
         return
     meta = json.loads(pinfile.read_text())
+    if not db.execute("select 1 from live").fetchone():
+        config = json.loads((ROOT / "site.json").read_text())
+        refresh(db, ROOT / "src", config)
     gen, cfg = pin(db)
     require(
         gen == meta["generation"] and cfg["profile"] == meta["profile"],
