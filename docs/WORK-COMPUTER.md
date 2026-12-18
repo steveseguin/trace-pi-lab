@@ -1,0 +1,77 @@
+# Trace on a work computer
+
+Keep the framework development and generated tests outside the enterprise. Bring in the approved kit through the organization's software transfer process. Source, excerpts, replies, databases and reports stay at work. No Astra subscription, premium API key, prior Luna results or training on enterprise code is needed.
+
+This kit targets **Linux x86-64**. It contains the framework and dependencies for Pi and Python. It does not include model weights, a model account or a connection to an enterprise provider. Choose the mode that matches the work computer.
+
+| Basic model access | Installation | What runs automatically |
+|---|---|---|
+| Approved local OpenAI-compatible streaming service | `./install.sh` | Inventory, indexing, selection, prompts, parallel Pi calls, checks and reports |
+| Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
+| No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
+
+Both modes need Git, Python 3.12 with venv, tar and coreutils. Automated Pi inference additionally needs Node 22 at /usr/bin/node and Bubblewrap with working user namespaces. The chat mode skips both runtime checks. Use a private working directory. Installation verifies internal checksums and installs bundled wheels offline.
+
+## First run
+
+Place one archive and its separate checksum in an empty directory. Check the digest against the approved transfer record. Use the installer option from the table.
+
+```sh
+sha256sum -c trace-enterprise-*.tar.gz.sha256
+tar -xzf trace-enterprise-*.tar.gz
+cd trace-enterprise-*-linux-x86_64
+./install.sh
+```
+
+The standard installer makes a synthetic local request to check Pi. It never tests the enterprise endpoint. For chat-only mode substitute `./install.sh --manual` above. This checks one generated example prompt without starting Pi.
+
+Run the next command with the parent directory of approved Git checkouts. Replace BASIC_MODEL_ID with the exact model ID served on the work machine. Omit both optional arguments for chat-only use.
+
+```sh
+./trace prepare /path/to/approved-checkouts --model BASIC_MODEL_ID --port 8000
+```
+
+Inspect the generated `private/site.json` once before indexing. To include only specific checkouts supply repeated `--repo billing --repo ledger` options to prepare. The command only drafts an inventory. A previous configuration is never overwritten.
+
+- Trace pins local HEAD in each direct child checkout. Uncommitted changes, symlinks, submodules and history are excluded. Use fully available UTF-8 source trees with SHA-1 Git commits. The tool does not fetch dependencies or execute application code.
+- The default selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, generated and third-party paths. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
+- Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. Trace withholds conclusions on unknown bindings.
+
+```sh
+./trace onsite --count 10
+```
+
+This builds the persistent local index, collects unverified rule statements, prioritizes possible cross-repository calls and message flows, and writes numbered prompts to `private/pilot/`. Check the printed file counts, parse failures and multi-repository packet counts. Inspect the prompts. Selection can fall back to other methods, so ten starts may not traverse ten distinct service boundaries. Each prompt includes functional review instructions and a JSON response format.
+
+## Run the basic model
+
+**Local API.** The server must accept streaming chat completions at `http://127.0.0.1:PORT/v1/chat/completions` and return token usage. The client uses a dummy credential. Confirm the server's data routing is approved at work. There is no automatic hosted fallback.
+
+```sh
+./trace batch --live --workers 2 --tokens 256000 --seconds 900
+```
+
+The command uses the pinned profile and saved preview. Results are in `private/pilot/live-report.json`. It starts with a 64,000-token reservation per worker and charges reported use as each review finishes. Enforce hard limits at the endpoint. Start with one worker if capacity is uncertain. Inspect the number processed, stop reason and accounting before scaling up. Repeating an identical completed run reads the saved ledger. A changed inventory or prompt requires a fresh preview. A missing meter prevents automatic retries.
+
+**Chat only.** Open `private/pilot/00001.txt` in a fresh approved chat without tools. Keep the work entirely inside the approved environment. Save the single JSON answer as `private/pilot/00001.json` without Markdown fences. Repeat with separate chats as needed. Then run the following command at any time.
+
+```sh
+./trace batch
+```
+
+The local file `private/pilot/manual-report.json` shows outcomes. Missing replies stay pending and invalid JSON stays incomplete. Re-run after adding replies. Manual usage is unknown. There is no automatic swarm through a chat-only interface.
+
+Both modes apply the same citation and evidence checks. A candidate still requires independent functional reproduction. A clean verdict can miss a defect. An uncertain verdict can indicate missing versions, incomplete excerpts or a rule that needs operator input. No quantity of model responses automatically counts as verified defects.
+
+## Expand and maintain
+
+Keep related services together. Use new folders and seeds to sample additional starts. The local runner can reuse exact eligible prior reviews within the same inventory and model profile. Multiple seeds can overlap. Track unique covered workflows separately from the number of calls.
+
+```sh
+./trace onsite --folder private/next --count 50 --seed 40722
+./trace batch --folder private/next --live --workers 2 --tokens 640000 --seconds 1800
+```
+
+After a revision change, run prepare with `--config private/site-next.json`, carry over any approved scope restrictions and deployment facts, then run onsite with that configuration and a new folder. Unchanged content is reused. Keep the original database with its reports. Use `./trace coverage` and `./trace knowledge` for local inspection. Treat these outputs and every file under private as enterprise data.
+
+For a different team or environment, use a separate installation directory or a separate `--db` before each command along with separate configuration and output paths. The [worker guide](WORKER-POOL.md) covers monitoring, rate limits and more advanced campaigns.

@@ -31,7 +31,7 @@ def git(repo, *args, payload=None):
     return subprocess.check_output(
         ["git", "--no-replace-objects", "-C", repo, *args],
         input=payload,
-        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""},
     )
 
 

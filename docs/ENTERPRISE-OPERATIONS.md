@@ -1,5 +1,7 @@
 # Trace enterprise development kit
 
+For automatic Git inventory and a basic model, start with the [work computer guide](WORK-COMPUTER.md). It includes a chat-only installation option.
+
 Use this build for local evaluation of functional regressions. Lab qualification remains **INCONCLUSIVE**. Private site performance is unassessed. See [the acceptance plan](ENTERPRISE-TRANSFER.md) for the evidence still required.
 
 ## Install without contacting a provider

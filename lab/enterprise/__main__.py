@@ -10,6 +10,7 @@ from pathlib import Path
 import pi_harness as pi
 from lab.v2.index import require
 
+from . import onsite
 from .catalog import connect, coverage, refresh, rollback, validate
 from .runner import execute, report, status, verify
 from .search import packet
@@ -37,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "onsite":
+        return onsite.preview(conn, config, **values)
+    if op == "batch":
+        return onsite.review_batch(conn, **values)
     if op in ("init", "refresh", "doctor"):
         data = load(config)
         if op == "doctor":
@@ -95,6 +100,7 @@ def main():
         "--db", type=Path, default=Path("private/enterprise/trace.sqlite")
     )
     sub = parser.add_subparsers(dest="op", required=True)
+    onsite.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):
         p = sub.add_parser(op)
@@ -146,6 +152,10 @@ def main():
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
     args = vars(parser.parse_args())
     db = args.pop("db")
+    if args["op"] == "prepare":
+        args.pop("op")
+        print(json.dumps(onsite.prepare(**args), indent=2))
+        return
     if args["op"] == "backlog":
         args.pop("op")
         return backlog.run(**args)

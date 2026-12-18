@@ -42,8 +42,8 @@ def source_map(conn, p):
     }
 
 
-def investigate(files, c, selection, p, trial, seconds, challenge=False, compact=False):
-    case = {
+def review_case(files, c, selection, p):
+    return {
         "target": selection["target"],
         "line": selection["line"],
         "diff": selection.get("diff", ""),
@@ -66,6 +66,10 @@ def investigate(files, c, selection, p, trial, seconds, challenge=False, compact
             }
         ),
     }
+
+
+def investigate(files, c, selection, p, trial, seconds, challenge=False, compact=False):
+    case = review_case(files, c, selection, p)
     result = review(
         None,
         case,
@@ -92,6 +96,10 @@ def investigate(files, c, selection, p, trial, seconds, challenge=False, compact
             },
         ),
     )
+    return screen(result, p)
+
+
+def screen(result, p):
     result["knowledge"] = p["knowledge"]
     # Model hypotheses are never promoted by a citation check alone.
     participants = contract_participants(p["excerpts"])
@@ -270,8 +278,11 @@ def execute(
     workers=1,
     starts_per_minute=0,
     pool_mib=2048,
+    expected_generation=None,
 ):
     gen, c = pin(conn)
+    if expected_generation is not None:
+        require(gen == expected_generation, "site inventory changed")
     profile = c.get("profile", {})
     provider = profile.get("provider", "local")
     allowed = (
