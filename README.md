@@ -1,6 +1,46 @@
 # Trace Pi Lab
 
-Trace is a LAN dashboard and a separate, reproducible test runner for functional code review with [Pi](https://github.com/earendil-works/pi). The lab measures whether a change finds more real behavior differences under a fixed budget. The dashboard still uses the existing implementation. The experimental reviewer is opt-in.
+Review a collection of Git repositories for functional bugs with [Pi](https://github.com/earendil-works/pi). Trace indexes pinned source, follows possible connections between projects and schedules separate general, connected and behavioral reviews. The dashboard shows unfinished work, model usage and the evidence behind each candidate.
+
+**[Install in six steps](docs/INSTALL.md) · [Use the dashboard](docs/DASHBOARD.md) · [Download the Linux kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Project goals](NORTH-STAR.md)**
+
+## Start on a work computer
+
+1. Choose a Linux x86-64 computer with Python 3.12, venv and Git. Extract the verified offline kit or clone this private repository. No Codex session is required.
+2. From the installation directory, run `./setup.sh --manual /work/apps --all-source --contracts`. Replace `/work/apps` with the parent of the approved checkouts. For local Pi inference, omit `--manual` and follow the [automatic prerequisites](docs/INSTALL.md).
+3. Inspect the file list and deployment assumptions in `private/site.json`. Start `./trace serve --config private/site.json`. Open [Trace on this computer](http://127.0.0.1:8732/).
+4. In **Setup & Pi**, build the index and queues. Check the pinned files and audit coverage. Indexing uses local CPU, disk and memory without model calls.
+5. For automated reviews, configure an approved local model, rebuild after settings changes and test one assignment under **Processing**. Watch the workers, then check usage and inspect the evidence. The [manual workflow](docs/INSTALL.md#5-run-one-review-and-check-the-outcome) also works without a model API.
+
+![Trace dashboard showing historical Apache results](docs/trace-dashboard.png)
+
+The example shows a measured Apache study. A new installation starts empty. A candidate needs independent reproduction. The percentage measures answered assignments across six queues. It cannot tell you how many bugs remain. **Independent enterprise qualification is still inconclusive.**
+
+## Find the right tool
+
+| Task | Starting point |
+| --- | --- |
+| Configure Pi, watch workers, pause or continue | [Local dashboard](docs/DASHBOARD.md) |
+| Inspect one change or a sample | [Targeted review](http://127.0.0.1:8732/advanced) uses separate run history |
+| Understand file selection, review passes and offline exports | [Work computer reference](docs/WORK-COMPUTER.md) |
+| Size a worker pool and compare model settings | [Worker guide](docs/WORKER-POOL.md) and [controlled comparisons](results/model-study/README.md) |
+| Explore the original TrainTicket function map | [Legacy LAN site](PI-REVIEW.md) on port 8080 |
+| Evaluate a large backlog of candidates | [Audit guide](docs/P3-AUDIT.md) |
+
+## Repository map
+
+| Directory | Contents |
+| --- | --- |
+| `lab/enterprise/` | Local server, web interface, inventory, analysis, six review queues, reporting and CLI |
+| `packaging/enterprise/` | Shared installers and launcher exposed at the project root |
+| `dashboard/` | Legacy TrainTicket dashboard, single queue and optional read-only public example |
+| `lab/`, `lab/v2/`, `scripts/` | Experiment harnesses, replay tools and build scripts |
+| `results/`, `studies/` | Published development evidence and study definitions |
+| `examples/`, `fixtures/`, `tests/` | Demonstrations, reference inputs and automated checks |
+| `private/` | Local configuration, source databases and reports. Keep this directory on the approved computer and outside Git. |
+
+## Evidence and research
+
 
 - [Project north star](NORTH-STAR.md) · [Recover Java contracts and verify examples](docs/WORK-COMPUTER.md#recover-contracts-from-java-tests) · [Nemotron comparison and real-code coverage](results/obligations/README.md)
 - [Connected reviews on two Apache exports, executable Java pairs and historical comparisons](results/expand/README.md) · [Offline explorer](results/expand/index.html) · [Run all six queues](docs/WORK-COMPUTER.md#run-all-three-passes)
@@ -23,7 +63,7 @@ Trace is a LAN dashboard and a separate, reproducible test runner for functional
 - [Preview a Java target or run the standalone Pi reviewer](docs/PACKETS.md#try-the-experimental-reviewer)
 - [Next experiments](docs/BACKLOG.md)
 - [Measurements](results/README.md)
-- [Dashboard operation](PI-REVIEW.md) and [prior fixes](TRACE-CODE-REVIEW-2.md)
+- [Legacy TrainTicket dashboard operation](PI-REVIEW.md) and [prior fixes](TRACE-CODE-REVIEW-2.md)
 
 ## Findings from 17 December 2026
 
@@ -31,7 +71,9 @@ Pi with a compact source map and checklist verified 9 of 12 assigned faults in a
 
 [309 measured assignments](results/README.md#overall-workload) include interrupted trials and diagnostics. [Replay the 75 executable examples](results/README.md#verify-reported-behavior-offline) with a JDK and no API access. See the [decision memo](docs/DECISION.md) for time limits, loop handling and a proposed next pilot.
 
-## Transfer to a second Linux host
+## Development lab setup
+
+These instructions are for reproducing the original research. For operator installation use [the work computer guide](docs/INSTALL.md).
 
 Use Python 3.12, JDK 17, Node 22.19 or newer, the Pi CLI, Bubblewrap, ripgrep and fd. This host used Node 22.21.0 and Pi 1.10.0. The launcher uses `/usr/bin/node`, a Pi installation under `~/.local/lib/node_modules/@earendil-works/pi-coding-agent` and `~/.local/bin/fd`. Review those paths in [pi_harness.py](pi_harness.py) before moving machines.
 
@@ -41,11 +83,13 @@ python3 -m venv .venv
 .venv/bin/python -m unittest -v tests.test_lab
 ```
 
-The tests use synthetic code and a local scripted endpoint. The full suite runs with `.venv/bin/python -m unittest discover -s tests -v`. Install Playwright and Chrome for the browser cases. This host used Playwright 1.66.0. The lab does not need the TrainTicket checkout. The dashboard expects its own separate checkout. Credentials, the downloaded benchmark, private scoring material, runtime databases and raw model answers stay outside Git.
+The tests use synthetic code and a local scripted endpoint. The full suite runs with `.venv/bin/python -m unittest discover -s tests -v`. Install Playwright and Chrome for the browser cases. This host used Playwright 1.66.0. The lab does not need the TrainTicket checkout. Only the legacy TrainTicket dashboard expects its own separate checkout. Credentials, the downloaded benchmark, private scoring material, runtime databases and raw model answers stay outside Git.
 
 For offline reproduction after installing the Python packages and JDK, use the [replay command](results/README.md#overall-workload). A fresh private clone of [38904d5](https://github.com/steveseguin/trace-pi-lab/tree/38904d5) passed 73 tests and replayed all 75 published behavior differences using this host’s installed dependencies. The working tree stayed clean.
 
-For hosted runs, provision a private `~/.config/nvidia/agent.env` file with one NVIDIA_API_KEY assignment and permissions 600. The Pi provider in `~/.pi/agent/models.json` uses an environment reference. Merge this example into the existing configuration.
+### Optional hosted research runs
+
+For approved research data only, provision a private `~/.config/nvidia/agent.env` file with one NVIDIA_API_KEY assignment and permissions 600. The Pi provider in `~/.pi/agent/models.json` uses an environment reference. Merge this example into the existing configuration.
 
 ```json
 {

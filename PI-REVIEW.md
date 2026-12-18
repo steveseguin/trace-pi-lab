@@ -1,6 +1,10 @@
 # TrainTicket review with Pi
 
-## Trace dashboard
+## Original TrainTicket dashboard
+
+For enterprise installations, [start here](docs/INSTALL.md). The operator dashboard on port 8732 has its own inventory, settings and six queues. This older site uses a separate TrainTicket checkout and one sequential queue.
+
+On the development LAN host, **Enterprise** opens a read-only snapshot at [/enterprise/](http://192.168.2.27:8080/enterprise/). It contains public Apache source and historical review records. A host administrator can enable this optional example by setting `TRACE_PUBLIC_STUDY` to the absolute path of a separate SQLite copy of the public study before launching this service. Everyone on that LAN can read the study including its source excerpts. Never point it at a private workspace. The LAN example has no settings or model controls.
 
 Open [Trace on the LAN](http://192.168.2.27:8080/) or use [localhost](http://127.0.0.1:8080/). The server listens on `0.0.0.0:8080` and accepts loopback and private network clients. Everyone who can reach it can browse the indexed source, read reports, and control the same queue. Keep it on a trusted LAN. Starting a review sends selected code to NVIDIA and uses the host account's quota.
 

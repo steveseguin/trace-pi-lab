@@ -39,8 +39,16 @@ def create_app(db=None, index=None, runner=None):
     if os.environ.get("TRACE_EXPERIMENTS") == "1":
         from .experiments import install
         install(app)
+    # Only a separately selected public example can be served on the LAN.
+    # Never forward operator controls or the local enterprise database.
+    example = os.environ.get("TRACE_PUBLIC_STUDY")
+    if example:
+        from lab.enterprise.monitor import pages
+
+        app.register_blueprint(pages(example, example=True), url_prefix="/enterprise")
     probe_lock = threading.Lock()
     metadata = {
+        "publicStudy": bool(example),
         "experiments": os.environ.get("TRACE_EXPERIMENTS") == "1",
         "functions": index.functions,
         "clusters": list(index.clusters.values()),
@@ -77,7 +85,7 @@ def create_app(db=None, index=None, runner=None):
             "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
         )
         res.headers["X-Content-Type-Options"] = "nosniff"
-        res.headers["Cache-Control"] = "no-store" if request.path.startswith("/api/") else "no-cache"
+        res.headers["Cache-Control"] = "no-store" if request.path.startswith(("/api/", "/enterprise/")) else "no-cache"
         return res
 
     @app.get("/")

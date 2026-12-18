@@ -21,3 +21,6 @@ artifacts/
 # Private provider configuration
 /.secret
 /agent.md
+
+# Local Pi and fd runtime installed by the source bootstrap
+/runtime/

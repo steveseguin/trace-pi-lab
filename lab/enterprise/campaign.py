@@ -105,6 +105,7 @@ def apply(
     output_tokens=4096,
     recover_output=0,
     trial=None,
+    observer=None,
 ):
     require(
         1 <= count <= 2_000_000
@@ -120,11 +121,14 @@ def apply(
     )
     deadline = time.time() + seconds
     gen, _ = pin(db)
-    plans = {
-        (name, links): sweep.setup(db, gen, links, name)
-        for name in sweep.PASSES
-        for links in (False, True)
-    }
+    if observer:
+        observer.check(db, gen)
+    plans = {}
+    for name in sweep.PASSES:
+        for links in (False, True):
+            if observer:
+                observer.preparing(name, links)
+            plans[name, links] = sweep.setup(db, gen, links, name)
     if not live:
         return status(db, gen, plans)
     spent = finished = 0
@@ -137,6 +141,8 @@ def apply(
             break
         if pin(db)[0] != gen:
             break
+        if observer:
+            observer.reviewing(plans, recover)
         batch = sweep.dispatch(
             db,
             gen=gen,
@@ -150,6 +156,7 @@ def apply(
             output_tokens=output,
             retry=False,
             schedule=islice(schedule(db, plans, recover), count - finished),
+            observer=observer,
             **({"trial": trial} if trial else {}),
         )
         rounds.append(
@@ -172,7 +179,8 @@ def apply(
         elif time.time() + 1 > deadline:
             stop = "deadline"
     switched = pin(db)[0] != gen
-    result = {"generation": gen} if switched else status(db, gen, plans)
+    # The operator dashboard already maintains counts from the database.
+    result = {"generation": gen} if switched or observer else status(db, gen, plans)
     result["batch"] = {
         "rounds": rounds,
         "attempted": finished,

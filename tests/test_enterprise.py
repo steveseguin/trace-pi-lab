@@ -447,7 +447,7 @@ class ConsoleTest(unittest.TestCase):
                     b = pw.chromium.launch(executable_path=CHROME)
                     page = b.new_page()
                     page.set_default_timeout(4500)
-                    page.goto(f"http://127.0.0.1:{server.server_port}/")
+                    page.goto(f"http://127.0.0.1:{server.server_port}/advanced")
                     page.wait_for_function(
                         "document.querySelector('#state').textContent.startsWith('doctor')"
                     )

@@ -3,20 +3,37 @@
 set -eu
 umask 077
 usage() {
-    echo 'Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]' >&2
-    exit 2
+    cat <<'EOF'
+Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]
+  --manual     No Pi required. Use a chat interface or inspect without a model.
+  --all-source Include supported tests, scripts and configurations.
+  --contracts  Include recovered Java examples in assisted reviews.
+  --repo NAME  Limit to a direct child Git checkout. Repeat for more.
+  --model ID   Exact approved model identifier on the loopback service.
+  --port PORT  Model HTTP port (default 8000). Dashboard uses 8732.
+
+A clone uses pip and may install Pi with npm. A packaged kit installs offline.
+Setup drafts an inventory. Inspect it before indexing. No Codex or model calls.
+See docs/INSTALL.md for a demo, prerequisites, scope and update instructions.
+EOF
 }
 manual=no
 if [ "${1:-}" = "--manual" ]; then
     manual=yes
     shift
 fi
-[ "$#" -gt 0 ] && [ -d "$1" ] || usage
+case "${1:-}" in
+    -h|--help) usage; exit 0 ;;
+    '') usage >&2; exit 2 ;;
+esac
+[ -d "$1" ] || { echo 'Expected the parent directory containing Git checkouts.' >&2; exit 2; }
 root=$(CDPATH= cd -- "$1" && pwd -P)
 shift
 cd "$(dirname "$0")"
+[ -x ./trace ] && [ -f requirements.txt ] || { echo 'Run ./setup.sh from the clone or kit root.' >&2; exit 1; }
 [ ! -e private/site.json ] || {
-    echo 'An inventory already exists. Use ./trace prepare with --config and a new filename.' >&2
+    echo 'An inventory already exists. Open it with ./trace serve --config private/site.json' >&2
+    echo 'For a new snapshot use ./trace prepare with --config and a new filename.' >&2
     exit 1
 }
 if [ "$manual" = yes ]; then
@@ -24,7 +41,13 @@ if [ "$manual" = yes ]; then
 else
     ./install.sh
 fi
+echo 'Preparing local inventory from committed Git snapshots. No indexing or model inference yet.'
 ./trace prepare "$root" "$@"
-echo 'Review the inventory and deployment assumptions in private/site.json.'
-echo 'For a full pass, run ./trace init --config private/site.json then ./trace sweep audit.'
-echo 'See SETUP.md for running the local model or collecting chat replies.'
+cat <<'EOF'
+Check the generated inventory, especially file lists, active versions and model settings.
+For the default inventory run these from the installation directory after approval:
+  ./trace serve --config private/site.json
+Open http://127.0.0.1:8732/ on this computer. Keep this terminal open.
+Choose Setup & Pi, then Build index & queues. Run Audit coverage before inference.
+See docs/INSTALL.md for preprocessing, coverage checks and first review.
+EOF

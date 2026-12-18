@@ -1,5 +1,7 @@
 # Trace on a work computer
 
+For the first deployment, follow [Install Trace](INSTALL.md) and the [dashboard guide](DASHBOARD.md). This reference covers offline installation, CLI workflows and diagnostics. Codex is optional.
+
 Keep the framework development and generated tests outside the enterprise. Bring in the approved kit through the organization's software transfer process. Source, excerpts, replies, databases and reports stay at work. No Astra subscription, premium API key, prior Luna results or training on enterprise code is needed.
 
 This kit targets **Linux x86-64**. It contains the framework and dependencies for Pi and Python. It does not include model weights, a model account or a connection to an enterprise provider. Choose the mode that matches the work computer.
@@ -10,7 +12,7 @@ This kit targets **Linux x86-64**. It contains the framework and dependencies fo
 | Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
 | No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
 
-Both modes need Git, Python 3.12 with venv, tar and coreutils. Automated Pi inference additionally needs Node 22 at /usr/bin/node and Bubblewrap with working user namespaces. The chat mode skips both runtime checks. Use a private working directory. Installation verifies internal checksums and installs bundled wheels offline.
+Both modes need Git, Python 3.12 with venv, tar and coreutils. Automated Pi inference additionally needs Node 22.19 or later at `/usr/bin/node` and Bubblewrap with working user namespaces. The chat mode skips both runtime checks. Use a private working directory. Installation verifies internal checksums and installs bundled wheels offline.
 
 ## First run
 
@@ -30,6 +32,12 @@ Inspect the generated `private/site.json` once before indexing. To include only 
 - Trace pins local HEAD in each direct child checkout. Uncommitted changes, symlinks, submodules and history are excluded. Use fully available UTF-8 source trees with SHA-1 Git commits. The tool does not fetch dependencies or execute application code.
 - Without `--all-source`, preparation selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
 - Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. Trace withholds conclusions on unknown bindings.
+
+## Use the visual workspace
+
+After approving the draft, run `./trace serve --config private/site.json` from the installation directory. Open [Trace on this computer](http://127.0.0.1:8732/). Use **Setup & Pi** to test Pi offline, configure the local service and **Build index & queues**. Use **Coverage** to audit the plans. **Processing** controls new batches and shows activity. **Results** opens evidence, and **Models** compares usage across inventories.
+
+A manual installation can prepare plans and display results without Pi. For an automatic pilot confirm the endpoint’s routing, then start one assignment. **Targeted review** opens the separate sampled workflow at `/advanced`. These investigations have their own run history and do not count toward full review coverage.
 
 ## Review the whole approved codebase
 

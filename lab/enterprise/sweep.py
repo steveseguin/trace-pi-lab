@@ -590,6 +590,7 @@ def dispatch(
     context=None,
     output_tokens=4096,
     schedule=None,
+    observer=None,
 ):
     profile = pin(db, gen)[1].get("profile", {})
     provider = profile.get("provider")
@@ -634,8 +635,10 @@ def dispatch(
     spent = 0
     finished = 0
     stop = None
+    scheduled = None
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while not stop or pending:
+            delay = None
             if pin(db)[0] != gen:
                 stop = "generation changed"
             if not stop and time.time() >= deadline:
@@ -645,17 +648,33 @@ def dispatch(
                 and len(pending) < workers
                 and spent + RESERVE * (len(pending) + 1) <= tokens
             ):
-                job = next(queue, None)
-                if job is None:
-                    stop = "batch exhausted"
-                    break
+                if scheduled is None:
+                    scheduled = next(queue, None)
+                    if scheduled is None:
+                        stop = "batch exhausted"
+                        break
+                if observer:
+                    if observer.pause_requested.is_set():
+                        stop = "paused"
+                        break
+                    # Pace admissions without delaying writes for completed workers.
+                    delay = observer.delay(deadline)
+                    if delay:
+                        break
+                    delay = None
+                job, scheduled = scheduled, None
                 prompt = make_prompt(db, gen, job)
                 if pin(db)[0] != gen or time.time() >= deadline:
                     stop = "generation changed" if pin(db)[0] != gen else "deadline"
                     break
+                if observer and observer.pause_requested.is_set():
+                    stop = "paused"
+                    break
                 store(
                     db, job, prompt, {"verdict": "interrupted", "metered": False}, True
                 )
+                if observer:
+                    observer.admitted(job)
                 pending[
                     pool.submit(
                         call,
@@ -672,9 +691,14 @@ def dispatch(
                     prompt,
                 )
             if not pending:
+                if delay:
+                    observer.pause_requested.wait(delay)
+                    continue
                 stop = stop or "budget"
                 break
-            for future in wait(pending, return_when=FIRST_COMPLETED).done:
+            for future in wait(
+                pending, timeout=delay, return_when=FIRST_COMPLETED
+            ).done:
                 job, prompt = pending.pop(future)
                 try:
                     result = future.result()
@@ -686,6 +710,8 @@ def dispatch(
                     }
                 spent += result.get("metrics", {}).get("tokens", 0)
                 store(db, job, prompt, result)
+                if observer:
+                    observer.completed(job, result)
                 finished += 1
                 if not result["metered"]:
                     stop = "incomplete accounting"

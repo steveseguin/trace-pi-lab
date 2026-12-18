@@ -1,17 +1,17 @@
 # Running a transfer study
 
-This guide supplements [installation and inventory preparation](ENTERPRISE-OPERATIONS.md). The [acceptance plan](ENTERPRISE-TRANSFER.md) and [twelve additional objectives](ENTERPRISE-IMPROVEMENTS.md) remain in effect. Start a fresh database for catalog version 2. Keep older databases with their original kit.
+This guide supplements [installation and inventory preparation](ENTERPRISE-OPERATIONS.md). The [acceptance plan](ENTERPRISE-TRANSFER.md) and [twelve additional objectives](ENTERPRISE-IMPROVEMENTS.md) remain in effect. Use a fresh database for each independent study arm. Keep older databases with their original kit.
 
 ## Acquire knowledge locally
 
-Run the example from the extracted kit directory after installation.
+Run the example from the extracted kit directory after installation. Its own study database keeps the active operator inventory unchanged.
 
 ```sh
-./trace init --config examples/enterprise/inventory.json
-./trace knowledge --term stock --limit 50
-./trace query dispatch/Dispatch.java 4
-./trace explore --policy imports --seed 40721 --count 3 > private/starts.json
-./trace verify --bundle private/starts.json
+./trace --db private/study.sqlite init --config examples/enterprise/inventory.json
+./trace --db private/study.sqlite knowledge --term stock --limit 50
+./trace --db private/study.sqlite query dispatch/Dispatch.java 4
+./trace --db private/study.sqlite explore --policy imports --seed 40721 --count 3 > private/starts.json
+./trace --db private/study.sqlite verify --bundle private/starts.json
 ```
 
 A knowledge search builds a local index on first use. Each statement carries a source, revision, line, deployment status and origin. The index searches approved Markdown, comment lines with obligation words and operator statements. It can miss a requirement stated in other language. Empty search results do not establish that no requirement exists. Record operator time and any setup inference. Recheck the deployment manifest on every refresh.
@@ -20,7 +20,7 @@ Java method hints match declared receiver types, owners and supertypes with memb
 
 The default policy samples services and then methods within a selected category. Uniform samples services uniformly and methods within them. The optional imports policy tries explicit Java imports of types in other approved repositories for 80% of draws. Inspect fallback counts. It has no demonstrated recall advantage.
 
-The local console and CLI offer three independent switches.
+The [Targeted review](http://127.0.0.1:8732/advanced) page and the `explore` and `review` commands offer three independent switches. See [dashboard operations](DASHBOARD.md) for the separate six-queue workflow.
 
 - `--challenge` allows one more metered call for a disputed P1 or P2 hypothesis. A rebuttal or incomplete arithmetic leaves uncertainty. Retain the first claim and the response for review.
 - `--compact` uses a shorter prompt. Its development results include false positives and incomplete responses.

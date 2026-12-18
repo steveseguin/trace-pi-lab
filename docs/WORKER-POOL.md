@@ -1,10 +1,12 @@
 # Operating parallel Trace reviews
 
+For full coverage, use [Processing in the dashboard](DASHBOARD.md#3-run-one-assignment) or [the campaign CLI](WORK-COMPUTER.md#run-all-three-passes). This guide covers separate targeted runs with additional sampling and memory options. Their results do not advance the six campaign queues.
+
 The enterprise runner uses one coordinator for a pinned inventory. It chooses the next start, prepares a bounded evidence packet and launches an isolated, tool-free Pi process for each inference. Workers have separate sessions. Only the coordinator writes the SQLite ledger. Parallelism increases the number of independent reviews in flight. It does not supply additional votes on a finding.
 
 ## First run on a new deployment
 
-Use the [installation and inventory guide](ENTERPRISE-OPERATIONS.md). Establish a private database on local storage, confirm active revisions, and inspect ten representative packets before enabling inference. The default provider uses loopback. A local model server has its own memory, GPU, context and request limits. Measure them separately.
+Use the [installation and inventory guide](INSTALL.md). Establish a private database on local storage, confirm active revisions, and inspect ten representative packets before enabling inference. The default provider uses loopback. A local model server has its own memory, GPU, context and request limits. Measure them separately.
 
 ```sh
 ./trace --db private/site.sqlite init --config private/site.json
@@ -34,7 +36,7 @@ Check progress from another terminal. Coverage lists run IDs, including the most
 ./trace --db private/site.sqlite resume RUN_ID
 ```
 
-Status reports completed and unresolved positions, reserved and reported tokens, outcomes, sampled CPU and maximum individual worker proportional memory. The local console includes the worker, rate and memory settings. Refresh coverage to select a running job, then choose Status. The full report contains source excerpts and stays private.
+Status reports completed and unresolved positions, reserved and reported tokens, outcomes, sampled CPU and maximum individual worker proportional memory. For these examples, launch `./trace --db private/site.sqlite serve --config private/site.json` and open [Targeted review](http://127.0.0.1:8732/advanced) for the worker, rate and memory settings. Select **Coverage**, choose a run under **Run history**, then choose **Status**. The full report contains source excerpts and stays private.
 
 Pause stops new assignments and lets existing workers finish. Resume clears the pause. Repeat the identical command if the coordinator exited. The original wall deadline still applies. An outstanding reservation can mean a running process or an interrupted assignment. A crash, provider rejection or missing usage meter stops new admissions once detected. Other outstanding jobs drain and are recorded. Preserve the ledger and reconcile usage before starting a separate study. There is no automatic retry. Refreshing the inventory archives the old generation. Old packets cannot verify against the new generation. An exact memory hit references the previous result without another call.
 

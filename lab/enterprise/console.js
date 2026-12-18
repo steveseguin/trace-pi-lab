@@ -1,0 +1,860 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n == null ? "—" : n.toLocaleString("en-US"));
+const percent = (n, d) => (d ? ((100 * n) / d).toFixed(1) + "%" : "—");
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const queueName = (q) => cap(q.pass) + " · " + q.scope;
+const elapsed = (t, end) => Math.max(0, Math.round((end || Date.now() / 1000) - t)) + " s";
+const active = () => ["running", "pausing"].includes(job?.state);
+let report,
+  profile,
+  job,
+  current,
+  latestPage,
+  inventory = [],
+  pageStack = [],
+  offset = 0,
+  pageId = 0,
+  loading = false,
+  saving = false;
+const screens = {
+  overview: ["Review overview", "Full review coverage and activity for the current inventory."],
+  activity: ["Processing", "Follow dashboard workers and set limits for your next batch."],
+  results: ["Results", "Inspect findings, unanswered work and the evidence behind each review."],
+  inventory: ["Coverage", "Review the scope of each pass and the revisions included in this index."],
+  models: ["Model performance", "Compare recorded workload and explore controlled benchmark results."],
+  setup: ["Setup & Pi", "Configure local inference and prepare an inventory without starting a review."],
+};
+function node(tag, text, cls) {
+  const item = document.createElement(tag);
+  if (text != null) item.textContent = String(text);
+  if (cls) item.className = cls;
+  return item;
+}
+function box(cls, ...children) {
+  const d = node("div", null, cls);
+  d.append(...children);
+  return d;
+}
+function set(id, ...children) {
+  $(id).replaceChildren(...children);
+}
+function para(t) {
+  return node("p", t);
+}
+function kv(k, v) {
+  return box("kv", node("span", k), node("b", v));
+}
+function empty(t) {
+  return box("empty", t);
+}
+function chip(t, cls = "") {
+  return node("span", t, "chip " + cls);
+}
+function button(t, fn, cls = "") {
+  const b = node("button", t, cls);
+  b.type = "button";
+  b.onclick = wrap(fn);
+  return b;
+}
+function link(t, href) {
+  const a = node("a", t);
+  a.href = href;
+  return a;
+}
+function table(head, rows) {
+  const t = node("table"),
+    header = t.createTHead().insertRow(),
+    body = t.createTBody();
+  head.forEach((k) => header.append(node("th", k)));
+  for (const fields of rows) {
+    const row = body.insertRow();
+    for (const item of fields) row.insertCell().append(item ?? "—");
+  }
+  return box("scroll", t);
+}
+function showError(e) {
+  $("error").hidden = false;
+  $("error").textContent = e.message || String(e);
+  $("sync").textContent = "Check connection or settings";
+  $("sync").className = "stale";
+  $("error").scrollIntoView({ block: "nearest" });
+}
+function wrap(fn) {
+  return async (e) => {
+    try {
+      await fn(e);
+    } catch (error) {
+      showError(error);
+    }
+  };
+}
+async function api(path, body) {
+  const res = await fetch(
+    path,
+    body === undefined
+      ? {}
+      : {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Trace": "local" },
+          body: JSON.stringify(body),
+        },
+  );
+  const parsed = await res.json().catch(() => null);
+  if (!res.ok || !parsed)
+    throw Error(
+      parsed?.error ||
+        "Could not load " + path.split("?")[0] + " (HTTP " + res.status + "). Check the console server.",
+    );
+  return parsed;
+}
+function download(value, name) {
+  const a = node("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
+  a.download = "trace-" + name + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function modal(title, ...parts) {
+  set("dialog-title", title);
+  set("details", ...parts);
+  if (!$("dialog").open) $("dialog").showModal();
+  $("dialog").scrollTop = 0;
+}
+function switchView() {
+  const name = location.hash.slice(1);
+  current = Object.hasOwn(screens, name) ? name : "overview";
+  document.querySelectorAll("main>section").forEach((s) => (s.hidden = s.id !== current));
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  const [title, description] = screens[current];
+  set("title", title);
+  set("location", title);
+  set("subtitle", description);
+  document.title = "Trace · " + title;
+  $("manage").hidden = current !== "overview" || !profile;
+  if (report) loadView().catch(showError);
+  window.scrollTo(0, 0);
+}
+function stats() {
+  const { inventory: i, totals: t, queues, history } = report;
+  const complete = queues.length === 6 && queues.every((q) => q.prepared);
+  set("pin", report.generation?.slice(0, 12) || "No index yet");
+  set("badge", t.candidates ? fmt(t.candidates) : "");
+  const entries = [
+    [
+      "Answered",
+      percent(t.answered, t.assignments),
+      fmt(t.answered) + " / " + fmt(t.assignments) + " assignments",
+    ],
+    ["Outstanding", fmt(t.outstanding), complete ? "Across all six queues" : "Prepared queues only"],
+    ["Candidates", fmt(t.candidates), fmt(t.checks) + " reviewer checks"],
+    [
+      "Reported tokens",
+      fmt(t.tokens),
+      fmt(t.attempts) + " attempts · " + fmt(t.unmetered) + " unmetered",
+    ],
+  ];
+  set(
+    "stats",
+    ...entries.map(([label, num, sub]) =>
+      box("stat", node("small", label), node("strong", num), node("span", sub)),
+    ),
+  );
+  const configChanged = profile && profile.generation !== report.generation;
+  const next = $("next");
+  next.replaceChildren();
+  if (!report.example && (!complete || configChanged || !profile?.model)) {
+    const message = !report.generation
+      ? "No inventory indexed yet."
+      : configChanged
+        ? "The saved inventory differs from this index."
+        : !complete
+          ? "Some queues have not been prepared."
+          : "Offline review mode. Set a local model to use Pi.";
+    next.append(box("notice spread", message, link("Open setup →", "#setup")));
+  }
+  const meter = (q) => {
+    const m = node("progress");
+    m.max = q.total || 1;
+    m.value = q.answered;
+    m.setAttribute("aria-label", queueName(q));
+    return m;
+  };
+  const queueButton = (q) =>
+    button(
+      queueName(q),
+      () => {
+        $("kind").value = "ledger";
+        $("queue").value = q.plan;
+        location.hash = "results";
+      },
+      "queue-link",
+    );
+  set(
+    "queues",
+    queues.length
+      ? table(
+          ["Queue", "Answered", "Progress", "Share"],
+          queues.map((q) => [
+            queueButton(q),
+            q.prepared ? fmt(q.answered) + " / " + fmt(q.total) : "Not built",
+            meter(q),
+            percent(q.answered, q.total),
+          ]),
+        )
+      : empty("Build the index in Setup to see the review queues."),
+  );
+  set(
+    "breakdown",
+    queues.length
+      ? table(
+          ["Queue", "Total", "Clean", "Flagged", "Uncertain", "Pending", "Other open"],
+          queues.map((q) => {
+            const s = q.states;
+            return [
+              queueButton(q),
+              q.prepared ? fmt(q.total) : "—",
+              ...["clean", "bug", "uncertain", "pending"].map((k) => fmt(s[k] || 0)),
+              fmt(q.total - q.answered - (s.uncertain || 0) - (s.pending || 0)),
+            ];
+          }),
+        )
+      : empty("No queues prepared."),
+  );
+  set(
+    "exclusions",
+    fmt(i.excluded) +
+      " excluded paths · " +
+      fmt(i.parseErrors) +
+      " parse failures · " +
+      fmt(i.unknownDeployments) +
+      " unknown deployments. Exported inventories only know declared paths. Inclusion alone does not establish deployment.",
+  );
+  set(
+    "scope",
+    kv("Repositories", fmt(i.repositories)),
+    kv("Files", fmt(i.files)),
+    kv("Lines", fmt(i.lines)),
+    kv("Index time", fmt(i.seconds) + " s"),
+    kv("Java examples", i.contracts ? "Enabled" : "Off"),
+  );
+  const old = $("queue").value;
+  set("queue", new Option("All queues", ""), ...queues.map((q) => new Option(queueName(q), q.plan)));
+  if (queues.some((q) => q.plan === old)) $("queue").value = old;
+  const models = report.models;
+  set(
+    "model-usage",
+    models.length
+      ? table(
+          [
+            "Model",
+            "Provider",
+            "Attempts",
+            "Checks",
+            "Candidates",
+            "Tokens",
+            "Mean time",
+            "CPU (s)",
+            "Peak MiB",
+          ],
+          models.map((m) => [
+            m.model,
+            m.provider,
+            fmt(m.attempts),
+            fmt(m.checks),
+            fmt(m.candidates),
+            fmt(m.tokens),
+            m.meanSeconds == null ? "—" : fmt(m.meanSeconds) + " s",
+            fmt(m.cpuSeconds),
+            fmt(m.peakPssMiB),
+          ]),
+        )
+      : empty("No six-queue attempts are recorded for this inventory."),
+    para(
+      "CPU is cumulative sampled worker time. Peak memory is the largest sampled worker PSS. Model server resources are separate.",
+    ),
+  );
+  set(
+    "history",
+    history.length
+      ? table(
+          ["Inventory", "Profile", "Files", "Attempts", "Manual", "Candidates", "Tokens"],
+          history.map((h) => [
+            chip(h.generation.slice(0, 9) + (h.current ? " · current" : ""), h.current ? "good" : ""),
+            h.model + (h.effort ? " · " + h.effort : ""),
+            fmt(h.files),
+            fmt(h.attempts),
+            fmt(h.manual),
+            fmt(h.candidates),
+            fmt(h.tokens),
+          ]),
+        )
+      : empty("The first successful build will appear here."),
+  );
+  const ref = report.reference;
+  set("reference-title", ref.title);
+  set(
+    "reference",
+    table(
+      ["Model", "Setting", "Detected", "Controls cleared", "Tokens", "Median"],
+      ref.rows.map((r) => [
+        r.model,
+        r.setting,
+        r.hits + "/4",
+        r.controls + "/4",
+        fmt(r.tokens),
+        r.medianSeconds + " s",
+      ]),
+    ),
+    para(ref.note),
+    node("code", ref.source),
+  );
+}
+function renderJob() {
+  const j = job,
+    running = active(),
+    status = j?.state || "idle";
+  const live = report.example ? "Snapshot" : cap(status);
+  set("run-state", chip(live, running ? "good dot" : status === "failed" ? "attention" : ""));
+  const activity = j
+    ? j.error || (running ? j.stage : cap(j.action) + " · " + (j.stop || status))
+    : report.example
+      ? "Archived public results. No workers are running here."
+      : "No batch started from this server session.";
+  const model = report.history.find((h) => h.current)?.model;
+  set(
+    "now",
+    para(activity),
+    kv("Active workers", fmt(j?.active.length || 0)),
+    kv("Indexed model", model || "—"),
+  );
+  $("session").hidden = !j || (!running && status !== "failed" && current === "activity");
+  if (j) {
+    $("session").className = status;
+    set(
+      "session",
+      node("b", cap(status)),
+      activity,
+      elapsed(j.started, j.finished),
+      link("View processing →", "#activity"),
+    );
+  }
+  set(
+    "live",
+    ...(j
+      ? [
+          box(
+            "notice spread",
+            node("b", cap(status) + " · " + activity),
+            elapsed(j.started, j.finished) +
+              " · " +
+              fmt(j.attempted) +
+              " attempts · " +
+              fmt(j.tokens) +
+              " tokens",
+          ),
+        ]
+      : []),
+  );
+  set(
+    "workers",
+    ...(j?.active.length
+      ? j.active.map((r) => kv(queueName(r) + " · " + r.path + " L" + r.first, elapsed(r.started)))
+      : [empty(running ? j.stage : "No active dashboard workers.")]),
+  );
+  set(
+    "recent",
+    ...(j?.recent.length
+      ? j.recent.map((r) =>
+          kv(
+            queueName(r) + " · " + r.path + " L" + r.first + " · " + (r.error || r.status || r.verdict),
+            r.verdict + " · " + fmt(r.tokens) + " tokens · " + fmt(r.seconds) + " s",
+          ),
+        )
+      : [
+          para(
+            "The last 32 completions in a dashboard batch appear here. Historical attempts are saved under Results.",
+          ),
+        ]),
+  );
+  set(
+    "audit",
+    ...(j?.audit.length
+      ? [
+          node("h3", "Coverage audit"),
+          ...j.audit.map((a) =>
+            kv(
+              queueName(a),
+              fmt(a.promptHashesChecked) +
+                " prompt hashes · " +
+                fmt(a.challengeHashesChecked) +
+                " reviewer checks",
+            ),
+          ),
+        ]
+      : []),
+  );
+  $("pause").hidden = j?.action !== "run" || status !== "running";
+  if (!profile) return;
+  for (const b of document.querySelectorAll("[data-action]")) {
+    b.hidden = false;
+    b.disabled = running || saving || (!report.generation && b.dataset.action !== "refresh");
+  }
+  $("save").disabled = running || saving || profile.provider !== "local";
+  $("selfcheck").disabled = running || saving;
+  const reason =
+    profile.provider !== "local"
+      ? "Hosted profiles are read only here."
+      : !profile.model
+        ? "Set the local model ID."
+        : !profile.available
+          ? "Check the Pi dependencies."
+          : report.generation !== profile.generation
+            ? "Build the index for your current settings."
+            : !report.queues.every((q) => q.prepared)
+              ? "Prepare all six queues."
+              : null;
+  $("run").disabled = running || saving || !!reason;
+  if (reason) set("ready", reason + " ", link("Go to setup →", "#setup"));
+  else
+    set("ready", "Pi will send selected source to " + profile.model + " on port " + profile.port + ".");
+  if (!running)
+    $("run").textContent = status === "paused" ? "Review resume settings" : "Review launch settings";
+  else $("run").textContent = "Processing…";
+}
+function configView() {
+  const c = profile;
+  if (!c) {
+    set(
+      "runtime",
+      para("Host configuration and processing controls are available only on the review computer."),
+    );
+    return;
+  }
+  for (const k of ["schedule", "profile-box", "advanced", "selfcheck", "studies"]) $(k).hidden = false;
+  $("model").value = c.model;
+  $("port").value = c.port;
+  $("contracts").checked = c.contracts;
+  for (const name of ["model", "port", "contracts"]) $(name).disabled = c.provider !== "local";
+  set(
+    "paths",
+    kv("Inventory", c.inventory),
+    kv("Repository root", c.root),
+    kv("Approved", fmt(c.approvedFiles) + " files in " + fmt(c.repositories) + " repositories"),
+  );
+  set(
+    "runtime",
+    chip(
+      c.available ? "Dependencies detected" : "Check required software",
+      c.available ? "good" : "attention",
+    ),
+    kv("Python", c.python),
+    kv("Pi version", c.piVersion || "Missing"),
+    kv("Node", c.nodeVersion || "Missing"),
+    ...Object.entries(c.dependencies).map(([key, path]) => kv(key, path || "Missing")),
+    para(
+      "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model.",
+    ),
+  );
+  destination();
+}
+function destination() {
+  set(
+    "destination",
+    profile.provider === "local"
+      ? "OpenAI-compatible streaming endpoint at http://127.0.0.1:" +
+          $("port").value +
+          "/v1/chat/completions. Leave the model ID blank for manual processing."
+      : "This " +
+          profile.provider +
+          " inventory is read only. Prepare a new local inventory to switch providers.",
+  );
+}
+function limits() {
+  return Object.fromEntries([...new FormData($("limits"))].map(([k, v]) => [k, Number(v)]));
+}
+function capacity() {
+  const f = limits();
+  set(
+    "capacity",
+    "Up to " +
+      Math.min(f.count, f.workers, Math.floor(f.tokens / 64000)) +
+      " concurrent calls within these limits.",
+  );
+}
+function row(item) {
+  item.generation = report.generation;
+  const f = item.findings[0];
+  const title = f?.title || item.path.split("/").pop();
+  const v = button("", () => inspect(item), "record");
+  v.append(
+    chip(
+      f?.priority || item.state,
+      item.state === "bug" ? "attention" : item.state === "clean" ? "good" : "",
+    ),
+    box(
+      "",
+      node("span", title, "name"),
+      node(
+        "span",
+        queueName(item) +
+          " · " +
+          item.path.split("/").pop() +
+          " · L" +
+          item.first +
+          "–" +
+          item.last +
+          (item.findings.length > 1 ? " · " + item.findings.length + " claims" : ""),
+        "subtle",
+      ),
+    ),
+    node("span", "→"),
+  );
+  return v;
+}
+function source(path, line, gen, label = "Region start") {
+  const caption = "Show source · " + label + " L" + line;
+  const area = box("");
+  const b = button(caption, async () => {
+    if (area.querySelector("pre")) {
+      area.querySelector("pre").remove();
+      b.textContent = caption;
+      return;
+    }
+    const data = await api("excerpt?" + new URLSearchParams({ generation: gen, path, line }));
+    const pre = node("pre");
+    data.lines.forEach((text, i) => {
+      const value = String(data.first + i).padStart(5) + "   " + text + "\n";
+      pre.append(data.first + i === line ? node("mark", value) : value);
+    });
+    area.append(pre);
+    b.textContent = "Hide source";
+  });
+  area.append(b);
+  return area;
+}
+function inspect(item) {
+  const gen = item.generation;
+  const parts = [
+    para(queueName(item) + " · assignment " + item.job + " · " + item.state),
+    node("code", item.path + " @ " + item.revision.slice(0, 12)),
+    para(item.summary || "No summary returned."),
+    source(item.path, item.first, gen),
+  ];
+  if (item.edge) {
+    const [path, line] = item.edge.slice(-3);
+    parts.push(
+      node("h3", "Proposed connection"),
+      node("code", path + " @ " + item.partnerRevision.slice(0, 12)),
+      source(path, line, gen, "Partner"),
+    );
+  }
+  for (const [i, f] of item.findings.entries()) {
+    parts.push(node("h3", (f.priority || "Candidate") + " · " + f.title));
+    for (const field of ["trigger", "expected", "actual", "impact", "test"])
+      if (f[field]) parts.push(node("b", cap(field)), para(f[field]));
+    if (f.line) parts.push(source(item.path, f.line, gen, "Cited line"));
+    const reviews = item.checks.map((x) => x.checks[i]).filter(Boolean);
+    for (const review of reviews)
+      parts.push(para("Reviewer check · " + review.verdict + " · " + review.reason));
+  }
+  if (item.attempts.length) {
+    parts.push(
+      node("h3", "Review attempts"),
+      table(
+        ["Stage", "Status", "Verdict", "Tokens", "Seconds"],
+        [...item.attempts.map((x) => ["Review", x]), ...item.checks.map((x) => ["Check", x])].map(
+          ([stage, a]) => [
+            stage + " " + a.attempt,
+            a.status,
+            a.verdict,
+            a.metered ? fmt(a.tokens) : "Unmetered",
+            fmt(a.seconds),
+          ],
+        ),
+      ),
+    );
+  }
+  parts.push(
+    para("Source is limited to eight surrounding lines on each side and 1,200 characters per line."),
+    button("Export record", () => download(item, "assignment-" + item.job)),
+  );
+  modal("Assignment details", ...parts);
+}
+async function records(reset = true) {
+  if (reset) {
+    pageStack = [];
+    offset = 0;
+  }
+  const id = ++pageId;
+  const params = {
+    kind: $("kind").value,
+    plan: $("queue").value,
+    after: offset,
+    generation: report.generation || "",
+  };
+  const data = await api("records?" + new URLSearchParams(params));
+  if (id !== pageId) return;
+  latestPage = data;
+  $("previous").disabled = !pageStack.length;
+  $("more").disabled = data.next === null;
+  set(
+    "records",
+    ...(data.items.length
+      ? data.items.map(row)
+      : [empty("No matching records in the selected queues.")]),
+  );
+}
+function repos() {
+  const filter = $("filter").value.toLowerCase();
+  const list = inventory.filter((r) => r.name.toLowerCase().includes(filter));
+  set(
+    "repos",
+    list.length
+      ? table(
+          ["Repository", "Revision", "Status", "Files", "Excluded"],
+          list.map((r) => [
+            r.name,
+            node("code", r.revision.slice(0, 12)),
+            r.active === true ? "Included" : r.active === false ? "Retired" : "Unknown",
+            fmt(r.files),
+            fmt(r.excluded),
+          ]),
+        )
+      : empty("No matching repositories."),
+  );
+}
+async function loadView() {
+  if (current === "results") return records();
+  if (current === "inventory") {
+    inventory = (await api("inventory")).items;
+    repos();
+  } else if (current === "overview" || current === "activity") {
+    const home = current === "overview";
+    const response = await api("records?kind=" + (home ? "findings" : "activity"));
+    set(
+      home ? "sample" : "recorded",
+      ...(response.items.length
+        ? response.items.slice(0, home ? 4 : 6).map(row)
+        : [empty(home ? "No candidate findings recorded." : "No attempts recorded yet.")]),
+    );
+  }
+}
+function sync() {
+  $("sync").className = "";
+  set("sync", report.example ? "Study snapshot" : "Updated " + new Date().toLocaleTimeString());
+}
+async function refresh(full = false) {
+  if (loading) return;
+  loading = true;
+  try {
+    const previous = report?.generation,
+      old = report?.totals.attempts;
+    report = await api("summary");
+    $("example").hidden = !report.example;
+    if (!report.example && full) {
+      profile = await api("settings");
+      configView();
+      job = (await api("pulse")).job;
+    }
+    if (previous !== report.generation) {
+      for (const input of $("limits").querySelectorAll("input")) input.value = input.defaultValue;
+      try {
+        const saved = JSON.parse(localStorage.getItem("trace-limits-" + report.generation));
+        if (saved)
+          for (const input of $("limits").querySelectorAll("input"))
+            if (Number.isInteger(saved[input.name])) input.value = saved[input.name];
+      } catch {}
+      capacity();
+    }
+    stats();
+    renderJob();
+    sync();
+    if (
+      full ||
+      previous !== report.generation ||
+      (current !== "results" && old !== report.totals.attempts)
+    )
+      await loadView();
+  } finally {
+    loading = false;
+  }
+}
+let lastSync = 0;
+async function poll() {
+  try {
+    if (!document.hidden && !loading && !saving && report && !report.example) {
+      const prior = job?.state;
+      job = (await api("pulse")).job;
+      renderJob();
+      if (prior !== job?.state || Date.now() - lastSync > 12000) {
+        await refresh();
+        lastSync = Date.now();
+      }
+    }
+  } catch (e) {
+    $("sync").className = "stale";
+    set("sync", "Disconnected · retrying");
+  } finally {
+    setTimeout(poll, 2000);
+  }
+}
+async function control(action, body) {
+  saving = true;
+  renderJob();
+  try {
+    job = await api("control/" + action, body);
+    if (action === "run") {
+      try {
+        localStorage.setItem("trace-limits-" + body.generation, JSON.stringify(job.settings));
+      } catch {}
+    }
+    $("error").hidden = true;
+  } finally {
+    saving = false;
+    renderJob();
+  }
+  location.hash = "activity";
+}
+function init() {
+  document.querySelectorAll("nav a").forEach((a) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+      path = document.createElementNS(svg.namespaceURI, "path");
+    for (const [k, v] of Object.entries({
+      width: 18,
+      height: 18,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": 1.8,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round",
+      "aria-hidden": "true",
+    }))
+      svg.setAttribute(k, v);
+    path.setAttribute("d", a.dataset.icon);
+    svg.append(path);
+    a.prepend(svg);
+  });
+  window.onhashchange = switchView;
+  $("reload").onclick = wrap(async () => {
+    $("error").hidden = true;
+    await refresh(true);
+  });
+  $("export").onclick = () => {
+    if (report) download(report, "summary");
+  };
+  $("page-export").onclick = () => {
+    if (latestPage) download(latestPage, "records");
+  };
+  $("queue").onchange = $("kind").onchange = wrap(() => records());
+  $("show-findings").onclick = () => {
+    $("kind").value = "findings";
+    $("queue").value = "";
+  };
+  $("ledger").onclick = () => {
+    $("kind").value = "activity";
+    $("queue").value = "";
+  };
+  $("previous").onclick = wrap(() => {
+    offset = pageStack.pop() || 0;
+    return records(false);
+  });
+  $("more").onclick = wrap(() => {
+    pageStack.push(offset);
+    offset = latestPage.next;
+    return records(false);
+  });
+  $("filter").oninput = repos;
+  $("port").oninput = destination;
+  $("limits").oninput = capacity;
+  capacity();
+  document
+    .querySelectorAll("[data-action]")
+    .forEach(
+      (b) => (b.onclick = wrap(() => control(b.dataset.action, { generation: report.generation }))),
+    );
+  $("pause").onclick = wrap(() => control("pause", { id: job.id }));
+  $("limits").onsubmit = wrap((e) => {
+    e.preventDefault();
+    const f = limits();
+    if (f.recover_output && f.recover_output < f.output_tokens)
+      throw Error("Retry output must cover the first output allowance.");
+    const body = { ...f, generation: report.generation, live: true };
+    modal(
+      "Start local review?",
+      para(
+        "Pi will send selected source and context to your configured loopback endpoint. Check its routing before continuing.",
+      ),
+      kv("Model", profile.model),
+      kv("Endpoint", "127.0.0.1:" + profile.port),
+      kv("Assignments", fmt(f.count)),
+      kv("Workers", fmt(f.workers)),
+      kv("Token budget", fmt(f.tokens)),
+      kv("Time limit", fmt(f.seconds) + " s"),
+      kv("Starts per minute", f.starts_per_minute || "Unlimited"),
+      kv("Output per call", fmt(f.output_tokens)),
+      kv("Retry output", f.recover_output || "Off"),
+      para(
+        "Pausing stops further assignments after admitted work. Usage already sent to the model counts.",
+      ),
+      button(
+        "Start local review",
+        () => {
+          $("dialog").close();
+          return control("run", body);
+        },
+        "primary",
+      ),
+    );
+  });
+  $("profile").onsubmit = wrap(async (e) => {
+    e.preventDefault();
+    saving = true;
+    renderJob();
+    try {
+      profile = await api("control/profile", {
+        fingerprint: profile.fingerprint,
+        model: $("model").value.trim(),
+        port: Number($("port").value),
+        contracts: $("contracts").checked,
+      });
+      configView();
+      stats();
+      set(
+        "saved",
+        "Settings saved. " +
+          (profile.generation === report.generation
+            ? "The current inventory matches."
+            : "Build the index to use this configuration."),
+      );
+    } finally {
+      saving = false;
+      renderJob();
+    }
+  });
+  $("selfcheck").onclick = wrap(async () => {
+    saving = true;
+    renderJob();
+    set("check", "Testing the isolated Pi runtime…");
+    try {
+      set("check", (await api("control/selfcheck", {})).message);
+    } catch (e) {
+      set("check", e.message);
+    } finally {
+      saving = false;
+      renderJob();
+    }
+  });
+  switchView();
+  refresh(true)
+    .catch(showError)
+    .finally(() => {
+      lastSync = Date.now();
+      poll();
+    });
+}
+init();

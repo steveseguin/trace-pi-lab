@@ -1159,6 +1159,12 @@ function listen() {
 async function init() {
   $$("[data-icon]").forEach((e) => (e.outerHTML = icon(e.dataset.icon)));
   D = await api("index");
+  if (D.publicStudy) {
+    const link = document.createElement("a");
+    link.href = "/enterprise/";
+    link.textContent = "Enterprise";
+    $("nav").append(link);
+  }
   if (D.experiments) {
     const link = document.createElement("a");
     link.href = "/experiments";

@@ -4,4 +4,5 @@ umask 077
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export PYTHONPATH="$here"
 export PYTHONSAFEPATH=1
+[ -x "$here/.venv/bin/python" ] || { echo "Run ./install.sh (or ./install.sh --manual) first. See docs/INSTALL.md." >&2; exit 1; }
 exec "$here/.venv/bin/python" -m lab.enterprise "$@"

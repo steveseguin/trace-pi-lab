@@ -2,12 +2,16 @@
 
 import sqlite3
 import subprocess
-from contextlib import closing
+import sys
+from contextlib import closing, nullcontext
 from pathlib import Path
 
 from flask import Flask, abort, request
 
-from .catalog import connect
+from .catalog import connect, pin
+from .monitor import pages
+from .operations import Operations
+from .settings import profile, save_profile
 
 
 def app_for(db, config, port):
@@ -15,6 +19,12 @@ def app_for(db, config, port):
 
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 8_000_000
+
+    db, config = Path(db), Path(config)
+    db.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    connect(db).close()
+    ops = Operations(db, config)
+    app.register_blueprint(pages(db))
 
     @app.before_request
     def boundary():
@@ -32,12 +42,93 @@ def app_for(db, config, port):
         response.headers["X-Frame-Options"] = "DENY"
         return response
 
-    @app.get("/")
-    def home():
-        return Path(__file__).with_name("console.html").read_text()
+    @app.get("/advanced")
+    def advanced():
+        return Path(__file__).with_name("advanced.html").read_text()
+
+    @app.get("/studies/<name>")
+    def study(name):
+        if name not in {"model-study", "swarm", "passes", "expand"}:
+            abort(404)
+        report = Path(__file__).resolve().parents[2] / "results" / name / "index.html"
+        return (
+            report.read_text(),
+            200,
+            {
+                "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+            },
+        )
+
+    @app.get("/pulse")
+    def pulse():
+        return ops.snapshot()
+
+    @app.get("/settings")
+    def settings():
+        return profile(config)
+
+    def invalid(error):
+        return {"error": str(error) or "Invalid request"}, 400
+
+    for kind in (
+        ValueError,
+        KeyError,
+        TypeError,
+        sqlite3.Error,
+        OSError,
+        subprocess.SubprocessError,
+    ):
+        app.register_error_handler(kind, invalid)
+
+    @app.post("/control/<action>")
+    def control(action):
+        data = request.get_json()
+        if not isinstance(data, dict):
+            abort(400)
+        if action == "profile":
+            with ops.idle():
+                return save_profile(config, **data)
+        if action == "selfcheck":
+            with ops.idle():
+                run = subprocess.run(
+                    [sys.executable, "-m", "lab.enterprise.selfcheck"],
+                    capture_output=True,
+                    timeout=50,
+                    check=False,
+                    text=True,
+                )
+                if run.returncode:
+                    raise ValueError(
+                        "Pi check failed. Check Node, Bubblewrap and the Pi installation. Run python -m lab.enterprise.selfcheck in the installed environment for diagnostics."
+                    )
+                return {
+                    "message": "Pi completed the synthetic loopback review. Your configured model was not contacted."
+                }
+        if action == "pause":
+            return ops.pause(data.get("id"))
+        if action not in {"run", "audit", "prepare", "refresh"}:
+            abort(404)
+        return ops.start(action, **data)
 
     @app.post("/api/<op>")
     def operate(op):
+        if op not in {
+            "doctor",
+            "init",
+            "refresh",
+            "coverage",
+            "knowledge",
+            "rollback",
+            "report",
+            "status",
+            "verify",
+            "query",
+            "review",
+            "explore",
+            "pause",
+            "resume",
+        }:
+            abort(404)
         body = request.get_json()
         if not isinstance(body, dict) or set(body) - {
             "policy",
@@ -62,7 +153,22 @@ def app_for(db, config, port):
         }:
             abort(400)
         try:
-            with closing(connect(db)) as conn:
+            guard = (
+                ops.idle()
+                if op in {"init", "refresh", "rollback", "review", "explore", "resume"}
+                else nullcontext()
+            )
+            with guard, closing(connect(db)) as conn:
+                if op in {"explore", "review"} and body.get("live"):
+                    settings = profile(config)
+                    if (
+                        not settings["model"]
+                        or settings["provider"] != "local"
+                        or settings["generation"] != pin(conn)[0]
+                    ):
+                        raise ValueError(
+                            "Configure a local model and rebuild the matching inventory in Setup before live review."
+                        )
                 return apply(conn, op, config=config, **body)
         except (
             KeyError,

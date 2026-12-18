@@ -1,0 +1,102 @@
+# Operate the Trace dashboard
+
+Use this guide to prepare an inventory, run a small batch and decide which results need investigation. You can do this without Codex. Start with the [installation guide](INSTALL.md) if you need the software, a two-file demo or an inventory.
+
+## Open the right workspace
+
+From the installation directory, run the following command and leave the terminal open.
+
+```sh
+./trace serve --config private/site.json
+```
+
+Open [Trace on this computer](http://127.0.0.1:8732/). The page uses JavaScript. Loading or refreshing the page starts no inference. Use the same working directory each time. The default database is `private/enterprise/trace.sqlite`. To use a different one, put `--db PATH` before `serve` and every related CLI command.
+
+| Where you are | What you can do |
+|---|---|
+| Local dashboard on port 8732 | Configure Pi's local model, index repositories, run six queues and examine coverage and evidence |
+| [Targeted review](http://127.0.0.1:8732/advanced) | Explore a sample or review one change. These runs have separate reports and do not advance campaign coverage. |
+| Optional LAN site at `/enterprise/` | Browse a read-only snapshot of two public Apache projects. The TrainTicket site at `/` has its own queue. Neither view monitors your local enterprise database. |
+
+Keep the local server on a trusted machine. Its database, browser downloads and source excerpts can contain proprietary information. Only use a model endpoint whose routing has been approved for that source.
+
+## 1. Confirm scope and configure Pi
+
+1. In **Setup & Pi**, check the inventory file and repository root. Inspect the actual file list and deployment assumptions in that JSON file. An active repository in a snapshot does not establish which version runs in production.
+2. For automatic reviews, check **Pi runtime**. Trace expects Pi 1.10.0, Node 22.19 or later at `/usr/bin/node`, Bubblewrap and fd. **Test Pi offline** sends a synthetic example to a temporary local fixture. A pass confirms the Pi path and transport. The real model still needs a pilot.
+3. Under **Local inference**, enter the exact model identifier and loopback port. Port 8000 targets `http://127.0.0.1:8000/v1/chat/completions`. The model server must accept streaming requests and report token usage. Trace supplies a dummy credential. Keep API keys out of the inventory. Leave the model blank for offline preparation.
+4. Select **Use supported Java test examples** if the inventory includes approved tests. Trace can add cited examples to connected and behavioral reviews. It never executes the application. Inspect unsupported examples and contradictory expectations using [the contract commands](WORK-COMPUTER.md#recover-contracts-from-java-tests).
+5. Choose **Save settings**. This edits the inventory file. **Build index & queues** applies the changed settings to the database. A new model, revision or evidence setting can create a new generation, which is a distinct snapshot with its own review history.
+
+## 2. Check preprocessing before spending tokens
+
+Choose **Build index & queues** after approving a new inventory. Use **Prepare queues** if the correct snapshot is already indexed but its plans are missing. Watch **Processing** for the current stage. Both operations use local CPU and disk. Neither calls the model.
+
+In **Coverage**, filter **Pinned repositories** by name and check revisions, exclusions and file counts. Investigate unexpected omissions before running. Run **Audit coverage** to check the partitions and recorded evidence. Open **Processing** to see the **Coverage audit** totals per queue, including checked prompt hashes and reviewer checks. The scheduler creates two queues per pass, one for source regions and one for proposed cross-repository links.
+
+| Pass | Question |
+|---|---|
+| Connected | How do callers, producers and consumers interact? |
+| Behavioral | What happens for a concrete input or boundary? |
+| General | What does the assigned code do on its own? |
+
+A campaign starts with connected work, then behavioral, then general. Each pass alternates source and link work while both are available. A missing static link can hide a real integration. Auditing partitions cannot establish that every such link was found.
+
+## 3. Run one assignment
+
+In **Processing**, leave the initial limits at one assignment, one worker, 180 seconds, 64,000 tokens and 4,096 output tokens. Choose **Review launch settings**, inspect the destination and limits, then choose **Start local review** only if sending those excerpts to this endpoint is appropriate.
+
+- **Assignments** caps attempts in this batch, including recovery. Time and token budgets apply across all six queues.
+- **Workers** caps simultaneous calls. Each needs a 64,000-token reservation. Two concurrent starts require at least 128,000 tokens available. Reported usage replaces each reservation when the call finishes.
+- **Starts / min** spaces starts across the pool. Zero removes pacing. The endpoint controls hard quotas and actual charges.
+- **Output / call** includes reasoning. **Retry output limit** of zero disables recovery. A nonzero value must be at least the initial limit. If time, count and budget remain after pending work, eligible metered incomplete first attempts can receive one retry.
+
+### Monitor and pause
+
+**Worker activity** shows work started by this dashboard server. Check each active file, starting line and pass. With the tab visible, the browser polls worker activity roughly every two seconds. Summary counts refresh on job state changes and about every 12 seconds. Use **Refresh** to fetch them immediately. **Completed in this batch** retains the latest 32 completions in memory. Recorded attempts are in queue order. Work started by a separate CLI process can update the database without appearing in the live worker list.
+
+The browser remembers the last launched limits for each generation. Review the confirmation screen before starting again. **Pause after current work** stops new starts and lets active calls finish. Wait until the batch settles. Closing the browser does not stop the server. Choose **Review resume settings** to start another batch on the same generation and continue pending work. Restarting the server clears the live view and last batch summary. Stored attempts remain. Inference never resumes automatically after a server restart.
+
+## 4. Decide what to investigate
+
+Start in **Overview**. Answered assignments include clean responses and flagged responses. Outstanding work includes pending, interrupted, uncertain and incomplete assignments. One region can appear in multiple passes. Even 100% answered cannot guarantee that every defect was found.
+
+In **Results**, select a queue and a record type. **Candidate findings** shows flagged assignments. **Unanswered assignments** exposes gaps. **Attempted assignments** includes unfinished attempts. **All assignments** also includes work waiting to start. Pages remain stable while you read them. Use **Refresh** for new records. Select a queue name in **Overview** or **Coverage** to open its full assignment list.
+
+Open **Assignment details** by selecting a record. Inspect the pinned revision, evidence, attempt history and any reviewer checks. Use **Show source** to see the cited line and up to eight lines on either side. For link reviews, inspect both ends of **Proposed connection**. Long lines are truncated at 1,200 characters. Confirm that the input is reachable, the requirement is current and the relevant versions run together. Reproduce the observed behavior and check a valid control before escalating. Group several reports of one cause together. **Export record** saves that assignment. **Export page** saves the displayed page only. **Export summary** saves aggregate dashboard data.
+
+## 5. Compare models fairly
+
+**Models** separates current inventory usage, recent generations and a historical benchmark. Attempts include retries and reviewer checks. Candidates measure the volume of claims to inspect. Several claims can come from one assignment. Manual submissions and missing meters can leave token totals incomplete. Mean call duration excludes attempts without timings. Parallel call durations can overlap.
+
+**CPU (s)** adds sampled worker CPU time. **Peak MiB** is the largest sampled proportional memory size of an individual worker. Shared pages count proportionally. Short peaks can be missed, and missing samples appear as a dash. Measure the model server and overall machine separately when sizing a pool.
+
+The local **Explore the studies** links open offline snapshots of model settings, worker capacity, repeated passes and connected reviews. The usage shown in these snapshots is historical.
+
+For a comparison, keep source revisions, evidence settings, budgets and completed passes matched. Record the actual model version behind each endpoint. Compare independently verified unique causes, missed defects, false alarms and total tokens. The historical example uses four faulty Java contracts and four valid controls per model with given context. **Detected** counts exact input and output matches on faulty cases. **Controls cleared** counts correct rejections on valid cases. The historical table reports median duration, unlike the current table’s mean. They cannot tell you which model will independently find the most enterprise defects.
+
+## Troubleshooting and CLI alternatives
+
+| Symptom | Action |
+|---|---|
+| No controls or an Apache banner | Open your own loopback dashboard. Check the port and working directory. |
+| Missing Pi or a failed self-check | Run `./install.sh --check` and `./install.sh` for automatic mode. If user namespaces are unavailable, follow the [manual chat workflow](INSTALL.md#5-run-one-review-and-check-the-outcome). |
+| Inventory changed or live review unavailable | Refresh the page, verify model ID and port, then rebuild the approved inventory. Hosted profiles cannot run from the web console. |
+| No new assignments | Check remaining work, count, rate, time and token reservations. A finished batch can leave much of the campaign pending. |
+| Interrupted or missing usage | Check active workers first. Trace marks a job interrupted while its call is in flight. If it stays interrupted, check server logs and endpoint metering before retrying. An unmetered response stops new admissions in that batch. |
+| Need one change reviewed | Use **Targeted review**. Enter the change JSON, keep **Use local inference** off for a preview, then use **Review change**. Its **Run history**, **Status**, **Report**, **Pause** and **Resume** belong to those separate runs. **Roll back** changes the shared active inventory. |
+
+Run these without inference from a second terminal in the same directory. Wait for active work to finish before preparing queues or changing the index.
+
+```sh
+./trace doctor --config private/site.json
+./trace coverage
+./trace sweep exclusions
+./trace campaign
+./trace sweep compare
+./trace sweep compare --links
+./trace sweep gaps --pass behavior --links
+./trace sweep findings --pass connected
+```
+
+For equivalent live commands, offline collection, extra context or counterchecks, see [the six-queue guide](WORK-COMPUTER.md#run-all-three-passes). Use one coordinator per database.

@@ -1,8 +1,8 @@
 # Trace v2 operator guide
 
 Trace v2 is opt-in. The [development record](../results/v2-pilot/README.md)
-is **INCONCLUSIVE**. The existing Trace dashboard and queue retain their defaults.
-Use the dependencies in the [repository setup](../README.md#transfer-to-a-second-linux-host).
+is **INCONCLUSIVE**. The existing TrainTicket dashboard and queue retain their defaults. For a local enterprise deployment, see [installation](INSTALL.md) and [dashboard controls](DASHBOARD.md).
+Use the dependencies in the [repository setup](../README.md).
 Run the commands below from the repository root with the virtual environment active.
 
 ## Reproduce the development work offline
@@ -86,7 +86,7 @@ Respect provider retry delays. Three successive rate limits pause the run.
 Explicit quota exhaustion stops it. Do not resubmit failed assignments.
 
 Use `TRACE_EXPERIMENTS=1 PORT=8090 python -m dashboard.server` on the existing
-trusted LAN dashboard host with its configured checkout. Open **Experiments**
+trusted TrainTicket LAN dashboard host with its configured checkout. Open **Experiments**
 or `/experiments`. This view uses the existing LAN access restrictions and
 exposes private excerpts to permitted viewers. Refresh for updates. Export
 downloads aggregate metrics. Read per-request accounting in the local rows.
