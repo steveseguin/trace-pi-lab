@@ -2,9 +2,10 @@
 
 import random
 import re
+
 from lab.enterprise.calculation import calculate, samples
 from lab.v2.index import require
-from scripts.transfer_cases import DEPLOYMENT, SPEC, scenario, scalar
+from scripts.transfer_cases import DEPLOYMENT, SPEC, scalar, scenario
 
 # Two non-numeric state machines exercise code translation, including compensating mappings.
 STATES = {
@@ -55,7 +56,7 @@ def materialize(name, bad):
         _, inputs, *_, rule = SPEC[name]
         steps = []
         for i, (path, body) in enumerate(src.items()):
-            expr = re.findall(r"^\s*return ([^;]+);", body, re.M)
+            expr = re.findall(r"^\s*return ([^;]+);", body, re.MULTILINE)
             require(len(expr) == 1, "ambiguous step")
             steps.append(
                 {
