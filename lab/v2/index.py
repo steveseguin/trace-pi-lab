@@ -35,7 +35,7 @@ def git(repo, *args, payload=None):
     )
 
 
-def snapshot(root, case, local=False):
+def snapshot(root, case, local=False, *, workflows=False):
     files = {}
     for name, meta in case["repos"].items():
         if local and name != case["target"].split("/")[0]:
@@ -68,7 +68,12 @@ def snapshot(root, case, local=False):
         for path in meta["paths"]:
             require(
                 re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", path)
-                and all(not x.startswith(".") for x in path.split("/"))
+                and all(
+                    not x.startswith(".")
+                    for x in (
+                        path.removeprefix(".github/workflows/") if workflows else path
+                    ).split("/")
+                )
                 and path.encode() in tree,
                 "invalid allowlist or oversize file",
             )

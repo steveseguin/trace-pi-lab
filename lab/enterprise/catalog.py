@@ -37,6 +37,97 @@ DOCS = {
     ".avsc",
     ".graphql",
 }
+# These sources have a line-based review path even without a structural parser.
+EXTRA_SOURCE = {
+    ".ts",
+    ".tsx",
+    ".jsx",
+    ".kt",
+    ".kts",
+    ".scala",
+    ".cs",
+    ".fs",
+    ".vb",
+    ".c",
+    ".h",
+    ".cpp",
+    ".hpp",
+    ".cc",
+    ".rs",
+    ".rb",
+    ".php",
+    ".swift",
+    ".m",
+    ".mm",
+    ".groovy",
+    ".gradle",
+    ".lua",
+    ".r",
+    ".R",
+    ".dart",
+    ".clj",
+    ".ex",
+    ".exs",
+    ".erl",
+    ".hs",
+    ".pl",
+    ".pm",
+    ".sh",
+    ".bash",
+    ".zsh",
+    ".bat",
+    ".cmd",
+    ".ps1",
+    ".dcl",
+    ".cgi",
+    ".vue",
+    ".svelte",
+    ".html",
+    ".css",
+    ".scss",
+    ".jsp",
+    ".vm",
+    ".ftl",
+    ".graphqls",
+    ".properties",
+    ".toml",
+    ".ini",
+    ".tf",
+    ".hcl",
+    ".thrift",
+    ".xsd",
+    ".wsdl",
+    ".cjs",
+    ".mjs",
+    ".mts",
+    ".bzl",
+    ".mk",
+    ".cmake",
+    ".sol",
+    ".sql",
+}
+BUILD_FILES = {
+    "Makefile",
+    "Dockerfile",
+    "Jenkinsfile",
+    "Gemfile",
+    "Rakefile",
+    "CMakeLists.txt",
+    "BUILD",
+    "WORKSPACE",
+    "Procfile",
+}
+
+
+def reviewable(path):
+    p = Path(path)
+    return bool(
+        re.fullmatch(r"(?:\.github/workflows/)?[\w-][\w.-]*(?:/[\w-][\w.-]*)*", path)
+        and (p.suffix in DOCS | set(GRAMMARS) | EXTRA_SOURCE or p.name in BUILD_FILES)
+        and p.name.lower() not in ("agent.md", "agents.md")
+    )
+
+
 PARSERS = {
     ext: Parser(Language(grammar.language())) for ext, grammar in GRAMMARS.items()
 }
@@ -117,9 +208,7 @@ def validate(config):
             )
         for p in paths:
             require(
-                re.fullmatch(r"[\w-][\w.-]*(?:/[\w-][\w.-]*)*", p)
-                and Path(p).suffix in DOCS | set(GRAMMARS)
-                and Path(p).name.lower() not in ("agent.md", "agents.md"),
+                reviewable(p),
                 "unapproved file path",
             )
     validate_flows(config)
@@ -298,7 +387,7 @@ def collect(root, name, meta):
             yield path, raw.decode()
     else:
         case = {"repos": {name: meta}, "target": name + "/" + meta["paths"][0]}
-        for path, body in snapshot(root, case).items():
+        for path, body in snapshot(root, case, workflows=True).items():
             yield path.split("/", 1)[1], body
 
 

@@ -35,7 +35,6 @@ def assignment(name, broken, linked):
 
 
 def review(row):
-    name, broken, linked = row
     prompt = assignment(*row)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -44,7 +43,7 @@ def review(row):
             work,
             prompt,
             time.time() + 100,
-            Budget(seconds=100, turns=1, tools=0),
+            Budget(seconds=100, turns=1, tools=0, interval_ms=1),
             model=MODEL,
             luna_effort=EFFORT,
             packet_only=True,

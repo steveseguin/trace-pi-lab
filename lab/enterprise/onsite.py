@@ -9,7 +9,7 @@ from dashboard.indexer import GRAMMARS
 from lab.v2.index import digest, git, require
 from lab.v2.review import compact_prompt, mapped_answer, normalize
 
-from .catalog import pin, refresh, validate
+from .catalog import pin, refresh, reviewable, validate
 from .graph import VERSION as GRAPH_VERSION
 from .graph import cutoff
 from .registry import registry
@@ -76,7 +76,7 @@ def eligible(path):
     )
 
 
-def inventory(root, names, model, port):
+def inventory(root, names, model, port, all_source=False):
     """Enumerate committed regular files only. Never run a project build."""
     require(
         root.is_dir() and 0 < port <= 65535,
@@ -114,7 +114,11 @@ def inventory(root, names, model, port):
                 and int(size) <= 1_000_000
             ):
                 path = raw.decode()
-                if eligible(path):
+                if (
+                    (reviewable(path) and Path(path).suffix != ".md")
+                    if all_source
+                    else eligible(path)
+                ):
                     paths.append(path)
         if paths:
             repos[repo.name] = {"revision": rev, "active": True, "paths": sorted(paths)}
@@ -141,8 +145,8 @@ def write(path, data):
         file.write(data if isinstance(data, str) else json.dumps(data, indent=2) + "\n")
 
 
-def prepare(root, config, repo, model, port):
-    c, skipped = inventory(root.resolve(), repo, model, port)
+def prepare(root, config, repo, model, port, all_source=False):
+    c, skipped = inventory(root.resolve(), repo, model, port, all_source)
     config.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     write(config, c)
     return {
@@ -373,6 +377,11 @@ def configure(sub):
         "prepare", help="draft a source inventory from direct child Git checkouts"
     )
     p.add_argument("root", type=Path)
+    p.add_argument(
+        "--all-source",
+        action="store_true",
+        help="include tests, build logic, additional languages, scripts and configuration in the draft",
+    )
     p.add_argument(
         "--repo", action="append", help="include only this child name, repeatable"
     )

@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "sweep":
+        from . import sweep
+
+        return sweep.apply(conn, **values)
     if op == "probe":
         from .probes import inspect
 
@@ -113,6 +117,9 @@ def main():
     )
     sub = parser.add_subparsers(dest="op", required=True)
     onsite.configure(sub)
+    from . import sweep
+
+    sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):
         p = sub.add_parser(op)

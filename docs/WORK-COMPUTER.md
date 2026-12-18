@@ -14,13 +14,13 @@ Both modes need Git, Python 3.12 with venv, tar and coreutils. Automated Pi infe
 
 ## First run
 
-Place one archive and its separate checksum in an empty directory. Check the digest against the approved transfer record. Replace BASIC_MODEL_ID with the approved local model name. For chat-only use, substitute `./setup.sh --manual /path/to/approved-checkouts` for the last line.
+Place one archive and its separate checksum in an empty directory. Check the digest against the approved transfer record. Replace BASIC_MODEL_ID with the approved local model name. For chat-only use, substitute `./setup.sh --manual /path/to/approved-checkouts --all-source` for the last line.
 
 ```sh
 sha256sum -c trace-enterprise-*.tar.gz.sha256
 tar -xzf trace-enterprise-*.tar.gz
 cd trace-enterprise-*-linux-x86_64
-./setup.sh /path/to/approved-checkouts --model BASIC_MODEL_ID --port 8000
+./setup.sh /path/to/approved-checkouts --all-source --model BASIC_MODEL_ID --port 8000
 ```
 
 The setup script installs the kit and drafts an inventory of the Git checkouts under that directory. The standard installer sends one synthetic test through Pi to a temporary loopback fixture. The manual installer checks a generated prompt. Neither contacts the configured model. To run the steps separately, use the installer in the table, then `./trace prepare /path/to/approved-checkouts` with the same model and port options as applicable.
@@ -28,8 +28,42 @@ The setup script installs the kit and drafts an inventory of the Git checkouts u
 Inspect the generated `private/site.json` once before indexing. To include only specific checkouts supply repeated `--repo billing --repo ledger` options to prepare. The command only drafts an inventory. A previous configuration is never overwritten.
 
 - Trace pins local HEAD in each direct child checkout. Uncommitted changes, symlinks, submodules and history are excluded. Use fully available UTF-8 source trees with SHA-1 Git commits. The tool does not fetch dependencies or execute application code.
-- The default selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
+- Without `--all-source`, preparation selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
 - Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. Trace withholds conclusions on unknown bindings.
+
+## Review the whole approved codebase
+
+Use `--all-source` when preparing the inventory. It adds tests, generated and vendor code, scripts, SQL, common configurations, build files, CI workflows and additional source languages. Standalone Markdown stays out by default. Inspect the draft before indexing. Hidden paths outside supported workflows, unusual names, binaries, unrecognized extensions and files over 1 MB can remain outside scope. Source exports have only their declared paths. Check skipped repositories in the setup output and exclusions for each Git pin.
+
+```sh
+./trace init --config private/site.json
+./trace sweep exclusions > private/excluded.json
+./trace sweep audit
+./trace sweep audit --links
+```
+
+The first audit checks a contiguous partition of every approved file, down to long lines and final fragments. It preserves identical files at different paths. Every nonempty region is eligible even when parsing fails or a revision's deployment is unknown. Empty files are counted separately. The second audit constructs an independent queue for every proposed cross-repository link in the current map. No model calls occur during these steps. Auditing the map cannot reveal links that the extractor missed.
+
+**Local API.** Use the approved loopback endpoint described below. Start with a small limit. Increase count and concurrency after inspecting throughput and memory. Each command resumes pending work from the same database. Tokens and seconds limit this invocation. Each additional worker requires a 64,000-token reservation. Count is a per-invocation cap. Re-run until pending is zero, checking the stop reason after each run.
+
+```sh
+./trace sweep run --live --workers 2 --count 50 --seconds 900 --tokens 500000
+./trace sweep status
+./trace sweep run --links --live --workers 2 --count 50 --seconds 900 --tokens 500000
+./trace sweep status --links
+```
+
+**Chat only.** Export a batch with `./trace sweep export --count 10 --folder private/pass1`. Read each numbered text file in a fresh approved chat. Save each JSON reply beside it with the same number and a .json extension. Run `./trace sweep collect --folder private/pass1`. Missing answers remain pending. Use a new folder for the next export. The same commands accept `--links`. Manual usage is unmetered.
+
+**Track unresolved work.** Run `./trace sweep gaps` and `./trace sweep findings`. Both show 100 regions by default. Use `--after NUMBER` with the last job number to page. `sweep ledger` includes the latest result for every job. All attempts remain in SQLite. A running job reserves its place as interrupted until the reply is saved. Check that the worker process has stopped and review provider accounting before retrying interrupted work. Use `--retry` on run or export to include interrupted or malformed attempts after untouched regions. Repeat with `--links` for the other queue.
+
+For an uncertain review, supply missing evidence from active indexed files. Save a JSON object like `{"12":[{"path":"billing/pom.xml","first":15,"last":23}]}` in private/context.json. Replace 12 with an actual uncertain job number. Use `./trace sweep run --live --context private/context.json` to request a fresh review with the added lines. The original answer stays in the ledger. These follow-ups constitute operator assistance. Leave work open where evidence is unavailable.
+
+Use `./trace sweep challenge --live --workers 2` to recheck reported defects with wider context. Run `sweep findings` to see each original claim and any challenges. Challenge tokens are separate from first-pass tokens and included in totalTokens. Agreement between agents does not prove a defect. Deduplicate by cause and independently reproduce high-impact claims. Audit both queues again after collection. A valid review is a line-cited answer for the assigned region. It cannot establish that every line was understood, every path executed or every bug found.
+
+After a change, prepare and review the new inventory, then refresh the index. New generations get separate queues to avoid stale results. Keep each database and kit together for replay. Store all reports, source, prompts, results and inventories inside the approved environment.
+
+## Optional targeted pilot
 
 ```sh
 ./trace onsite --mapped --count 10

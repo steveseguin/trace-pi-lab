@@ -3,7 +3,7 @@
 set -eu
 umask 077
 usage() {
-    echo 'Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--repo NAME ...] [--model ID] [--port PORT]' >&2
+    echo 'Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--all-source] [--repo NAME ...] [--model ID] [--port PORT]' >&2
     exit 2
 }
 manual=no
@@ -26,5 +26,5 @@ else
 fi
 ./trace prepare "$root" "$@"
 echo 'Review the inventory and deployment assumptions in private/site.json.'
-echo 'Then run ./trace onsite --mapped --count 10 to prepare prompts without inference.'
+echo 'For a full pass, run ./trace init --config private/site.json then ./trace sweep audit.'
 echo 'See SETUP.md for running the local model or collecting chat replies.'
