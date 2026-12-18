@@ -1,0 +1,119 @@
+{
+  "variant": "single",
+  "case": 0,
+  "start": {
+    "target": "orders/Order.java",
+    "line": 5
+  },
+  "characters": 3274,
+  "paths": [
+    "orders/Order.java",
+    "schedule/Queue.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "d1fb5b6040133aca94f4bd000fe4326584140981229a86ee389ad19ec55113ce",
+  "notes": 1,
+  "note": {
+    "does": "Order.schedule passes delaySeconds (seconds) to Queue.enqueue which expects delayMillis (milliseconds) and multiplies by 1000 before logging, resulting in seconds-to-ms conversion",
+    "line": 5,
+    "unknown": "whether the multiplication by 1000 is intentional or a redundant artifact"
+  },
+  "arm": "v2",
+  "caseHash": "392556cf137764f19f84dcbb8fb84c346f0d6d48729d5d8295d52b8dc73f3588",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "bug",
+  "findings": [
+    {
+      "title": "mismatched unit expectation between schedule and enqueue",
+      "priority": "P2",
+      "trigger": "legal input delaySeconds=5",
+      "behavior": "schedule passes 5 seconds to enqueue which expects milliseconds; enqueue multiplies by 1000 yielding 5000 ms, effectively converting seconds to ms but violating intended contract",
+      "impact": "scope: any call to schedule with seconds will be doubled converted; if enqueue later removed *1000, output would be off by 1000x",
+      "test": "reproduction: schedule(5) returns 5000 instead of expected 5000? Actually expected 5000, but if design intended enqueue to receive milliseconds directly, then observed 5000 is unintended double conversion",
+      "id": "6a311f373f48ed771e557c6afe00e3bb99d87cb21dcc3e987212f342f6efba63",
+      "evidence": [
+        {
+          "path": "orders/Order.java",
+          "line": 6,
+          "revision": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+          "quote": "        return Queue.enqueue(delaySeconds);"
+        },
+        {
+          "path": "schedule/Queue.java",
+          "line": 5,
+          "revision": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+          "quote": "        return Log.record(delayMillis * 1000);"
+        },
+        {
+          "path": "journal/Log.java",
+          "line": 5,
+          "revision": "4fab2646815ad0ca3d049221b77102ab6358f006",
+          "quote": "        return millis;"
+        }
+      ],
+      "state": "candidate"
+    }
+  ],
+  "refuted": [],
+  "summary": "multiplication by 1000 causes double conversion when caller already passes seconds",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 15.888,
+        "cpuSeconds": 1.1,
+        "peakRssMiB": 146.53,
+        "peakPssMiB": 119.61,
+        "samples": 202,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 1216,
+      "seconds": 15.899,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2502,
+      "inputTokens": 1177,
+      "outputTokens": 1325,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "829d12001367a1281171e4375ab0a680dd053dcd6da7ecefb80be5140fb1903e",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "money",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 15.909,
+  "tokens": 2502,
+  "metered": true
+}

@@ -1,0 +1,116 @@
+{
+  "variant": "single",
+  "case": 1,
+  "start": {
+    "target": "orders/Order.java",
+    "line": 5
+  },
+  "characters": 2351,
+  "paths": [
+    "orders/Order.java",
+    "schedule/Queue.java",
+    "unrelated/Queue.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "a79190e2496b5d36817a54f2977db5d3a1ff39080d64b3f85558bfe7e352b2e3",
+  "notes": 0,
+  "arm": "v2",
+  "caseHash": "7c9d126ebf8779da09af6a764c24f0a2ea674c8714268261c084006e985514d8",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006",
+    "unrelated": "facaf95dfd166a5c07701567c403657ef5fae48a"
+  },
+  "verdict": "bug",
+  "findings": [
+    {
+      "title": "Missing seconds-to-millis conversion in schedule/Queue.enqueue",
+      "priority": "P2",
+      "trigger": "legal input delaySeconds passed from Order.schedule",
+      "behavior": "expected 10000 ms for input 10 seconds, observed 10 ms",
+      "impact": "schedule delay is 1000x too short, potentially breaking timing logic",
+      "test": "reproduction with input 10 seconds: Order.schedule(10) returns 10 instead of 10000",
+      "id": "cbb1b7851f11ba00d1777db77e282b5088e1c41d8a927122efc770483e8dd441",
+      "evidence": [
+        {
+          "path": "schedule/Queue.java",
+          "line": 5,
+          "revision": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+          "quote": "        return Log.record(delayMillis);"
+        },
+        {
+          "path": "orders/Order.java",
+          "line": 6,
+          "revision": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+          "quote": "        return Queue.enqueue(delaySeconds);"
+        },
+        {
+          "path": "journal/Log.java",
+          "line": 5,
+          "revision": "4fab2646815ad0ca3d049221b77102ab6358f006",
+          "quote": "        return millis;"
+        }
+      ],
+      "state": "candidate"
+    }
+  ],
+  "refuted": [],
+  "summary": "schedule/Queue.enqueue does not convert seconds to milliseconds, causing Order.schedule to return seconds instead of milliseconds",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 9.81,
+        "cpuSeconds": 1.03,
+        "peakRssMiB": 146.32,
+        "peakPssMiB": 119.6,
+        "samples": 125,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 695,
+      "seconds": 9.819,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2100,
+      "inputTokens": 896,
+      "outputTokens": 1204,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "d60181e5404e6e72a83b0df8c95f27cb817ff4ef30a12a38244341df480534f1",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "money",
+  "index": {
+    "focused": true,
+    "omitted": 0,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 9.82,
+  "tokens": 2100,
+  "metered": true
+}

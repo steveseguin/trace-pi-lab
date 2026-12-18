@@ -1,0 +1,713 @@
+{
+  "notes": [
+    {
+      "seq": 1,
+      "origin": "ae331d59f36ba960163fd19e6d71a9fb61cb00ae580711b4435a8b5e01ac222d/1",
+      "line": 1081
+    },
+    {
+      "seq": 2,
+      "origin": "ae331d59f36ba960163fd19e6d71a9fb61cb00ae580711b4435a8b5e01ac222d/2",
+      "line": 409
+    },
+    {
+      "seq": 3,
+      "origin": "ae331d59f36ba960163fd19e6d71a9fb61cb00ae580711b4435a8b5e01ac222d/3",
+      "line": 35
+    },
+    {
+      "seq": 4,
+      "origin": "0fc4b6dee617715f2b153c4853f355f49b596f0720f73de09ddb8d0f37a1e04b/2",
+      "line": 589
+    },
+    {
+      "seq": 5,
+      "origin": "0fc4b6dee617715f2b153c4853f355f49b596f0720f73de09ddb8d0f37a1e04b/3",
+      "line": 58
+    }
+  ],
+  "live": {
+    "run": "ae331d59f36ba960163fd19e6d71a9fb61cb00ae580711b4435a8b5e01ac222d",
+    "generation": "4925a317db1c7a66183d979ad51733e849cc17325f20b2ae2662829e9c434757",
+    "parameters": {
+      "notesThrough": 0,
+      "graphVersion": 1,
+      "focused": true,
+      "policyVersion": 5,
+      "memory": true,
+      "challenge": false,
+      "compact": true,
+      "seed": 40721,
+      "count": 4,
+      "policy": "mapped",
+      "tokens": 256000,
+      "seconds": 360,
+      "live": true,
+      "change": null,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "port": null,
+      "workers": 1,
+      "startsPerMinute": 3,
+      "poolMiB": 2048
+    },
+    "accounted": true,
+    "stop": "exhausted",
+    "tokens": 14159,
+    "verified": 0,
+    "attempts": [
+      {
+        "start": {
+          "target": "FasterXML--jackson-dataformat-xml/src/main/java/tools/jackson/dataformat/xml/deser/XmlReadContext.java",
+          "line": 126,
+          "name": "createChildArrayContext",
+          "specialty": "invariants",
+          "intent": "boundary",
+          "fallback": false
+        },
+        "verdict": "incomplete",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 14.108,
+              "cpuSeconds": 0.99,
+              "peakRssMiB": 146.48,
+              "peakPssMiB": 119.48,
+              "samples": 179,
+              "processes": 3
+            },
+            "status": "format",
+            "format": "invalid",
+            "answerCharacters": 1096,
+            "seconds": 14.119,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 3577,
+            "inputTokens": 2294,
+            "outputTokens": 1283,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "3e80b12fd43f560491a6319a685d7b7c0ee9e74cf9321c8419e1f1a65fa69ffb",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 14.123,
+        "tokens": 3577,
+        "revisions": {
+          "FasterXML--jackson-core": "b7929af19cd065c6b5af355926e6d0b264a6878c",
+          "FasterXML--jackson-dataformat-xml": "9573a937c94c6c15fb439f52486272d814f7beb0",
+          "FasterXML--jackson-dataformats-binary": "6949fb293ef0538aa0eb9c6bd0a26d682919cf5b"
+        },
+        "noteCitations": []
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+          "line": 1081,
+          "name": "_decodeQuad",
+          "specialty": "invariants",
+          "intent": "boundary",
+          "fallback": false
+        },
+        "verdict": "clean",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 11.815,
+              "cpuSeconds": 0.94,
+              "peakRssMiB": 146.26,
+              "peakPssMiB": 119.57,
+              "samples": 150,
+              "processes": 3
+            },
+            "status": "ok",
+            "format": "strict",
+            "answerCharacters": 654,
+            "seconds": 11.827,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 4384,
+            "inputTokens": 3202,
+            "outputTokens": 1182,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "e26747b6ad3be74ac725d982f8b934e30052521e458ef91fa710729daf3904b0",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 11.831,
+        "tokens": 4384,
+        "revisions": {
+          "FasterXML--jackson-core": "b7929af19cd065c6b5af355926e6d0b264a6878c",
+          "FasterXML--jackson-dataformats-binary": "6949fb293ef0538aa0eb9c6bd0a26d682919cf5b"
+        },
+        "noteCitations": []
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/ObjectWriter.java",
+          "line": 409,
+          "name": "forType",
+          "specialty": "invariants",
+          "intent": "boundary",
+          "fallback": false
+        },
+        "verdict": "uncertain",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 20.021,
+              "cpuSeconds": 0.97,
+              "peakRssMiB": 146.47,
+              "peakPssMiB": 120.02,
+              "samples": 254,
+              "processes": 3
+            },
+            "status": "ok",
+            "format": "strict",
+            "answerCharacters": 655,
+            "seconds": 20.032,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 3390,
+            "inputTokens": 2204,
+            "outputTokens": 1186,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "2fd0ff2932c058eb81619f851a6b62a19241f8d85e0e7ec7ae9bdb735d93ea07",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 20.037,
+        "tokens": 3390,
+        "revisions": {
+          "FasterXML--jackson-core": "b7929af19cd065c6b5af355926e6d0b264a6878c",
+          "FasterXML--jackson-databind": "e5af0ba5c6289d57f91708775d82f815873ff27e",
+          "FasterXML--jackson-dataformats-text": "6e75caf999a87810a059e2bdf41358beac3fd3ac"
+        },
+        "noteCitations": []
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+          "line": 35,
+          "name": "OptimizedBeanPropertyWriter",
+          "specialty": "inconsistent",
+          "intent": "boundary",
+          "fallback": false
+        },
+        "verdict": "clean",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 12.125,
+              "cpuSeconds": 0.95,
+              "peakRssMiB": 153.44,
+              "peakPssMiB": 126.98,
+              "samples": 154,
+              "processes": 3
+            },
+            "status": "ok",
+            "format": "strict",
+            "answerCharacters": 569,
+            "seconds": 12.135,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 2808,
+            "inputTokens": 1657,
+            "outputTokens": 1151,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "2406341de4f9bc58e24f31932d2fa897dc01c1ab0791049d08870017d8b8551d",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 12.138,
+        "tokens": 2808,
+        "revisions": {
+          "FasterXML--jackson-databind": "e5af0ba5c6289d57f91708775d82f815873ff27e",
+          "FasterXML--jackson-modules-base": "d90da9ccff321136f5774c9de29fe3f5c108d54c"
+        },
+        "noteCitations": []
+      }
+    ]
+  },
+  "next": {
+    "run": "97d45c158a2f66956aa477f055d67d96c31feccf8c8fd7745592b06c8c639835",
+    "generation": "4925a317db1c7a66183d979ad51733e849cc17325f20b2ae2662829e9c434757",
+    "parameters": {
+      "notesThrough": 3,
+      "graphVersion": 1,
+      "focused": true,
+      "policyVersion": 5,
+      "memory": false,
+      "challenge": false,
+      "compact": true,
+      "seed": 40721,
+      "count": 4,
+      "policy": "mapped",
+      "tokens": 64000,
+      "seconds": 180,
+      "live": false,
+      "change": null,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "port": null
+    },
+    "accounted": false,
+    "stop": "exhausted",
+    "tokens": 0,
+    "verified": 0,
+    "attempts": [
+      {
+        "start": {
+          "target": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+          "line": 1104,
+          "name": "_decodePartialQuad",
+          "specialty": "invariants",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "unreviewed",
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+            "line": 1081
+          }
+        ]
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-core/src/main/java/tools/jackson/core/util/ByteArrayUtil.java",
+          "line": 60,
+          "name": "getIntBE",
+          "specialty": "invariants",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "unreviewed",
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+            "line": 1081
+          }
+        ]
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/ser/BeanPropertyWriter.java",
+          "line": 589,
+          "name": "getSerializedName",
+          "specialty": "invariants",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "unreviewed",
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+            "line": 35
+          }
+        ]
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+          "line": 58,
+          "name": "unwrapFallbackWriter",
+          "specialty": "inconsistent",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "unreviewed",
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+            "line": 35
+          }
+        ]
+      }
+    ]
+  },
+  "peer-live": {
+    "run": "0fc4b6dee617715f2b153c4853f355f49b596f0720f73de09ddb8d0f37a1e04b",
+    "generation": "4925a317db1c7a66183d979ad51733e849cc17325f20b2ae2662829e9c434757",
+    "parameters": {
+      "notesThrough": 3,
+      "graphVersion": 1,
+      "focused": true,
+      "policyVersion": 6,
+      "memory": true,
+      "challenge": false,
+      "compact": true,
+      "seed": 40721,
+      "count": 4,
+      "policy": "mapped",
+      "tokens": 256000,
+      "seconds": 240,
+      "live": true,
+      "change": null,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "port": null,
+      "workers": 1,
+      "startsPerMinute": 4,
+      "poolMiB": 2048
+    },
+    "accounted": true,
+    "stop": "exhausted",
+    "tokens": 17545,
+    "verified": 0,
+    "attempts": [
+      {
+        "start": {
+          "target": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+          "line": 1104,
+          "name": "_decodePartialQuad",
+          "specialty": "invariants",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "clean",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 11.028,
+              "cpuSeconds": 0.94,
+              "peakRssMiB": 160.16,
+              "peakPssMiB": 133.31,
+              "samples": 140,
+              "processes": 3
+            },
+            "status": "ok",
+            "format": "strict",
+            "answerCharacters": 294,
+            "seconds": 11.038,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 4592,
+            "inputTokens": 3499,
+            "outputTokens": 1093,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "970b16bba9940fe1dab6fdf457ae940be8c94ef22b0174f0bef6e6a03002a920",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 11.042,
+        "tokens": 4592,
+        "revisions": {
+          "FasterXML--jackson-core": "b7929af19cd065c6b5af355926e6d0b264a6878c",
+          "FasterXML--jackson-dataformats-binary": "6949fb293ef0538aa0eb9c6bd0a26d682919cf5b"
+        },
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+            "line": 1081
+          }
+        ]
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-core/src/main/java/tools/jackson/core/util/ByteArrayUtil.java",
+          "line": 60,
+          "name": "getIntBE",
+          "specialty": "invariants",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "incomplete",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 43.54,
+              "cpuSeconds": 1.45,
+              "peakRssMiB": 156.55,
+              "peakPssMiB": 130.05,
+              "samples": 554,
+              "processes": 3
+            },
+            "status": "length",
+            "format": "none",
+            "answerCharacters": 0,
+            "seconds": 43.551,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 6851,
+            "inputTokens": 2755,
+            "outputTokens": 4096,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "8c41c90217aba4001557213e67a6165913501bdfba03a30b04cff72029de27d9",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 43.555,
+        "tokens": 6851,
+        "revisions": {
+          "FasterXML--jackson-core": "b7929af19cd065c6b5af355926e6d0b264a6878c",
+          "FasterXML--jackson-dataformats-binary": "6949fb293ef0538aa0eb9c6bd0a26d682919cf5b"
+        },
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-dataformats-binary/smile/src/main/java/tools/jackson/dataformat/smile/SmileParserBase.java",
+            "line": 1081
+          }
+        ]
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/ser/BeanPropertyWriter.java",
+          "line": 589,
+          "name": "getSerializedName",
+          "specialty": "invariants",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "clean",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 8.678,
+              "cpuSeconds": 0.88,
+              "peakRssMiB": 141.51,
+              "peakPssMiB": 115.31,
+              "samples": 110,
+              "processes": 3
+            },
+            "status": "ok",
+            "format": "strict",
+            "answerCharacters": 303,
+            "seconds": 8.689,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 2727,
+            "inputTokens": 1618,
+            "outputTokens": 1109,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 180,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "6d3492bbd2a3e22093f75b7057746a2dbfb75056cf9508682c1db304813fedf4",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 8.699,
+        "tokens": 2727,
+        "revisions": {
+          "FasterXML--jackson-databind": "e5af0ba5c6289d57f91708775d82f815873ff27e",
+          "FasterXML--jackson-modules-base": "d90da9ccff321136f5774c9de29fe3f5c108d54c"
+        },
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+            "line": 35
+          }
+        ]
+      },
+      {
+        "start": {
+          "target": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+          "line": 58,
+          "name": "unwrapFallbackWriter",
+          "specialty": "inconsistent",
+          "intent": "follow-up",
+          "fallback": false
+        },
+        "verdict": "clean",
+        "stages": [
+          {
+            "resources": {
+              "seconds": 18.518,
+              "cpuSeconds": 1.05,
+              "peakRssMiB": 153.2,
+              "peakPssMiB": 126.49,
+              "samples": 235,
+              "processes": 3
+            },
+            "status": "ok",
+            "format": "wrapped",
+            "answerCharacters": 2997,
+            "seconds": 18.529,
+            "turns": 1,
+            "httpResponses": 1,
+            "lastStatus": 200,
+            "retryAfter": 0,
+            "tools": {},
+            "opened": 0,
+            "skillRead": false,
+            "errors": 0,
+            "repeated": 0,
+            "tokens": 3375,
+            "inputTokens": 1619,
+            "outputTokens": 1756,
+            "cached": 0,
+            "cacheWriteTokens": 0,
+            "reasoningTokens": 1023,
+            "budget": {
+              "seconds": 166,
+              "idle": 75,
+              "tools": 20,
+              "turns": 1,
+              "tokens": 64000,
+              "output": 4096,
+              "reasoning": 1024,
+              "thinking": true,
+              "interval_ms": 10000
+            },
+            "promptHash": "6af034728190d9f8aa07cb4cc0d21787d743ab3f01837a3e6ced219454ff5708",
+            "stage": "hypothesis"
+          }
+        ],
+        "metered": true,
+        "seconds": 18.532,
+        "tokens": 3375,
+        "revisions": {
+          "FasterXML--jackson-databind": "e5af0ba5c6289d57f91708775d82f815873ff27e",
+          "FasterXML--jackson-modules-base": "d90da9ccff321136f5774c9de29fe3f5c108d54c"
+        },
+        "noteCitations": [
+          {
+            "path": "FasterXML--jackson-modules-base/afterburner/src/main/java/tools/jackson/module/afterburner/ser/OptimizedBeanPropertyWriter.java",
+            "line": 35
+          }
+        ]
+      }
+    ]
+  }
+}

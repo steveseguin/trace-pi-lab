@@ -1,0 +1,119 @@
+{
+  "variant": "single",
+  "case": 1,
+  "start": {
+    "target": "schedule/Queue.java",
+    "line": 4
+  },
+  "characters": 2978,
+  "paths": [
+    "schedule/Queue.java",
+    "orders/Order.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "a0779437b1c92db3141726bf3cc3690a89eacc480d3e956f312e9c73b2044849",
+  "notes": 0,
+  "note": {
+    "does": "Order.schedule/1 passes its delaySeconds parameter directly into Queue.enqueue/1 without converting seconds to milliseconds",
+    "line": 6,
+    "unknown": ""
+  },
+  "arm": "v2",
+  "caseHash": "d755cb69a5504b2bf8fbe3e129c4b735a0d5706d7719843cb54933ce53eedee6",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "bug",
+  "findings": [
+    {
+      "title": "missing unit conversion",
+      "priority": "P2",
+      "trigger": "Order.schedule passes seconds as milliseconds to Queue.enqueue expecting milliseconds",
+      "behavior": "Order.schedule(60) observed 60 instead of expected 60000",
+      "impact": "schedule delay off by factor of 1000",
+      "test": "Order.schedule(1) returns 1 instead of 1000",
+      "id": "82222a0ef8d39c4cb3b4468dc9bb63842f09a093596ac6029d0bfa3eab1c72da",
+      "evidence": [
+        {
+          "path": "orders/Order.java",
+          "line": 6,
+          "revision": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+          "quote": "        return Queue.enqueue(delaySeconds);"
+        },
+        {
+          "path": "schedule/Queue.java",
+          "line": 5,
+          "revision": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+          "quote": "        return Log.record(delayMillis);"
+        },
+        {
+          "path": "journal/Log.java",
+          "line": 5,
+          "revision": "4fab2646815ad0ca3d049221b77102ab6358f006",
+          "quote": "        return millis;"
+        }
+      ],
+      "state": "candidate"
+    }
+  ],
+  "refuted": [],
+  "summary": "failure",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 11.355,
+        "cpuSeconds": 1.02,
+        "peakRssMiB": 152.86,
+        "peakPssMiB": 126.16,
+        "samples": 144,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "wrapped",
+      "answerCharacters": 671,
+      "seconds": 11.365,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2295,
+      "inputTokens": 1095,
+      "outputTokens": 1200,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "ee2e14ed1cb952ad5d22ed570947a05f2d28cb9281ded912ccbbcebd846d39da",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "invariants",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 11.367,
+  "tokens": 2295,
+  "metered": true
+}

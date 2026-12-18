@@ -1,0 +1,47 @@
+{
+  "comparison": {
+    "attempts": 18,
+    "requests": 18,
+    "tokens": 42650
+  },
+  "followup": {
+    "attempts": 6,
+    "requests": 6,
+    "tokens": 14102
+  },
+  "witness": {
+    "attempts": 6,
+    "requests": 8,
+    "tokens": 19329
+  },
+  "diagnostics": {
+    "attempts": 2,
+    "requests": 2,
+    "tokens": 4951
+  },
+  "Jackson live": {
+    "attempts": 4,
+    "requests": 4,
+    "tokens": 14159
+  },
+  "Jackson peer-live": {
+    "attempts": 4,
+    "requests": 4,
+    "tokens": 17545
+  },
+  "time": {
+    "attempts": 2,
+    "requests": 2,
+    "tokens": 7332
+  },
+  "fraction": {
+    "attempts": 2,
+    "requests": 2,
+    "tokens": 18811
+  },
+  "total": {
+    "attempts": 44,
+    "requests": 46,
+    "tokens": 138879
+  }
+}

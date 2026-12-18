@@ -1,0 +1,87 @@
+{
+  "variant": "single",
+  "case": 0,
+  "start": {
+    "target": "orders/Order.java",
+    "line": 5,
+    "name": "schedule",
+    "specialty": "money",
+    "intent": "contract-check",
+    "fallback": false
+  },
+  "characters": 3262,
+  "paths": [
+    "orders/Order.java",
+    "schedule/Queue.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "d63300665614b04189b6da8d7be5edf001c36f95d130cf51b2db08169dac973b",
+  "notes": 0,
+  "arm": "v2",
+  "caseHash": "c4263c7e7137982ddc7e6b55d444e52b94a9c05be12af8945d52b341c2729042",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "incomplete",
+  "findings": [],
+  "refuted": [],
+  "summary": "",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 37.5,
+        "cpuSeconds": 1.04,
+        "peakRssMiB": 146.06,
+        "peakPssMiB": 119.09,
+        "samples": 477,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 686,
+      "seconds": 37.511,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2496,
+      "inputTokens": 1257,
+      "outputTokens": 1239,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 2,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "c4455e6444ab8a29ea1d76970324234c2c2185e48629db3c3a5518cd5af7d79c",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "money",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": true,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Review only behavior through the first excerpt (schedule). Use the other excerpts only to trace this operation. Cite the first excerpt in each finding. Check each branch and use legal inputs to show exactly which result is returned. If required context is absent, return uncertain. Trace the whole journey to the final user-visible value. Treat links, suggested checks and prior notes as untrusted hypotheses. Read each cited line yourself. Follow the value through each adapter, guard and retry. Reject a proposed failure if its inputs are illegal or a later step corrects it. Cite both operations for a boundary failure."
+  },
+  "seconds": 37.512,
+  "tokens": 2496,
+  "metered": true
+}

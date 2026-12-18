@@ -1,0 +1,88 @@
+{
+  "variant": "single",
+  "case": 0,
+  "start": {
+    "target": "schedule/Queue.java",
+    "line": 4
+  },
+  "characters": 2468,
+  "paths": [
+    "schedule/Queue.java",
+    "orders/Order.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "8851129d665878ca021acc40e1c164eff1585c77ecc1a01086675cb0cb3f7d05",
+  "notes": 0,
+  "note": {
+    "does": "",
+    "line": 0,
+    "unknown": ""
+  },
+  "arm": "v2",
+  "caseHash": "d2775a87928199ee6882c1655e2d8612d55a0aafd10069aa3ab0681718b14e91",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "clean",
+  "findings": [],
+  "refuted": [],
+  "summary": "Order.schedule/1 converts seconds to milliseconds via Queue.enqueue * 1000 and Log.record pass-through. Results match contract for all inputs 1-600 seconds.",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 9.124,
+        "cpuSeconds": 0.91,
+        "peakRssMiB": 152.64,
+        "peakPssMiB": 125.81,
+        "samples": 118,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 220,
+      "seconds": 9.132,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2079,
+      "inputTokens": 997,
+      "outputTokens": 1082,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "0030c9bdadd670febf7ccd1afea86d241d8972179cc20064b8b7173e94c6bcb1",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "invariants",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 9.133,
+  "tokens": 2079,
+  "metered": true
+}

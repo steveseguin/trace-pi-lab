@@ -1,0 +1,119 @@
+{
+  "variant": "single",
+  "case": 1,
+  "start": {
+    "target": "schedule/Queue.java",
+    "line": 4
+  },
+  "characters": 2461,
+  "paths": [
+    "schedule/Queue.java",
+    "orders/Order.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "3212b2a06557fd65111cfd9a156465af477e306206e653a8273a8e2639140739",
+  "notes": 0,
+  "note": {
+    "does": "",
+    "line": 0,
+    "unknown": ""
+  },
+  "arm": "v2",
+  "caseHash": "d755cb69a5504b2bf8fbe3e129c4b735a0d5706d7719843cb54933ce53eedee6",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "bug",
+  "findings": [
+    {
+      "title": "Missing unit conversion from seconds to milliseconds in Order.schedule",
+      "priority": "P2",
+      "trigger": "Order.schedule(100)",
+      "behavior": "Expected 100000, observed 100",
+      "impact": "Delay value off by factor of 1000; scheduled timeout much shorter than intended",
+      "test": "Use Order.schedule(100) and compare the final result with 100000.",
+      "id": "94378c646f5d07a79cc8e61db4d572c7e557b8dadcdf131c83d2ef28fa6ce5ab",
+      "evidence": [
+        {
+          "path": "orders/Order.java",
+          "line": 5,
+          "revision": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+          "quote": "    public static int schedule(int delaySeconds) {"
+        },
+        {
+          "path": "schedule/Queue.java",
+          "line": 4,
+          "revision": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+          "quote": "    public static int enqueue(int delayMillis) {"
+        },
+        {
+          "path": "journal/Log.java",
+          "line": 4,
+          "revision": "4fab2646815ad0ca3d049221b77102ab6358f006",
+          "quote": "    public static int record(int millis) {"
+        }
+      ],
+      "state": "candidate"
+    }
+  ],
+  "refuted": [],
+  "summary": "Missing unit conversion from seconds to milliseconds in Order.schedule",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 9.056,
+        "cpuSeconds": 0.86,
+        "peakRssMiB": 147.06,
+        "peakPssMiB": 120.33,
+        "samples": 117,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 377,
+      "seconds": 9.064,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2144,
+      "inputTokens": 991,
+      "outputTokens": 1153,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "a1304f2117353fd34c46d0bc4366def8d8349787716c0f28fdab9519b775061f",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "invariants",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 9.065,
+  "tokens": 2144,
+  "metered": true
+}

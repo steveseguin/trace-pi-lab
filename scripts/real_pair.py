@@ -57,7 +57,7 @@ class CheckFractions {
 """
 
 
-def run(kit, folder, variant, profile, live, focused, case):
+def run(kit, folder, variant, profile, live, focused, case, mapped=False):
     if case == "fraction":
         revision, sha = FRACTION_PINS[variant]
         name, subdir, line, probe, main = (
@@ -127,7 +127,9 @@ def run(kit, folder, variant, profile, live, focused, case):
 
     trace("init", "--config", "config.json")
     flags = ["--live"] if live else []
-    if focused:
+    if mapped:
+        flags.append("--mapped")
+    elif focused:
         flags.append("--focused")
     if live and profile["provider"] == "nvidia":
         flags.append("--allow-hosted")
@@ -156,7 +158,9 @@ if __name__ == "__main__":
     mode.add_argument("--allow-hosted-nemotron", action="store_true")
     p.add_argument("--case", choices=["time", "fraction"], default="time")
     p.add_argument("--only", choices=["before", "after"])
-    p.add_argument("--focused", action="store_true")
+    focus = p.add_mutually_exclusive_group()
+    focus.add_argument("--focused", action="store_true")
+    focus.add_argument("--mapped", action="store_true")
     p.add_argument("--port", type=int, default=8000)
     args = p.parse_args()
     profile = {
@@ -178,6 +182,7 @@ if __name__ == "__main__":
             bool(args.local_model or args.allow_hosted_nemotron),
             args.focused,
             args.case,
+            args.mapped,
         )
         (args.folder / (v + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
         print(v, receipt["observed"], receipt["verdict"], receipt["tokens"], flush=True)

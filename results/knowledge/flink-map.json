@@ -1,0 +1,26 @@
+{
+  "index": {
+    "generation": "10818e4a6fd45e100db23c1c0495c085fadb03f4fd3c1a1af8e2a7fdacbd1f45",
+    "version": 1,
+    "operations": 80871,
+    "links": 61255,
+    "crossRepository": 0,
+    "possibleContradictions": 0,
+    "buildSeconds": 3.99,
+    "setupTokens": 0,
+    "cached": true
+  },
+  "notesThrough": 0,
+  "status": "Static links and reviewer observations require independent verification.",
+  "groups": [
+    {
+      "scope": "flink",
+      "files": 8332,
+      "operations": 80871,
+      "outgoing": 61255,
+      "external": 0,
+      "questions": 0
+    }
+  ],
+  "openChecks": []
+}

@@ -1,0 +1,11 @@
+{
+  "usage": "synthetic",
+  "calls": [
+    "dispatch",
+    "stock"
+  ],
+  "notes": 2,
+  "peerReceivedNote": true,
+  "replayAfterRetirement": true,
+  "withdrawnFromNewBatch": true
+}

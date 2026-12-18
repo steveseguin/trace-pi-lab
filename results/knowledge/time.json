@@ -1,0 +1,118 @@
+{
+  "before": {
+    "revision": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+    "sha256": "161a74890481a592a64d41749e64db305881e8245be4d0c654082e0a35fcf0d6",
+    "observed": [
+      "true",
+      "true",
+      "false"
+    ],
+    "verdict": "clean",
+    "tokens": 4975,
+    "accounted": true,
+    "stages": [
+      {
+        "resources": {
+          "seconds": 31.285,
+          "cpuSeconds": 1.4,
+          "peakRssMiB": 146.32,
+          "peakPssMiB": 119.58,
+          "samples": 400,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "wrapped",
+        "answerCharacters": 9980,
+        "seconds": 31.295,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 4975,
+        "inputTokens": 1285,
+        "outputTokens": 3690,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "e25695fe38750e9879963a8d922e6c634fcd4835881d399a5b66ed87cb2f1f63",
+        "stage": "hypothesis"
+      }
+    ],
+    "summary": "Method correctly compares all eight calendar fields for same-local-time check; HOUR (12-hour) paired with ERA handles AM/PM distinction; no demonstrated bug for legal inputs",
+    "hypotheses": []
+  },
+  "after": {
+    "revision": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+    "sha256": "e8edfaf16d37f23c852071feedc7df6569511fd3362f614d7bae1b86cf2398c1",
+    "observed": [
+      "true",
+      "false",
+      "false"
+    ],
+    "verdict": "uncertain",
+    "tokens": 2357,
+    "accounted": true,
+    "stages": [
+      {
+        "resources": {
+          "seconds": 9.193,
+          "cpuSeconds": 0.88,
+          "peakRssMiB": 160.66,
+          "peakPssMiB": 134.23,
+          "samples": 117,
+          "processes": 3
+        },
+        "status": "ok",
+        "format": "strict",
+        "answerCharacters": 175,
+        "seconds": 9.203,
+        "turns": 1,
+        "httpResponses": 1,
+        "lastStatus": 200,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": false,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 2357,
+        "inputTokens": 1291,
+        "outputTokens": 1066,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 1023,
+        "budget": {
+          "seconds": 179,
+          "idle": 75,
+          "tools": 20,
+          "turns": 1,
+          "tokens": 64000,
+          "output": 4096,
+          "reasoning": 1024,
+          "thinking": true,
+          "interval_ms": 10000
+        },
+        "promptHash": "2b3413672e98774ff5a0f1d03c66676fcbdafc066357ce3f7ef36bcc5474414c",
+        "stage": "hypothesis"
+      }
+    ],
+    "summary": "Cannot determine final result without legal input Calendar objects to evaluate the isSameLocalTime method",
+    "hypotheses": []
+  }
+}

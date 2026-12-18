@@ -1,0 +1,12 @@
+{
+  "verdict": "bug",
+  "summary": "Unit conversion mismatch: schedule passes seconds to enqueue which multiplies by 1000, resulting in double-conversion",
+  "does": "schedule/1 passes delaySeconds (seconds value) to Queue.enqueue/1 which expects milliseconds and multiplies by 1000, producing delaySeconds*1000 ms instead of the intended conversion",
+  "line": "E2:5",
+  "unknown": "Whether enqueue's *1000 was meant to convert seconds-to-ms or if schedule should pass milliseconds directly",
+  "priority": "P2",
+  "title": "Double conversion in delay scheduling pipeline",
+  "trigger": "Order.schedule(int delaySeconds) with value 1-600 seconds",
+  "behavior": "delaySeconds * 1000 * 1000 = delaySeconds million milliseconds scheduled instead of delaySeconds seconds",
+  "evidence": "E2:5->E1:5,E3:5: schedule(5) \u2192 Queue.enqueue(5) \u2192 Log.record(5000) but enqueue internally multiplies by 1000, yielding 5000000 ms recorded"
+}

@@ -1,0 +1,1307 @@
+{
+  "generation": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+  "seed": 40721,
+  "rows": [
+    {
+      "name": "00001",
+      "start": {
+        "target": "eclipse-collections--eclipse-collections/eclipse-collections/src/main/java/org/eclipse/collections/impl/stack/mutable/ArrayStack.java",
+        "line": 835,
+        "name": "min",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "f075a9e99156fa8361b149a4213b17ebe4ff074a9e4e21cc6c52679aad5b8eeb",
+      "repositories": 1
+    },
+    {
+      "name": "00002",
+      "start": {
+        "target": "apache--avro/lang/java/avro/src/main/java/org/apache/avro/io/JsonDecoder.java",
+        "line": 496,
+        "name": "doAction",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "b94f8c2d3f195649440a836e2b02157337eabc5117e40e439dbfbbf9da0853ef",
+      "repositories": 2
+    },
+    {
+      "name": "00003",
+      "start": {
+        "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/ext/javatime/ser/LocalTimeSerializer.java",
+        "line": 168,
+        "name": "acceptJsonFormatVisitor",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "0dacb24842314d09c556ec50ff1a36ce36c14e7aab2aa3d9daed3d9a527c47a3",
+      "repositories": 3
+    },
+    {
+      "name": "00004",
+      "start": {
+        "target": "FasterXML--jackson-annotations/src/main/java/com/fasterxml/jackson/annotation/JsonFormat.java",
+        "line": 924,
+        "name": "timeZoneAsString",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "9ab1020702c19cb7cc2bbe389a0ee85901a73fd4ffa21eebbe87d751f7590dfe",
+      "repositories": 7
+    },
+    {
+      "name": "00005",
+      "start": {
+        "target": "spring-projects--spring-batch/spring-batch-core/src/main/java/org/springframework/batch/core/repository/dao/Jackson2ExecutionContextStringSerializer.java",
+        "line": 374,
+        "name": "isTrusted",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "44a8896015e46a93ead5dcdb4f09cc57078dab2f01eca7c7d401b208ebff2d3b",
+      "repositories": 3
+    },
+    {
+      "name": "00006",
+      "start": {
+        "target": "apache--maven-clean-plugin/src/main/java/org/apache/maven/plugins/clean/Cleaner.java",
+        "line": 457,
+        "name": "pollNext",
+        "specialty": "state",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "3df7252004eb074b706a4cbdb38e469c722e9bac472321d5c03a52e38c5d8284",
+      "repositories": 5
+    },
+    {
+      "name": "00007",
+      "start": {
+        "target": "apache--maven-deploy-plugin/src/main/java/org/apache/maven/plugins/deploy/DeployMojo.java",
+        "line": 503,
+        "name": "getDeploymentRepository",
+        "specialty": "money",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "bb8902edb764d61831fc6e661bb29660f8cbde844e6c5f16135df43448d99f21",
+      "repositories": 3
+    },
+    {
+      "name": "00008",
+      "start": {
+        "target": "apache--commons-numbers/commons-numbers-complex/src/main/java/org/apache/commons/numbers/complex/Complex.java",
+        "line": 467,
+        "name": "real",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "d440ef140e39e4cb14a17352742eccf0bbfafaf8c79b8d25c28826c4aacfb37f",
+      "repositories": 2
+    },
+    {
+      "name": "00009",
+      "start": {
+        "target": "jhy--jsoup/src/main/java/org/jsoup/nodes/Element.java",
+        "line": 1367,
+        "name": "getElementsByAttributeValueNot",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "41a27ca6a92528928697341819b5000f2164b66131503ed129a8b815e93c338a",
+      "repositories": 2
+    },
+    {
+      "name": "00010",
+      "start": {
+        "target": "apache--pdfbox/pdfbox/src/main/java/org/apache/pdfbox/cos/COSArray.java",
+        "line": 170,
+        "name": "addAll",
+        "specialty": "state",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "53d7595a19a39aaa7360f1da5f593a867d4d3d4ab413bdcd88b2fea3dd07792b",
+      "repositories": 7
+    },
+    {
+      "name": "00011",
+      "start": {
+        "target": "JodaOrg--joda-money/src/main/java/org/joda/money/format/MoneyFormatter.java",
+        "line": 229,
+        "name": "parseBigMoney",
+        "specialty": "money",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "d0ac8a2836cea321cbc573f4a032712f3e4a70411f0a131ae5447286b3e15cb4",
+      "repositories": 8
+    },
+    {
+      "name": "00012",
+      "start": {
+        "target": "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+        "line": 546,
+        "name": "createArchive",
+        "specialty": "contracts",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "1595c518e14990b7196e9238ed028086b42cbd72c2e5f81614df8cb572dc3c05",
+      "repositories": 2
+    },
+    {
+      "name": "00013",
+      "start": {
+        "target": "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/analysis/interpolation/InterpolatingMicrosphere.java",
+        "line": 124,
+        "name": "InterpolatingMicrosphere",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "2859186daa8f9f5210e4c1d3fd0e0d466a38cc4ca9e4a538d450de25df46ffce",
+      "repositories": 2
+    },
+    {
+      "name": "00014",
+      "start": {
+        "target": "apache--commons-compress/src/main/java/org/apache/commons/compress/compressors/zstandard/ZstdCompressorInputStream.java",
+        "line": 103,
+        "name": "read",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "df3dc3fa8c9dfc54e76652296c9b0f68ebc10b15f714df5b1f4bcf34207fdd4e",
+      "repositories": 1
+    },
+    {
+      "name": "00015",
+      "start": {
+        "target": "FasterXML--jackson-modules-java8/datetime/src/main/java/com/fasterxml/jackson/datatype/jsr310/ser/DurationSerializer.java",
+        "line": 97,
+        "name": "getTimestampsFeature",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "3d158745b55e444a7a2ae5b7fc67fb5cb99bbb4eec241a7f27634e82bd4b3e9b",
+      "repositories": 2
+    },
+    {
+      "name": "00016",
+      "start": {
+        "target": "apache--commons-configuration/src/main/java/org/apache/commons/configuration2/tree/xpath/AbstractConfigurationNodeIterator.java",
+        "line": 52,
+        "name": "prefixName",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6e3c4473edafa988d312206facec7bdb37ecf10404637436dc5d942504773d4c",
+      "repositories": 5
+    },
+    {
+      "name": "00017",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-text/csv/src/main/java/tools/jackson/dataformat/csv/impl/CsvDecoder.java",
+        "line": 511,
+        "name": "releaseBuffers",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "ea51f000e02cbcad4234f12d2b866f2cd1df16a85ccab6a0c77d6e455fbb324f",
+      "repositories": 2
+    },
+    {
+      "name": "00018",
+      "start": {
+        "target": "apache--maven-resolver/maven-resolver-util/src/main/java/org/eclipse/aether/util/graph/transformer/ConflictMarker.java",
+        "line": 139,
+        "name": "merge",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "182f96aa20aba9ec15d78363ca3a8bd522a2e412474397d0e91bc1ec23e7e015",
+      "repositories": 5
+    },
+    {
+      "name": "00019",
+      "start": {
+        "target": "spring-projects--spring-data-jpa/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/PartTreeQueryCache.java",
+        "line": 48,
+        "name": "put",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "4ec5b9afaa77b66a27d3038c6ebf1ff1e2ffd1715c587ad5b989582a42c3afaf",
+      "repositories": 3
+    },
+    {
+      "name": "00020",
+      "start": {
+        "target": "google--dagger/javatests/artifacts/dagger-android/simple/app/src/main/java/dagger/android/simple/SimpleActivity.java",
+        "line": 62,
+        "name": "onCreate",
+        "specialty": "state",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "5b5b7ffef3df09c5b387213f31bd689b54831df6594ae8d68e237b24b4351d56",
+      "repositories": 1
+    },
+    {
+      "name": "00021",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-binary/avro/src/main/java/tools/jackson/dataformat/avro/ser/ObjectWriteContext.java",
+        "line": 20,
+        "name": "ObjectWriteContext",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "8dda9a481345fba7b0cfba58d5780c9bd88cb049ec1b4810f73ef63a3e7f8823",
+      "repositories": 3
+    },
+    {
+      "name": "00022",
+      "start": {
+        "target": "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+        "line": 270,
+        "name": "getManifest",
+        "specialty": "failure",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "9f5dec438a5f663a38a51c2ace8104d0734436f3f07420abe35d34263b04cc20",
+      "repositories": 2
+    },
+    {
+      "name": "00023",
+      "start": {
+        "target": "apache--tika/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-image-module/src/main/java/org/apache/tika/parser/image/HeifXmp.java",
+        "line": 162,
+        "name": "readExtents",
+        "specialty": "money",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "9dba38482cb9b6ffb2763d0ca4d63e8c41e6bb0be30353828d24107246315f1c",
+      "repositories": 2
+    },
+    {
+      "name": "00024",
+      "start": {
+        "target": "spring-projects--spring-data-redis/src/main/java/org/springframework/data/redis/stream/DefaultStreamReceiver.java",
+        "line": 143,
+        "name": "receive",
+        "specialty": "state",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "7d24d1fa33333b89c24292a446107ac6ea18020549bfcdc033293e7ccf21ed8c",
+      "repositories": 3
+    },
+    {
+      "name": "00025",
+      "start": {
+        "target": "apache--maven-javadoc-plugin/src/main/java/org/apache/maven/plugins/javadoc/JavadocUtil.java",
+        "line": 1093,
+        "name": "getMavenHome",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "7717879dbdab92222b5876f0399ba4c19697649e716ad204b4dd443a1dccb57b",
+      "repositories": 4
+    },
+    {
+      "name": "00026",
+      "start": {
+        "target": "junit-team--junit4/src/main/java/org/junit/internal/matchers/TypeSafeMatcher.java",
+        "line": 57,
+        "name": "matches",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "dba9306abeb0ae98e9d7f9ab6a6dc034b4496f5202c42917140bd60875e581a7",
+      "repositories": 3
+    },
+    {
+      "name": "00027",
+      "start": {
+        "target": "apache--maven-javadoc-plugin/src/it/projects/MJAVADOC-769/src/main/java/mavenbugs/mjavadoc769/InternalImportBindingBuilder.java",
+        "line": 102,
+        "name": "setInjector",
+        "specialty": "state",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "780ab4d1adc56f7ddb8c74c56e35e844255f9b31e017632ccfc41394a91fdf0b",
+      "repositories": 1
+    },
+    {
+      "name": "00028",
+      "start": {
+        "target": "mybatis--generator/core/mybatis-generator-maven-plugin/src/main/java/org/mybatis/generator/maven/MyBatisGeneratorMojo.java",
+        "line": 163,
+        "name": "execute",
+        "specialty": "failure",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "64775216e1664f1904b7216bfdc3199c9d848fa5c9d4512e19946f5ee7766549",
+      "repositories": 3
+    },
+    {
+      "name": "00029",
+      "start": {
+        "target": "junit-team--junit-framework/junit-jupiter-engine/src/main/java/org/junit/jupiter/engine/execution/ParameterResolutionUtils.java",
+        "line": 61,
+        "name": "resolveParameters",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "0bcab8e25e825fb5882544dc84b4b30e77dc08043ab79ed56bc42a68cebbeb75",
+      "repositories": 6
+    },
+    {
+      "name": "00030",
+      "start": {
+        "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/introspect/AnnotationIntrospectorPair.java",
+        "line": 214,
+        "name": "findTypeResolverBuilder",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "a83d5b580871c46dbaf0bbbdcb478feee226a6de40858f2e6fd703057b0756de",
+      "repositories": 2
+    },
+    {
+      "name": "00031",
+      "start": {
+        "target": "apache--commons-email/commons-email2-jakarta/src/main/java/org/apache/commons/mail2/jakarta/util/MimeMessageParser.java",
+        "line": 194,
+        "name": "getDataSourceName",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "8b857d73106fc9340766c9781d9e8c2654dd3e931ec1233df384982ad12c5099",
+      "repositories": 4
+    },
+    {
+      "name": "00032",
+      "start": {
+        "target": "apache--maven-javadoc-plugin/src/main/java/org/apache/maven/plugins/javadoc/JavadocUtil.java",
+        "line": 161,
+        "name": "pruneDirs",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "1067c7a82d4dd05d5a64384c7cd9709d8bbf6c6c14b06c6960ceabdf0729bf22",
+      "repositories": 2
+    },
+    {
+      "name": "00033",
+      "start": {
+        "target": "mockito--mockito/mockito-core/src/main/java/org/mockito/internal/exceptions/Reporter.java",
+        "line": 377,
+        "name": "appendNotMatchingPositions",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "47dc556a04fc0f0817465636093d5f1b2c3ba3e402ed7a0b468abe06c871cd95",
+      "repositories": 3
+    },
+    {
+      "name": "00034",
+      "start": {
+        "target": "apache--logging-log4j2/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/YamlLayout.java",
+        "line": 123,
+        "name": "YamlLayout",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "57efb1c653e4b403900879205ecac14e699c7c396db0290f96b990d7eb550929",
+      "repositories": 1
+    },
+    {
+      "name": "00035",
+      "start": {
+        "target": "vavr-io--vavr/vavr/src/main/java/io/vavr/concurrent/Future.java",
+        "line": 1142,
+        "name": "get",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "41be1bc91c34ab974b8b4a11b2f70700e7f50e1976ebc74866e78a98d7ab4302",
+      "repositories": 5
+    },
+    {
+      "name": "00036",
+      "start": {
+        "target": "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/deser/JodaDeserializerBase.java",
+        "line": 170,
+        "name": "_handleWeirdNumberValue",
+        "specialty": "failure",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "52af67b825d3c4b146bd3624db2fd382bfea75af4d8af27b283a65806a217e54",
+      "repositories": 2
+    },
+    {
+      "name": "00037",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-http/src/main/java/reactor/netty/http/Http2SettingsSpec.java",
+        "line": 338,
+        "name": "pingAckDropThreshold",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "1937d6b47e3640030ab7e0771761f96620ba50a815e71dd2dbf57c5df12b8102",
+      "repositories": 1
+    },
+    {
+      "name": "00038",
+      "start": {
+        "target": "hamcrest--JavaHamcrest/hamcrest/src/main/java/org/hamcrest/CoreMatchers.java",
+        "line": 523,
+        "name": "containsStringIgnoringCase",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "93d327a4da2afaba2ac689dc3bb01ce5b929436e3a776c0d6997af10744d30e0",
+      "repositories": 1
+    },
+    {
+      "name": "00039",
+      "start": {
+        "target": "apache--maven-war-plugin/src/main/java/org/apache/maven/plugins/war/overlay/OverlayManager.java",
+        "line": 57,
+        "name": "OverlayManager",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "f244eeaac4903da24fe5e01041cfbd64ddabbf5544300003ceb2b1eac75edfaf",
+      "repositories": 4
+    },
+    {
+      "name": "00040",
+      "start": {
+        "target": "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+        "line": 465,
+        "name": "handleImplementationEntries",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "891659e0e40fa11c848f019d2ed7791887f2e2a3fbcbbe4a9b2726fa67cfb029",
+      "repositories": 5
+    },
+    {
+      "name": "00041",
+      "start": {
+        "target": "FasterXML--jackson-annotations/src/main/java/com/fasterxml/jackson/annotation/JsonFormat.java",
+        "line": 848,
+        "name": "withRadix",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "6245c2b3231678024aa632348f584b482bbe6bdf4c4484a3e5dae84d4f0057f9",
+      "repositories": 1
+    },
+    {
+      "name": "00042",
+      "start": {
+        "target": "apache--flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/rules/logical/CalcSnapshotTransposeRule.java",
+        "line": 43,
+        "name": "matches",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "61174c4035dff0ebf294f06a42edda7ecd68f718d925aacfaad01e316a22fb0e",
+      "repositories": 2
+    },
+    {
+      "name": "00043",
+      "start": {
+        "target": "hamcrest--JavaHamcrest/hamcrest/src/main/java/org/hamcrest/Matchers.java",
+        "line": 1308,
+        "name": "containsInAnyOrder",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "6f91ff3f5f343e88d9923099bbbafdbedfd2467724a70af47b81b4ab507c4ce4",
+      "repositories": 1
+    },
+    {
+      "name": "00044",
+      "start": {
+        "target": "apache--maven-install-plugin/src/main/java/org/apache/maven/plugins/install/InstallMojo.java",
+        "line": 146,
+        "name": "execute",
+        "specialty": "state",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "c564294a7062b2a6fcd466f641781141fce24356d66cde6116e356ecf95a25c7",
+      "repositories": 6
+    },
+    {
+      "name": "00045",
+      "start": {
+        "target": "apache--commons-configuration/src/main/java/org/apache/commons/configuration2/tree/InMemoryNodeModel.java",
+        "line": 226,
+        "name": "createSelectorsForTrackedNodes",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "e8ae0f8f9499517dbd4b053ac5ab3d90eb3f88693cbd105dca0b9716ba77b931",
+      "repositories": 2
+    },
+    {
+      "name": "00046",
+      "start": {
+        "target": "apache--maven-dependency-plugin/src/main/java/org/apache/maven/plugins/dependency/analyze/ArtifactPatternMatcher.java",
+        "line": 100,
+        "name": "matches",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6a8db20d5679036c45eee69aef78b410869656c6fd23b4ab7f4e5adcf0492e6f",
+      "repositories": 6
+    },
+    {
+      "name": "00047",
+      "start": {
+        "target": "qos-ch--slf4j/slf4j-jdk14/src/main/java/org/slf4j/jul/JDK14LoggerAdapter.java",
+        "line": 61,
+        "name": "JDK14LoggerAdapter",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "dd30dafd03686483532618bae2db52d5aa713822b637a6cd5528a34a4fee6e2d",
+      "repositories": 5
+    },
+    {
+      "name": "00048",
+      "start": {
+        "target": "apache--maven-clean-plugin/src/main/java/org/apache/maven/plugins/clean/Cleaner.java",
+        "line": 495,
+        "name": "wrapExecutionListener",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6faa347a0f8392767ca7c6fc304ad47a403bde46b1c175f5fb627348bf31a915",
+      "repositories": 7
+    },
+    {
+      "name": "00049",
+      "start": {
+        "target": "apache--commons-imaging/src/main/java/org/apache/commons/imaging/icc/CachingInputStream.java",
+        "line": 41,
+        "name": "getCache",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "d4ac03999592bb1b350286f4aeba776e17f33beaadfe6796c95554046c7e42e1",
+      "repositories": 5
+    },
+    {
+      "name": "00050",
+      "start": {
+        "target": "google--gson/gson/src/main/java/com/google/gson/internal/GsonTypes.java",
+        "line": 228,
+        "name": "typeToString",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "42fc9725e036a9f5579f404598824b300743e381b2f3349e7417ca93ee3344c3",
+      "repositories": 7
+    },
+    {
+      "name": "00051",
+      "start": {
+        "target": "google--auto/value/src/main/java/com/google/auto/value/extension/memoized/processor/MemoizeExtension.java",
+        "line": 348,
+        "name": "checkIllegalModifier",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "e13a42700ef766a2069f96c2d83c9933343a3eee8c79479d139847b4de41e249",
+      "repositories": 2
+    },
+    {
+      "name": "00052",
+      "start": {
+        "target": "spring-projects--spring-data-redis/src/main/java/org/springframework/data/redis/core/ReactiveZSetOperations.java",
+        "line": 835,
+        "name": "union",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "fe8f8f4837fe1ed53873dc74e6ba7634af33b5120d995d08f2bc3db98dce3317",
+      "repositories": 1
+    },
+    {
+      "name": "00053",
+      "start": {
+        "target": "spring-projects--spring-webflow/spring-webflow/src/main/java/org/springframework/webflow/engine/ActionList.java",
+        "line": 158,
+        "name": "toString",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "41418524c1716bdf981d5eb45023e1fea9bfbc97c36b73507729005073f52b3c",
+      "repositories": 2
+    },
+    {
+      "name": "00054",
+      "start": {
+        "target": "google--jimfs/jimfs/src/main/java/com/google/common/jimfs/DowngradedSeekableByteChannel.java",
+        "line": 63,
+        "name": "size",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "c5b4a50a100ab06e6b0cad8648b281faa413fec79cf81ad9ade87ad94b27611e",
+      "repositories": 5
+    },
+    {
+      "name": "00055",
+      "start": {
+        "target": "apache--logging-log4j2/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/routing/IdlePurgePolicy.java",
+        "line": 87,
+        "name": "update",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "9323108590bfbc41a036d3fc7f04a90e96d844de7d228c045fb3a807b0945ce1",
+      "repositories": 5
+    },
+    {
+      "name": "00056",
+      "start": {
+        "target": "apache--lucene/build-tools/build-infra/src/main/java/org/apache/lucene/gradle/plugins/licenses/ComputeJarInfos.java",
+        "line": 74,
+        "name": "collectInfos",
+        "specialty": "failure",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "2d62fc5f138c6dc5a5b217ea7a23588dd36ca0c832ff209a07f81e4b16548cf6",
+      "repositories": 4
+    },
+    {
+      "name": "00057",
+      "start": {
+        "target": "google--gson/gson/src/main/java/com/google/gson/internal/bind/JdkOptionalTypeAdapters.java",
+        "line": 81,
+        "name": "read",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "7cc8a311b53360f8dcdb632411ca68ee69d3e3bfc099e9411228f01597c6b647",
+      "repositories": 2
+    },
+    {
+      "name": "00058",
+      "start": {
+        "target": "jhy--jsoup/src/main/java/org/jsoup/select/StructuralEvaluator.java",
+        "line": 237,
+        "name": "toString",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "3a4092f75130ff183055928e62bcf518b513db2bc488b2a4d749b6dcb17fc79d",
+      "repositories": 2
+    },
+    {
+      "name": "00059",
+      "start": {
+        "target": "apache--maven-javadoc-plugin/src/main/java/org/apache/maven/plugins/javadoc/AbstractJavadocMojo.java",
+        "line": 1722,
+        "name": "getClassesFile",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "4be83723c3b5e3dec6c5def53853a665d2f3936d3d01db573028c62503ae4881",
+      "repositories": 3
+    },
+    {
+      "name": "00060",
+      "start": {
+        "target": "google--auto/common/src/main/java/com/google/auto/common/MoreTypes.java",
+        "line": 913,
+        "name": "visitArray",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6af1e02b58023f46623fe82e6295520bb9fd63d2c1be9ba87d953263812c043f",
+      "repositories": 5
+    },
+    {
+      "name": "00061",
+      "start": {
+        "target": "apache--commons-digester/commons-digester3-core/src/main/java/org/apache/commons/digester3/Digester.java",
+        "line": 2852,
+        "name": "setValidating",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "546c0b3fb9cda377aef56a45adaf91c06f883c0e5d3aeec80e60893b86e24b2c",
+      "repositories": 1
+    },
+    {
+      "name": "00062",
+      "start": {
+        "target": "google--gson/gson/src/main/java/com/google/gson/JsonArray.java",
+        "line": 177,
+        "name": "remove",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "716b6c98176bc3a3f43de3ce8e0c67970d91d8b318289fdabae499b8d2fb68c6",
+      "repositories": 7
+    },
+    {
+      "name": "00063",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-binary/avro/src/main/java/tools/jackson/dataformat/avro/apacheimpl/ApacheAvroParserImpl.java",
+        "line": 400,
+        "name": "decodeDouble",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "7577d4c39f091e6c8bb4fe199c155984ddc624ca1e752411cba6b50552a0d701",
+      "repositories": 3
+    },
+    {
+      "name": "00064",
+      "start": {
+        "target": "apache--maven-dependency-plugin/src/main/java/org/apache/maven/plugins/dependency/analyze/AnalyzeReportRenderer.java",
+        "line": 60,
+        "name": "getI18nString",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "e4306d77d82d153de34aa343538760b432be1b706820fd442af665ea50b01b2f",
+      "repositories": 4
+    },
+    {
+      "name": "00065",
+      "start": {
+        "target": "hamcrest--JavaHamcrest/hamcrest/src/main/java/org/hamcrest/Condition.java",
+        "line": 97,
+        "name": "matching",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6fc4d093fd76d9485f37616c85a39098e47846e6eec45232c43079d49be1900b",
+      "repositories": 3
+    },
+    {
+      "name": "00066",
+      "start": {
+        "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/ser/bean/UnrolledBeanAsArraySerializer.java",
+        "line": 173,
+        "name": "serialize",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "34e8300ab56063e93c330c6e2ba0ef6e9b7f22c22421eb7146a8c6c9254aa4c0",
+      "repositories": 2
+    },
+    {
+      "name": "00067",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-core/src/main/java/reactor/netty/resources/DefaultPooledConnectionProvider.java",
+        "line": 183,
+        "name": "onError",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "481ba68b2cd8011cc59d80b81db58f80fe1cbc9e2dd7b6497b8de041ffcb0d9e",
+      "repositories": 3
+    },
+    {
+      "name": "00068",
+      "start": {
+        "target": "junit-team--junit-framework/junit-platform-reporting/src/main/java/org/junit/platform/reporting/legacy/xml/XmlReportWriter.java",
+        "line": 385,
+        "name": "close",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "054bcf53359e84f4a5361845512d91a87dfad067af0b04eee5ffe413b7b8202e",
+      "repositories": 4
+    },
+    {
+      "name": "00069",
+      "start": {
+        "target": "apache--maven-assembly-plugin/src/main/java/org/apache/maven/plugins/assembly/artifact/DefaultDependencyResolver.java",
+        "line": 261,
+        "name": "visitLeave",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "37f0249774f114ae5c4653e8ff03d4a80a7ffceef24ba226cf33bd8e45ac7de0",
+      "repositories": 3
+    },
+    {
+      "name": "00070",
+      "start": {
+        "target": "apache--maven-surefire/surefire-booter/src/main/java/org/apache/maven/surefire/booter/TypeEncodedValue.java",
+        "line": 114,
+        "name": "equalsValue",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "5192b7286674fe81f3e304b761d9c5ea68705876e0c25c231d31b33bf4e4e346",
+      "repositories": 1
+    },
+    {
+      "name": "00071",
+      "start": {
+        "target": "assertj--assertj/assertj-core/src/main/java/org/assertj/core/util/diff/Chunk.java",
+        "line": 101,
+        "name": "last",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "3e53cb1921e8475af56ebcd0c659548a043accaf63382cfce7c2c1723101fe62",
+      "repositories": 3
+    },
+    {
+      "name": "00072",
+      "start": {
+        "target": "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/optim/linear/SimplexSolver.java",
+        "line": 152,
+        "name": "optimize",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "ecaa38e7d3f37178d34fd156903b3a65e6fb02869f40190d534a6d8f8d0008e2",
+      "repositories": 1
+    },
+    {
+      "name": "00073",
+      "start": {
+        "target": "openfeign--feign/example-wikipedia-with-springboot/src/main/java/example/wikipedia/ResponseAdapter.java",
+        "line": 51,
+        "name": "read",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "ea32358f21965f747ccb8617b1cf5e0f409a75d6a324c744cb1dc8568f2849c7",
+      "repositories": 2
+    },
+    {
+      "name": "00074",
+      "start": {
+        "target": "apache--commons-digester/commons-digester3-examples/xmlrules/addressbook/src/main/java/org/apache/commons/digester3/examples/xmlrules/addressbook/Person.java",
+        "line": 40,
+        "name": "addAddress",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "869ba5ead3240adc2e057342f0999703aadbdf506f6df11f4bd7672e804575b6",
+      "repositories": 1
+    },
+    {
+      "name": "00075",
+      "start": {
+        "target": "spring-projects--spring-data-redis/src/main/java/org/springframework/data/redis/stream/DefaultStreamReceiver.java",
+        "line": 125,
+        "name": "receiveAutoAck",
+        "specialty": "state",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "f61b34495e7541922821e3ee3b30bc86a3a6e1ee8aadce2f0b53ffb5a98f6b72",
+      "repositories": 3
+    },
+    {
+      "name": "00076",
+      "start": {
+        "target": "apache--commons-vfs/commons-vfs2/src/main/java/org/apache/commons/vfs2/provider/tar/TarFileObject.java",
+        "line": 100,
+        "name": "doGetLastModifiedTime",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "3bbb7a6fabe2b3abc5bca5510b02c9d1d9d60b8303bfaf4e58580cb83f26e940",
+      "repositories": 3
+    },
+    {
+      "name": "00077",
+      "start": {
+        "target": "spring-projects--spring-data-jpa/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/QueryUtils.java",
+        "line": 754,
+        "name": "toJpaOrder",
+        "specialty": "failure",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "7cce825a6141da70c55926a1055d87b9d404f3a508f4a0d66918f667d9926590",
+      "repositories": 2
+    },
+    {
+      "name": "00078",
+      "start": {
+        "target": "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/deser/JodaDateDeserializerBase.java",
+        "line": 194,
+        "name": "_verifyNullForPrimitive",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "4a01d8612ac14dcc07947e6b790b343e93782cae271f035413086fe876377490",
+      "repositories": 3
+    },
+    {
+      "name": "00079",
+      "start": {
+        "target": "apache--commons-rng/commons-rng-sampling/src/main/java/org/apache/commons/rng/sampling/CompositeSamplers.java",
+        "line": 643,
+        "name": "CompositeObjectSampler",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "2c2e9451115ac07375558f1c3a8694e9c58e79fdf59794cba4733c1b8f8d5f5c",
+      "repositories": 1
+    },
+    {
+      "name": "00080",
+      "start": {
+        "target": "spring-projects--spring-framework/spring-context/src/main/java/org/springframework/validation/method/EmptyMethodValidationResult.java",
+        "line": 42,
+        "name": "getCrossParameterValidationResults",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "05d44ed3e830891225a19433d2fbcfe619730b8caaf4ac908bfb0cc77e2fe814",
+      "repositories": 1
+    },
+    {
+      "name": "00081",
+      "start": {
+        "target": "apache--commons-geometry/commons-geometry-io-core/src/main/java/org/apache/commons/geometry/io/core/utils/AbstractTextFormatWriter.java",
+        "line": 55,
+        "name": "AbstractTextFormatWriter",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "31b0e00f3fb3107e8a7274c24b3b9494635b90939b9fb495b7c98a45070c3cff",
+      "repositories": 1
+    },
+    {
+      "name": "00082",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-core/src/main/java/reactor/netty/udp/UdpResources.java",
+        "line": 247,
+        "name": "_disposeResolverLater",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "a3f230f24cb8817a3b3b97b8f0f865778d9714250548cb929b61ad49ce710aca",
+      "repositories": 4
+    },
+    {
+      "name": "00083",
+      "start": {
+        "target": "vavr-io--vavr/vavr/src/main/java/io/vavr/collection/Stream.java",
+        "line": 1307,
+        "name": "last",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "ac89c256b9ad41bfb86610f7c09d9dbb3ff7975f632a8321d9e982506b62a33d",
+      "repositories": 2
+    },
+    {
+      "name": "00084",
+      "start": {
+        "target": "FasterXML--jackson-annotations/src/main/java/com/fasterxml/jackson/annotation/JsonFormat.java",
+        "line": 634,
+        "name": "Value",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "de82e103939a30160268841507108137750078a8295141937bb4f2ba74944415",
+      "repositories": 2
+    },
+    {
+      "name": "00085",
+      "start": {
+        "target": "apache--commons-exec/src/main/java/org/apache/commons/exec/DefaultExecutor.java",
+        "line": 142,
+        "name": "setThreadFactory",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "fcd4c43b83ecdc8b2bddc190c213f528a0ee04c230997fa966d168b2114f510c",
+      "repositories": 3
+    },
+    {
+      "name": "00086",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-examples/src/main/java/reactor/netty/examples/tcp/securechat/SecureChatServer.java",
+        "line": 31,
+        "name": "main",
+        "specialty": "contracts",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "77c9031571261987dd31fced3a874b0c8de09715aea4d9d95c763f36c06d7421",
+      "repositories": 2
+    },
+    {
+      "name": "00087",
+      "start": {
+        "target": "apache--commons-csv/src/main/java/org/apache/commons/csv/CSVFormat.java",
+        "line": 561,
+        "name": "setDelimiter",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "107401b972638b04528da20a51fcd7f27dd30d6c74d0f9ed94e738906b5c953d",
+      "repositories": 2
+    },
+    {
+      "name": "00088",
+      "start": {
+        "target": "apache--maven-archiver/src/main/java/org/apache/maven/archiver/BuildHelper.java",
+        "line": 102,
+        "name": "getPluginParameter",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "97003116d416dfc1e52b686c84955949aaa188e2ed61c009b76b6dc18f9fa06c",
+      "repositories": 5
+    },
+    {
+      "name": "00089",
+      "start": {
+        "target": "apache--commons-jexl/src/main/java/org/apache/commons/jexl3/internal/Debugger.java",
+        "line": 1270,
+        "name": "visit",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "11ddd93d83d216995237e6c9007789c3f7b70da8a8eca4c607b7d0da64bb1a51",
+      "repositories": 1
+    },
+    {
+      "name": "00090",
+      "start": {
+        "target": "apache--commons-email/commons-email2-javax/src/main/java/org/apache/commons/mail2/javax/activation/PathDataSource.java",
+        "line": 97,
+        "name": "getContentType",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6d83dd1cd2f5cf1253ab45028b243fbb1dd19656de11502b1a1f20f9f01fcbfb",
+      "repositories": 2
+    },
+    {
+      "name": "00091",
+      "start": {
+        "target": "google--gson/gson/src/main/java/com/google/gson/internal/Excluder.java",
+        "line": 158,
+        "name": "excludeField",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "4c08b1a358dbcffd67cc00f2ffbc137816b6755c18bae1d6c7eda83834f863ed",
+      "repositories": 4
+    },
+    {
+      "name": "00092",
+      "start": {
+        "target": "apache--maven-compiler-plugin/src/main/java/org/apache/maven/plugin/compiler/IncrementalBuildHelper.java",
+        "line": 95,
+        "name": "getMavenProject",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "05e9a45bec76e0f937b527ef7fe9f1b072ba7d53ab8f0f050396bb37dea9f3b4",
+      "repositories": 3
+    },
+    {
+      "name": "00093",
+      "start": {
+        "target": "junit-team--junit4/src/main/java/junit/textui/ResultPrinter.java",
+        "line": 63,
+        "name": "printDefect",
+        "specialty": "invariants",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "f0c505b758021471a01c01f93512ac106ce9ea9e61ce271c19031ac66ca4a835",
+      "repositories": 3
+    },
+    {
+      "name": "00094",
+      "start": {
+        "target": "FasterXML--jackson-dataformat-xml/src/main/java/tools/jackson/dataformat/xml/deser/XmlTextDeserializer.java",
+        "line": 137,
+        "name": "deserialize",
+        "specialty": "inconsistent",
+        "intent": "uniform",
+        "fallback": false
+      },
+      "hash": "3b6d23c42429df932716e92b21eb70093f342b721232d0ba5c1be67e9aa2fed1",
+      "repositories": 3
+    },
+    {
+      "name": "00095",
+      "start": {
+        "target": "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/analysis/polynomials/PolynomialsUtils.java",
+        "line": 325,
+        "name": "shift",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "aafdcf3ffbc85c9b440d6e9d89c287a3ab63f0d95f243a26cc1b8f2b4f3ee7e9",
+      "repositories": 2
+    },
+    {
+      "name": "00096",
+      "start": {
+        "target": "apache--maven-checkstyle-plugin/src/main/java/org/apache/maven/plugins/checkstyle/AbstractCheckstyleReport.java",
+        "line": 743,
+        "name": "getTestSourceDirectories",
+        "specialty": "invariants",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "e72148db985227d2f951a81485f9cd6576e1508cf4d81062f95637174d0c0e93",
+      "repositories": 4
+    },
+    {
+      "name": "00097",
+      "start": {
+        "target": "apache--commons-imaging/src/main/java/org/apache/commons/imaging/formats/gif/GifImageParser.java",
+        "line": 843,
+        "name": "writeImage",
+        "specialty": "money",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "e11104dec586e221463af35130eb42a68e62e77bb5b73b80a51f4b943a99af84",
+      "repositories": 4
+    },
+    {
+      "name": "00098",
+      "start": {
+        "target": "apache--commons-io/src/main/java/org/apache/commons/io/FileDeleteStrategy.java",
+        "line": 59,
+        "name": "doDelete",
+        "specialty": "inconsistent",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "6d4cb4a7f286160b2b32f04a761e3d4ffcf467c0ed9893c49db3d49ac4876f7c",
+      "repositories": 4
+    },
+    {
+      "name": "00099",
+      "start": {
+        "target": "spring-projects--spring-kafka/spring-kafka/src/main/java/org/springframework/kafka/core/KafkaAdmin.java",
+        "line": 481,
+        "name": "addOrModifyTopicsIfNeeded",
+        "specialty": "contracts",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "bce256ef97c2aea9e3d8696f4c90f2cbac56955853c5af53d41709ca7c46071f",
+      "repositories": 2
+    },
+    {
+      "name": "00100",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-core/src/main/java/reactor/netty/udp/UdpServer.java",
+        "line": 339,
+        "name": "accept",
+        "specialty": "contracts",
+        "intent": "linked",
+        "fallback": false
+      },
+      "hash": "9be1f69bf430201ae63a2fec813730d177401b926ab63b56c2ffffd55744aaeb",
+      "repositories": 2
+    }
+  ],
+  "focused": true
+}

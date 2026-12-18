@@ -1,0 +1,83 @@
+{
+  "variant": "single",
+  "case": 1,
+  "start": {
+    "target": "orders/Order.java",
+    "line": 5
+  },
+  "characters": 3174,
+  "paths": [
+    "orders/Order.java",
+    "schedule/Queue.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "aa5201ea17740f92bde4b8f48125088c9f43ef717660ab9c2b24f8a9d69903b9",
+  "notes": 1,
+  "arm": "v2",
+  "caseHash": "d555e00023f64e901407680e96f9e4b30f62ecb185410b9dd4244efe9bf6596b",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "ca86f313042e079f3e6bc7f47bd120786c0a3098",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "incomplete",
+  "findings": [],
+  "refuted": [],
+  "summary": "",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 12.174,
+        "cpuSeconds": 1.09,
+        "peakRssMiB": 146.32,
+        "peakPssMiB": 119.72,
+        "samples": 155,
+        "processes": 3
+      },
+      "status": "format",
+      "format": "invalid",
+      "answerCharacters": 1334,
+      "seconds": 12.184,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2526,
+      "inputTokens": 1146,
+      "outputTokens": 1380,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "31a354d76f27a97c84253ccb6148257417bf973f0cda209afa5478ca7bb7913c",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "money",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 12.193,
+  "tokens": 2526,
+  "metered": true
+}

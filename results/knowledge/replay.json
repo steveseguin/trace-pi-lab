@@ -1,0 +1,13 @@
+{
+  "report": "private/map/wide/manual-report.json",
+  "scheduled": 100,
+  "processed": 0,
+  "verdicts": {
+    "pending": 100
+  },
+  "candidates": {},
+  "verifiedCauses": 0,
+  "tokens": null,
+  "accounted": false,
+  "stop": null
+}

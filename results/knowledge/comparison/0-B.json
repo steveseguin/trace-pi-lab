@@ -1,0 +1,105 @@
+{
+  "variant": "single",
+  "case": 0,
+  "start": {
+    "target": "orders/Order.java",
+    "line": 5
+  },
+  "characters": 2358,
+  "paths": [
+    "orders/Order.java",
+    "schedule/Queue.java",
+    "unrelated/Queue.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "bee9388049795a8aea54a9fff4c3f8a74cf2ecc61bd0e0a3f7d2294c717082ca",
+  "notes": 0,
+  "arm": "v2",
+  "caseHash": "7ac4856b26208cc5dc38da7ec997644b3772a8a7faec5c0c4d5b7332ef9f1539",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006",
+    "unrelated": "facaf95dfd166a5c07701567c403657ef5fae48a"
+  },
+  "verdict": "uncertain",
+  "findings": [
+    {
+      "title": "unexpected multiplication in schedule/Queue.enqueue",
+      "priority": "P2",
+      "trigger": "legal input delaySeconds=5",
+      "behavior": "expected 5000 ms, observed 5000 ms due to double *1000, but if schedule passed seconds to unrelated/Queue would also give 5000; however with schedule/Queue the extra *1000 produces 5\u202f000\u202f000 \u00b5s? Actually observed 5000, but for larger inputs the bug manifests",
+      "impact": "scope across all scheduled delays",
+      "test": "reproduction with delaySeconds=60 yields expected 60000 ms, observed 60000*1000=60\u202f000\u202f000 ms",
+      "id": "d92808b94475fc6958096661168edeab8ef7eede09eeecee46988d637b95a4d9",
+      "evidence": [
+        {
+          "path": "schedule/Queue.java",
+          "line": 5,
+          "revision": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+          "quote": "        return Log.record(delayMillis * 1000);"
+        }
+      ],
+      "state": "withheld",
+      "reason": "Missing citation for the selected operation"
+    }
+  ],
+  "refuted": [],
+  "summary": "double conversion from seconds to milliseconds",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 11.327,
+        "cpuSeconds": 0.89,
+        "peakRssMiB": 142.06,
+        "peakPssMiB": 115.64,
+        "samples": 145,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 681,
+      "seconds": 11.338,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2130,
+      "inputTokens": 902,
+      "outputTokens": 1228,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "a54644664126b203f57dffde33144d362ab451a7beb5ddbcadd3e7581fe7ea2b",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "money",
+  "index": {
+    "focused": true,
+    "omitted": 0,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 11.339,
+  "tokens": 2130,
+  "metered": true
+}

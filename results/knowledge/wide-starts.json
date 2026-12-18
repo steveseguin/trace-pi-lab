@@ -1,0 +1,1309 @@
+{
+  "generation": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+  "seed": 40721,
+  "rows": [
+    {
+      "name": "00001",
+      "start": {
+        "target": "spring-projects--spring-integration/spring-integration-jms/src/main/java/org/springframework/integration/jms/outbound/JmsOutboundGateway.java",
+        "line": 979,
+        "name": "doSendAndReceiveWithMessageIdCorrelation",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "aff1f80c89df6b0f17a927da592fd9394e1dd24a83e858e1609bb4d9778cae5f",
+      "repositories": 2
+    },
+    {
+      "name": "00002",
+      "start": {
+        "target": "apache--maven-enforcer/enforcer-rules/src/main/java/org/apache/maven/enforcer/rules/RequirePluginVersions.java",
+        "line": 811,
+        "name": "getAllPluginEntries",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "38b3e33f1f778fecdccefdbf26ec6d73b7deeffe3327cc7501c44ff4f872d64d",
+      "repositories": 2
+    },
+    {
+      "name": "00003",
+      "start": {
+        "target": "apache--maven-surefire/surefire-providers/surefire-junit-platform/src/main/java/org/apache/maven/surefire/junitplatform/RunListenerAdapter.java",
+        "line": 239,
+        "name": "reportAbortedClass",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "c72917d282ce2fb867c058bc943745a6b48ac26239c897a92830491cd76994e2",
+      "repositories": 2
+    },
+    {
+      "name": "00004",
+      "start": {
+        "target": "apache--maven-filtering/src/main/java/org/apache/maven/shared/filtering/BaseFilter.java",
+        "line": 292,
+        "name": "createInterpolator",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "249828348790cc10f77a4430488a55b346f52dc207095063777fe9e14a83be9c",
+      "repositories": 3
+    },
+    {
+      "name": "00005",
+      "start": {
+        "target": "apache--lucene/build-tools/build-infra/src/main/java/org/apache/lucene/gradle/plugins/regenerate/RegenerateTasksSupportPlugin.java",
+        "line": 373,
+        "name": "computeChecksummedEntries",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "6ef9210951d418dcbe0e04ac90f4bba745389c310317f362ff345bf70051aecf",
+      "repositories": 2
+    },
+    {
+      "name": "00006",
+      "start": {
+        "target": "apache--commons-compress/src/main/java/org/apache/commons/compress/archivers/zip/X5455_ExtendedTimestamp.java",
+        "line": 125,
+        "name": "fileTimeToZipLong",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "c092a9558602dc74737e84d40b696fbf1525d835311cf480b68f46d3c55f8c70",
+      "repositories": 2
+    },
+    {
+      "name": "00007",
+      "start": {
+        "target": "apache--commons-numbers/commons-numbers-examples/examples-jmh/src/main/java/org/apache/commons/numbers/examples/jmh/complex/ComplexPerformance.java",
+        "line": 249,
+        "name": "createUniformNumber",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "3912f538c9cc6298beaabfb19371c7dda050c8e16a88cb33bc567e0384fccf53",
+      "repositories": 3
+    },
+    {
+      "name": "00008",
+      "start": {
+        "target": "apache--maven/compat/maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/artifact/FatArtifactTraverser.java",
+        "line": 42,
+        "name": "traverseDependency",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "1eb269640caab37830a4b17a905f0aab3622bdbdb7e93f527dd2a0f3a72cf6f9",
+      "repositories": 4
+    },
+    {
+      "name": "00009",
+      "start": {
+        "target": "apache--maven-install-plugin/src/main/java/org/apache/maven/plugins/install/InstallMojo.java",
+        "line": 119,
+        "name": "hasState",
+        "specialty": "state",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "a26f981cbfcf1132287d12a985be07e9404f0eb888e1b491ace2e0cf81775e59",
+      "repositories": 2
+    },
+    {
+      "name": "00010",
+      "start": {
+        "target": "apache--maven-clean-plugin/src/main/java/org/apache/maven/plugins/clean/Cleaner.java",
+        "line": 147,
+        "name": "fastDelete",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "816a021814f537ce4e1af4a9b138ed52af89af2c263142a844317f9b1caffc1a",
+      "repositories": 3
+    },
+    {
+      "name": "00011",
+      "start": {
+        "target": "apache--commons-vfs/commons-vfs2/src/main/java/org/apache/commons/vfs2/provider/url/UrlFileName.java",
+        "line": 47,
+        "name": "appendRootUri",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "f5d4c7e35fd15691dec09cefc41c6724e6e10fb3f67c52cbfa57a940d117a5fb",
+      "repositories": 5
+    },
+    {
+      "name": "00012",
+      "start": {
+        "target": "apache--maven-resources-plugin/src/main/java/org/apache/maven/plugins/resources/ResourcesMojo.java",
+        "line": 420,
+        "name": "addSeveralSpecialProperties",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "26ffc9ff11a3cf164c810147a1a0c89af1775b99b5d3bfc35f9d7584fb9025ad",
+      "repositories": 4
+    },
+    {
+      "name": "00013",
+      "start": {
+        "target": "spring-projects--spring-batch/spring-batch-infrastructure/src/main/java/org/springframework/batch/infrastructure/support/transaction/TransactionAwareBufferedWriter.java",
+        "line": 165,
+        "name": "close",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "2e3296392587572971e06339d25dbdcc74b10676f927fb4ba40530ddfee742ce",
+      "repositories": 3
+    },
+    {
+      "name": "00014",
+      "start": {
+        "target": "apache--maven-shade-plugin/src/main/java/org/apache/maven/plugins/shade/mojo/ShadeMojo.java",
+        "line": 522,
+        "name": "execute",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "351cae854606ba8b191453832538bcacaf63427695e78e3018db4e4f02745d00",
+      "repositories": 2
+    },
+    {
+      "name": "00015",
+      "start": {
+        "target": "apache--arrow-java/adapter/avro/src/main/java/org/apache/arrow/adapter/avro/AvroToArrowUtils.java",
+        "line": 425,
+        "name": "createSkipConsumer",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "f74361e86a6145634fa6c75c565799fd750054fdd1b76db499b2a4670be83a98",
+      "repositories": 2
+    },
+    {
+      "name": "00016",
+      "start": {
+        "target": "mybatis--spring/src/main/java/org/mybatis/spring/annotation/MapperScannerRegistrar.java",
+        "line": 72,
+        "name": "registerBeanDefinitions",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "84793a531900140f0d11ebdc54e7375caaeb06802dace443421ceaf3797db153",
+      "repositories": 3
+    },
+    {
+      "name": "00017",
+      "start": {
+        "target": "apache--commons-fileupload/commons-fileupload2-core/src/main/java/org/apache/commons/fileupload2/core/FileItemFactory.java",
+        "line": 86,
+        "name": "AbstractFileItemBuilder",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "5a0f66e836ca733a49576372ca7a0c466f22ce2402bf2d25ff188b756edbaa2d",
+      "repositories": 2
+    },
+    {
+      "name": "00018",
+      "start": {
+        "target": "openfeign--feign/webflux/src/main/java/feign/webflux/WebClientAsyncClient.java",
+        "line": 52,
+        "name": "WebClientAsyncClient",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "8c1bc0d12ba8988430a25f5385278c7e8551b967b98f2e9e76a19aee6e06e158",
+      "repositories": 2
+    },
+    {
+      "name": "00019",
+      "start": {
+        "target": "FasterXML--jackson-dataformat-xml/src/main/java/tools/jackson/dataformat/xml/deser/XmlValueInstantiators.java",
+        "line": 56,
+        "name": "modifyValueInstantiator",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "52276930b167dd30f0031fa0a7fa907d1e4f48f6768c65838574fdca1aee4ff9",
+      "repositories": 3
+    },
+    {
+      "name": "00020",
+      "start": {
+        "target": "apache--flink/flink-table/flink-table-planner/src/main/java/org/apache/flink/table/planner/plan/rules/logical/PushProjectIntoTableSourceScanRule.java",
+        "line": 98,
+        "name": "matches",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "4231adf21b8537f47ee3501189c8f2eacd2a42be2addeada97e273af79be4abb",
+      "repositories": 2
+    },
+    {
+      "name": "00021",
+      "start": {
+        "target": "mybatis--generator/core/mybatis-generator-maven-plugin/src/main/java/org/mybatis/generator/maven/MyBatisGeneratorMojo.java",
+        "line": 163,
+        "name": "execute",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "2b7d941ccd18cda30af8d5c77b6220fe016b9a50df9d1e499aa9f8f36d98615b",
+      "repositories": 2
+    },
+    {
+      "name": "00022",
+      "start": {
+        "target": "junit-team--junit4/src/main/java/org/junit/matchers/JUnitMatchers.java",
+        "line": 80,
+        "name": "both",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "2e2345985a2d6d710c3cfe5a245220cdadb99f83937f0ec5135cb710e75892b5",
+      "repositories": 2
+    },
+    {
+      "name": "00023",
+      "start": {
+        "target": "apache--maven-site-plugin/src/main/java/org/apache/maven/plugins/site/render/SitemapDocumentRenderer.java",
+        "line": 81,
+        "name": "renderDocument",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "30e0dac9bfa5c29c503230c6ca6c7be3ae24591009e2bf03c6d1574a190e4587",
+      "repositories": 2
+    },
+    {
+      "name": "00024",
+      "start": {
+        "target": "apache--commons-imaging/src/main/java/org/apache/commons/imaging/bytesource/ByteSource.java",
+        "line": 164,
+        "name": "size",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "4e146c3361ae64ae10c8c4cb0c3c031dad71de4ed1492a2020d677dde62af70d",
+      "repositories": 2
+    },
+    {
+      "name": "00025",
+      "start": {
+        "target": "spring-projects--spring-data-commons/src/main/java/org/springframework/data/core/PropertyReferenceException.java",
+        "line": 148,
+        "name": "detectPotentialMatches",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "35ddcf92462b008aae5e06ac1e0f6bb35c4dd93537988f3273c3715a76af8b8d",
+      "repositories": 2
+    },
+    {
+      "name": "00026",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-text/csv/src/main/java/tools/jackson/dataformat/csv/impl/CsvEncoder.java",
+        "line": 1628,
+        "name": "_wrapIOFailure",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "ecb367d114fd3dba509f9fcebe668fb5eef502da59cd8dd79d6993012323626b",
+      "repositories": 4
+    },
+    {
+      "name": "00027",
+      "start": {
+        "target": "apache--maven-checkstyle-plugin/src/main/java/org/apache/maven/plugins/checkstyle/CheckstyleViolationCheckMojo.java",
+        "line": 1093,
+        "name": "getTestSourceDirectories",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "876f9d6884f1cdde9ce64897383deb6d56867db8e41e63e58e5b8f0cf5762dc7",
+      "repositories": 2
+    },
+    {
+      "name": "00028",
+      "start": {
+        "target": "qos-ch--slf4j/jul-to-slf4j-blackbox/src/main/java/org/slf4j/bridge/blackbox/ListAppender.java",
+        "line": 38,
+        "name": "append",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "41cbe196add44350b310142075232783980a72a198f10d157e04359a59a25495",
+      "repositories": 2
+    },
+    {
+      "name": "00029",
+      "start": {
+        "target": "apache--calcite/redis/src/main/java/redis/embedded/util/JarUtil.java",
+        "line": 34,
+        "name": "extractExecutableFromJar",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "e2a00d398d8c87da28faeef9599e4568bbdecc9e014c1f48813f351a352c75cc",
+      "repositories": 2
+    },
+    {
+      "name": "00030",
+      "start": {
+        "target": "spring-projects--spring-kafka/spring-kafka/src/main/java/org/springframework/kafka/support/JsonKafkaHeaderMapper.java",
+        "line": 419,
+        "name": "decodeValue",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "6b1ff614ac143f21acbede184f6316f7a9d373e6a26e34451b7e6b3b77be3996",
+      "repositories": 3
+    },
+    {
+      "name": "00031",
+      "start": {
+        "target": "spring-projects--spring-data-jpa/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/JpaQueryExecution.java",
+        "line": 287,
+        "name": "doExecute",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "7e49ba717f6badd224ff3be73a8e36f3b0038a5798d2655876136c2343086901",
+      "repositories": 2
+    },
+    {
+      "name": "00032",
+      "start": {
+        "target": "spring-projects--spring-data-redis/src/main/java/org/springframework/data/redis/annotation/RedisListenerAnnotationBeanPostProcessor.java",
+        "line": 174,
+        "name": "postProcessAfterInitialization",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "6cc2af5f5bcad3ec57aaa163b49a8d33c49e7471895e545fbb201cc8242e06ad",
+      "repositories": 3
+    },
+    {
+      "name": "00033",
+      "start": {
+        "target": "spring-projects--spring-data-mongodb/spring-data-mongodb/src/main/java/org/springframework/data/mongodb/core/ReactiveMongoTemplate.java",
+        "line": 1702,
+        "name": "insertDocument",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "c07cbe5541f59e3a475a1557509c637e555bfe3fea42b33f3903e5376041d70b",
+      "repositories": 2
+    },
+    {
+      "name": "00034",
+      "start": {
+        "target": "apache--maven-jar-plugin/src/main/java/org/apache/maven/plugins/jar/AbstractJarMojo.java",
+        "line": 271,
+        "name": "createArchive",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "0ae388eed6081c0ce23487d5744799f129aeb53cefee33191a6430a248ee679c",
+      "repositories": 2
+    },
+    {
+      "name": "00035",
+      "start": {
+        "target": "apache--maven-resolver/maven-resolver-spi/src/main/java/org/eclipse/aether/spi/connector/transport/http/RFC9457/RFC9457Parser.java",
+        "line": 56,
+        "name": "parseStatus",
+        "specialty": "state",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "39d1f2bc1d32d98999528ec57b6b213f4fd94986534213133cfa095aae611ee2",
+      "repositories": 2
+    },
+    {
+      "name": "00036",
+      "start": {
+        "target": "apache--commons-statistics/commons-statistics-examples/examples-jmh/src/main/java/org/apache/commons/statistics/examples/jmh/descriptive/UInt128.java",
+        "line": 225,
+        "name": "toDD",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "7cf1399b5c3a5289aeec6ef33fc7a664aaecf9068e297e6705ba3c2acb6421d1",
+      "repositories": 2
+    },
+    {
+      "name": "00037",
+      "start": {
+        "target": "apache--tika/tika-readability/src/main/java/org/apache/tika/readability/Readability.java",
+        "line": 635,
+        "name": "initializeNode",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "3b6ad2e6974e2d65604a74d2e5c1956a5b68e215bcdacb1f1c52ae04131cf024",
+      "repositories": 2
+    },
+    {
+      "name": "00038",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-core/src/main/java/reactor/netty/tcp/TcpResources.java",
+        "line": 177,
+        "name": "disposeLater",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "18a7a191960321b9cac4601f4693022d7661c9969172d5b77374715c10e54fc8",
+      "repositories": 2
+    },
+    {
+      "name": "00039",
+      "start": {
+        "target": "apache--maven-shared-utils/src/main/java/org/apache/maven/shared/utils/logging/AnsiMessageBuilder.java",
+        "line": 36,
+        "name": "AnsiMessageBuilder",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "91580bf724dc018ab254c91b774d116fa65f64783c74c701a161b4f1b20387a4",
+      "repositories": 2
+    },
+    {
+      "name": "00040",
+      "start": {
+        "target": "apache--commons-text/src/main/java/org/apache/commons/text/WordUtils.java",
+        "line": 450,
+        "name": "swapCase",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "7090591f2910657492bc3121413efcee20c0a3196bd31ed3a1b6c716b20cc8dc",
+      "repositories": 5
+    },
+    {
+      "name": "00041",
+      "start": {
+        "target": "google--truth/refactorings/src/main/java/com/google/common/truth/refactorings/CorrespondenceSubclassToFactoryCall.java",
+        "line": 531,
+        "name": "findChildOfStrictlyEnclosing",
+        "specialty": "state",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "cb2ad420fcade53df7eaca901788b3475c79d314364978b466abba31fd30a40a",
+      "repositories": 3
+    },
+    {
+      "name": "00042",
+      "start": {
+        "target": "apache--parquet-java/parquet-avro/src/main/java/org/apache/parquet/avro/AvroWriteSupport.java",
+        "line": 262,
+        "name": "writeRecordFields",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "26430585bc8ab3ccc5b4cbdc996165f4e708d237ab11385cb6794d793badf424",
+      "repositories": 2
+    },
+    {
+      "name": "00043",
+      "start": {
+        "target": "assertj--assertj/assertj-core/src/main/java/org/assertj/core/api/junit/jupiter/SoftAssertionsExtension.java",
+        "line": 212,
+        "name": "isAnnotatedConcurrent",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "5e594bfbf82e50d9e547aa38e58c5901d236f2ac2d2f9021b72def558228dc1e",
+      "repositories": 3
+    },
+    {
+      "name": "00044",
+      "start": {
+        "target": "apache--logging-log4j2/log4j-to-slf4j/src/main/java/org/apache/logging/slf4j/MDCContextMap.java",
+        "line": 60,
+        "name": "removeAll",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "9cba6be0d39a9b153cd18075834e85ccbdb91ebd8cf9831990ff3a781e000cc3",
+      "repositories": 4
+    },
+    {
+      "name": "00045",
+      "start": {
+        "target": "apache--maven-assembly-plugin/src/main/java/org/apache/maven/plugins/assembly/filter/ComponentsXmlArchiverFileFilter.java",
+        "line": 144,
+        "name": "isSelected",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "c42b0cdcd60d20c2c74092b1185b881aa9249c1d8209f8625e7d28c130be2702",
+      "repositories": 2
+    },
+    {
+      "name": "00046",
+      "start": {
+        "target": "apache--pdfbox/tools/src/main/java/org/apache/pdfbox/tools/PDFSplit.java",
+        "line": 91,
+        "name": "call",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "d89a21f37a61f9495ba5e033a8a36072ece0b7be8e05d56b009283dc889c9e2b",
+      "repositories": 4
+    },
+    {
+      "name": "00047",
+      "start": {
+        "target": "spring-projects--spring-webflow/spring-faces/src/main/java/org/springframework/faces/security/FaceletsAuthorizeTag.java",
+        "line": 97,
+        "name": "setIfNotGranted",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "640f439cb5868f51d6b6abde706b0db869e9886606f89e85e0751be175ac7176",
+      "repositories": 4
+    },
+    {
+      "name": "00048",
+      "start": {
+        "target": "jhy--jsoup/src/main/java/org/jsoup/parser/TokeniserState.java",
+        "line": 494,
+        "name": "read",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "9df868dd3d1279dc0fa3e3a59d9851153f3580bef24d387acb35fbd4e997a684",
+      "repositories": 2
+    },
+    {
+      "name": "00049",
+      "start": {
+        "target": "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/ser/InstantSerializer.java",
+        "line": 38,
+        "name": "serialize",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "aedf76490d39d742eaf8551c475724a018aa742d73b1537be32a16223404781b",
+      "repositories": 2
+    },
+    {
+      "name": "00050",
+      "start": {
+        "target": "apache--commons-beanutils/src/main/java/org/apache/commons/beanutils2/converters/AbstractConverter.java",
+        "line": 68,
+        "name": "toLowerCase",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "ed3d12ea642e2546c0197951ba70d005803114c84946c5e7a9c9962ab57315b3",
+      "repositories": 4
+    },
+    {
+      "name": "00051",
+      "start": {
+        "target": "apache--kafka/connect/runtime/src/main/java/org/apache/kafka/connect/util/LoggingContext.java",
+        "line": 205,
+        "name": "close",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "98a11ac39a5f777e3847ce17b0f153de6df2fe3f2a7fed42a55de73644308656",
+      "repositories": 2
+    },
+    {
+      "name": "00052",
+      "start": {
+        "target": "apache--maven-dependency-plugin/src/main/java/org/apache/maven/plugins/dependency/utils/ResolverUtil.java",
+        "line": 153,
+        "name": "collectDependencies",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "666cf40e5789afb3c12c1e046fb160f7ed2230d3c00638e4e678ba1b88418d2f",
+      "repositories": 3
+    },
+    {
+      "name": "00053",
+      "start": {
+        "target": "apache--commons-logging/src/main/java/org/apache/commons/logging/impl/Slf4jLogFactory.java",
+        "line": 320,
+        "name": "release",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "50b2e074f54e6b1747e706ff501cdd11ed58273d18c6376daaa47e75439f5f74",
+      "repositories": 4
+    },
+    {
+      "name": "00054",
+      "start": {
+        "target": "google--error-prone/core/src/main/java/com/google/errorprone/refaster/annotation/RequiredAnnotationProcessor.java",
+        "line": 79,
+        "name": "validateElement",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "72e7112478356c0dcdc4bd92b5d80fcb66eb4fd83166805c0d6a8e3c23b8c4be",
+      "repositories": 2
+    },
+    {
+      "name": "00055",
+      "start": {
+        "target": "apache--commons-geometry/commons-geometry-examples/examples-jmh/src/main/java/org/apache/commons/geometry/examples/jmh/euclidean/Bounds3DPerformance.java",
+        "line": 91,
+        "name": "setup",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "08bf5037a2aa6878c87559ecea84c6dbe4c940a9fdeefeead99ec6dfd85f12ba",
+      "repositories": 2
+    },
+    {
+      "name": "00056",
+      "start": {
+        "target": "apache--maven-javadoc-plugin/src/main/java/org/apache/maven/plugins/javadoc/AbstractJavadocMojo.java",
+        "line": 2932,
+        "name": "getTagletPath",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "63e0e9e044d3337311d8b7a01c31f8fcffda034375476d48654d4649072aa9dc",
+      "repositories": 2
+    },
+    {
+      "name": "00057",
+      "start": {
+        "target": "apache--maven-antrun-plugin/src/main/java/org/apache/maven/plugins/antrun/AntRunMojo.java",
+        "line": 510,
+        "name": "writeTargetToProjectFile",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "02644c5e32f7ad9a7eb53841860eeb19549e880f786335f947d7c0a0d4cbfab4",
+      "repositories": 3
+    },
+    {
+      "name": "00058",
+      "start": {
+        "target": "spring-projects--spring-ws/spring-ws-core/src/main/java/org/springframework/ws/support/BoundedInputStream.java",
+        "line": 35,
+        "name": "BoundedInputStream",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "70abbabcbd3d45b8b8d9cde9429ec8a1b1083269449449997380f054fb0b6880",
+      "repositories": 2
+    },
+    {
+      "name": "00059",
+      "start": {
+        "target": "FasterXML--jackson-modules-base/blackbird/src/main/java/tools/jackson/module/blackbird/codegen/ReaderCodegen.java",
+        "line": 113,
+        "name": "generate",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "d5366801806824274ad2bcac520d3a388d9d032d301d2501d3fec25841b026e0",
+      "repositories": 2
+    },
+    {
+      "name": "00060",
+      "start": {
+        "target": "apache--commons-net/src/main/java/org/apache/commons/net/ftp/FTPSClient.java",
+        "line": 338,
+        "name": "closeSockets",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "b7f40ca60e2d0499ad197ddc7e7538db32670f17a760c060ab85643298e27711",
+      "repositories": 3
+    },
+    {
+      "name": "00061",
+      "start": {
+        "target": "apache--commons-bcel/src/main/java/org/apache/bcel/util/BCELifier.java",
+        "line": 460,
+        "name": "visitJavaClass",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "9f8930830cb26309e8bec82f8937cef455be5f5c884e4a35041fed744ca5e44b",
+      "repositories": 2
+    },
+    {
+      "name": "00062",
+      "start": {
+        "target": "junit-team--junit-framework/junit-vintage-engine/src/main/java/org/junit/vintage/engine/execution/RunListenerAdapter.java",
+        "line": 153,
+        "name": "findParent",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "b61d4b363b52f91358834c145cd4cf9564c7e4f4fc5db23f92e4a6483be8c9d1",
+      "repositories": 4
+    },
+    {
+      "name": "00063",
+      "start": {
+        "target": "apache--maven-archiver/src/main/java/org/apache/maven/archiver/MavenArchiver.java",
+        "line": 425,
+        "name": "handleExtensions",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "89a9e2a888cb8ca30a0bcccf8cb5f539ce0d37c566531ce67ddff6611a01c289",
+      "repositories": 4
+    },
+    {
+      "name": "00064",
+      "start": {
+        "target": "jOOQ--jOOQ/jOOQ-jackson3-extensions/src/main/java/org/jooq/jackson3/extensions/converters/AbstractToJacksonConverter.java",
+        "line": 84,
+        "name": "to",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "8fbe70f652503df7cb50700fa4e94d54a8b26920cfa3179ae31b3c2d35c79537",
+      "repositories": 4
+    },
+    {
+      "name": "00065",
+      "start": {
+        "target": "spring-projects--spring-retry/src/main/java/org/springframework/retry/interceptor/StatefulRetryOperationsInterceptor.java",
+        "line": 146,
+        "name": "invoke",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "8b6f4afac3ac14e3ee609b71cb4fb4a1ee4aaca7877aa9d34826241f88abd578",
+      "repositories": 3
+    },
+    {
+      "name": "00066",
+      "start": {
+        "target": "apache--maven-compiler-plugin/src/main/java/org/apache/maven/plugin/compiler/AbstractCompilerMojo.java",
+        "line": 1744,
+        "name": "resolveProcessorPathEntries",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "12160e4806f63c7d81a07b0810ba649182334f54862eb03aad7939025f2e4079",
+      "repositories": 2
+    },
+    {
+      "name": "00067",
+      "start": {
+        "target": "eclipse-collections--eclipse-collections/jmh-tests/src/main/java/org/eclipse/collections/impl/jmh/FunctionalInterfaceTest.java",
+        "line": 78,
+        "name": "setUp_megamorphic",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "94e8927d3844d36e8b9903b9926b3f0119fb09d0573b7ad90aeb3298389fb41f",
+      "repositories": 2
+    },
+    {
+      "name": "00068",
+      "start": {
+        "target": "apache--maven-war-plugin/src/main/java/org/apache/maven/plugins/war/util/WarUtils.java",
+        "line": 37,
+        "name": "getArtifact",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "9f920be4749723af1f72f79610a866c4296bbdd519bcb9e2d5f183942959a82a",
+      "repositories": 5
+    },
+    {
+      "name": "00069",
+      "start": {
+        "target": "apache--commons-math/commons-math-legacy/src/main/java/org/apache/commons/math4/legacy/stat/descriptive/SummaryStatistics.java",
+        "line": 283,
+        "name": "clear",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "8dd052a02f0223a59b5f63eb058407c5e06d6d70223fb7fa25eb7404ad4b1d53",
+      "repositories": 2
+    },
+    {
+      "name": "00070",
+      "start": {
+        "target": "spring-projects--spring-data-rest/spring-data-rest-webmvc/src/main/java/org/springframework/data/rest/webmvc/json/JacksonBindContext.java",
+        "line": 61,
+        "name": "getReadableProperty",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "172264f9b39104358de47f3df36ed66f5ecb2046794b2a8e4e1d60333cfd2e03",
+      "repositories": 2
+    },
+    {
+      "name": "00071",
+      "start": {
+        "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/util/StdDateFormat.java",
+        "line": 764,
+        "name": "_parseDateFromLong",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "348ce872f13bd4f5132dae66cdaee236bb96fb773d200e3170bac75e2e6557d1",
+      "repositories": 2
+    },
+    {
+      "name": "00072",
+      "start": {
+        "target": "apache--avro/lang/java/maven-plugin/src/main/java/org/apache/avro/mojo/InduceMojo.java",
+        "line": 188,
+        "name": "getClassLoader",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "f816e5e919d3991c474fe9cc3bf43adf6f24536defd7d1461fdce186e61d3f63",
+      "repositories": 4
+    },
+    {
+      "name": "00073",
+      "start": {
+        "target": "qos-ch--logback/logback-classic/src/main/java/ch/qos/logback/classic/turbo/MarkerFilter.java",
+        "line": 62,
+        "name": "setMarker",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "d041d88fb68a624a7974bba01d73732dc29a41d643426f5d58ac00d8bb284214",
+      "repositories": 4
+    },
+    {
+      "name": "00074",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-binary/cbor/src/main/java/tools/jackson/dataformat/cbor/CBORGenerator.java",
+        "line": 230,
+        "name": "CBORGenerator",
+        "specialty": "state",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "c3c70f6a322173385b7f11da35b2184a2a4d8412f895fa8bc721643067e26f87",
+      "repositories": 3
+    },
+    {
+      "name": "00075",
+      "start": {
+        "target": "spring-projects--spring-amqp/spring-rabbit/src/main/java/org/springframework/amqp/rabbit/config/NamespaceUtils.java",
+        "line": 248,
+        "name": "parseDeclarationControls",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "a8081a9b3de29f02337bb25896cbc336fd5e62b79b4395b35846eecc9504c9ec",
+      "repositories": 2
+    },
+    {
+      "name": "00076",
+      "start": {
+        "target": "apache--maven-deploy-plugin/src/main/java/org/apache/maven/plugins/deploy/DeployMojo.java",
+        "line": 400,
+        "name": "processProject",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "046fe63a1ba5086216e971799ece033543ee688ab085c633b02558d8120bb7c5",
+      "repositories": 3
+    },
+    {
+      "name": "00077",
+      "start": {
+        "target": "apache--commons-csv/src/main/java/org/apache/commons/csv/CSVPrinter.java",
+        "line": 493,
+        "name": "printRecord",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "b73e0b00fd9a099a571cf8bf4cec1763c1e15cdc77f80a6dbdf4bf47d2bef84f",
+      "repositories": 3
+    },
+    {
+      "name": "00078",
+      "start": {
+        "target": "apache--commons-configuration/src/main/java/org/apache/commons/configuration2/builder/combined/MultiFileConfigurationBuilder.java",
+        "line": 343,
+        "name": "getManagedBuilder",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "08411a93dbe28d3939ef247d7a67b466300d39b175fde8eac28057ca886305e0",
+      "repositories": 2
+    },
+    {
+      "name": "00079",
+      "start": {
+        "target": "mockito--mockito/mockito-core/src/main/java/org/mockito/internal/runners/DefaultInternalRunner.java",
+        "line": 65,
+        "name": "run",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "17898320e4c06c8a360048c9c439abd9e93b249f3240c22d9427eae12cb00f01",
+      "repositories": 2
+    },
+    {
+      "name": "00080",
+      "start": {
+        "target": "mybatis--mybatis-3/src/main/java/org/apache/ibatis/logging/log4j2/Log4j2AbstractLoggerImpl.java",
+        "line": 39,
+        "name": "Log4j2AbstractLoggerImpl",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "f4f643fe74e60b27815d7ff14785bd40ab51c80b814376038bb44f0dc0b733bf",
+      "repositories": 2
+    },
+    {
+      "name": "00081",
+      "start": {
+        "target": "spring-projects--spring-framework/spring-webflux/src/main/java/org/springframework/web/reactive/handler/AbstractHandlerMapping.java",
+        "line": 209,
+        "name": "initApiVersion",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "d76947954f36d4079c122e5a78adf922e07d82fd368ae448570f766f37854ce8",
+      "repositories": 3
+    },
+    {
+      "name": "00082",
+      "start": {
+        "target": "spring-projects--spring-data-commons/src/main/java/org/springframework/data/util/KotlinBeanInfoFactory.java",
+        "line": 161,
+        "name": "specialize",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "fd895240f2f6eab6cfb172bb70c567e68746bc0ce38191e28ac3ab3955ae8547",
+      "repositories": 2
+    },
+    {
+      "name": "00083",
+      "start": {
+        "target": "apache--maven-site-plugin/src/main/java/org/apache/maven/plugins/site/descriptor/AbstractSiteDescriptorMojo.java",
+        "line": 99,
+        "name": "prepareSiteModel",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "44d1b46c90f80de94a84d8ce028654642b7fa805e53590c307f2bbfa26195e96",
+      "repositories": 4
+    },
+    {
+      "name": "00084",
+      "start": {
+        "target": "apache--commons-imaging/src/main/java/org/apache/commons/imaging/bytesource/ByteSource.java",
+        "line": 135,
+        "name": "getByteArray",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "aaa5feed75cebd68c36c0e44badbbe0c7de59b791bcf0f2e17b9cfd0295ffc78",
+      "repositories": 2
+    },
+    {
+      "name": "00085",
+      "start": {
+        "target": "apache--maven-filtering/src/main/java/org/apache/maven/shared/filtering/MavenResourcesExecution.java",
+        "line": 128,
+        "name": "MavenResourcesExecution",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "5a2e77ed68bacbe3ba379183049caa7e7c5241679a64ed12ed9f244d0af07645",
+      "repositories": 4
+    },
+    {
+      "name": "00086",
+      "start": {
+        "target": "spring-projects--spring-kafka/spring-kafka-test/src/main/java/org/springframework/kafka/test/EmbeddedKafkaKraftBroker.java",
+        "line": 216,
+        "name": "start",
+        "specialty": "contracts",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "d516b0e3816144c837ff48f63813071c59782253b6f6ee83fa0cb15e37891195",
+      "repositories": 2
+    },
+    {
+      "name": "00087",
+      "start": {
+        "target": "apache--maven-clean-plugin/src/main/java/org/apache/maven/plugins/clean/CleanMojo.java",
+        "line": 228,
+        "name": "execute",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "58a6a97edec3d70462d8c3fce8e305ad472303ec29b603521b4e829f60884567",
+      "repositories": 3
+    },
+    {
+      "name": "00088",
+      "start": {
+        "target": "apache--commons-text/src/main/java/org/apache/commons/text/lookup/DateStringLookup.java",
+        "line": 73,
+        "name": "formatDate",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "ecbc4f04d4fc7daf395ca18c8d2f875394820f8a93922a67d13cca6f36f456ec",
+      "repositories": 2
+    },
+    {
+      "name": "00089",
+      "start": {
+        "target": "FasterXML--jackson-databind/src/main/java/tools/jackson/databind/util/ClassUtil.java",
+        "line": 417,
+        "name": "closeOnFailAndThrowAsJacksonE",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "d29a91d42af5dafbdbd5216c428b3aa0a92a2c00a1b9c352c37a0493e1c39dd4",
+      "repositories": 2
+    },
+    {
+      "name": "00090",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-binary/avro/src/main/java/tools/jackson/dataformat/avro/AvroSchema.java",
+        "line": 141,
+        "name": "_schemaNamesEqual",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "9c90687b10b2c094a0e07d8cb956bacec20c4e1e3ddf154dd179089fa3d8eb7c",
+      "repositories": 3
+    },
+    {
+      "name": "00091",
+      "start": {
+        "target": "apache--parquet-java/parquet-avro/src/main/java/org/apache/parquet/avro/AvroSchemaConverter.java",
+        "line": 533,
+        "name": "visit",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "3f58e00dc9a059c3435f18c7d05d443a20efae4a6c5a7653c304b0d927369a5f",
+      "repositories": 3
+    },
+    {
+      "name": "00092",
+      "start": {
+        "target": "mybatis--spring/src/main/java/org/mybatis/spring/SqlSessionUtils.java",
+        "line": 186,
+        "name": "closeSqlSession",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "0ce9a6010ff337a6f495034979a4485e4106245f8a2b46ffefb3d8b617367c90",
+      "repositories": 2
+    },
+    {
+      "name": "00093",
+      "start": {
+        "target": "apache--arrow-java/flight/flight-integration-tests/src/main/java/org/apache/arrow/flight/integration/tests/IntegrationTestClient.java",
+        "line": 56,
+        "name": "IntegrationTestClient",
+        "specialty": "invariants",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "47323002ee2ab8b2b814693c45f083ea46cacdbdd903036691c29c456e52a26f",
+      "repositories": 2
+    },
+    {
+      "name": "00094",
+      "start": {
+        "target": "google--truth/refactorings/src/main/java/com/google/common/truth/refactorings/FailWithFacts.java",
+        "line": 62,
+        "name": "matchMethodInvocation",
+        "specialty": "state",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "6b52c6cb5e90b206fcb709154f839cb1af28f05302e25a3e0ad4b16a2b452679",
+      "repositories": 2
+    },
+    {
+      "name": "00095",
+      "start": {
+        "target": "FasterXML--jackson-dataformats-text/csv/src/main/java/tools/jackson/dataformat/csv/CsvParser.java",
+        "line": 1055,
+        "name": "_handleObjectRowEnd",
+        "specialty": "state",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "a2887a6bae190d0167b91fa64587f6faba53558118c8ffe8bdd73169cfda62a7",
+      "repositories": 2
+    },
+    {
+      "name": "00096",
+      "start": {
+        "target": "reactor--reactor-netty/reactor-netty-http/src/main/java/reactor/netty/http/client/HttpClientOperations.java",
+        "line": 558,
+        "name": "sendUsing",
+        "specialty": "inconsistent",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "4cf794cde7f319c230e20b34eee5b057c9cab032de07ed9fc08df257188fc630",
+      "repositories": 2
+    },
+    {
+      "name": "00097",
+      "start": {
+        "target": "apache--avro/lang/java/tools/src/main/java/org/apache/avro/tool/TetherTool.java",
+        "line": 58,
+        "name": "run",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "064dae7575f738b2362de756d9fdd95ee4452fe83538a32d62d44a3b3729b5a4",
+      "repositories": 2
+    },
+    {
+      "name": "00098",
+      "start": {
+        "target": "apache--maven/compat/maven-resolver-provider/src/main/java/org/apache/maven/repository/internal/DefaultVersionResolver.java",
+        "line": 234,
+        "name": "readVersions",
+        "specialty": "money",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "92126d5cb3e549653be4804dde40e67a350f8177b380d12bc5cc4e93a4340a8e",
+      "repositories": 2
+    },
+    {
+      "name": "00099",
+      "start": {
+        "target": "apache--commons-fileupload/commons-fileupload2-core/src/main/java/org/apache/commons/fileupload2/core/FileItemInputIteratorImpl.java",
+        "line": 261,
+        "name": "init",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "43b9e88e050725856bcf5752a02395b6c0f9b45439d8d5bb2be57603392078da",
+      "repositories": 2
+    },
+    {
+      "name": "00100",
+      "start": {
+        "target": "apache--maven-war-plugin/src/main/java/org/apache/maven/plugins/war/AbstractWarMojo.java",
+        "line": 482,
+        "name": "buildWebapp",
+        "specialty": "failure",
+        "intent": "boundary",
+        "fallback": false
+      },
+      "hash": "adaa08d0f1f7b92d16cfa33830dcf624284ca963801b3c634aacbe5c864d40dc",
+      "repositories": 2
+    }
+  ],
+  "focused": true,
+  "notesThrough": 0,
+  "graphVersion": 1
+}

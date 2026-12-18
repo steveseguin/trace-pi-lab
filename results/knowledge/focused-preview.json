@@ -1,0 +1,14 @@
+{
+  "folder": "private/map/focused",
+  "generation": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+  "files": 60818,
+  "lines": 10715374,
+  "repositories": 113,
+  "reused": 60818,
+  "parseFailures": 47,
+  "ruleClaims": 135277,
+  "starts": 100,
+  "multiRepositoryPackets": 82,
+  "setupTokens": 0,
+  "providerCalls": 0
+}

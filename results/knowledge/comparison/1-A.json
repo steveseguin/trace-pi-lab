@@ -1,0 +1,98 @@
+{
+  "variant": "single",
+  "case": 1,
+  "start": {
+    "target": "orders/Order.java",
+    "line": 5
+  },
+  "characters": 1893,
+  "paths": [
+    "orders/Order.java"
+  ],
+  "promptDigest": "cbd68fe657dde1daab6b4aaaf4d00da570bc0dc5f9d2a83e418daae267290a38",
+  "notes": 0,
+  "arm": "v2",
+  "caseHash": "e727f8b37b67130eba0bd44c026da17f063a3788db316cf07d3fa89b50d0b344",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5"
+  },
+  "verdict": "bug",
+  "findings": [
+    {
+      "title": "missing seconds-to-milliseconds conversion",
+      "priority": "P2",
+      "trigger": "delaySeconds input",
+      "behavior": "expected 60000ms for 60s input, observed 60ms",
+      "impact": "schedule delay off by factor 1000",
+      "test": "reproduction with delaySeconds=60 expected 60000",
+      "id": "c997d0fa6ae48b04018bb14954eede50d36dca87c9a0498ce24d4f8af95b507a",
+      "evidence": [
+        {
+          "path": "orders/Order.java",
+          "line": 6,
+          "revision": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+          "quote": "        return Queue.enqueue(delaySeconds);"
+        }
+      ],
+      "state": "candidate"
+    }
+  ],
+  "refuted": [],
+  "summary": "failure",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 8.727,
+        "cpuSeconds": 0.96,
+        "peakRssMiB": 153.69,
+        "peakPssMiB": 127.01,
+        "samples": 111,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 365,
+      "seconds": 8.737,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 1831,
+      "inputTokens": 776,
+      "outputTokens": 1055,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 947,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "ea9368a304db84bb36c6c58cde8b36b8bbecc1901732f325288cca7eb38a31b6",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "money",
+  "index": {
+    "focused": true,
+    "omitted": 0,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 8.738,
+  "tokens": 1831,
+  "metered": true
+}

@@ -1,0 +1,41 @@
+{
+  "corpus": {
+    "generation": "3257c53fe9f5133a261375f02f014e1ca2289b08721cbb82b800eca44fc434c5",
+    "version": 1,
+    "operations": 556096,
+    "links": 436538,
+    "crossRepository": 18732,
+    "possibleContradictions": 0,
+    "buildSeconds": 26.941,
+    "setupTokens": 0,
+    "cached": false,
+    "addedBytes": 152449024,
+    "peakRSSKiB": 96628
+  },
+  "flink": {
+    "generation": "3a2b10838f00ee5577c68364cbaacfe2364bce499c7fda1e45fcc4372a72c121",
+    "version": 1,
+    "operations": 80871,
+    "links": 61255,
+    "crossRepository": 0,
+    "possibleContradictions": 0,
+    "buildSeconds": 3.923,
+    "setupTokens": 0,
+    "cached": false,
+    "addedBytes": 22945792,
+    "peakRSSKiB": 34128
+  },
+  "jackson": {
+    "generation": "4925a317db1c7a66183d979ad51733e849cc17325f20b2ae2662829e9c434757",
+    "version": 1,
+    "operations": 19081,
+    "links": 14950,
+    "crossRepository": 724,
+    "possibleContradictions": 0,
+    "buildSeconds": 0.753,
+    "setupTokens": 0,
+    "cached": false,
+    "addedBytes": 4644864,
+    "peakRSSKiB": 30856
+  }
+}

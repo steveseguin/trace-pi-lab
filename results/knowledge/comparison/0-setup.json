@@ -1,0 +1,119 @@
+{
+  "variant": "single",
+  "case": 0,
+  "start": {
+    "target": "schedule/Queue.java",
+    "line": 4
+  },
+  "characters": 2985,
+  "paths": [
+    "schedule/Queue.java",
+    "orders/Order.java",
+    "journal/Log.java"
+  ],
+  "promptDigest": "81e2fc535fe11a4df0fa89ff21623bc32e9f7df0ade0d9a99952af907b574bc6",
+  "notes": 0,
+  "note": {
+    "does": "schedule passes delaySeconds to enqueue which expects delayMillis; enqueue multiplies by 1000 then passes to Log.record which returns the value",
+    "line": 5,
+    "unknown": "whether the multiplication by 1000 is intentional or a redundant artifact"
+  },
+  "arm": "v2",
+  "caseHash": "d2775a87928199ee6882c1655e2d8612d55a0aafd10069aa3ab0681718b14e91",
+  "revisions": {
+    "orders": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+    "schedule": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+    "journal": "4fab2646815ad0ca3d049221b77102ab6358f006"
+  },
+  "verdict": "bug",
+  "findings": [
+    {
+      "title": "parameter name/value mismatch",
+      "priority": "P2",
+      "trigger": "schedule(60) passes 60 seconds as delayMillis to enqueue",
+      "behavior": "enqueue multiplies by 1000 yielding 60000, which is correct for ms but the code intent is unclear",
+      "impact": "functional correctness depends on caller correctly passing seconds as milliseconds proxy",
+      "test": "reproduction: schedule(30) returns 30000 as expected; schedule(1) returns 1000 as expected",
+      "id": "1e260d19070f7814f5a039a27c6884d8e5479ac9e73877a3f2f362d0353bb527",
+      "evidence": [
+        {
+          "path": "schedule/Queue.java",
+          "line": 5,
+          "revision": "7a702f36d97bade10f720d0bf9b9fc87e19e8f2b",
+          "quote": "        return Log.record(delayMillis * 1000);"
+        },
+        {
+          "path": "orders/Order.java",
+          "line": 6,
+          "revision": "c9fb6be8269cb98044c66329e35a9f92b1c2b3a5",
+          "quote": "        return Queue.enqueue(delaySeconds);"
+        },
+        {
+          "path": "journal/Log.java",
+          "line": 5,
+          "revision": "4fab2646815ad0ca3d049221b77102ab6358f006",
+          "quote": "        return millis;"
+        }
+      ],
+      "state": "candidate"
+    }
+  ],
+  "refuted": [],
+  "summary": "unit mismatch in Queue.enqueue parameter usage",
+  "stages": [
+    {
+      "resources": {
+        "seconds": 9.9,
+        "cpuSeconds": 1.03,
+        "peakRssMiB": 145.45,
+        "peakPssMiB": 118.72,
+        "samples": 126,
+        "processes": 3
+      },
+      "status": "ok",
+      "format": "strict",
+      "answerCharacters": 912,
+      "seconds": 9.91,
+      "turns": 1,
+      "httpResponses": 1,
+      "lastStatus": 200,
+      "retryAfter": 0,
+      "tools": {},
+      "opened": 0,
+      "skillRead": false,
+      "errors": 0,
+      "repeated": 0,
+      "tokens": 2359,
+      "inputTokens": 1101,
+      "outputTokens": 1258,
+      "cached": 0,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 1023,
+      "budget": {
+        "seconds": 120,
+        "idle": 75,
+        "tools": 20,
+        "turns": 1,
+        "tokens": 64000,
+        "output": 4096,
+        "reasoning": 1024,
+        "thinking": true,
+        "interval_ms": 10000
+      },
+      "promptHash": "10a7e5760752ace98232fbc85f18e634ca527d20f09ee7205330b0b5864accb0",
+      "stage": "hypothesis"
+    }
+  ],
+  "specialty": "invariants",
+  "index": {
+    "focused": true,
+    "omitted": null,
+    "challenge": false,
+    "compact": true,
+    "investigator": "journey",
+    "check": "Check the selected method. Trace the legal input to its final output. Treat every prior claim as untrusted."
+  },
+  "seconds": 9.911,
+  "tokens": 2359,
+  "metered": true
+}
