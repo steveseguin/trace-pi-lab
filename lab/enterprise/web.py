@@ -52,6 +52,7 @@ def app_for(db, config, port):
             "path",
             "line",
             "live",
+            "memory",
         }:
             abort(400)
         try:

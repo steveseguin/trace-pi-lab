@@ -63,7 +63,14 @@ def investigate(conn, c, selection, p, trial, seconds):
         "v2",
         variant="single",
         trial=trial,
-        limit=replace(LIMIT, seconds=min(seconds, LIMIT.seconds), turns=1),
+        limit=replace(
+            LIMIT,
+            seconds=min(seconds, LIMIT.seconds),
+            idle=135
+            if c.get("profile", {}).get("model") == pi.GLM_FLASH
+            else LIMIT.idle,
+            turns=1,
+        ),
         prepared=(
             files,
             p["excerpts"],
@@ -138,8 +145,37 @@ def report(conn, run):
         "accounted": all(x.get("metered") is True for x in entries)
         and bool(entries)
         and params["live"],
+        "duplicatesAvoided": sum("memory" in x for x in entries),
+        "priorTokens": sum(
+            x.get("memory", {}).get("originalTokens", 0) for x in entries
+        ),
         "assessment": "INCONCLUSIVE",
         "verified": 0,
+    }
+
+
+def recall(conn, key, gen):
+    row = conn.execute(
+        """select m.run,m.position,m.proof,a.result from memory m
+        join attempts a on a.run=m.run and a.position=m.position and a.gen=m.gen
+        where m.key=? and m.gen=?""",
+        (key, gen),
+    ).fetchone()
+    if row is None:
+        return None
+    prior = json.loads(row["result"])
+    require(
+        digest(prior) == row["proof"]
+        and prior["metered"]
+        and prior["verdict"] in ("clean", "bug"),
+        "invalid memory origin",
+    )
+    return {
+        "key": key,
+        "run": row["run"],
+        "position": row["position"],
+        "proof": row["proof"],
+        "originalTokens": prior["tokens"],
     }
 
 
@@ -153,6 +189,7 @@ def execute(
     seconds=180,
     live=False,
     hosted=False,
+    memory=False,
     change=None,
     trial=engine.trial,
 ):
@@ -182,8 +219,13 @@ def execute(
             and len(change["diff"]) <= 20000,
             "invalid review change",
         )
+    require(
+        type(memory) is bool and (not memory or live),
+        "memory requires a live operator run",
+    )
     params = {
         "policyVersion": 3,
+        "memory": memory,
         "seed": seed,
         "count": count,
         "policy": policy,
@@ -219,11 +261,37 @@ def execute(
         if conn.execute("select paused from runs where run=?", (run,)).fetchone()[0]:
             stop = "paused"
             break
-        if deadline <= time.time() or live and spent + LIMIT.tokens > tokens:
+        if deadline <= time.time():
             stop = "budget"
             break
         p = packet(conn, selection["target"], selection["line"], gen)
-        if live:
+        key = digest(
+            [
+                gen,
+                params["policyVersion"],
+                policy,
+                model,
+                port,
+                p,
+                selection["line"],
+                selection.get("diff"),
+            ]
+        )
+        cached = recall(conn, key, gen) if memory else None
+        if cached:
+            result = {
+                "memory": cached,
+                "verdict": "duplicate",
+                "tokens": 0,
+                "metered": True,
+                "findings": [],
+                "excerpts": p["excerpts"],
+                "summary": "See prior investigation. No new model decision.",
+            }
+        elif live:
+            if spent + LIMIT.tokens > tokens or deadline <= time.time():
+                stop = "budget"
+                break
             with conn:
                 conn.execute(
                     "insert into attempts values(?,?,?,?)",
@@ -257,6 +325,15 @@ def execute(
                 "replace into attempts values(?,?,?,?)",
                 (run, gen, i, json.dumps(result)),
             )
+            if (
+                memory
+                and result.get("metered")
+                and result["verdict"] in ("clean", "bug")
+            ):
+                conn.execute(
+                    "insert or ignore into memory values(?,?,?,?,?)",
+                    (key, gen, run, i, digest(result)),
+                )
         if live and not result["metered"]:
             stop = "incomplete accounting"
             break
@@ -279,6 +356,21 @@ def verify(conn, bundle):
             a.get("excerpts", a.get("packet", {}).get("excerpts")) == p["excerpts"],
             "packet mismatch",
         )
+        if "memory" in a:
+            params = original["parameters"]
+            key = digest(
+                [
+                    gen,
+                    params["policyVersion"],
+                    params["policy"],
+                    params["model"],
+                    params["port"],
+                    p,
+                    s["line"],
+                    s.get("diff"),
+                ]
+            )
+            require(recall(conn, key, gen) == a["memory"], "memory mismatch")
         for f in a.get("findings", []):
             for e in f["evidence"]:
                 text = conn.execute(

@@ -107,6 +107,11 @@ def main():
                 "--policy", choices=("targeted", "uniform"), default="targeted"
             )
         p.add_argument("--live", action="store_true")
+        p.add_argument(
+            "--memory",
+            action="store_true",
+            help="reuse exact reviewed inputs in this operator database",
+        )
         p.add_argument("--allow-hosted", dest="hosted", action="store_true")
         p.add_argument("--seconds", type=int, default=180)
         p.add_argument("--tokens", type=int, default=64000)

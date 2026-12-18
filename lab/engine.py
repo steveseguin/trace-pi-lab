@@ -216,6 +216,11 @@ def trial(
             "chat_template_kwargs": {"enable_thinking": False},
             "temperature": 0.2,
         }
+    elif model == pi.GLM_FLASH and local_port is None and packet_only:
+        selected["samplingParams"] = {
+            "reasoning_effort": "low",
+            "chat_template_kwargs": {"clear_thinking": True},
+        }
     elif budget.reasoning >= 0 and model != "qwen/qwen4-35b-a3b":
         selected["samplingParams"] = {"reasoning_budget": budget.reasoning}
     conf.write_text(json.dumps(config))

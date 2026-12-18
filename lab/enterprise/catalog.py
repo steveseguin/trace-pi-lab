@@ -49,6 +49,7 @@ create table if not exists spans(id integer primary key,blob text,start int,end 
 create index if not exists locations on spans(blob,start);
 create table if not exists terms(term text,id int,primary key(term,id)) without rowid;
 create index if not exists lookup on terms(id);
+create table if not exists memory(key text primary key,gen text,run text,position int,proof text);
 create table if not exists attempts(run text,gen text,position int,result text,primary key(run,position));
 create table if not exists runs(run text primary key,gen text,parameters text,started real,paused int);
 """
