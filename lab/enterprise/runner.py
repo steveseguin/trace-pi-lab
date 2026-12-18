@@ -270,7 +270,7 @@ def execute(
         "invalid worker limits",
     )
     params = {
-        "policyVersion": 4,
+        "policyVersion": 5,
         "memory": memory,
         "challenge": challenge,
         "compact": compact,
@@ -381,7 +381,9 @@ def execute(
             if selection is None:
                 stop = "exhausted"
                 continue
-            p = packet(conn, selection["target"], selection["line"], gen)
+            p = packet(
+                conn, selection["target"], selection["line"], gen, directional=True
+            )
             key = digest(
                 [
                     gen,
@@ -475,7 +477,13 @@ def verify(conn, bundle):
     )
     for a in original["attempts"]:
         s = a["start"]
-        p = packet(conn, s["target"], s["line"], gen)
+        p = packet(
+            conn,
+            s["target"],
+            s["line"],
+            gen,
+            directional=original["parameters"]["policyVersion"] >= 5,
+        )
         require(
             a.get("excerpts", a.get("packet", {}).get("excerpts")) == p["excerpts"],
             "packet mismatch",

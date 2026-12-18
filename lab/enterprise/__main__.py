@@ -60,7 +60,7 @@ def apply(conn, op, config=None, **values):
         rollback(conn, values["generation"])
         return coverage(conn)
     if op == "query":
-        return packet(conn, values["path"], int(values["line"]))
+        return packet(conn, values["path"], int(values["line"]), directional=True)
     if op in ("explore", "review"):
         require(
             (op == "review") == ("change" in values),

@@ -168,7 +168,13 @@ def starts(conn, gen, seed, count, policy):
         }
 
 
-def neighbors(conn, gen, uid):
+def neighbors(conn, gen, uid, directional=False):
+    def roles(details, member):
+        d = json.loads(details)
+        return member in d.get("implements", []), any(
+            k == member for k, _ in d.get("invokes", [])
+        )
+
     for (term,) in conn.execute(
         "select term from terms where id=? order by term", (uid,)
     ):
@@ -183,19 +189,31 @@ def neighbors(conn, gen, uid):
         }[kind]
         if weight <= 5 and len(value) < 4:
             continue
+        check = directional and kind == "member"
         rows = conn.execute(
-            """select f.path,s.id,s.start,s.end,s.name,s.specialty,f.active
+            """select f.path,s.id,s.start,s.end,s.name,s.specialty,f.active,case when ? then s.details end as binding
             from terms t join spans s on s.id=t.id join files f on f.blob=s.blob
             where t.term=? and t.id!=? and f.gen=? and f.active is not 0 limit 65""",
-            (term, uid, gen),
+            (check, term, uid, gen),
         ).fetchall()
         if len(rows) > 64:
             continue
+        if check and rows:
+            declared, invoked = roles(
+                conn.execute("select details from spans where id=?", (uid,)).fetchone()[
+                    0
+                ],
+                value,
+            )
         for row in rows:
+            if check:
+                declaration, invocation = roles(row["binding"], value)
+                if not (declared and invocation or invoked and declaration):
+                    continue
             yield row, weight, term
 
 
-def packet(conn, path, line, gen=None):
+def packet(conn, path, line, gen=None, *, directional=False):
     gen, c = pin(conn, gen)
     first = conn.execute(
         """select f.path,s.id,s.start,s.end,s.name,s.specialty,f.active
@@ -211,7 +229,7 @@ def packet(conn, path, line, gen=None):
         for parent, _ in selected[:4] if depth else selected:
             if depth and parent == first:
                 continue
-            for row, weight, term in neighbors(conn, gen, parent["id"]):
+            for row, weight, term in neighbors(conn, gen, parent["id"], directional):
                 key = row["path"], row["id"]
                 if key in used:
                     continue
