@@ -47,8 +47,8 @@ def plan():
     }
 
 
-def request(case, p):
-    packet, rows, *_ = case_data(case)
+def request(case, p, materialize=case_data):
+    packet, rows, *_ = materialize(case)
     if rows:
         packet += (
             "\nCalculated observations [x, after first, after second, final]. These are implementation values only.\n"
@@ -57,7 +57,7 @@ def request(case, p):
     return LEAD + PROMPTS[p] + "\n" + packet + "\n" + SCHEMA
 
 
-def evaluate(name, case, p):
+def evaluate(name, case, p, materialize=case_data):
     model = MODELS[name]
     effort = settings(name, p)
     with tempfile.TemporaryDirectory() as tmp:
@@ -75,7 +75,7 @@ def evaluate(name, case, p):
         )
         m, r = trial(
             path,
-            request(case, p),
+            request(case, p, materialize),
             time.time() + 95,
             budget,
             model=model,
@@ -89,7 +89,7 @@ def evaluate(name, case, p):
     }
     if r:
         safe["verdict"] = r["verdict"]
-    _, _, truth, kind = case_data(case)
+    _, _, truth, kind = materialize(case)
     return {
         "name": case[0],
         "fault": case[1],

@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "5.6-luna": 0,
+    "6-luna": 1,
+    "6.1-terra": 1
+  },
+  "order": [
+    "4a5df6a26dd0b47d14b2564179e42f963364edc33c21362496850cf8f69c01d4",
+    "512893a7c5a15a91d2e48fe854f154e6818b85c253e323136c7043c0cc8c2999",
+    "1e233f8c15340ea012bc80b67e41df23ee9aa40a7e51e1617b6393975d399586",
+    "f4707cfdf2c3d1bca5cdd17497dc9db52691efe4e8cba3acb7a91b6d6ed12234",
+    "7a96ffb871084bf25890f2fc34138d133bbf54933081407734ef654c8391599d",
+    "7b5cfa91931ab6f32e807be0793c686cd466aac56a46a020c9c4e240fe4fbbb6",
+    "a170890967128e84e3ac5292667ed7e8915ec36705c628f95c486cf561d32a28",
+    "8fd469318cc4532ef477f2b17b834ad082fbe5abdf2703d82d98bff816d0870a"
+  ],
+  "scope": "Follow-up after viewing primary results. No pooled acceptance scores."
+}
