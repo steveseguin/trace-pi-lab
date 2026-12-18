@@ -45,6 +45,19 @@ def render(db, gen, job):
         context += "\n".join(
             f"{i}|{line}" for i, line in enumerate(body[left:right].splitlines(), first)
         )
+    from .sweep import plan_id
+
+    # Leave legacy prompts unchanged for audit, including general-pass links.
+    if job["plan"] != plan_id(gen, job["hi"] == 0, "general"):
+        from . import neighbors
+
+        context += neighbors.render(db, gen, job)
+        context += (
+            "\nCheck whether the reported trigger is supported by the supplied calling code or an explicit public contract. "
+            "Follow the complete transaction and any correcting adapter to the final observable output. "
+            "Distinguish proven reachable inputs from hypothetical misuse. Use uncertain if a needed path or promise is missing. "
+            "Do not assume undocumented callers or additional deployments. Explain the critical evidence for each decision.\n"
+        )
     claims = json.loads(job["claims"])["findings"]
     return (
         "Countercheck each alleged functional defect in order. Static review only. Never execute code, review security "

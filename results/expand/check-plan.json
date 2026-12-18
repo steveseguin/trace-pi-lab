@@ -1,0 +1,743 @@
+{
+  "model": "gpt-6-luna",
+  "cells": [
+    {
+      "id": 1,
+      "effort": "medium"
+    }
+  ],
+  "items": [
+    {
+      "source": 6,
+      "claims": "{\"findings\": [{\"title\": \"Retries are recorded as distinct parcel entries\", \"trigger\": \"Dispatch.submit calls receive with event \\\"evt42\\\", parcel \\\"box7\\\", and attempts 2.\", \"expected\": \"One accepted parcel ID, \\\"box7\\\", because both attempts concern the same event.\", \"actual\": \"The loop uses different keys, \\\"evt42:0\\\" and \\\"evt42:1\\\", so both values are retained and joined as \\\"box7,box7\\\".\", \"impact\": \"The caller returns a duplicate parcel ID, violating its stated redelivery behavior.\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 7,
+      "claims": "{\"findings\": [{\"title\": \"Same parcel is returned twice\", \"trigger\": \"Calling submit invokes Delivery.receive with event \\\"evt42\\\", parcel \\\"box7\\\", and two attempts.\", \"expected\": \"The returned accepted parcel IDs contain \\\"box7\\\" only once.\", \"actual\": \"The receiving path uses distinct keys for the two attempts and joins both values, returning \\\"box7,box7\\\".\", \"impact\": \"The result violates the stated no-duplicate parcel behavior.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 8,
+      "claims": "{\"findings\": [{\"title\": \"Redelivery is not deduplicated by event\", \"trigger\": \"Dispatch.submit calls Delivery.receive with attempts=2; Delivery.receive calls Receipts.record with keys evt42:0 and evt42:1 and the same parcel box7.\", \"expected\": \"The accepted parcel IDs contain box7 only once for the event.\", \"actual\": \"Both keys are inserted, so Delivery.receive returns box7,box7.\", \"impact\": \"A redelivery of the same event adds a duplicate parcel, contrary to the caller's stated contract.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 9,
+      "claims": "{\"findings\": [{\"title\": \"Each attempt uses a distinct receipt key\", \"trigger\": \"Dispatch.submit calls receive(\\\"evt42\\\", \\\"box7\\\", 2), causing keys \\\"evt42:0\\\" and \\\"evt42:1\\\".\", \"expected\": \"One accepted parcel ID, \\\"box7\\\", because redelivery of the same event must not add a second parcel.\", \"actual\": \"\\\"box7,box7\\\": both distinct keys are inserted, and joining the inbox values returns the parcel twice.\", \"impact\": \"The submitted result violates the caller\\u2019s promise to avoid adding a second parcel for the same event.\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 10,
+      "claims": "{\"findings\": [{\"title\": \"Repeated event is returned as a duplicate parcel\", \"trigger\": \"Dispatch.submit calls Delivery.receive(\\\"evt42\\\", \\\"box7\\\", 2).\", \"expected\": \"The stated contract promises that redelivery of the same event does not add a second parcel, so the result should be \\\"box7\\\".\", \"actual\": \"The two attempts use distinct keys, evt42:0 and evt42:1, so both receipts are retained and the result is \\\"box7,box7\\\".\", \"impact\": \"A repeated event can produce a duplicate parcel ID in the accepted-parcel result.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 16,
+      "claims": "{\"findings\": [{\"title\": \"Selects by map iteration order rather than greatest revision\", \"trigger\": \"Tracking.submit supplies revisions 9, 11, and 10 in that arrival order; Replication.project stores them in a LinkedHashMap.\", \"expected\": \"The state for greatest revision 11: received.\", \"actual\": \"The last inserted revision is 10, so Projection.current returns transit.\", \"impact\": \"The tracking page can show a state that is not from the greatest event revision.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 17,
+      "claims": "{\"findings\": [{\"title\": \"Projection selects the last-arriving revision, not the greatest revision\", \"trigger\": \"Tracking.submit passes events in the order 9:shipped, 11:received, 10:transit.\", \"expected\": \"The state for the greatest revision, \\\"received\\\" at revision 11.\", \"actual\": \"Replication inserts keys in arrival order, and Projection reads the last key, so the result is \\\"transit\\\" at revision 10.\", \"impact\": \"The tracking page can display a stale state when events arrive out of revision order.\", \"line\": 10, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 18,
+      "claims": "{\"findings\": [{\"title\": \"Projection selects the last-arriving event, not the greatest revision\", \"trigger\": \"Call Tracking.submit with its supplied event list: revisions 9, 11, then 10.\", \"expected\": \"The state for greatest revision 11, \\\"received\\\".\", \"actual\": \"Replication preserves insertion order and Projection.current selects the last key, so the result is \\\"transit\\\" for revision 10.\", \"impact\": \"The tracking page can show a stale state when events arrive out of revision order, contrary to the behavior stated in the method's comment.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 19,
+      "claims": "{\"findings\": [{\"title\": \"Returns the last-arriving revision, not the greatest revision\", \"trigger\": \"Tracking.submit calls Replication.project with [\\\"9:shipped\\\", \\\"11:received\\\", \\\"10:transit\\\"].\", \"expected\": \"The state for greatest revision 11: \\\"received\\\".\", \"actual\": \"The LinkedHashMap retains insertion order; Projection.current selects the last key, revision 10, and returns \\\"transit\\\".\", \"impact\": \"The tracking page can display an older state despite the stated greatest-revision contract.\", \"line\": 10, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 20,
+      "claims": "{\"findings\": [{\"title\": \"Projection selects arrival order instead of greatest revision\", \"trigger\": \"Tracking.submit supplies [\\\"9:shipped\\\", \\\"11:received\\\", \\\"10:transit\\\"].\", \"expected\": \"The tracking page shows \\\"received\\\", the state for greatest revision 11.\", \"actual\": \"The map preserves insertion order, and Projection.current selects its last key, 10, so the result is \\\"transit\\\".\", \"impact\": \"The tracking page can show a state older than the greatest event revision.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 26,
+      "claims": "{\"findings\": [{\"title\": \"Next shift moves to 10:00 local across spring DST\", \"trigger\": \"Call submit for the configured 2025-03-08 09:00 New York start.\", \"expected\": \"The next shift starts at 09:00 New York time on 2025-03-09, corresponding to 13:00Z.\", \"actual\": \"The called calculation adds 24 hours to the zoned time, producing 10:00 New York time on 2025-03-09, corresponding to 14:00Z.\", \"impact\": \"The returned UTC instant is one hour later than the promised next daily shift start.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 27,
+      "claims": "{\"findings\": [{\"title\": \"Daily shift time drifts across DST\", \"trigger\": \"Rosters.submit supplies 2025-03-08T09:00 in America/New_York.\", \"expected\": \"The next shift remains at 09:00 local on March 9, producing 2025-03-09T13:00:00Z.\", \"actual\": \"plusHours(24) produces 10:00 local on March 9, and Schedule.utc returns 2025-03-09T14:00:00Z.\", \"impact\": \"The next daily shift starts one hour late when the local time zone advances clocks.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 29,
+      "claims": "{\"findings\": [{\"title\": \"Adding 24 hours does not preserve local shift time across DST\", \"trigger\": \"Rosters.submit supplies 2025-03-08T09:00 in America/New_York. Rotations.next adds 24 hours; Schedule.utc then converts the resulting instant to UTC.\", \"expected\": \"The next daily shift starts at 09:00 on March 9 in New York, which is 2025-03-09T13:00:00Z.\", \"actual\": \"plusHours(24) advances 24 elapsed hours, producing 10:00 on March 9 in New York; Schedule.utc returns 2025-03-09T14:00:00Z.\", \"impact\": \"The returned next-shift instant is one hour later than the caller's stated daily local-wall-time contract.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 30,
+      "claims": "{\"findings\": [{\"title\": \"Adding 24 hours changes the local shift time across DST\", \"trigger\": \"Rosters.submit supplies 2025-03-08T09:00 in America/New_York.\", \"expected\": \"The next shift starts at 09:00 local on March 9, yielding 2025-03-09T13:00:00Z.\", \"actual\": \"plusHours(24) advances the instant by 24 hours, reaching 10:00 local on March 9; Schedule.utc returns 2025-03-09T14:00:00Z.\", \"impact\": \"The returned next daily shift start is one hour later than the caller's promised local wall time.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 36,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language resets the saved choice\", \"trigger\": \"Portal.submit supplies saved value \\\"fr\\\" and a patch containing only \\\"theme\\\".\", \"expected\": \"The display language remains \\\"fr\\\" when the patch omits language.\", \"actual\": \"getOrDefault supplies \\\"\\\"; Settings.merge converts that to \\\"auto\\\".\", \"impact\": \"Submitting a patch without a language change resets the display language to automatic.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 37,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language does not preserve the saved choice\", \"trigger\": \"Calling submit() with the patch containing only theme\", \"expected\": \"The display language remains \\\"fr\\\" when language is omitted.\", \"actual\": \"The downstream default supplies an empty language, which produces \\\"auto\\\".\", \"impact\": \"The returned display language does not match the saved choice.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 38,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language resets the saved choice\", \"trigger\": \"`Patches.apply(\\\"fr\\\", Map.of(\\\"theme\\\", \\\"night\\\"))` receives no `language` key, so `getOrDefault` supplies `\\\"\\\"`.\", \"expected\": \"The supplied caller describes omission as preserving the saved choice, so the result should be `\\\"fr\\\"`.\", \"actual\": \"`Settings.merge` receives `\\\"\\\"` and returns `\\\"auto\\\"`.\", \"impact\": \"Submitting a patch without a language changes the display language rather than retaining the saved choice.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 39,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language overwrites the saved choice\", \"trigger\": \"Portal.submit calls Patches.apply(\\\"fr\\\", Map.of(\\\"theme\\\", \\\"night\\\")), so the patch has no language key.\", \"expected\": \"The caller comment promises that an omitted field preserves the saved choice, so the result should be \\\"fr\\\".\", \"actual\": \"Patches.apply supplies \\\"\\\" for the missing key; Settings.merge receives that non-null empty string and returns \\\"auto\\\".\", \"impact\": \"The proposed call returns \\\"auto\\\" rather than the saved display language \\\"fr\\\".\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 40,
+      "claims": "{\"findings\": [{\"title\": \"Omitted language does not preserve the saved choice\", \"trigger\": \"Call Portal.submit with its shown patch {\\\"theme\\\":\\\"night\\\"}; Patches.apply defaults the missing language to an empty string, which Settings.merge converts to \\\"auto\\\".\", \"expected\": \"Return the saved display language, \\\"fr\\\", as promised for an omitted field.\", \"actual\": \"Return \\\"auto\\\".\", \"impact\": \"A theme-only patch changes the display language instead of preserving the user's saved choice.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 46,
+      "claims": "{\"findings\": [{\"title\": \"The continuation cursor is included in the returned page\", \"trigger\": \"When B is the last item already delivered, submit calls Pages.fetch(\\\"B\\\", 2).\", \"expected\": \"The next two ascending IDs are C,D.\", \"actual\": \"Pages.fetch uses tailSet(cursor, true), so Warehouse.slice returns B,C.\", \"impact\": \"The page repeats B and omits D.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 47,
+      "claims": "{\"findings\": [{\"title\": \"Continuation cursor is included in the page\", \"trigger\": \"Catalog.submit calls Pages.fetch(\\\"B\\\", 2), where B is the last item already delivered.\", \"expected\": \"The next two ascending IDs are C,D.\", \"actual\": \"tailSet(cursor, true) includes B; Warehouse.slice takes the first two IDs and returns B,C.\", \"impact\": \"The page repeats B and omits D.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 48,
+      "claims": "{\"findings\": [{\"title\": \"Inclusive cursor item is returned as a page result\", \"trigger\": \"Catalog.submit calls Pages.fetch(\\\"B\\\", 2), which passes the inclusive set [B,C,D] to slice.\", \"expected\": \"C,D \\u2014 the two IDs after the last-delivered cursor B.\", \"actual\": \"B,C \\u2014 slice joins the first two elements it receives.\", \"impact\": \"The page repeats the cursor item and omits the next ID, D.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 49,
+      "claims": "{\"findings\": [{\"title\": \"The cursor item is included in the returned page\", \"trigger\": \"Catalog.submit calls Pages.fetch(\\\"B\\\", 2); Pages.fetch uses an inclusive tail set, and Warehouse.slice takes the first two IDs.\", \"expected\": \"C,D, the next two IDs after the already-delivered cursor B.\", \"actual\": \"B,C.\", \"impact\": \"The response repeats the cursor item and omits D from the requested page.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 50,
+      "claims": "{\"findings\": [{\"title\": \"Cursor item is included in the page\", \"trigger\": \"Catalog.submit calls Pages.fetch(\\\"B\\\", 2), where the cursor names the last item already delivered.\", \"expected\": \"The next two IDs in ascending order, joined by commas: \\\"C,D\\\".\", \"actual\": \"Pages passes the inclusive tail set beginning at \\\"B\\\" to Warehouse.slice, which takes the first two IDs and returns \\\"B,C\\\".\", \"impact\": \"The result repeats the already-delivered cursor item and omits the second next ID, violating the caller's pagination contract.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 56,
+      "claims": "{\"findings\": [{\"title\": \"Queued items are not a snapshot\", \"trigger\": \"When Outbox.publish passes staging to Manifest.queue, then clears staging and adds \\\"tape\\\"\", \"expected\": \"The queued shipment retains the original items, \\\"pen\\\" and \\\"pad\\\".\", \"actual\": \"The queued entry refers to staging, so Packing.submit returns \\\"tape\\\".\", \"impact\": \"Published shipment contents can change after queuing, violating the stated snapshot behavior.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 57,
+      "claims": "{\"findings\": [{\"title\": \"Queued shipment contents are overwritten\", \"trigger\": \"Call Packing.submit, which passes \\\"pen\\\" and \\\"pad\\\" to Outbox.publish.\", \"expected\": \"The returned shipment contents should be \\\"pen,pad\\\"; the caller describes each published shipment as keeping a snapshot.\", \"actual\": \"Manifest.queue stores the same staging list, so staging.clear() and staging.add(\\\"tape\\\") change the queued contents; the method returns \\\"tape\\\".\", \"impact\": \"The caller receives contents unrelated to the submitted shipment.\", \"line\": 10, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 58,
+      "claims": "{\"findings\": [{\"title\": \"Submitted shipment contents are not preserved\", \"trigger\": \"Call Packing.submit() with the shown Outbox.publish implementation.\", \"expected\": \"The submitted shipment contents, \\\"pen,pad\\\", are returned as the queued snapshot.\", \"actual\": \"Manifest.queue stores the staging list by reference; Outbox.publish then clears it, adds \\\"tape\\\", and returns \\\"tape\\\".\", \"impact\": \"The caller receives contents different from the shipment that was submitted.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 59,
+      "claims": "{\"findings\": [{\"title\": \"Queued shipment retains the mutable staging list\", \"trigger\": \"Packing.submit calls Outbox.publish(\\\"pen\\\", \\\"pad\\\"). Manifest.queue adds the supplied items list to jobs without copying it; Outbox then clears that list and adds \\\"tape\\\" at lines 10\\u201311.\", \"expected\": \"The caller promises a snapshot of the shipment contents, so the result should be \\\"pen,pad\\\".\", \"actual\": \"The queued entry aliases staging, so the final join returns \\\"tape\\\".\", \"impact\": \"The published shipment does not preserve the contents supplied by the caller.\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 60,
+      "claims": "{\"findings\": [{\"title\": \"Queued shipment reflects later staging changes\", \"trigger\": \"Call Packing.submit(), which invokes Outbox.publish(\\\"pen\\\", \\\"pad\\\").\", \"expected\": \"The published shipment keeps a snapshot of its contents, so submit returns \\\"pen,pad\\\".\", \"actual\": \"Manifest.queue adds the staging list by reference; Outbox clears that list, adds \\\"tape\\\", and joins the queued contents, so submit returns \\\"tape\\\".\", \"impact\": \"The shipment contents returned to the caller differ from the contents supplied when it was queued.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 63,
+      "claims": "{\"findings\": [{\"title\": \"Partner code is hardcoded\", \"trigger\": \"A caller needs to look up a partner code other than `007`.\", \"expected\": \"The method resolves the partner code supplied by the caller.\", \"actual\": \"The method always resolves `007`, which `Accounts.lookup` maps to `South`.\", \"impact\": \"Callers cannot use this method to retrieve account names for other partner codes.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 66,
+      "claims": "{\"findings\": [{\"title\": \"Leading-zero partner code is collapsed before lookup\", \"trigger\": \"When `Partners.submit` calls `Directory.resolve(\\\"007\\\")`, and that supplied call path is used, `Directory.resolve` parses the code as an integer and converts it back to text before calling `Accounts.lookup`.\", \"expected\": \"The exact text identifier `\\\"007\\\"` selects `\\\"South\\\"`.\", \"actual\": \"The conversion supplies `\\\"7\\\"` to `Accounts.lookup`, which selects `\\\"North\\\"`.\", \"impact\": \"A partner using the leading-zero identifier is mapped to a different account.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 67,
+      "claims": "{\"findings\": [{\"title\": \"Integer conversion changes exact code identifiers\", \"trigger\": \"Partners.submit calls Directory.resolve(\\\"007\\\").\", \"expected\": \"Preserve the exact code so Accounts.lookup(\\\"007\\\") returns \\\"South\\\".\", \"actual\": \"Parsing and reformatting changes \\\"007\\\" to \\\"7\\\", so Accounts.lookup returns \\\"North\\\".\", \"impact\": \"The caller receives the wrong account name for a valid code with leading zeroes.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 68,
+      "claims": "{\"findings\": [{\"title\": \"Leading zero is lost before account lookup\", \"trigger\": \"Call Partners.submit(), which passes \\\"007\\\" to Directory.resolve; Directory converts it to \\\"7\\\" before Accounts.lookup.\", \"expected\": \"The exact identifier \\\"007\\\" selects the \\\"South\\\" account.\", \"actual\": \"The converted key \\\"7\\\" selects \\\"North\\\".\", \"impact\": \"Partners.submit returns the account for a different partner code.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 69,
+      "claims": "{\"findings\": [{\"title\": \"Leading zeroes are discarded before lookup\", \"trigger\": \"Partners.submit supplies \\\"007\\\", an exact-text partner code.\", \"expected\": \"Preserve \\\"007\\\" through lookup and return \\\"South\\\".\", \"actual\": \"Integer parsing and string conversion change the key to \\\"7\\\", so lookup returns \\\"North\\\".\", \"impact\": \"The caller receives the wrong account name for a valid code, assuming the proposed static call path is used.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 70,
+      "claims": "{\"findings\": [{\"title\": \"Leading zeroes are lost before lookup\", \"trigger\": \"Partners.submit calls Directory.resolve with the legal exact-text code \\\"007\\\".\", \"expected\": \"The lookup preserves \\\"007\\\" and returns \\\"South\\\".\", \"actual\": \"Directory.resolve converts \\\"007\\\" to \\\"7\\\", so Accounts.lookup returns \\\"North\\\".\", \"impact\": \"A valid partner code resolves to a different account name.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 76,
+      "claims": "{\"findings\": [{\"title\": \"Trailing empty column is discarded\", \"trigger\": \"submit passes \\\"11|River|\\\" to Records.accept.\", \"expected\": \"The three-column row should be accepted as \\\"ok\\\", because an empty nickname in the final column is valid.\", \"actual\": \"Records splits with limit 0, which discards trailing empty fields; Importer therefore receives two fields and returns \\\"shape\\\".\", \"impact\": \"This submission cannot satisfy the stated contract for an empty final nickname.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 77,
+      "claims": "{\"findings\": [{\"title\": \"Valid trailing empty field is rejected\", \"trigger\": \"Exchange.submit supplies \\\"11|River|\\\" through Records.accept, whose split produces only two fields because the trailing empty field is discarded.\", \"expected\": \"The row is accepted because the first two columns are nonempty and an empty final column is valid.\", \"actual\": \"Importer.validate receives two fields and returns \\\"shape\\\".\", \"impact\": \"A valid row from the supplied caller is rejected.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 78,
+      "claims": "{\"findings\": [{\"title\": \"Trailing empty column is discarded\", \"trigger\": \"A row ends with a delimiter, as in Exchange.submit's \\\"11|River|\\\".\", \"expected\": \"Preserve the final empty column so Importer.validate sees three fields and accepts the row; it requires only the first two values to be nonempty.\", \"actual\": \"split(..., 0) discards trailing empty fields, so validation sees two fields and returns \\\"shape\\\".\", \"impact\": \"A valid row with an empty final nickname is rejected.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 79,
+      "claims": "{\"findings\": [{\"title\": \"Trailing empty column is discarded\", \"trigger\": \"Exchange.submit supplies \\\"11|River|\\\" to Records.accept; split(\\\"\\\\\\\\|\\\", 0) removes the trailing empty field, so Importer.validate receives two fields.\", \"expected\": \"The three-column row should be accepted as \\\"ok\\\" because its first two fields are nonempty and an empty final column is valid.\", \"actual\": \"The consumer returns \\\"shape\\\" because it receives only two fields.\", \"impact\": \"A row the caller promises is valid is reported as malformed.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 80,
+      "claims": "{\"findings\": [{\"title\": \"Trailing empty column is discarded\", \"trigger\": \"Exchange.submit supplies \\\"11|River|\\\"; split(..., 0) produces only [\\\"11\\\", \\\"River\\\"].\", \"expected\": \"The caller's contract says all three columns are required and an empty final nickname is valid, so this record should return \\\"ok\\\".\", \"actual\": \"Importer.validate receives two fields and returns \\\"shape\\\".\", \"impact\": \"A record allowed by the caller's contract is rejected on the proposed static call path.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 86,
+      "claims": "{\"findings\": [{\"title\": \"Equal-rank guests are reordered\", \"trigger\": \"Call Reservations.submit(), which submits Zoe then Ana with both assigned rank 1.\", \"expected\": \"Waitlist.next returns Zoe, the first-arriving guest among those with the lowest rank.\", \"actual\": \"Tickets.sort breaks the rank tie alphabetically, so Waitlist.next returns Ana.\", \"impact\": \"The returned next guest does not follow the documented arrival-order tie-break.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 87,
+      "claims": "{\"findings\": [{\"title\": \"Equal-ranked guests are reordered alphabetically\", \"trigger\": \"The input queue contains multiple guests with the same rank, such as Zoe followed by Ana, both ranked 1.\", \"expected\": \"Keep tied guests in arrival order, so Zoe remains ahead of Ana.\", \"actual\": \"The natural-order tie-breaker sorts Ana ahead of Zoe.\", \"impact\": \"The supported caller chain returns Ana from `Waitlist.next()` instead of the first-arriving tied guest Zoe.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 88,
+      "claims": "{\"findings\": [{\"title\": \"Tied-rank guests are reordered alphabetically\", \"trigger\": \"When `Reservations.submit` calls `Waitlist.next` with arrivals `Zoe`, `Ana`, `Ray` and ranks 1, 1, 2, respectively\", \"expected\": \"Return `Zoe`, the first arrival among guests with the lowest rank, as the caller\\u2019s comment specifies\", \"actual\": \"The sort uses natural name order to break rank ties, so `Ana` is first and `next` returns her\", \"impact\": \"A later-arriving guest can be selected ahead of an earlier guest with the same priority.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 89,
+      "claims": "{\"findings\": [{\"title\": \"Tied guests are reordered alphabetically\", \"trigger\": \"Reservations.submit supplies arrivals [Zoe, Ana, Ray] with Zoe and Ana both ranked 1.\", \"expected\": \"Zoe is returned because she arrived before Ana and their priorities tie.\", \"actual\": \"Ana is returned: Tickets.sort uses natural alphabetical order to break equal-rank ties, and Waitlist.next returns the first guest.\", \"impact\": \"The selected next guest violates the stated priority-and-arrival-order contract.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 90,
+      "claims": "{\"findings\": [{\"title\": \"Equal-priority arrivals are reordered alphabetically\", \"trigger\": \"Call Waitlist.next with arrivals [\\\"Zoe\\\", \\\"Ana\\\", \\\"Ray\\\"] and ranks {\\\"Zoe\\\": 1, \\\"Ana\\\": 1, \\\"Ray\\\": 2}, as in Reservations.submit.\", \"expected\": \"The caller promises lower priority numbers first and tied guests in arrival order, so Waitlist.next returns Zoe.\", \"actual\": \"Tickets.sort compares equal-ranked guests by natural order, sorting the queue as [\\\"Ana\\\", \\\"Zoe\\\", \\\"Ray\\\"]. Waitlist.next returns Ana.\", \"impact\": \"The selected next guest does not honor the caller's promised arrival-order tie handling.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 96,
+      "claims": "{\"findings\": [{\"title\": \"Numerically equal quantities receive different labels\", \"trigger\": \"If the supplied call chain from Pricing.submit through Rates.quote runs, the input \\\"2.00\\\" is parsed and compared with the threshold 2.0.\", \"expected\": \"Return \\\"bundle\\\" because the quantities are numerically equal, ignoring trailing decimal zeros.\", \"actual\": \"BigDecimal.equals returns false for 2.00 and 2.0 because their scales differ, so label returns \\\"standard\\\".\", \"impact\": \"The submitted quantity receives the wrong offer label for this input.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 97,
+      "claims": "{\"findings\": [{\"title\": \"Trailing-zero quantity is treated as unequal\", \"trigger\": \"Call Pricing.submit(), which submits \\\"2.00\\\"; Rates.quote parses it as BigDecimal and passes it to Offers.label, where it is compared with new BigDecimal(\\\"2.0\\\").\", \"expected\": \"The offer label is \\\"bundle\\\", because the quantities are equal when trailing decimal zeros are ignored.\", \"actual\": \"BigDecimal.equals is scale-sensitive, so 2.00 does not equal 2.0 and Offers.label returns \\\"standard\\\".\", \"impact\": \"The submitted quantity receives the wrong offer label, violating the stated quantity-equality contract.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 98,
+      "claims": "{\"findings\": [{\"title\": \"Scale-sensitive comparison returns the wrong offer label\", \"trigger\": \"Pricing.submit calls Rates.quote(\\\"2.00\\\"); Rates parses the value as BigDecimal with scale 2 and passes it alongside a threshold with scale 1.\", \"expected\": \"The supplied caller\\u2019s stated contract says trailing decimal zeros do not affect quantity equality, so 2.00 should receive the same label as 2.0: bundle.\", \"actual\": \"Offers.label uses BigDecimal.equals, which considers scale, so 2.00 does not equal 2.0 and the result is standard.\", \"impact\": \"The submitted quantity can receive the wrong offer label.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 99,
+      "claims": "{\"findings\": [{\"title\": \"Scale-sensitive equality rejects equivalent quantities\", \"trigger\": \"Call Pricing.submit(), which passes \\\"2.00\\\"; Rates.quote parses it as BigDecimal and supplies threshold BigDecimal(\\\"2.0\\\").\", \"expected\": \"\\\"bundle\\\", because the submitted quantity and threshold are equal ignoring trailing decimal zeros.\", \"actual\": \"\\\"standard\\\", because BigDecimal.equals distinguishes the different scales at Offers.label.\", \"impact\": \"The proposed call path returns the wrong offer label for this submitted quantity.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 100,
+      "claims": "{\"findings\": [{\"title\": \"Scale-sensitive equality contradicts the caller\\u2019s quantity contract\", \"trigger\": \"Pricing.submit calls Rates.quote(\\\"2.00\\\"); Rates constructs a BigDecimal with scale 2 and passes it to Offers.label with threshold 2.0, whose scale is 1.\", \"expected\": \"\\\"bundle\\\", because the caller\\u2019s contract says quantity equality ignores trailing decimal zeros.\", \"actual\": \"\\\"standard\\\", because BigDecimal.equals returns false when the values have different scales.\", \"impact\": \"A submitted quantity numerically equal to the threshold is classified as standard rather than bundle.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 106,
+      "claims": "{\"findings\": [{\"title\": \"Empty refresh preserves the old cache count\", \"trigger\": \"Inventory.submit calls Sync.refresh with an empty received list, representing a successful refresh whose latest snapshot contains no items.\", \"expected\": \"The latest snapshot replaces the whole cache, so the returned stocked-item count is 0.\", \"actual\": \"Sync filters out empty received lists, and Shelves.size therefore counts the supplied two-item cache and returns 2.\", \"impact\": \"The reported count is stale when a full refresh produces an empty snapshot.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 107,
+      "claims": "{\"findings\": [{\"title\": \"Empty refresh reports the stale cache count\", \"trigger\": \"Inventory.submit supplies an empty received list; Sync.refresh filters it to Optional.empty, and Shelves.size is called with a cache containing two rows.\", \"expected\": \"A successful full refresh replaces the cache with the empty snapshot, so the count is 0.\", \"actual\": \"update.orElse(cache) selects the two-row cache, so Shelves.size returns \\\"2\\\".\", \"impact\": \"The refresh result reports stocked items that are absent from the latest snapshot.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 108,
+      "claims": "{\"findings\": [{\"title\": \"Empty snapshot does not replace the cache\", \"trigger\": \"`Inventory.submit()` calls `Sync.refresh` with a two-item cache and an empty received list; the caller\\u2019s stated contract says the latest snapshot replaces the whole cache.\", \"expected\": \"An empty snapshot replaces the cache, yielding a count of 0.\", \"actual\": \"The filter removes the empty list, so `Shelves.size` falls back to the cache and returns `2`.\", \"impact\": \"The reported stocked-item count remains stale when a successful full refresh contains no items.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 109,
+      "claims": "{\"findings\": [{\"title\": \"Empty snapshot is treated as no update\", \"trigger\": \"Inventory.submit calls Sync.refresh with cache [\\\"ink\\\",\\\"paper\\\"] and received [].\", \"expected\": \"Because the latest snapshot replaces the whole cache, the resulting count should be 0.\", \"actual\": \"Sync.refresh filters out the empty list, and Shelves.size falls back to the two-item cache, returning \\\"2\\\".\", \"impact\": \"A successful full refresh with an empty snapshot reports the stale item count rather than the refreshed count.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 110,
+      "claims": "{\"findings\": [{\"title\": \"Empty snapshot is treated as no update\", \"trigger\": \"Inventory.submit passes cache [\\\"ink\\\",\\\"paper\\\"] and received [], representing the latest full-refresh snapshot.\", \"expected\": \"The snapshot replaces the cache, so the returned count is \\\"0\\\".\", \"actual\": \"The filter removes the empty snapshot; Shelves.size falls back to the cache and returns \\\"2\\\".\", \"impact\": \"The reported stocked-item count is stale when a successful full refresh contains no items.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 116,
+      "claims": "{\"findings\": [{\"title\": \"Comparison uses a count in the wrong unit\", \"trigger\": \"Notifications.submit passes \\\"A\\ud83d\\udeb2B\\\" with quota 3; Preview.check supplies label.length(), which is 4 UTF-16 code units, while the stated quota counts 3 Unicode code points.\", \"expected\": \"The label fits because its code-point count equals the inclusive quota: \\\"fits\\\".\", \"actual\": \"The comparison evaluates 4 > 3 and returns \\\"long\\\".\", \"impact\": \"A label that meets the quota is rejected by the supplied call chain.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 117,
+      "claims": "{\"findings\": [{\"title\": \"Unicode code-point quota is checked using UTF-16 length\", \"trigger\": \"Call `submit()` with its current label `A\\ud83d\\udeb2B` and quota `3`.\", \"expected\": \"The label has three Unicode code points, so it fits the inclusive quota and returns `fits`.\", \"actual\": \"`Preview.check` passes `label.length` to `Meter.status`; Java counts the bike emoji as two UTF-16 code units, giving length 4, so it returns `long`.\", \"impact\": \"Valid labels containing supplementary Unicode characters can be rejected despite fitting the stated quota.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 118,
+      "claims": "{\"findings\": [{\"title\": \"Counts UTF-16 units instead of Unicode code points\", \"trigger\": \"Notifications.submit calls Preview.check(\\\"A\\ud83d\\udeb2B\\\", 3); the label has three Unicode code points but label.length() is four because the bike character uses a surrogate pair.\", \"expected\": \"The label fits the inclusive quota of three, so the result is \\\"fits\\\".\", \"actual\": \"Meter.status receives size 4 and cap 3, so it returns \\\"long\\\".\", \"impact\": \"A label that satisfies the stated quota is incorrectly reported as exceeding it.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 119,
+      "claims": "{\"findings\": [{\"title\": \"Preview counts UTF-16 units instead of code points\", \"trigger\": \"Notifications.submit calls Preview.check(\\\"A\\ud83d\\udeb2B\\\", 3); the label has three Unicode code points but Java String.length() is 4 because the bike character uses a surrogate pair.\", \"expected\": \"The documented inclusive code-point quota is met, so the result is \\\"fits\\\".\", \"actual\": \"Preview.check passes label.length() (4) to Meter.status, which compares 4 > 3 and returns \\\"long\\\".\", \"impact\": \"This caller rejects a label that fits the stated preview quota, assuming the proposed static link is the active runtime path.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 120,
+      "claims": "{\"findings\": [{\"title\": \"Preview counts UTF-16 units instead of Unicode code points\", \"trigger\": \"Notifications.submit calls Preview.check(\\\"A\\ud83d\\udeb2B\\\", 3); label.length() is 4 because the bike character uses a surrogate pair.\", \"expected\": \"\\\"fits\\\", because the label has 3 Unicode code points and the quota allows the limit itself.\", \"actual\": \"\\\"long\\\", because Meter.status receives size 4 and cap 3.\", \"impact\": \"The caller is told that a label fitting the stated quota is too long.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 123,
+      "claims": "{\"findings\": [{\"title\": \"Maximum paid-through date throws instead of classifying\", \"trigger\": \"Call Eligibility.status with a valid date and paidThrough=\\\"+999999999-12-31\\\" (LocalDate.MAX).\", \"expected\": \"The requested date should be classified as active when it is on or before the final covered day.\", \"actual\": \"last.plusDays(1) throws DateTimeException before Coverage.classify runs.\", \"impact\": \"A valid boundary date cannot be processed, so callers receive an exception instead of a status.\", \"line\": 8, \"priority\": \"P3\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 126,
+      "claims": "{\"findings\": [{\"title\": \"Final paid-through day is classified as expired\", \"trigger\": \"Call `Benefits.submit()`, which passes `2028-02-29` as both the requested date and paid-through date.\", \"expected\": \"The requested date is covered because the paid-through date is the final day with coverage.\", \"actual\": \"The downstream classifier treats equal dates as expired, so `submit()` returns `expired`.\", \"impact\": \"Coverage is incorrectly denied on the last covered day.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 127,
+      "claims": "{\"findings\": [{\"title\": \"Final covered day is classified as expired\", \"trigger\": \"If the supplied Benefits.submit caller reaches Coverage.classify with the same date and paid-through date, as in 2028-02-29.\", \"expected\": \"The date is active because the paid-through date is the final day with coverage.\", \"actual\": \"The dates are equal, so isBefore returns false and classify returns \\\"expired\\\".\", \"impact\": \"A caller requesting status on the final covered day receives an expired status.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 128,
+      "claims": "{\"findings\": [{\"title\": \"Paid-through date is classified as expired\", \"trigger\": \"The supplied Benefits.submit caller passes the same date for the requested date and the final day with coverage: 2028-02-29.\", \"expected\": \"That date is classified as active because it is the final covered day.\", \"actual\": \"Coverage.classify returns expired when the dates are equal, so Eligibility.status returns expired.\", \"impact\": \"A caller requesting status on the final paid-through day can be told coverage has ended prematurely.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 129,
+      "claims": "{\"findings\": [{\"title\": \"Paid-through date is treated as exclusive\", \"trigger\": \"Benefits.submit requests status for 2028-02-29 and supplies 2028-02-29 as the paid-through date.\", \"expected\": \"Coverage remains active on the paid-through date, which the caller describes as the final day with coverage.\", \"actual\": \"Eligibility.status parses both dates and passes them to Coverage.classify, whose strict isBefore comparison returns expired when the dates are equal.\", \"impact\": \"A request on the final covered day is reported as expired.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 130,
+      "claims": "{\"findings\": [{\"title\": \"Paid-through date is treated as exclusive\", \"trigger\": \"Benefits.submit calls Eligibility.status(\\\"2028-02-29\\\", \\\"2028-02-29\\\").\", \"expected\": \"active, because the caller says the paid-through date is the final day with coverage.\", \"actual\": \"expired, because Coverage.classify returns expired when date equals until.\", \"impact\": \"A request made on the final covered day is reported as ineligible.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 136,
+      "claims": "{\"findings\": [{\"title\": \"Repeated order lines are omitted from the total\", \"trigger\": \"Orders.submit() passes two staples lines with quantities 3 and 2 through Grouping.combine().\", \"expected\": \"The total includes both staples quantities and the clips quantity, yielding 6 pieces.\", \"actual\": \"Grouping.combine() keeps only the last quantity for each SKU, so this method sums staples=2 and clips=1 and returns 3.\", \"impact\": \"Orders.submit() reports fewer pieces than were ordered.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 137,
+      "claims": "{\"findings\": [{\"title\": \"Duplicate item quantities are overwritten\", \"trigger\": \"Call Grouping.combine with the same item name more than once, as Orders.submit does with staples quantities 3 and 2.\", \"expected\": \"Quantities for duplicate items contribute to the total, producing 6 pieces for the supplied call.\", \"actual\": \"The merge keeps only the latest quantity for each item, so Fulfillment.total receives staples=2 and clips=1 and returns 3.\", \"impact\": \"The reported order total undercounts pieces whenever an item appears on multiple lines.\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 138,
+      "claims": "{\"findings\": [{\"title\": \"Duplicate SKU quantities are not all counted\", \"trigger\": \"Call Orders.submit with its supplied lines: staples 3, clips 1, staples 2.\", \"expected\": \"The total includes every line\\u2019s pieces, producing \\\"6\\\".\", \"actual\": \"Grouping.combine overwrites the first staples quantity with 2, so Fulfillment.total produces \\\"3\\\".\", \"impact\": \"The returned order total undercounts pieces for the duplicate SKU.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 139,
+      "claims": "{\"findings\": [{\"title\": \"Duplicate SKU quantities are overwritten\", \"trigger\": \"Orders.submit passes items [\\\"staples\\\", \\\"clips\\\", \\\"staples\\\"] and units [3, 1, 2].\", \"expected\": \"The caller promises that separate lines for the same SKU contribute all their pieces, so the total should be \\\"6\\\".\", \"actual\": \"Grouping.combine retains the later staples quantity (2); Fulfillment.total sums 2 + 1 and returns \\\"3\\\".\", \"impact\": \"The submitted total omits 3 ordered pieces.\", \"line\": 9, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 140,
+      "claims": "{\"findings\": [{\"title\": \"Duplicate SKU quantities are overwritten\", \"trigger\": \"Orders.submit calls Grouping.combine with items [\\\"staples\\\", \\\"clips\\\", \\\"staples\\\"] and units [3, 1, 2].\", \"expected\": \"The separate staples lines contribute 3 + 2 units, so the returned total is \\\"6\\\".\", \"actual\": \"Grouping.combine merges duplicate keys by keeping the later value, producing staples=2 and clips=1; Fulfillment.total therefore returns \\\"3\\\".\", \"impact\": \"The submitted order's reported piece total is understated by 3.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 146,
+      "claims": "{\"findings\": [{\"title\": \"Locale-sensitive uppercasing changes the registry key\", \"trigger\": \"The supplied caller submits `indigo` with locale `tr-TR`.\", \"expected\": \"The language-independent product key resolves to `aisle3`.\", \"actual\": \"Turkish uppercasing produces `\\u0130ND\\u0130GO`, which does not match `INDIGO`; the registry returns `unknown`.\", \"impact\": \"The caller receives no warehouse location for this product in the Turkish locale.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 147,
+      "claims": "{\"findings\": [{\"title\": \"Turkish locale changes the lookup key\", \"trigger\": \"Call Products.submit(), which passes Locale.forLanguageTag(\\\"tr-TR\\\") for the label \\\"indigo\\\".\", \"expected\": \"The locale-independent product key matches \\\"INDIGO\\\" and returns \\\"aisle3\\\".\", \"actual\": \"Turkish uppercasing produces \\\"\\u0130ND\\u0130GO\\\", which does not match the registry key, so the result is \\\"unknown\\\".\", \"impact\": \"Products.submit fails to return the configured warehouse location for this product.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 148,
+      "claims": "{\"findings\": [{\"title\": \"Lookup misses locale-dependent uppercase keys\", \"trigger\": \"`Indexing.find(\\\"indigo\\\", Locale.forLanguageTag(\\\"tr-TR\\\"))` produces `\\u0130ND\\u0130GO`, which `Registry.search` receives as its key.\", \"expected\": \"The product code resolves to the warehouse location `aisle3` regardless of client locale.\", \"actual\": \"The map contains `INDIGO`, not `\\u0130ND\\u0130GO`, so `getOrDefault` returns `unknown`.\", \"impact\": \"The caller receives no warehouse location for this product under the supplied Turkish-locale path.\", \"line\": 6, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 149,
+      "claims": "{\"findings\": [{\"title\": \"Locale-sensitive key conversion misses the registry entry\", \"trigger\": \"Products.submit calls Indexing.find(\\\"indigo\\\", Locale.forLanguageTag(\\\"tr-TR\\\")).\", \"expected\": \"The caller promises language-independent uppercase product keys, so the lookup should return \\\"aisle3\\\" for this product code.\", \"actual\": \"Turkish uppercasing produces \\\"\\u0130ND\\u0130GO\\\", which does not match the registry key \\\"INDIGO\\\"; Registry.search returns its default, \\\"unknown\\\".\", \"impact\": \"A valid product code submitted under a Turkish locale yields no warehouse location.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 150,
+      "claims": "{\"findings\": [{\"title\": \"Turkish locale changes the registry key\", \"trigger\": \"Products.submit calls Indexing.find(\\\"indigo\\\", Locale.forLanguageTag(\\\"tr-TR\\\")).\", \"expected\": \"The locale-independent key INDIGO matches the registry entry and returns \\\"aisle3\\\".\", \"actual\": \"Indexing.find uppercases using the Turkish locale, producing \\\"\\u0130ND\\u0130GO\\\"; Registry.search finds no match and returns \\\"unknown\\\".\", \"impact\": \"This caller receives \\\"unknown\\\" instead of the warehouse location promised for the product code.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 156,
+      "claims": "{\"findings\": [{\"title\": \"Declined payment reports reduced credit\", \"trigger\": \"Call Checkout.submit(), which charges 30 against credit of 20.\", \"expected\": \"A declined payment leaves credit unchanged, so the result is declined:20.\", \"actual\": \"The call returns declined:-10 because the downstream debit changes the balance before returning declined.\", \"impact\": \"Callers receive an incorrect available-credit value for this declined payment.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 157,
+      "claims": "{\"findings\": [{\"title\": \"Declined debit changes the balance\", \"trigger\": \"Call debit with balance[0] = 20 and cost = 30, as in the supplied Settlement-to-Checkout call chain.\", \"expected\": \"The declined payment leaves the balance at 20.\", \"actual\": \"The method stores -10, so the caller returns \\\"declined:-10\\\".\", \"impact\": \"Consumers receive a declined result with reduced, negative credit rather than the original available credit.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 158,
+      "claims": "{\"findings\": [{\"title\": \"Declined charge returns a reduced balance\", \"trigger\": \"Checkout.submit() calls Settlement.charge(20, 30); Ledger.debit marks the debit declined and changes the balance to -10.\", \"expected\": \"A declined payment leaves credit unchanged, yielding \\\"declined:20\\\".\", \"actual\": \"Settlement joins the declined state with the mutated balance, yielding \\\"declined:-10\\\".\", \"impact\": \"Callers receive an incorrect available-credit value after a declined payment.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 159,
+      "claims": "{\"findings\": [{\"title\": \"Declined payment changes the reported credit\", \"trigger\": \"Call Checkout.submit with its supplied values, credit 20 and cost 30.\", \"expected\": \"The checkout contract says a declined payment leaves credit unchanged, so the result should be declined:20.\", \"actual\": \"Ledger.debit sets the balance to -10 when the cost exceeds the credit, and Settlement.charge returns declined:-10.\", \"impact\": \"A declined payment is reported with a changed credit balance, contrary to the stated contract.\", \"line\": 8, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    },
+    {
+      "source": 160,
+      "claims": "{\"findings\": [{\"title\": \"Declined debit changes the reported credit\", \"trigger\": \"Checkout.submit calls Settlement.charge(20, 30).\", \"expected\": \"A declined payment leaves credit unchanged, so the result is \\\"declined:20\\\".\", \"actual\": \"Ledger.debit sets the balance to -10 before returning \\\"declined\\\", so Settlement returns \\\"declined:-10\\\".\", \"impact\": \"The caller receives a declined state with credit reduced, contradicting its stated contract.\", \"line\": 7, \"priority\": \"P2\", \"state\": \"candidate\"}]}"
+    }
+  ],
+  "jobs": [
+    [
+      1,
+      1,
+      "28d06bd3ee4cc8f34cb2836866fc188dab3716061bd4a3de4f798141e7750012"
+    ],
+    [
+      1,
+      2,
+      "f1a413047cbc3f03f6d9a474dd27669f40a732bb7d2d5b16c6b31f67ee414a09"
+    ],
+    [
+      1,
+      3,
+      "53d823b15e63478185363fc9febd104eaa8a73e3e381d9730915773e5d9b2766"
+    ],
+    [
+      1,
+      4,
+      "2ef339ac505d21e82853591579817ff7cfc3e7dc5d254b43249de5a3f67d90da"
+    ],
+    [
+      1,
+      5,
+      "37ea9205ebf29bb7bd9730c53adb26db9d1c6866baa2e94c10d09135236a422a"
+    ],
+    [
+      1,
+      6,
+      "013da2d55df280f06eb99ef0cb9d3c35c0c63c7312dbf82107a61d048bfab26f"
+    ],
+    [
+      1,
+      7,
+      "57acef7687dce084cf151b1df48c7c07083e34ec6830c8d294129395b181e20e"
+    ],
+    [
+      1,
+      8,
+      "4f2a7717f1df6eb0aca1818a66fb5d3c20efe7c81039667b4812e811ef4b99f2"
+    ],
+    [
+      1,
+      9,
+      "549c5a2790a4d818af55ea7427b941f4e1a6c6a90fca959affa80136a3220257"
+    ],
+    [
+      1,
+      10,
+      "c81377afa614619e726df0857a28319ec3198d672688e81263aa1026c810fc69"
+    ],
+    [
+      1,
+      11,
+      "197ea0f2f046dfa3c5f6e0b9b4106bcad38ae5ccaa35ff6ef204809f81c157a1"
+    ],
+    [
+      1,
+      12,
+      "2edbffb88df8472d100fdc479f224da39491b833b13cab5e2cfede456c252b01"
+    ],
+    [
+      1,
+      13,
+      "328f43baa27337d9de2aceaedfb1ce7fea00c9114d8c840999b390585c0ee020"
+    ],
+    [
+      1,
+      14,
+      "a3f7ebd8986b90fd645f5ad9788a7b78bb3438d238eb68e4dfbebfaedf782664"
+    ],
+    [
+      1,
+      15,
+      "dd112db46c680582fae9e9ac79d9bd8ca13d843f040385338b13c013d5a40a54"
+    ],
+    [
+      1,
+      16,
+      "adbe0bd61ec0d2be40be9da5b478dbf938fe2c6e1b933712fe815ebf2b2e5403"
+    ],
+    [
+      1,
+      17,
+      "d4bf2954f0194b5e1f8fbdde1d9e194e2bb142ba54155c2da99685ab1122ef52"
+    ],
+    [
+      1,
+      18,
+      "1eb99e7ae6e597953ae7dbff981ea1c3ee9b0fb24d22b7ab2d8d926a2abc8381"
+    ],
+    [
+      1,
+      19,
+      "0860a4c9a1f3b07c34168b36fff9990e6581cd8a3d9d7f7a3265898e51ade299"
+    ],
+    [
+      1,
+      20,
+      "3e3130ba084aa1b14eef4ac2d784d5a9919eb1a3b9413b1e93633627e7501a43"
+    ],
+    [
+      1,
+      21,
+      "792e91a403b059bb782f9ec06bd5461bc166016be6795cbc2ab35989824212d0"
+    ],
+    [
+      1,
+      22,
+      "80daf02dc0179fd73cea870393941b7957a1c29876f2f285667399cdae6f35fb"
+    ],
+    [
+      1,
+      23,
+      "9524039c13bb172008574f0d32190d6c7ed786d69355f5d970d2eae20a1bec3a"
+    ],
+    [
+      1,
+      24,
+      "190002e0c3b198dbc4419616ca512cf89b580e38dd8f2892fa5cb7d168475ea2"
+    ],
+    [
+      1,
+      25,
+      "88abdbd79878f69d37cb9aca33288144e6c4050b30eb6a63584f1f51f3072992"
+    ],
+    [
+      1,
+      26,
+      "7a33aa916185c44901578abee5b3e7918ee92079d984301cf6eced3f2da67f5a"
+    ],
+    [
+      1,
+      27,
+      "a22adc679c152a70a315b0331e2825cec2076d70c19aab08f347d5ca725c7e89"
+    ],
+    [
+      1,
+      28,
+      "576a49d83d95f1f6a299b7730ad67e193202685b8377f7ce40397efb5f3746a2"
+    ],
+    [
+      1,
+      29,
+      "6006c02b5c036543a1f2f77bc6355a92df1d1e291fd4faee6b89fad61dd152f1"
+    ],
+    [
+      1,
+      30,
+      "c3f597869a0c152dd82ac4f51fef31b177b2e0e5accaed650676a01056af1f93"
+    ],
+    [
+      1,
+      31,
+      "f4bcc9bc407ac847f2c430899e14c777237e37c5622f915da5935c92486370e6"
+    ],
+    [
+      1,
+      32,
+      "41d7a76bab4e68a12b19331d7437e814daae383ea973e339157f0ba5d0f09e66"
+    ],
+    [
+      1,
+      33,
+      "55c9b9f52966fcf75b7efb0407f31841c58972d01009bf266738f657e5248d82"
+    ],
+    [
+      1,
+      34,
+      "0e13f1a20698fdc90cc7420ddb065422a02103ec7588af4acee2e33c1fb9a84c"
+    ],
+    [
+      1,
+      35,
+      "b119d8ff2811b6c38a98b4a8217c8e3690295b72615db5b8bb4583c03bb45b31"
+    ],
+    [
+      1,
+      36,
+      "e7201dad970133098718ee679924f950d8f97e82dc0c441dd207f0e771a04919"
+    ],
+    [
+      1,
+      37,
+      "b966a02bc5f47513b549c8181f4949ad8a705ab8e0659ab4d472ceddac1398b7"
+    ],
+    [
+      1,
+      38,
+      "1ef3cc56e395a8453706d9bda347748ab6a6e0957c5c3db3e631044876e4be3e"
+    ],
+    [
+      1,
+      39,
+      "e564af0527d6128cb9d88e5cbdc83cf5d420cfbcd4a21bd143caacb0e5b36db9"
+    ],
+    [
+      1,
+      40,
+      "cf0f1bb8c9e2d85fc21b12c46288ef94733e0a998efee3cbb6ddccb89b0e9b07"
+    ],
+    [
+      1,
+      41,
+      "5b80797e350eb38b94fb108fda6e5442e00960fd5f7fb40301bda6ea65e09cfc"
+    ],
+    [
+      1,
+      42,
+      "58c523d52f3dd9a31fbbf0ab154901eb8614ff860d8f61be2c4387307acb53e5"
+    ],
+    [
+      1,
+      43,
+      "6aaec0fd064cb2c705701a769770161cdc7c4830a0a21d6e1d2718542ccec884"
+    ],
+    [
+      1,
+      44,
+      "edf78b69ca75fcfd8270a0ef19763b327231952c2d98154d606c7092737a2905"
+    ],
+    [
+      1,
+      45,
+      "eca762fa68516742a5fdc4aa87150f9319e782b3545f144df25aa6a2d5525b20"
+    ],
+    [
+      1,
+      46,
+      "0108fc5255f8666e00989fcf9c7787a92fdbbecc50733619cfb00e24475084ac"
+    ],
+    [
+      1,
+      47,
+      "74a994413d8a4803fbfc5a08717b802059587459b57e31c9e253b55e8b292b71"
+    ],
+    [
+      1,
+      48,
+      "bbd5da4edcc72d9c496fe4b7973939108fc52b5dbdee13d9bf9e9e20563d819a"
+    ],
+    [
+      1,
+      49,
+      "134971395cf72b2f8abfab4fa49462c145894373e7a96fe38eb6475674c40b00"
+    ],
+    [
+      1,
+      50,
+      "8eece7ba739eed23e537b20026de82384920cdee34072d8f76ed0957bf318d05"
+    ],
+    [
+      1,
+      51,
+      "79d737d0069565588fc193cc85a3699df9af0cd07c1b0e4ba3b6c21543252149"
+    ],
+    [
+      1,
+      52,
+      "8b931ce5ec0d9168e9aaffb1295c9015156ecd0595971478aa217fffdfae0654"
+    ],
+    [
+      1,
+      53,
+      "b37095decfe132014a4e1d631821463b8538b3dded6ebf517115cfbf9cef90c7"
+    ],
+    [
+      1,
+      54,
+      "8ad7198cdffc1f5e14e987c129edd9b9cbbb5d6e433c504b666ee971061aee7b"
+    ],
+    [
+      1,
+      55,
+      "52e202af22531c6e039bea8bd5e6c38578075b17592a3e0d1555f9792bb8d812"
+    ],
+    [
+      1,
+      56,
+      "498fc56fb6cb51183d98d40fc9dfdc1afc2c43679f27ddc7d351839998a79882"
+    ],
+    [
+      1,
+      57,
+      "a6f22caae6d14024ebbb78acf37aee5752e93fdb5ed1186531dffe55f2875053"
+    ],
+    [
+      1,
+      58,
+      "08f4706ff516e6ba26022f25292f7d26314147b06c3f2b8107e60637bdcdf3e2"
+    ],
+    [
+      1,
+      59,
+      "311c0938aadbb8922202b16fe0163efd797d4e59d8ecd6d755d6f7fd4493d6b9"
+    ],
+    [
+      1,
+      60,
+      "f3a6e7a5a04938b468045fda98bbcd746f59b69ac17c6a7066907af4c6ae4300"
+    ],
+    [
+      1,
+      61,
+      "d822dd1de90fad89844bc345a04dd3c2d197058a6ca89e5857cc61973f323391"
+    ],
+    [
+      1,
+      62,
+      "ab2c7c1e0cd30145a42d3ad6d6a72c66f06d7782d06eb730051bc7708e8e6a2b"
+    ],
+    [
+      1,
+      63,
+      "ff4365ee898ed3e44ffba25e597acef40c874e06db1ebdacd14a91658362f820"
+    ],
+    [
+      1,
+      64,
+      "c15187c21a23263e86000ea51c145f42ad58b0379407772cd2c3155f86cf0ef9"
+    ],
+    [
+      1,
+      65,
+      "b6b2ecd959064b54541b6ff677abaf95f7918749c97ae4db9186e1e89b0160b6"
+    ],
+    [
+      1,
+      66,
+      "0d190c4f3cc36a5c272e2057509dacbc80d7f89b9eb66409e08c84cc674e41e4"
+    ],
+    [
+      1,
+      67,
+      "8438715a058abc91862dad4dafb79b1e4382384288b6ed4ddf7e7604b7ff8bbc"
+    ],
+    [
+      1,
+      68,
+      "7b006167cad1776b0fe97ac5cd7fbcb1d9e3dd13cd6da2b6f7d92225e5234ea8"
+    ],
+    [
+      1,
+      69,
+      "7a4353492f77b0f20fab2dc96454be0a835f19805d39ab518ba41b085faf29ac"
+    ],
+    [
+      1,
+      70,
+      "40a862d534e8d47aad2fc938985b895dbeee371624d6bde8cfd2bfc4119203cb"
+    ],
+    [
+      1,
+      71,
+      "94951c41c282d0548bf9e8c1beccf1ab4cc189129e4e6dc43c97b39c8012d326"
+    ],
+    [
+      1,
+      72,
+      "f6cf5d98cc82fa4eb1aeb0ee76eeca26647ef9bee1c2d08faba749e6d0567a81"
+    ],
+    [
+      1,
+      73,
+      "4a635cc81e65c598e9505dcfa1bb0b52aba68f5289939e784d5434268ce11779"
+    ],
+    [
+      1,
+      74,
+      "e169f0e2537faab343d1066e6bce0892c6bf0fe1ea3cc6a73b928716098aee6a"
+    ],
+    [
+      1,
+      75,
+      "a0d0cb94096b2b335fe84468c4cba59c450e48926522a7fa69e002ef32f94858"
+    ],
+    [
+      1,
+      76,
+      "5393d3c7fa46673c6afded6698e68c01f552117d353290223e7841d285501895"
+    ],
+    [
+      1,
+      77,
+      "72d5316b5953427252a693e54e10eae78b3abf779cb0edc1fc007551b753cc61"
+    ],
+    [
+      1,
+      78,
+      "1513ae76941c16d76f9703dd4b7231c4efc7ace934d450223ad708b1f00423e4"
+    ],
+    [
+      1,
+      79,
+      "4917056ce6d3049451303d09e2399fe622ea3c22791ec4597e4d27056900cbe6"
+    ],
+    [
+      1,
+      80,
+      "3b531e9a3f08e53fc99b83426b45f8dd914bc2ff7d84e7e011e6cc7a47f97aa5"
+    ],
+    [
+      1,
+      81,
+      "3a5f029ba017fe1ee8b7d1066a852184e0e336e87e5b3bf730a559f7077b693e"
+    ]
+  ],
+  "cap": 3000000
+}
