@@ -27,7 +27,6 @@ git archive "$rev" NORTH-STAR.md requirements.txt pi_harness.py review_packet.py
     pi/extensions/pace.ts examples/enterprise docs/{INSTALL,DASHBOARD,WORK-COMPUTER,P3-AUDIT,WORKER-POOL,ENTERPRISE-TRANSFER,ENTERPRISE-OPERATIONS,TRANSFER-STUDY,ENTERPRISE-IMPROVEMENTS,V2-GOAL,V2-PLAN}.md \
     results/{model-study,swarm,passes,expand}/index.html packaging/enterprise | tar -xf - -C "$kit"
 mv "$kit/packaging/enterprise/"{install.sh,setup.sh,trace} "$kit/"
-sed -E 's@\(([A-Z-]+\.md)\)@(docs/\1)@g' "$kit/docs/INSTALL.md" > "$kit/SETUP.md"
 printf '%s\n' "$platform" > "$kit/PLATFORM"
 printf '%s\n' "$rev" > "$kit/REVISION"
 if [[ -f runtime/pi/dist/bundle/cli.js ]]; then
@@ -52,9 +51,29 @@ fi
 .venv/bin/python -m pip download --disable-pip-version-check --only-binary=:all: --no-deps -d "$kit/wheels" -r "$kit/requirements.txt"
 .venv/bin/python - "$kit" <<'PYTHON'
 import hashlib
+import re
+import subprocess
 import sys
 from pathlib import Path
 root = Path(sys.argv[1])
+rev = (root / "REVISION").read_text().strip()
+docs = root / "docs"
+
+# Keep operator references offline, including links to specific sections.
+# Historical experiments outside the kit link to the matching Git revision.
+def link(match):
+    name, anchor = match.groups()
+    path = (docs / name).resolve().relative_to(root.resolve())
+    if (root / path).exists():
+        return match.group()
+    kind = subprocess.check_output(["git", "cat-file", "-t", f"{rev}:{path}"], text=True).strip()
+    return f"](https://github.com/steveseguin/trace-pi-lab/{kind}/{rev}/{path}{anchor})"
+
+for doc in docs.glob("*.md"):
+    doc.write_text(re.sub(r"\]\(([^#:)]+)(#[^)]*|)\)", link, doc.read_text()))
+guide = (docs / "INSTALL.md").read_text()
+(root / "SETUP.md").write_text(re.sub(r"\]\((?=[A-Z-]+\.md[)#])", "](docs/", guide))
+
 with (root / "SHA256SUMS").open("w") as out:
     for f in sorted(root.rglob("*")):
         if f.is_symlink() or not f.is_file() or f == root / "SHA256SUMS":

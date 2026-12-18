@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -49,11 +50,19 @@ def server(root, *args):
         process.wait(timeout=10)
 
 
+def check_guides(kit):
+    for guide in [kit / "SETUP.md", *(kit / "docs").glob("*.md")]:
+        for url in re.findall(r"\]\(([^)]+)\)", guide.read_text()):
+            name = url.partition("#")[0]
+            if name and ":" not in name and not (guide.parent / name).exists():
+                raise ValueError(f"{guide.name} points to missing file {name}")
+
+
 def check(kit):
+    check_guides(kit)
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    if os.environ.get("TRACE_TEST_USE_PLAYWRIGHT_BROWSER") == "1":
-        chrome = None
-    elif not chrome:
+    engine = os.environ.get("TRACE_TEST_BROWSER")
+    if not engine and not chrome:
         raise RuntimeError("Put google-chrome or chromium on PATH")
     with (
         tempfile.TemporaryDirectory(prefix="Trace first run ") as temp,
@@ -70,7 +79,7 @@ def check(kit):
         Path.home().mkdir()
         os.environ["PIP_NO_INDEX"] = "1"
         errors = []
-        browser = pw.chromium.launch(executable_path=chrome)
+        browser = pw[engine].launch() if engine else pw.chromium.launch(executable_path=chrome)
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)

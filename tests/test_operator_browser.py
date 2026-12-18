@@ -18,10 +18,10 @@ from lab.enterprise.operations import Operations
 from tests.test_model_ui import CHROME, sync_playwright
 
 
-BUNDLED = os.environ.get("TRACE_TEST_USE_PLAYWRIGHT_BROWSER") == "1"
+BROWSER = os.environ.get("TRACE_TEST_BROWSER")
 
 
-@unittest.skipUnless((BUNDLED or CHROME) and sync_playwright, "Chrome and Playwright required")
+@unittest.skipUnless((BROWSER or CHROME) and sync_playwright, "Chrome and Playwright required")
 class OperatorBrowserTest(unittest.TestCase):
     def setUp(self):
         from playwright.sync_api import expect
@@ -47,7 +47,7 @@ class OperatorBrowserTest(unittest.TestCase):
         self.enterContext(
             patch.object(web, "Operations", partial(Operations, trial=self.trial))
         )
-        server = make_server("127.0.0.1", 0, lambda e, s: [])
+        server = make_server("127.0.0.1", 0, lambda e, s: [], threaded=True)
         server.app = web.app_for(root / "test.db", self.config, server.server_port)
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
@@ -55,7 +55,9 @@ class OperatorBrowserTest(unittest.TestCase):
         self.addCleanup(worker.join, 5)
         self.addCleanup(server.shutdown)
         pw = self.enterContext(sync_playwright())
-        browser = pw.chromium.launch(executable_path=None if BUNDLED else CHROME)
+        browser = (
+            pw[BROWSER].launch() if BROWSER else pw.chromium.launch(executable_path=CHROME)
+        )
         self.addCleanup(browser.close)
         self.addCleanup(self.release.set)
         self.page = browser.new_page(viewport={"width": 1280, "height": 850})

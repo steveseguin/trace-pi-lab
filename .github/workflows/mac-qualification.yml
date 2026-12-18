@@ -39,7 +39,7 @@ jobs:
         run: |
           .venv/bin/python -m pip install --disable-pip-version-check playwright
           .venv/bin/python -m playwright install --only-shell chromium
-          export TRACE_TEST_USE_PLAYWRIGHT_BROWSER=1
+          export TRACE_TEST_BROWSER=chromium
           .venv/bin/python -m unittest -v tests.test_operator_browser
           .venv/bin/python scripts/check_first_run.py artifacts/trace-*-macos-*/
       - uses: actions/upload-artifact@v4
