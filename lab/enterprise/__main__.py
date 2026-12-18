@@ -110,6 +110,9 @@ def main():
         else:
             p.add_argument("--seed", type=int, default=40721)
             p.add_argument("--count", type=int, default=1)
+            p.add_argument("--workers", type=int, default=1)
+            p.add_argument("--starts-per-minute", type=int, default=0)
+            p.add_argument("--pool-mib", type=int, default=2048)
             p.add_argument(
                 "--policy",
                 choices=("targeted", "uniform", "imports", "linked"),

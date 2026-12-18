@@ -27,6 +27,9 @@ summary{cursor:pointer}.source small{display:block;margin:4px 0}.source pre,.cla
 <section><h2>Investigation</h2>
 <label for="mode">Start policy</label><select id="mode"><option>targeted</option><option>uniform</option><option>imports</option><option>linked</option></select>
 <label>Seed<input type="number" id="seed" value="40721"></label><label>Starts<input type="number" id="count" value="1"></label>
+<label>Workers<input type="number" id="workers" min="1" max="32" value="1"></label>
+<label>Worker pool estimate (MiB)<input type="number" id="pool" min="256" value="2048"></label>
+<label>Starts per minute (0 unlimited)<input type="number" id="pace" value="0" min="0"></label>
 <label>Token budget<input type="number" id="tokens" value="64000"></label>
 <label>Seconds<input type="number" id="seconds" value="180"></label>
 <label><input id="live" type="checkbox"> Use local inference</label>
@@ -86,6 +89,10 @@ function render(report){
    const start=item.start
    const label=add(block,'summary',start.target+' · line '+start.line)
    add(label,'span',item.verdict,'badge')
+   for(const stage of item.stages||[]){
+    const r=stage.resources
+    if(r)add(block,'small',stage.stage+' · '+r.seconds+' s wall · '+(r.cpuSeconds??'unknown')+' s CPU · '+(r.peakPssMiB??'unknown')+' MiB peak PSS')
+   }
    if(item.memory)add(block,'small','Previous run '+item.memory.run+' · '+item.memory.originalTokens+' prior tokens')
    if(item.index?.investigator)add(block,'p',item.index.investigator+' · '+item.index.check,'meta')
    if(item.counterevidence){
@@ -156,7 +163,7 @@ async function act(op){
  if(['explore','review'].includes(op)){
  data={tokens:+val('tokens'),seconds:+val('seconds'),live:el('live').checked,memory:el('memory').checked,challenge:el('challenge').checked,compact:el('compact').checked}
  if(op==='review')data.change=JSON.parse(val('change'))
- else Object.assign(data,{count:+val('count'),seed:+val('seed'),policy:val('mode')})
+ else Object.assign(data,{workers:+val('workers'),starts_per_minute:+val('pace'),pool_mib:+val('pool'),count:+val('count'),seed:+val('seed'),policy:val('mode')})
  }else if(op==='knowledge')data.term=val('term')
  else if(op==='rollback')data.generation=val('gen')
  else if(['report','pause','resume'].includes(op))data.run=val('runs')

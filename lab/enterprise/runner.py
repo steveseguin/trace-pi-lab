@@ -2,8 +2,9 @@
 
 import json
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import replace
-from functools import partial
+from functools import partial, wraps
 
 import pi_harness as pi
 from lab import engine
@@ -31,14 +32,17 @@ def contract_participants(excerpts):
     }
 
 
-def investigate(conn, c, selection, p, trial, seconds, challenge=False, compact=False):
-    files = {
+def source_map(conn, p):
+    return {
         e["path"]: conn.execute(
             "select source from files join blobs using(blob) where gen=? and path=?",
             (p["generation"], e["path"]),
         ).fetchone()[0]
         for e in p["excerpts"]
     }
+
+
+def investigate(files, c, selection, p, trial, seconds, challenge=False, compact=False):
     case = {
         "target": selection["target"],
         "line": selection["line"],
@@ -186,6 +190,27 @@ def recall(conn, key, gen):
     }
 
 
+def coordinator(fn):
+    """Serialize live admission across processes without blocking status and pause."""
+
+    @wraps(fn)
+    def wrapped(conn, *args, **kwargs):
+        db = conn.execute("pragma database_list").fetchone()[2]
+        if not db or not kwargs.get("live"):
+            return fn(conn, *args, **kwargs)
+        import fcntl
+
+        with open(db + ".coordinator", "a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise ValueError("another live coordinator owns this database") from exc
+            return fn(conn, *args, **kwargs)
+
+    return wrapped
+
+
+@coordinator
 def execute(
     conn,
     *,
@@ -201,6 +226,9 @@ def execute(
     compact=False,
     change=None,
     trial=engine.trial,
+    workers=1,
+    starts_per_minute=0,
+    pool_mib=2048,
 ):
     gen, c = pin(conn)
     profile = c.get("profile", {})
@@ -232,6 +260,15 @@ def execute(
         type(memory) is bool and (not memory or live),
         "memory requires a live operator run",
     )
+    require(
+        type(workers) is int
+        and 1 <= workers <= 32
+        and type(pool_mib) is int
+        and pool_mib >= 256
+        and type(starts_per_minute) is int
+        and 0 <= starts_per_minute <= 60000,
+        "invalid worker limits",
+    )
     params = {
         "policyVersion": 4,
         "memory": memory,
@@ -247,6 +284,10 @@ def execute(
         "model": model,
         "port": port,
     }
+    if workers != 1 or starts_per_minute or pool_mib != 2048:
+        params.update(
+            workers=workers, startsPerMinute=starts_per_minute, poolMiB=pool_mib
+        )
     run = digest([gen, params])
     with conn:
         conn.execute(
@@ -263,77 +304,17 @@ def execute(
         not live or not previous["attempts"] or previous["accounted"],
         "interrupted or unmetered run, no automatic retry",
     )
-    jobs = [change] if change else starts(conn, gen, seed, count, policy)
-    stop = "exhausted"
-    for i, selection in enumerate(jobs):
-        if i < len(previous["attempts"]):
-            continue
-        require(pin(conn)[0] == gen, "index changed during investigation")
-        if conn.execute("select paused from runs where run=?", (run,)).fetchone()[0]:
-            stop = "paused"
-            break
-        if deadline <= time.time():
-            stop = "budget"
-            break
-        p = packet(conn, selection["target"], selection["line"], gen)
-        key = digest(
-            [
-                gen,
-                params["policyVersion"],
-                params["challenge"],
-                params["compact"],
-                policy,
-                model,
-                port,
-                p,
-                selection["line"],
-                selection.get("diff"),
-            ]
-        )
-        cached = recall(conn, key, gen) if memory else None
-        if cached:
-            result = {
-                "memory": cached,
-                "verdict": "duplicate",
-                "tokens": 0,
-                "metered": True,
-                "findings": [],
-                "excerpts": p["excerpts"],
-                "summary": "See prior investigation. No new model decision.",
-            }
-        elif live:
-            if spent + LIMIT.tokens > tokens or deadline <= time.time():
-                stop = "budget"
-                break
-            with conn:
-                conn.execute(
-                    "insert into attempts values(?,?,?,?)",
-                    (
-                        run,
-                        gen,
-                        i,
-                        json.dumps(
-                            {
-                                "start": selection,
-                                "verdict": "interrupted",
-                                "metered": False,
-                            }
-                        ),
-                    ),
-                )
-            result = investigate(
-                conn,
-                c,
-                selection,
-                p,
-                partial(trial, model=model, local_port=port),
-                max(1, int(deadline - time.time())),
-                challenge,
-                compact,
-            )
-            spent += result["tokens"]
-        else:
-            result = {"verdict": "unreviewed", "packet": p}
+    jobs = iter([change] if change else starts(conn, gen, seed, count, policy))
+    index = len(previous["attempts"])
+    for _ in range(index):
+        next(jobs)
+    stop = None
+    pending = {}
+    failure = None
+    admit_at = 0
+    slots = min(workers, pool_mib // 256) if live else 1
+
+    def persist(i, selection, key, result):
         result["start"] = selection
         with conn:
             conn.execute(
@@ -349,9 +330,137 @@ def execute(
                     "insert or ignore into memory values(?,?,?,?,?)",
                     (key, gen, run, i, digest(result)),
                 )
-        if live and not result["metered"]:
-            stop = "incomplete accounting"
-            break
+
+    # One coordinator owns the connection, sampler, reservations and ledger. Workers
+    # receive only the pinned file map and packet for their particular assignment.
+    with ThreadPoolExecutor(max_workers=slots) as pool:
+        while pending or stop is None:
+            for future in list(pending):
+                if not future.done():
+                    continue
+                i, selection, key = pending.pop(future)
+                if (exc := future.exception()) is not None:
+                    failure = failure or exc
+                    stop = "worker failed"
+                    continue
+                result = future.result()
+                spent += result["tokens"]
+                persist(i, selection, key, result)
+                if not result["metered"]:
+                    stop = "incomplete accounting"
+                elif spent > tokens:
+                    stop = "budget"
+            if stop is None:
+                if pin(conn)[0] != gen:
+                    stop = "generation changed"
+                elif conn.execute(
+                    "select paused from runs where run=?", (run,)
+                ).fetchone()[0]:
+                    stop = "paused"
+                elif deadline <= time.time():
+                    stop = "budget"
+                elif index >= count:
+                    stop = "exhausted"
+            if stop:
+                if pending:
+                    wait(pending, return_when=FIRST_COMPLETED)
+                continue
+            if len(pending) >= slots or (
+                live and pending and spent + (len(pending) + 1) * LIMIT.tokens > tokens
+            ):
+                wait(pending, return_when=FIRST_COMPLETED)
+                continue
+            delay = admit_at - time.monotonic()
+            if delay > 0:
+                if pending:
+                    wait(pending, timeout=min(delay, 0.25), return_when=FIRST_COMPLETED)
+                else:
+                    time.sleep(min(delay, 0.25))
+                continue
+            selection = next(jobs, None)
+            if selection is None:
+                stop = "exhausted"
+                continue
+            p = packet(conn, selection["target"], selection["line"], gen)
+            key = digest(
+                [
+                    gen,
+                    params["policyVersion"],
+                    challenge,
+                    compact,
+                    policy,
+                    model,
+                    port,
+                    p,
+                    selection["line"],
+                    selection.get("diff"),
+                ]
+            )
+            cached = recall(conn, key, gen) if memory else None
+            if cached:
+                persist(
+                    index,
+                    selection,
+                    key,
+                    {
+                        "memory": cached,
+                        "verdict": "duplicate",
+                        "tokens": 0,
+                        "metered": True,
+                        "findings": [],
+                        "excerpts": p["excerpts"],
+                        "summary": "See prior investigation. No new model decision.",
+                    },
+                )
+            elif not live:
+                persist(index, selection, key, {"verdict": "unreviewed", "packet": p})
+            else:
+                if spent + LIMIT.tokens > tokens or deadline <= time.time():
+                    stop = "budget"
+                    continue
+                files = source_map(conn, p)
+                with conn:
+                    conn.execute("begin immediate")
+                    if pin(conn)[0] != gen:
+                        stop = "generation changed"
+                        continue
+                    if conn.execute(
+                        "select paused from runs where run=?", (run,)
+                    ).fetchone()[0]:
+                        stop = "paused"
+                        continue
+                    conn.execute(
+                        "insert into attempts values(?,?,?,?)",
+                        (
+                            run,
+                            gen,
+                            index,
+                            json.dumps(
+                                {
+                                    "start": selection,
+                                    "verdict": "interrupted",
+                                    "metered": False,
+                                }
+                            ),
+                        ),
+                    )
+                future = pool.submit(
+                    investigate,
+                    files,
+                    c,
+                    selection,
+                    p,
+                    partial(trial, model=model, local_port=port),
+                    max(1, int(deadline - time.time())),
+                    challenge,
+                    compact,
+                )
+                pending[future] = (index, selection, key)
+                if starts_per_minute:
+                    admit_at = time.monotonic() + 60 / starts_per_minute
+            index += 1
+    if failure is not None:
+        raise failure
     return {**report(conn, run), "stop": stop}
 
 
