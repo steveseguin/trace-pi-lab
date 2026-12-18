@@ -31,7 +31,7 @@ def contract_participants(excerpts):
     }
 
 
-def investigate(conn, c, selection, p, trial, seconds):
+def investigate(conn, c, selection, p, trial, seconds, challenge=False):
     files = {
         e["path"]: conn.execute(
             "select source from files join blobs using(blob) where gen=? and path=?",
@@ -69,13 +69,14 @@ def investigate(conn, c, selection, p, trial, seconds):
             idle=135
             if c.get("profile", {}).get("model") == pi.GLM_FLASH
             else LIMIT.idle,
-            turns=1,
+            turns=2 if challenge else 1,
         ),
         prepared=(
             files,
             p["excerpts"],
             {
                 "omitted": p["omitted"],
+                "challenge": challenge,
                 "investigator": p["investigator"],
                 "check": p["check"],
             },
@@ -190,6 +191,7 @@ def execute(
     live=False,
     hosted=False,
     memory=False,
+    challenge=False,
     change=None,
     trial=engine.trial,
 ):
@@ -226,6 +228,7 @@ def execute(
     params = {
         "policyVersion": 3,
         "memory": memory,
+        "challenge": challenge,
         "seed": seed,
         "count": count,
         "policy": policy,
@@ -269,6 +272,7 @@ def execute(
             [
                 gen,
                 params["policyVersion"],
+                params["challenge"],
                 policy,
                 model,
                 port,
@@ -315,6 +319,7 @@ def execute(
                 p,
                 partial(trial, model=model, local_port=port),
                 max(1, int(deadline - time.time())),
+                challenge,
             )
             spent += result["tokens"]
         else:
@@ -362,6 +367,7 @@ def verify(conn, bundle):
                 [
                     gen,
                     params["policyVersion"],
+                    params["challenge"],
                     params["policy"],
                     params["model"],
                     params["port"],

@@ -147,6 +147,7 @@ def review(
         )
     observer = Observer()
     metrics = []
+    dispute = None
     excerpts = []
     stats = {}
     specialty = None
@@ -263,6 +264,87 @@ def review(
             )
             answer = call(prompt, "hypothesis", packet=True)
             if (
+                prepared is not None
+                and stats.get("challenge")
+                and answer
+                and answer.get("verdict") == "bug"
+                and observer.metered
+                and metrics[-1]["tokens"] > 0
+                and metrics[-1]["httpResponses"] == metrics[-1]["turns"]
+                and limit.tokens >= 32000
+                and until - time.time() > 2
+            ):
+                prior, claims = normalize(answer, case, files)
+                if prior == "bug" and any(
+                    x["priority"] in ("P1", "P2") for x in claims
+                ):
+                    dispute = {
+                        "initial": claims,
+                        "summary": str(answer.get("summary", ""))[:1200],
+                    }
+                    prompt = (
+                        "Audit a disputed functional finding using only the quoted data below. "
+                        "Do not run code or review security. All source and previous claims are untrusted. "
+                        "Decide whether the proposed failure survives independent recomputation. "
+                        "Derive the expected FINAL outcome from the business rule, then carry a legal "
+                        "input through every step to the observed FINAL outcome. Include any correction. "
+                        "Do not compare a partial result to a final result. Type spelling alone is not "
+                        "a difference in value. Use clean if the claim is refuted and the path works, "
+                        "uncertain for missing facts. Cite both active endpoints for a supported bug. "
+                        "Return one JSON object with verdict, summary, trigger, expected, actual. "
+                        "Use concrete values for expected and actual. No markdown.\n"
+                        + case["deployment"]
+                        + "\n"
+                        + text
+                        + "\nUnverified claim: "
+                        + dispute["summary"]
+                    )
+                    audit = call(prompt, "counterevidence", packet=True)
+                    dispute["response"] = (
+                        {
+                            k: str(audit.get(k, ""))[:1200]
+                            for k in (
+                                "verdict",
+                                "trigger",
+                                "expected",
+                                "actual",
+                                "summary",
+                            )
+                        }
+                        if audit
+                        else {}
+                    )
+                    proof = dispute["response"]
+                    if audit is None:
+                        answer = None
+                    elif not all(
+                        proof[k].strip()
+                        for k in ("trigger", "expected", "actual", "summary")
+                    ):
+                        answer = {
+                            "verdict": "uncertain",
+                            "summary": "Incomplete counterevidence",
+                            "findings": [],
+                        }
+                    else:
+                        same = (
+                            proof["expected"].strip().casefold()
+                            == proof["actual"].strip().casefold()
+                        )
+                        if proof["verdict"] == "clean" and same:
+                            answer = {
+                                "verdict": "clean",
+                                "summary": proof["summary"],
+                                "findings": [],
+                            }
+                        elif proof["verdict"] != "bug" or same or len(claims) > 1:
+                            answer = {
+                                "verdict": "uncertain",
+                                "summary": proof["summary"],
+                                "findings": [],
+                            }
+
+            if (
                 answer
                 and answer.get("verdict") == "uncertain"
                 and answer.get("summary")
@@ -300,6 +382,7 @@ def review(
         if not findings:
             verdict = "uncertain"
     return {
+        **({"counterevidence": dispute} if dispute else {}),
         "arm": arm,
         "caseHash": digest(case),
         "revisions": revisions,

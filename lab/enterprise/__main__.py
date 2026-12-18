@@ -108,6 +108,11 @@ def main():
             )
         p.add_argument("--live", action="store_true")
         p.add_argument(
+            "--challenge",
+            action="store_true",
+            help="allow a second packet check of disputed P1/P2 alerts",
+        )
+        p.add_argument(
             "--memory",
             action="store_true",
             help="reuse exact reviewed inputs in this operator database",

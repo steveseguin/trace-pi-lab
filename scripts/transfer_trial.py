@@ -17,7 +17,7 @@ from scripts.transfer_cases import design, export, scenario, witness
 MODELS = {"nemotron": pi.DEFAULT, "glm": pi.GLM_FLASH, "qwen": "qwen/qwen4-35b-a3b"}
 
 
-def trial(root, model, live):
+def trial(root, model, live, challenge=False):
     code = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     root.mkdir(parents=True, exist_ok=True)
     for i, (name, broken, signature) in enumerate(design()[:4]):
@@ -27,7 +27,8 @@ def trial(root, model, live):
             require(
                 row.get("metered")
                 and row["signature"] == signature
-                and row["model"] == model,
+                and row["model"] == model
+                and row.get("challenge", False) == challenge,
                 "previous attempt incomplete or differs",
             )
             continue
@@ -48,13 +49,14 @@ def trial(root, model, live):
                         },
                         f,
                     )
-            out = execute(db, live=live, hosted=live)
+            out = execute(db, live=live, hosted=live, challenge=challenge)
             audit = verify(db, out)
             item = out["attempts"][0]
             row = {
                 "model": model,
                 "signature": signature,
                 "system": name,
+                "challenge": challenge,
                 "metered": out["accounted"],
                 "code": code,
                 "witness": witness(name, src),
@@ -75,7 +77,7 @@ def trial(root, model, live):
             if live and not out["accounted"]:
                 break
             if live and i < 3:
-                time.sleep(45)
+                time.sleep(75 if challenge else 45)
 
 
 if __name__ == "__main__":
@@ -83,5 +85,6 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--profile", choices=MODELS, default="nemotron")
     p.add_argument("--allow-hosted", action="store_true")
+    p.add_argument("--challenge", action="store_true")
     a = p.parse_args()
-    trial(a.output, MODELS[a.profile], a.allow_hosted)
+    trial(a.output, MODELS[a.profile], a.allow_hosted, a.challenge)
