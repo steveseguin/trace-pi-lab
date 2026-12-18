@@ -92,7 +92,7 @@ def report(root=OUT):
     for family, model in MODELS.items():
         all_rows = []
         blocks = {}
-        for name in (family, family + "-comparison"):
+        for name in (family, family + "-comparison", family + "-supplement"):
             if not (root / name).is_dir():
                 continue
             rows = audit_direct(root, family, name)
@@ -102,6 +102,13 @@ def report(root=OUT):
                 if not block:
                     continue
                 key = prefix if name == family else "repeat-" + prefix
+                if name.endswith("-supplement"):
+                    key = "supplement-" + prefix
+                    original = audit_direct(root, family, family + "-comparison")
+                    require(
+                        not any(original.get(k, {}).get("accounted") for k in rows),
+                        "repeated graded row",
+                    )
                 blocks[key] = {
                     **summarize(block),
                     "profile": block[0]["profile"],

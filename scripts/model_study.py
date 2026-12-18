@@ -125,9 +125,12 @@ def select(blocks):
     return -max(scores)[-1] if scores else None
 
 
-def run(family, live, delay, repeat=False):
+def run(family, live, delay, repeat=False, supplement=False):
     require(live, "pass --live for generated inputs")
-    folder = OUT / (family + ("-comparison" if repeat else ""))
+    require(not supplement or repeat, "supplement requires a frozen comparison")
+    folder = OUT / (
+        family + ("-supplement" if supplement else "-comparison" if repeat else "")
+    )
     folder.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
@@ -183,6 +186,10 @@ def run(family, live, delay, repeat=False):
     if choice is None:
         return
     for i, case in enumerate(COMPARE):
+        if supplement:
+            previous = OUT / (family + "-comparison") / f"test-{i}.json"
+            if previous.exists() and json.loads(previous.read_text())["accounted"]:
+                continue
         r = submit(f"test-{i}", choice, case)
         if not r["accounted"]:
             return
@@ -201,5 +208,6 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--delay", type=int, default=18)
     parser.add_argument("--repeat-comparison", action="store_true")
+    parser.add_argument("--supplement", action="store_true")
     args = parser.parse_args()
-    run(args.family, args.live, args.delay, args.repeat_comparison)
+    run(args.family, args.live, args.delay, args.repeat_comparison, args.supplement)
