@@ -1,0 +1,52 @@
+{
+  "name": "settlement",
+  "fault": false,
+  "category": "arithmetic",
+  "effort": "high",
+  "profile": 1,
+  "answer": {
+    "verdict": "clean"
+  },
+  "outcome": "correctClean",
+  "metrics": {
+    "resources": {
+      "seconds": 2.702,
+      "cpuSeconds": 0.67,
+      "peakRssMiB": 156.31,
+      "peakPssMiB": 112.41,
+      "samples": 35,
+      "processes": 3
+    },
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 19,
+    "seconds": 2.711,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 776,
+    "inputTokens": 713,
+    "outputTokens": 63,
+    "cached": 0,
+    "reasoningTokens": 51,
+    "budget": {
+      "seconds": 95,
+      "idle": 75,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 4096,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "74612874c9b6eca7a57aa7da3ed42e72985bc5824a51bfbc141057c5af1a0b95"
+  },
+  "accounted": true
+}

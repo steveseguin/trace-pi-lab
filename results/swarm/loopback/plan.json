@@ -1,0 +1,15 @@
+{
+  "order": [
+    1,
+    2,
+    4,
+    8,
+    8,
+    4,
+    2,
+    1
+  ],
+  "mode": "100 generated repositories, synthetic responses, 750 ms service delay",
+  "cpuAffinity": 12,
+  "revision": "35f230e360779dede796320b7bd068eed66cfd3e"
+}

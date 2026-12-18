@@ -1,0 +1,15 @@
+{
+  "order": [
+    1,
+    2,
+    4,
+    8,
+    8,
+    4,
+    2,
+    1
+  ],
+  "mode": "generated GPT-6 Luna",
+  "cpuAffinity": 12,
+  "revision": "e6f2f121ce6a53b33f7b79b8936b15d7b2a139ac"
+}

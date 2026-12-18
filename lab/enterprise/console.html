@@ -39,7 +39,7 @@ summary{cursor:pointer}.source small{display:block;margin:4px 0}.source pre,.cla
 <button class="go" data-op="explore">Explore</button>
 <label for="change">Change JSON</label><textarea rows="3" id="change" placeholder='{"target":"repo/path","line":1,"diff":"..."}'></textarea>
 <button data-op="review">Review change</button></section>
-<section><h2>Run history</h2><select id="runs"></select><br><button data-op="report">Report</button><button data-op="pause">Pause</button><button data-op="resume">Resume</button>
+<section><h2>Run history</h2><select id="runs"></select><br><button data-op="status">Status</button><button data-op="report">Report</button><button data-op="pause">Pause</button><button data-op="resume">Resume</button>
 <p><small>Resume unlocks the run. Repeat its original settings to continue.</small></p>
 <button data-op="verify">Check displayed report</button><button id="save">Export JSON</button></section>
 </div><section><h2 id="state" role="status">Checking setup</h2><div id="view"></div><details id="raw"><summary>Inspect full JSON</summary><pre id="result"></pre></details></section></div></main>
@@ -76,7 +76,12 @@ function render(report){
  body.replaceChildren()
  el('raw').open=false
  el('result').textContent=JSON.stringify(report,null,2)
- if(report.attempts){
+ if(report.pendingOrInterrupted!==undefined){
+  add(body,'h3',report.finished+' of '+report.requested+' finished · '+report.pendingOrInterrupted+' pending or interrupted')
+  add(body,'p',report.workerCap+' worker limit · '+report.reportedTokens+' reported tokens · '+report.reservedTokens+' reserved')
+  add(body,'p',(report.sampledCpuSeconds??'Unknown')+' CPU seconds · '+(report.maxWorkerPssMiB??'unknown')+' MiB maximum per worker')
+  for(const [verdict,n] of Object.entries(report.outcomes))add(body,'p',n+' '+verdict)
+ }else if(report.attempts){
   if(!report.current)add(body,'p','Archived generation. Re-run against the current inventory before relying on this evidence.','warning')
   const info=[report.parameters.live?'Live review':'Packet preview',report.attempts.length+(report.attempts.length===1?' start':' starts'),report.tokens.toLocaleString()+' tokens']
   if(report.duplicatesAvoided)info.push(report.duplicatesAvoided+' reused')
@@ -166,7 +171,7 @@ async function act(op){
  else Object.assign(data,{workers:+val('workers'),starts_per_minute:+val('pace'),pool_mib:+val('pool'),count:+val('count'),seed:+val('seed'),policy:val('mode')})
  }else if(op==='knowledge')data.term=val('term')
  else if(op==='rollback')data.generation=val('gen')
- else if(['report','pause','resume'].includes(op))data.run=val('runs')
+ else if(['report','pause','resume','status'].includes(op))data.run=val('runs')
  else if(op==='verify')data.bundle=last
  last=op==='coverage'?await stats():await send(op,data)
  render(last)

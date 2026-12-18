@@ -1,0 +1,55 @@
+{
+  "name": "inventory",
+  "fault": true,
+  "category": "arithmetic",
+  "effort": "high",
+  "profile": 1,
+  "answer": {
+    "x": 0,
+    "expected": 0,
+    "actual": -4,
+    "verdict": "bug"
+  },
+  "outcome": "witness",
+  "metrics": {
+    "resources": {
+      "seconds": 4.213,
+      "cpuSeconds": 0.67,
+      "peakRssMiB": 150.89,
+      "peakPssMiB": 113.82,
+      "samples": 54,
+      "processes": 3
+    },
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 48,
+    "seconds": 4.225,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 769,
+    "inputTokens": 713,
+    "outputTokens": 56,
+    "cached": 0,
+    "reasoningTokens": 31,
+    "budget": {
+      "seconds": 95,
+      "idle": 75,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 4096,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "e97fbec89f6dd8332feed390e81de81534b4a88a26b6af19f20da879ed2ea0ff"
+  },
+  "accounted": true
+}

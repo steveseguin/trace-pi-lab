@@ -1,0 +1,50 @@
+{
+  "name": "shipment",
+  "fault": false,
+  "category": "mapping",
+  "effort": "high",
+  "profile": 1,
+  "answer": {},
+  "outcome": "incomplete",
+  "metrics": {
+    "resources": {
+      "seconds": 23.571,
+      "cpuSeconds": 0.79,
+      "peakRssMiB": 160.81,
+      "peakPssMiB": 116.85,
+      "samples": 301,
+      "processes": 3
+    },
+    "status": "length",
+    "format": "none",
+    "answerCharacters": 0,
+    "seconds": 23.58,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 4733,
+    "inputTokens": 637,
+    "outputTokens": 4096,
+    "cached": 0,
+    "reasoningTokens": 4096,
+    "budget": {
+      "seconds": 95,
+      "idle": 75,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 4096,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "a2f4d2317875fe453c6ae54e65a282d6c828200049a43c6500d78f2d81dc2d66"
+  },
+  "accounted": true
+}

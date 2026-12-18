@@ -11,7 +11,7 @@ import pi_harness as pi
 from lab.v2.index import require
 
 from .catalog import connect, coverage, refresh, rollback, validate
-from .runner import execute, report, verify
+from .runner import execute, report, status, verify
 from .search import packet
 
 
@@ -69,6 +69,8 @@ def apply(conn, op, config=None, **values):
         return execute(conn, **values)
     if op == "verify":
         return verify(conn, values["bundle"])
+    if op == "status":
+        return status(conn, values["run"])
     if op == "report":
         return report(conn, values["run"])
     if op in ("pause", "resume"):
@@ -135,7 +137,7 @@ def main():
         p.add_argument("--allow-hosted", dest="hosted", action="store_true")
         p.add_argument("--seconds", type=int, default=180)
         p.add_argument("--tokens", type=int, default=64000)
-    for op in ("pause", "resume", "report"):
+    for op in ("pause", "resume", "report", "status"):
         sub.add_parser(op).add_argument("run")
     sub.add_parser("rollback").add_argument("generation")
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)

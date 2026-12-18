@@ -1,0 +1,52 @@
+{
+  "name": "cutoff",
+  "fault": false,
+  "category": "state and boundaries",
+  "effort": "low",
+  "profile": 0,
+  "answer": {
+    "verdict": "clean"
+  },
+  "outcome": "correctClean",
+  "metrics": {
+    "resources": {
+      "seconds": 6.153,
+      "cpuSeconds": 0.68,
+      "peakRssMiB": 153.87,
+      "peakPssMiB": 109.82,
+      "samples": 79,
+      "processes": 3
+    },
+    "status": "ok",
+    "format": "strict",
+    "answerCharacters": 19,
+    "seconds": 6.164,
+    "turns": 1,
+    "httpResponses": 1,
+    "lastStatus": 200,
+    "retryAfter": 0,
+    "tools": {},
+    "opened": 0,
+    "skillRead": false,
+    "errors": 0,
+    "repeated": 0,
+    "tokens": 1230,
+    "inputTokens": 554,
+    "outputTokens": 676,
+    "cached": 0,
+    "reasoningTokens": 664,
+    "budget": {
+      "seconds": 95,
+      "idle": 75,
+      "tools": 0,
+      "turns": 1,
+      "tokens": 64000,
+      "output": 4096,
+      "reasoning": -1,
+      "thinking": true,
+      "interval_ms": 1
+    },
+    "promptHash": "35f2836d2e0b79a2b354c3ed5e39d03ffb7ec850981b71967948bd67d591cb16"
+  },
+  "accounted": true
+}

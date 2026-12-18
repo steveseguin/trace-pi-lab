@@ -427,6 +427,7 @@ def trial(
         "inputTokens": usage["input"],
         "outputTokens": usage["output"],
         "cached": usage["cacheRead"],
+        "cacheWriteTokens": usage["cacheWrite"],
         "reasoningTokens": usage["reasoning"],
         "budget": asdict(budget),
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),

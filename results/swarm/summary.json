@@ -1,0 +1,3027 @@
+{
+  "assessment": "INCONCLUSIVE",
+  "models": {
+    "4o-mini": {
+      "model": "gpt-4o-mini-2024-07-18",
+      "profile": 1,
+      "effort": "default",
+      "calibration": [
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 0,
+          "witnesses": 0,
+          "falseAlarms": 2,
+          "cleared": 0,
+          "outcomes": {
+            "falseAlarm": 2,
+            "wrongWitness": 2
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 3069
+        },
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 1,
+          "witnesses": 0,
+          "falseAlarms": 1,
+          "cleared": 1,
+          "outcomes": {
+            "correctClean": 1,
+            "wrongWitness": 2,
+            "falseAlarm": 1
+          },
+          "falsePositiveRate": 0.5,
+          "tokens": 3119
+        }
+      ],
+      "main": {
+        "defects": 10,
+        "controls": 10,
+        "correct": 2,
+        "witnesses": 2,
+        "falseAlarms": 10,
+        "cleared": 0,
+        "outcomes": {
+          "witness": 2,
+          "wrongWitness": 8,
+          "falseAlarm": 10
+        },
+        "falsePositiveRate": 1.0,
+        "tokens": 13409,
+        "calls": 20,
+        "cacheWritesRecorded": 0,
+        "unclassifiedTokens": 0,
+        "missing": 0,
+        "inputTokens": 12938,
+        "outputTokens": 471,
+        "cached": 0,
+        "reasoningTokens": 0,
+        "medianSeconds": 1.776
+      },
+      "byCategory": {
+        "arithmetic": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 1,
+          "witnesses": 1,
+          "falseAlarms": 2,
+          "cleared": 0,
+          "outcomes": {
+            "wrongWitness": 1,
+            "falseAlarm": 2,
+            "witness": 1
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 3169
+        },
+        "mapping": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 1,
+          "witnesses": 1,
+          "falseAlarms": 2,
+          "cleared": 0,
+          "outcomes": {
+            "witness": 1,
+            "falseAlarm": 2,
+            "wrongWitness": 1
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 2634
+        },
+        "state and boundaries": {
+          "defects": 6,
+          "controls": 6,
+          "correct": 0,
+          "witnesses": 0,
+          "falseAlarms": 6,
+          "cleared": 0,
+          "outcomes": {
+            "falseAlarm": 6,
+            "wrongWitness": 6
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 7606
+        }
+      },
+      "extension": null,
+      "cases": [
+        {
+          "name": "shipment",
+          "fault": true,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 60,
+            "expected": 1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 4,
+            "expected": 20,
+            "actual": 17,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 2,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 61,
+            "expected": 2.0,
+            "actual": 1.0,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "shipment",
+          "fault": false,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 69,
+            "actual": 73,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 5,
+            "expected": 1.0,
+            "actual": 0.0,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 130,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 70,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": true,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 2,
+            "actual": 1,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 1,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 2,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 13,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 1,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": false,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 2,
+            "actual": 1,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": -4.0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 7,
+            "expected": 69,
+            "actual": 73,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 13,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 21,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        }
+      ]
+    },
+    "4.1-mini": {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "profile": 1,
+      "effort": "default",
+      "calibration": [
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 0,
+          "witnesses": 0,
+          "falseAlarms": 2,
+          "cleared": 0,
+          "outcomes": {
+            "falseAlarm": 2,
+            "wrongWitness": 2
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 3057
+        },
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 1,
+          "witnesses": 0,
+          "falseAlarms": 1,
+          "cleared": 1,
+          "outcomes": {
+            "correctClean": 1,
+            "wrongWitness": 2,
+            "falseAlarm": 1
+          },
+          "falsePositiveRate": 0.5,
+          "tokens": 3111
+        }
+      ],
+      "main": {
+        "defects": 10,
+        "controls": 10,
+        "correct": 4,
+        "witnesses": 1,
+        "falseAlarms": 7,
+        "cleared": 3,
+        "outcomes": {
+          "wrongWitness": 8,
+          "falseAlarm": 7,
+          "correctClean": 3,
+          "miss": 1,
+          "witness": 1
+        },
+        "falsePositiveRate": 0.7,
+        "tokens": 13304,
+        "calls": 20,
+        "cacheWritesRecorded": 0,
+        "unclassifiedTokens": 0,
+        "missing": 0,
+        "inputTokens": 12958,
+        "outputTokens": 346,
+        "cached": 0,
+        "reasoningTokens": 0,
+        "medianSeconds": 1.589
+      },
+      "byCategory": {
+        "arithmetic": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 1,
+          "witnesses": 1,
+          "falseAlarms": 2,
+          "cleared": 0,
+          "outcomes": {
+            "wrongWitness": 1,
+            "falseAlarm": 2,
+            "witness": 1
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 3147
+        },
+        "mapping": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 0,
+          "witnesses": 0,
+          "falseAlarms": 2,
+          "cleared": 0,
+          "outcomes": {
+            "wrongWitness": 2,
+            "falseAlarm": 2
+          },
+          "falsePositiveRate": 1.0,
+          "tokens": 2635
+        },
+        "state and boundaries": {
+          "defects": 6,
+          "controls": 6,
+          "correct": 3,
+          "witnesses": 0,
+          "falseAlarms": 3,
+          "cleared": 3,
+          "outcomes": {
+            "falseAlarm": 3,
+            "wrongWitness": 5,
+            "correctClean": 3,
+            "miss": 1
+          },
+          "falsePositiveRate": 0.5,
+          "tokens": 7522
+        }
+      },
+      "extension": null,
+      "cases": [
+        {
+          "name": "shipment",
+          "fault": true,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 2,
+            "actual": 1,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 240,
+            "expected": 4,
+            "actual": 3,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 10,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 60,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "shipment",
+          "fault": false,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 2,
+            "actual": 3,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 4,
+            "expected": 65,
+            "actual": 69,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 24,
+            "expected": 20,
+            "actual": 20,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 70,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": true,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 1,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "miss",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 3,
+            "expected": 0,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": false,
+          "category": "mapping",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 1,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": -4,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 4,
+            "expected": 65,
+            "actual": 69,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "default",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 19,
+            "verdict": "bug"
+          },
+          "outcome": "wrongWitness",
+          "accounted": true
+        }
+      ]
+    },
+    "5.4-nano": {
+      "model": "gpt-5.4-nano-2026-03-17",
+      "profile": 1,
+      "effort": "high",
+      "calibration": [
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 2,
+          "witnesses": 0,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "miss": 1,
+            "wrongWitness": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3553
+        },
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 1,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "miss": 1,
+            "witness": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 4960
+        }
+      ],
+      "main": {
+        "defects": 10,
+        "controls": 10,
+        "correct": 18,
+        "witnesses": 10,
+        "falseAlarms": 1,
+        "cleared": 8,
+        "outcomes": {
+          "witness": 10,
+          "correctClean": 8,
+          "falseAlarm": 1,
+          "incomplete": 1
+        },
+        "falsePositiveRate": 0.1,
+        "tokens": 41240,
+        "calls": 20,
+        "cacheWritesRecorded": 0,
+        "unclassifiedTokens": 0,
+        "missing": 0,
+        "inputTokens": 12958,
+        "outputTokens": 28282,
+        "cached": 0,
+        "reasoningTokens": 27920,
+        "medianSeconds": 7.011
+      },
+      "byCategory": {
+        "arithmetic": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 2,
+          "falseAlarms": 1,
+          "cleared": 1,
+          "outcomes": {
+            "witness": 2,
+            "falseAlarm": 1,
+            "correctClean": 1
+          },
+          "falsePositiveRate": 0.5,
+          "tokens": 5101
+        },
+        "mapping": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 1,
+          "outcomes": {
+            "witness": 2,
+            "incomplete": 1,
+            "correctClean": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 12335
+        },
+        "state and boundaries": {
+          "defects": 6,
+          "controls": 6,
+          "correct": 12,
+          "witnesses": 6,
+          "falseAlarms": 0,
+          "cleared": 6,
+          "outcomes": {
+            "correctClean": 6,
+            "witness": 6
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 23804
+        }
+      },
+      "extension": null,
+      "cases": [
+        {
+          "name": "shipment",
+          "fault": true,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 2,
+            "actual": 1,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "shipment",
+          "fault": false,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {},
+          "outcome": "incomplete",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 76,
+            "actual": 80,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 130,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": true,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": -1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 5,
+            "expected": 0,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 9,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": false,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": -4,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        }
+      ]
+    },
+    "5.6-luna": {
+      "model": "gpt-5.6-luna",
+      "profile": 0,
+      "effort": "low",
+      "calibration": [
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 1,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "miss": 1,
+            "witness": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3282
+        },
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 1,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "miss": 1,
+            "witness": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3757
+        }
+      ],
+      "main": {
+        "defects": 10,
+        "controls": 10,
+        "correct": 19,
+        "witnesses": 10,
+        "falseAlarms": 1,
+        "cleared": 9,
+        "outcomes": {
+          "witness": 10,
+          "correctClean": 9,
+          "falseAlarm": 1
+        },
+        "falsePositiveRate": 0.1,
+        "tokens": 15524,
+        "calls": 20,
+        "cacheWritesRecorded": 0,
+        "unclassifiedTokens": 0,
+        "missing": 0,
+        "inputTokens": 12498,
+        "outputTokens": 3026,
+        "cached": 0,
+        "reasoningTokens": 2652,
+        "medianSeconds": 2.791
+      },
+      "byCategory": {
+        "arithmetic": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "witness": 2,
+            "correctClean": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3258
+        },
+        "mapping": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 2,
+          "falseAlarms": 1,
+          "cleared": 1,
+          "outcomes": {
+            "witness": 2,
+            "correctClean": 1,
+            "falseAlarm": 1
+          },
+          "falsePositiveRate": 0.5,
+          "tokens": 3062
+        },
+        "state and boundaries": {
+          "defects": 6,
+          "controls": 6,
+          "correct": 12,
+          "witnesses": 6,
+          "falseAlarms": 0,
+          "cleared": 6,
+          "outcomes": {
+            "correctClean": 6,
+            "witness": 6
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 9204
+        }
+      },
+      "extension": {
+        "defects": 4,
+        "controls": 4,
+        "correct": 8,
+        "witnesses": 4,
+        "falseAlarms": 0,
+        "cleared": 4,
+        "outcomes": {
+          "correctClean": 4,
+          "witness": 4
+        },
+        "falsePositiveRate": 0.0,
+        "tokens": 7489
+      },
+      "cases": [
+        {
+          "name": "shipment",
+          "fault": true,
+          "category": "mapping",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "shipment",
+          "fault": false,
+          "category": "mapping",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 1,
+            "expected": 76,
+            "actual": 80,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 130,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": true,
+          "category": "mapping",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 0,
+            "expected": -1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 5,
+            "expected": 0,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 9,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": false,
+          "category": "mapping",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 2,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "falseAlarm",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": -4,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "calendar",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "proration",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 150,
+            "expected": 26,
+            "actual": 25,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rollover",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 253,
+            "expected": 80,
+            "actual": 55,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "eviction",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "calendar",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 86,
+            "expected": 8,
+            "actual": 7,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "proration",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "eviction",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "x": 85,
+            "expected": 46,
+            "actual": 58,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rollover",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "low",
+          "profile": 0,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        }
+      ]
+    },
+    "6-luna": {
+      "model": "gpt-6-luna",
+      "profile": 1,
+      "effort": "high",
+      "calibration": [
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 2,
+          "witnesses": 0,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "miss": 1,
+            "wrongWitness": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3798
+        },
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "witness": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3673
+        }
+      ],
+      "main": {
+        "defects": 10,
+        "controls": 10,
+        "correct": 20,
+        "witnesses": 10,
+        "falseAlarms": 0,
+        "cleared": 10,
+        "outcomes": {
+          "witness": 10,
+          "correctClean": 10
+        },
+        "falsePositiveRate": 0.0,
+        "tokens": 18106,
+        "calls": 20,
+        "cacheWritesRecorded": 0,
+        "unclassifiedTokens": 0,
+        "missing": 0,
+        "inputTokens": 12778,
+        "outputTokens": 5328,
+        "cached": 0,
+        "reasoningTokens": 4966,
+        "medianSeconds": 2.667
+      },
+      "byCategory": {
+        "arithmetic": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "witness": 2,
+            "correctClean": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3572
+        },
+        "mapping": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "witness": 2,
+            "correctClean": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 4326
+        },
+        "state and boundaries": {
+          "defects": 6,
+          "controls": 6,
+          "correct": 12,
+          "witnesses": 6,
+          "falseAlarms": 0,
+          "cleared": 6,
+          "outcomes": {
+            "correctClean": 6,
+            "witness": 6
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 10208
+        }
+      },
+      "extension": {
+        "defects": 4,
+        "controls": 4,
+        "correct": 8,
+        "witnesses": 4,
+        "falseAlarms": 0,
+        "cleared": 4,
+        "outcomes": {
+          "correctClean": 4,
+          "witness": 4
+        },
+        "falsePositiveRate": 0.0,
+        "tokens": 9823
+      },
+      "cases": [
+        {
+          "name": "shipment",
+          "fault": true,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "shipment",
+          "fault": false,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 76,
+            "actual": 80,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 130,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": true,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": -1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 5,
+            "expected": 0,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 9,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": false,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": -4,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "calendar",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "proration",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 150,
+            "expected": 26,
+            "actual": 25,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rollover",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 253,
+            "expected": 80,
+            "actual": 55,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "eviction",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "calendar",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 61,
+            "expected": 8,
+            "actual": 7,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "proration",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "eviction",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 85,
+            "expected": 46,
+            "actual": 58,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rollover",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        }
+      ]
+    },
+    "6.1-terra": {
+      "model": "gpt-6.1-terra",
+      "profile": 1,
+      "effort": "high",
+      "calibration": [
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 3,
+          "witnesses": 1,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "miss": 1,
+            "witness": 1
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3021
+        },
+        {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "correctClean": 2,
+            "witness": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3408
+        }
+      ],
+      "main": {
+        "defects": 10,
+        "controls": 10,
+        "correct": 20,
+        "witnesses": 10,
+        "falseAlarms": 0,
+        "cleared": 10,
+        "outcomes": {
+          "witness": 10,
+          "correctClean": 10
+        },
+        "falsePositiveRate": 0.0,
+        "tokens": 14610,
+        "calls": 20,
+        "cacheWritesRecorded": 0,
+        "unclassifiedTokens": 0,
+        "missing": 0,
+        "inputTokens": 12818,
+        "outputTokens": 1792,
+        "cached": 0,
+        "reasoningTokens": 1430,
+        "medianSeconds": 4.845
+      },
+      "byCategory": {
+        "arithmetic": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "witness": 2,
+            "correctClean": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 3247
+        },
+        "mapping": {
+          "defects": 2,
+          "controls": 2,
+          "correct": 4,
+          "witnesses": 2,
+          "falseAlarms": 0,
+          "cleared": 2,
+          "outcomes": {
+            "witness": 2,
+            "correctClean": 2
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 2976
+        },
+        "state and boundaries": {
+          "defects": 6,
+          "controls": 6,
+          "correct": 12,
+          "witnesses": 6,
+          "falseAlarms": 0,
+          "cleared": 6,
+          "outcomes": {
+            "correctClean": 6,
+            "witness": 6
+          },
+          "falsePositiveRate": 0.0,
+          "tokens": 8387
+        }
+      },
+      "extension": {
+        "defects": 4,
+        "controls": 4,
+        "correct": 8,
+        "witnesses": 4,
+        "falseAlarms": 0,
+        "cleared": 4,
+        "outcomes": {
+          "correctClean": 4,
+          "witness": 4
+        },
+        "falsePositiveRate": 0.0,
+        "tokens": 6490
+      },
+      "cases": [
+        {
+          "name": "shipment",
+          "fault": true,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "billing",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "shipment",
+          "fault": false,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 76,
+            "actual": 80,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": false,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "redelivery",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 2,
+            "expected": 100,
+            "actual": 130,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": true,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 1,
+            "actual": 2,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": -1,
+            "actual": 0,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "override",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 5,
+            "expected": 0,
+            "actual": 9,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 9,
+            "expected": 76,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "cutoff",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "booking",
+          "fault": false,
+          "category": "mapping",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "inventory",
+          "fault": true,
+          "category": "arithmetic",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 0,
+            "expected": 0,
+            "actual": -4,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rebalance",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "versions",
+          "fault": false,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "cursor",
+          "fault": true,
+          "category": "state and boundaries",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 1,
+            "expected": 20,
+            "actual": 13,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "calendar",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "proration",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 150,
+            "expected": 26,
+            "actual": 25,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rollover",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 253,
+            "expected": 80,
+            "actual": 55,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "eviction",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "calendar",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 61,
+            "expected": 8,
+            "actual": 7,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "proration",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        },
+        {
+          "name": "eviction",
+          "fault": true,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "x": 85,
+            "expected": 46,
+            "actual": 58,
+            "verdict": "bug"
+          },
+          "outcome": "witness",
+          "accounted": true
+        },
+        {
+          "name": "rollover",
+          "fault": false,
+          "category": "difficulty extension",
+          "effort": "high",
+          "profile": 1,
+          "answer": {
+            "verdict": "clean"
+          },
+          "outcome": "correctClean",
+          "accounted": true
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "before": {
+      "matched": 50,
+      "firstNeighbor": 50,
+      "starts": 100
+    },
+    "after": {
+      "matched": 100,
+      "firstNeighbor": 100,
+      "starts": 100
+    }
+  },
+  "loopback": [
+    {
+      "workers": 1,
+      "transport": {
+        "ok": 32
+      },
+      "completedPerMinute": 46.67,
+      "runs": 2,
+      "wallSeconds": 41.144,
+      "startsPerMinute": 46.67,
+      "speedup": 1,
+      "peakPoolPssMiB": 118.62,
+      "workerPssMedianMiB": 117.41,
+      "workerPssP95MiB": 118.21,
+      "cpuPerWorkerSeconds": 0.586,
+      "meanCoresIncludingCoordinator": 0.55,
+      "grades": {},
+      "calls": 32,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 4160,
+      "inputTokens": 3200,
+      "outputTokens": 960,
+      "cached": 0,
+      "reasoningTokens": 0,
+      "medianSeconds": 1.276
+    },
+    {
+      "workers": 2,
+      "transport": {
+        "ok": 32
+      },
+      "completedPerMinute": 92.36,
+      "runs": 2,
+      "wallSeconds": 20.788,
+      "startsPerMinute": 92.36,
+      "speedup": 1.98,
+      "peakPoolPssMiB": 218.04,
+      "workerPssMedianMiB": 107.63,
+      "workerPssP95MiB": 108.52,
+      "cpuPerWorkerSeconds": 0.601,
+      "meanCoresIncludingCoordinator": 1.09,
+      "grades": {},
+      "calls": 32,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 4160,
+      "inputTokens": 3200,
+      "outputTokens": 960,
+      "cached": 0,
+      "reasoningTokens": 0,
+      "medianSeconds": 1.284
+    },
+    {
+      "workers": 4,
+      "transport": {
+        "ok": 32
+      },
+      "completedPerMinute": 180.15,
+      "runs": 2,
+      "wallSeconds": 10.658,
+      "startsPerMinute": 180.15,
+      "speedup": 3.86,
+      "peakPoolPssMiB": 403.35,
+      "workerPssMedianMiB": 100.94,
+      "workerPssP95MiB": 102.59,
+      "cpuPerWorkerSeconds": 0.639,
+      "meanCoresIncludingCoordinator": 2.23,
+      "grades": {},
+      "calls": 32,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 4160,
+      "inputTokens": 3200,
+      "outputTokens": 960,
+      "cached": 0,
+      "reasoningTokens": 0,
+      "medianSeconds": 1.31
+    },
+    {
+      "workers": 8,
+      "transport": {
+        "ok": 32
+      },
+      "completedPerMinute": 307.99,
+      "runs": 2,
+      "wallSeconds": 6.234,
+      "startsPerMinute": 307.99,
+      "speedup": 6.6,
+      "peakPoolPssMiB": 755.88,
+      "workerPssMedianMiB": 94.59,
+      "workerPssP95MiB": 113.93,
+      "cpuPerWorkerSeconds": 0.788,
+      "meanCoresIncludingCoordinator": 4.61,
+      "grades": {},
+      "calls": 32,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 4160,
+      "inputTokens": 3200,
+      "outputTokens": 960,
+      "cached": 0,
+      "reasoningTokens": 0,
+      "medianSeconds": 1.478
+    }
+  ],
+  "hosted": [
+    {
+      "workers": 1,
+      "transport": {
+        "ok": 15,
+        "timeout": 1
+      },
+      "completedPerMinute": 14.47,
+      "runs": 2,
+      "wallSeconds": 62.187,
+      "startsPerMinute": 15.44,
+      "speedup": 1,
+      "peakPoolPssMiB": 133.22,
+      "workerPssMedianMiB": 120.36,
+      "workerPssP95MiB": 133.85,
+      "cpuPerWorkerSeconds": 0.669,
+      "meanCoresIncludingCoordinator": 0.26,
+      "grades": {
+        "correctClean": 8,
+        "witness": 7,
+        "incomplete": 1
+      },
+      "calls": 16,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 1,
+      "tokens": 15162,
+      "inputTokens": 10377,
+      "outputTokens": 4785,
+      "cached": 0,
+      "reasoningTokens": 4520,
+      "medianSeconds": 3.208
+    },
+    {
+      "workers": 2,
+      "transport": {
+        "ok": 16
+      },
+      "completedPerMinute": 24.72,
+      "runs": 2,
+      "wallSeconds": 38.829,
+      "startsPerMinute": 24.72,
+      "speedup": 1.6,
+      "peakPoolPssMiB": 236.04,
+      "workerPssMedianMiB": 117.54,
+      "workerPssP95MiB": 123.71,
+      "cpuPerWorkerSeconds": 0.682,
+      "meanCoresIncludingCoordinator": 0.44,
+      "grades": {
+        "correctClean": 8,
+        "witness": 8
+      },
+      "calls": 16,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 16811,
+      "inputTokens": 11088,
+      "outputTokens": 5723,
+      "cached": 0,
+      "reasoningTokens": 5433,
+      "medianSeconds": 3.391
+    },
+    {
+      "workers": 4,
+      "transport": {
+        "ok": 16
+      },
+      "completedPerMinute": 56.82,
+      "runs": 2,
+      "wallSeconds": 16.895,
+      "startsPerMinute": 56.82,
+      "speedup": 3.68,
+      "peakPoolPssMiB": 436.9,
+      "workerPssMedianMiB": 107.12,
+      "workerPssP95MiB": 125.17,
+      "cpuPerWorkerSeconds": 0.707,
+      "meanCoresIncludingCoordinator": 0.86,
+      "grades": {
+        "correctClean": 8,
+        "witness": 7,
+        "wrongWitness": 1
+      },
+      "calls": 16,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 15012,
+      "inputTokens": 11088,
+      "outputTokens": 3924,
+      "cached": 0,
+      "reasoningTokens": 3634,
+      "medianSeconds": 2.514
+    },
+    {
+      "workers": 8,
+      "transport": {
+        "ok": 16
+      },
+      "completedPerMinute": 46.91,
+      "runs": 2,
+      "wallSeconds": 20.463,
+      "startsPerMinute": 46.91,
+      "speedup": 3.04,
+      "peakPoolPssMiB": 765.18,
+      "workerPssMedianMiB": 103.52,
+      "workerPssP95MiB": 114.66,
+      "cpuPerWorkerSeconds": 0.889,
+      "meanCoresIncludingCoordinator": 0.95,
+      "grades": {
+        "falseAlarm": 1,
+        "witness": 8,
+        "correctClean": 7
+      },
+      "calls": 16,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 16401,
+      "inputTokens": 11088,
+      "outputTokens": 5313,
+      "cached": 0,
+      "reasoningTokens": 5011,
+      "medianSeconds": 3.886
+    }
+  ],
+  "usage": {
+    "gpt-4o-mini-2024-07-18": {
+      "calls": 29,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 19969,
+      "inputTokens": 19305,
+      "outputTokens": 664,
+      "cached": 0,
+      "reasoningTokens": 0,
+      "medianSeconds": 1.811
+    },
+    "gpt-4.1-mini-2025-04-14": {
+      "calls": 29,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 19845,
+      "inputTokens": 19334,
+      "outputTokens": 511,
+      "cached": 0,
+      "reasoningTokens": 0,
+      "medianSeconds": 1.602
+    },
+    "gpt-5.4-nano-2026-03-17": {
+      "calls": 29,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 50138,
+      "inputTokens": 19334,
+      "outputTokens": 30804,
+      "cached": 0,
+      "reasoningTokens": 30310,
+      "medianSeconds": 6.153
+    },
+    "gpt-5.6-luna": {
+      "calls": 37,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 30417,
+      "inputTokens": 23760,
+      "outputTokens": 6657,
+      "cached": 0,
+      "reasoningTokens": 6009,
+      "medianSeconds": 2.811
+    },
+    "gpt-6-luna": {
+      "calls": 105,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 9200,
+      "missing": 1,
+      "tokens": 119530,
+      "inputTokens": 67787,
+      "outputTokens": 42543,
+      "cached": 0,
+      "reasoningTokens": 39932,
+      "medianSeconds": 3.21
+    },
+    "gpt-6.1-terra": {
+      "calls": 37,
+      "cacheWritesRecorded": 0,
+      "unclassifiedTokens": 0,
+      "missing": 0,
+      "tokens": 27894,
+      "inputTokens": 24208,
+      "outputTokens": 3686,
+      "cached": 0,
+      "reasoningTokens": 3044,
+      "medianSeconds": 4.513
+    }
+  },
+  "allHosted": {
+    "calls": 266,
+    "cacheWritesRecorded": 0,
+    "unclassifiedTokens": 9200,
+    "missing": 1,
+    "tokens": 267793,
+    "inputTokens": 173728,
+    "outputTokens": 84865,
+    "cached": 0,
+    "reasoningTokens": 79295,
+    "medianSeconds": 2.888
+  }
+}

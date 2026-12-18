@@ -134,6 +134,47 @@ def investigate(files, c, selection, p, trial, seconds, challenge=False, compact
     return result
 
 
+def status(conn, run):
+    """Report admission and resource usage without returning application source."""
+    row = conn.execute("select * from runs where run=?", (run,)).fetchone()
+    require(row, "unknown run")
+    params = json.loads(row["parameters"])
+    outcomes = {}
+    total = 0
+    cpu = []
+    peaks = []
+    for verdict, tokens, stages in conn.execute(
+        """select json_extract(result,'$.verdict'),json_extract(result,'$.tokens'),
+           json_extract(result,'$.stages') from attempts where run=?""",
+        (run,),
+    ):
+        outcomes[verdict] = outcomes.get(verdict, 0) + 1
+        total += tokens or 0
+        for stage in json.loads(stages or "[]"):
+            usage = stage.get("resources", {})
+            if usage.get("cpuSeconds") is not None:
+                cpu.append(usage["cpuSeconds"])
+            if usage.get("peakPssMiB"):
+                peaks.append(usage["peakPssMiB"])
+    unresolved = outcomes.get("interrupted", 0)
+    return {
+        "run": run,
+        "current": pin(conn)[0] == row["gen"],
+        "paused": bool(row["paused"]),
+        "requested": params["count"],
+        "finished": sum(outcomes.values()) - unresolved,
+        "pendingOrInterrupted": unresolved,
+        "outcomes": outcomes,
+        "reportedTokens": total,
+        "reservedTokens": LIMIT.tokens * unresolved,
+        "tokenLimit": params["tokens"],
+        "workerCap": min(params.get("workers", 1), params.get("poolMiB", 2048) // 256),
+        "startsPerMinute": params.get("startsPerMinute", 0),
+        "sampledCpuSeconds": round(sum(cpu), 3) if cpu else None,
+        "maxWorkerPssMiB": max(peaks, default=None),
+    }
+
+
 def report(conn, run):
     row = conn.execute("select * from runs where run=?", (run,)).fetchone()
     require(row, "unknown run")
@@ -232,16 +273,27 @@ def execute(
 ):
     gen, c = pin(conn)
     profile = c.get("profile", {})
-    require(
-        set(profile) <= {"model", "provider", "port"}, "unsupported model configuration"
+    provider = profile.get("provider", "local")
+    allowed = (
+        {"model", "provider", "effort"}
+        if provider == "openai"
+        else {"model", "provider", "port"}
     )
-    remote = profile.get("provider", "local") == "nvidia"
+    require(set(profile) <= allowed, "unsupported model configuration")
+    remote = provider != "local"
     require(
-        profile.get("provider", "local") in ("local", "nvidia")
+        provider in ("local", "nvidia", "openai")
         and (not live or not remote or hosted),
         "hosted source transmission requires explicit approval",
     )
     model = profile.get("model", pi.DEFAULT)
+    options = {}
+    if provider == "openai":
+        require(
+            profile.get("effort") in engine.PACKET_MODELS.get(model, ()),
+            "unsupported OpenAI model or effort",
+        )
+        options["luna_effort"] = profile["effort"]
     port = None if remote else profile.get("port", 8000)
     require(remote or type(port) is int and 1 <= port <= 65535, "invalid local port")
     require(
@@ -284,6 +336,8 @@ def execute(
         "model": model,
         "port": port,
     }
+    if provider == "openai":
+        params["effort"] = profile["effort"]
     if workers != 1 or starts_per_minute or pool_mib != 2048:
         params.update(
             workers=workers, startsPerMinute=starts_per_minute, poolMiB=pool_mib
@@ -452,7 +506,7 @@ def execute(
                     c,
                     selection,
                     p,
-                    partial(trial, model=model, local_port=port),
+                    partial(trial, model=model, local_port=port, **options),
                     max(1, int(deadline - time.time())),
                     challenge,
                     compact,

@@ -1,0 +1,82 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Trace · Worker capacity and model trials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#172e42;font:15px/1.48 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:28px 18px}header,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header{font-size:12px;font-weight:750;letter-spacing:.13em;color:#0d6657}header span{background:#fae7bf;color:#795416;padding:5px 10px;border-radius:6px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.04em;margin:16px 0 8px}
+p{max-width:95ch;margin:7px 0 15px}h2{font-size:20px;margin:0}nav{margin:22px 0 10px}input,select,button{background:white;font:inherit;font-weight:550;color:#19445c;border:1px solid #acc6cc;border-radius:6px;padding:6px 10px;cursor:pointer}
+button[aria-pressed=true]{background:#1e4154;color:white}input{width:105px}
+section{background:white;border-radius:10px;border:1px solid #d3e0e0;overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;border-bottom:1px solid #e6eded}thead{font-size:13px;background:#e1edec}
+small,footer{font-size:13px;color:#485f70;display:block;font-weight:400}
+small{margin:6px 0}footer{margin-top:15px}
+.bar{display:inline-block;width:115px;background:#e4eeed;margin-right:9px;border-radius:4px;overflow:hidden;vertical-align:middle}
+.bar i{display:block;background:#168678;height:12px}
+td.good{color:#0c6056;background:#e5f4ef}td.warn{color:#994120;background:#fdf0e9}
+#forecast{padding:12px 15px;color:#184358;background:#e1edec;margin-top:10px;border-radius:7px}
+#forecast b{margin-left:16px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+<main><header>TRACE &nbsp; / &nbsp; ENTERPRISE LAB <span>DEVELOPMENT DATA</span></header>
+<h1>Worker capacity and model trials</h1>
+<p>One isolated Pi process per assignment. The hosted test uses generated contracts. The loopback test uses a 100-repository inventory and a simulated endpoint with a 750 ms delay.</p>
+<nav><h2>Throughput and resource use</h2><div class="row"><button id="hosted">GPT-6 Luna</button><button id="loopback">Local loopback</button></div></nav>
+<section><table><thead><tr><th>Workers</th><th>Starts / min</th><th>Speedup</th><th>Mean CPU cores</th><th>Peak pool PSS</th><th>Worker PSS · p95</th><th>CPU s / start</th><th>Correct</th></tr></thead><tbody id="scale"></tbody></table></section>
+<div class="row" id="forecast"><label>Starts <input id="jobs" type="number" min="1" max="10000000" value="1000"></label><label>Workers <select id="workers"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label><b id="estimate"></b></div>
+<small>Linear estimate from two short batches per setting. One single-worker timeout had no usage meter. Excludes indexing, retries and verification. PSS apportions shared memory across processes. Worker memory excludes model weights and the coordinator.</small>
+<nav><h2>Functional review results</h2><label>Cases <select id="cohort"><option value="main">All 20 primary cases</option><option value="arithmetic">Arithmetic</option><option value="mapping">State mapping</option><option value="state and boundaries">State and boundaries</option><option value="extension">8 harder follow-ups</option></select></label></nav>
+<section><table><thead><tr><th>Model</th><th>Effort</th><th>Exact defects</th><th>Controls cleared</th><th>False alarms</th><th>Wrong examples</th><th>Incomplete</th><th>Tokens</th></tr></thead><tbody id="models"></tbody></table></section>
+<small>One faulty and one valid version per contract. An exact defect needs a legal input with correct expected and observed outputs. A wrong example is a defect claim with an invalid witness. The false alarm rate uses all valid controls.</small>
+<nav><h2>Inspect individual examples</h2><label>Model <select id="detail"></select></label></nav>
+<section><table><thead><tr><th>Case</th><th>Type</th><th>Grade</th><th>Input</th><th>Model expected</th><th>Model observed</th></tr></thead><tbody id="cases"></tbody></table></section>
+<footer>All results describe generated development cases. The lab has no independent enterprise acceptance decision. Full enterprise prompts use more tokens than these small probes. The harder set was added after the first comparison. It has separate results.</footer>
+</main><script>
+const data=STUDY_DATA, q=s=>document.querySelector(s),add=(p,t,v)=>{const e=document.createElement(t);e.textContent=v;p.append(e);return e}
+const num=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2})
+const bar=(r,n,max,txt)=>{const t=add(r,'td',''),s=add(t,'span','');s.className='bar';add(s,'i','').style.width=(100*n/max)+'%';add(t,'b',txt)}
+let mode='hosted'
+function estimate(){
+ const n=Number(q('#jobs').value),m=data[mode].find(a=>a.workers===Number(q('#workers').value))
+ q('#estimate').textContent=Number.isInteger(n)&&n>0&&n<=1e7?'Estimated '+num(n/m.startsPerMinute)+' minutes'+(mode==='hosted'?' · '+num(Math.round(n*m.tokens/m.calls))+' tokens':''):'Enter 1 to 10,000,000 starts'
+}
+function draw(view){
+ mode=view;const body=q('#scale'),rows=data[view];body.replaceChildren()
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.id===view))
+ for(const s of rows){
+  const row=add(body,'tr','');add(row,'th',s.workers)
+  bar(row,s.startsPerMinute,Math.max(...rows.map(r=>r.startsPerMinute)),num(s.startsPerMinute))
+  for(const t of [s.speedup+'×',s.meanCoresIncludingCoordinator,Math.round(s.peakPoolPssMiB)+' MiB',Math.round(s.workerPssP95MiB)+' MiB',s.cpuPerWorkerSeconds,view==='hosted'?((s.grades.witness||0)+(s.grades.correctClean||0))+' / '+s.calls:'—'])add(row,'td',t)
+ }
+ estimate()
+}
+const labels={witness:'Exact witness',correctClean:'Correct control',wrongWitness:'Wrong example',miss:'Miss',falseAlarm:'False alarm',incomplete:'Incomplete',abstain:'Abstained'}
+const names=['6-luna','6.1-terra','5.6-luna','5.4-nano','4.1-mini','4o-mini']
+const cohort=q('#cohort'),detail=q('#detail')
+function show(){
+ const body=q('#models');body.replaceChildren()
+ const old=detail.value;detail.replaceChildren()
+ for(const name of names){
+  const m=data.models[name],s=m[cohort.value]||m.byCategory[cohort.value];if(!s)continue
+  add(detail,'option',m.model).value=name
+  const r=add(body,'tr','');add(r,'th',m.model)
+  for(const t of [m.effort,s.witnesses+' / '+s.defects,s.cleared+' / '+s.controls,num(100*s.falsePositiveRate)+'%',s.outcomes.wrongWitness||0,s.outcomes.incomplete||0,num(s.tokens)])add(r,'td',t)
+ }
+ if([...detail.options].some(o=>o.value===old))detail.value=old
+ inspect()
+}
+function inspect(){
+ const body=q('#cases');body.replaceChildren()
+ for(const c of data.models[detail.value].cases){
+  if(cohort.value==='extension'?c.category!=='difficulty extension':c.category==='difficulty extension'||(cohort.value!=='main'&&c.category!==cohort.value))continue
+  const r=add(body,'tr','');add(r,'th',c.name);add(r,'td',c.fault?'Defect':'Control')
+  add(r,'td',labels[c.outcome]).className=['witness','correctClean'].includes(c.outcome)?'good':'warn'
+  for(const t of ['x','expected','actual'])add(r,'td',c.answer[t]??'—')
+ }
+}
+detail.onchange=inspect;cohort.onchange=show;q('#workers').onchange=estimate;q('#jobs').oninput=estimate
+for(const b of document.querySelectorAll('button'))b.onclick=()=>draw(b.id)
+draw('hosted');show()
+</script></html>
