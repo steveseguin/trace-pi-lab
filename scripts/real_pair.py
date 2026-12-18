@@ -35,31 +35,75 @@ class CheckTimes {
 """
 
 
-def run(kit, folder, variant, profile, live, focused):
-    revision, sha = PINS[variant]
+FRACTION_PINS = {
+    "before": (
+        "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+        "e892a61c1439e7ac6ff645a44c903189e09db8af84d7207ffb3aee7e8919e54b",
+    ),
+    "after": (
+        "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+        "f2f36409f36e4128e82680734cf94f439646a4941bc2bcd37f0008bdff8ecddd",
+    ),
+}
+FRACTION_PROBE = """import org.apache.commons.lang3.math.Fraction;
+class CheckFractions {
+  public static void main(String[] args) {
+    for (int value : new int[]{6, Integer.MIN_VALUE, -8}) {
+      Fraction f = Fraction.getReducedFraction(value, 2);
+      System.out.println(f.getNumerator() + "/" + f.getDenominator());
+    }
+  }
+}
+"""
+
+
+def run(kit, folder, variant, profile, live, focused, case):
+    if case == "fraction":
+        revision, sha = FRACTION_PINS[variant]
+        name, subdir, line, probe, main = (
+            "Fraction.java",
+            "math",
+            581,
+            FRACTION_PROBE,
+            "CheckFractions",
+        )
+        expected = [
+            "3/1",
+            "-2147483648/2" if variant == "before" else "-1073741824/1",
+            "-4/1",
+        ]
+    else:
+        revision, sha = PINS[variant]
+        name, subdir, line, probe, main = (
+            "DateUtils.java",
+            "time",
+            258,
+            PROBE,
+            "CheckTimes",
+        )
+        expected = ["true", "true" if variant == "before" else "false", "false"]
     folder.mkdir(parents=True, mode=0o700)
-    src = folder / "lang/DateUtils.java"
+    src = folder / "lang" / name
     src.parent.mkdir()
     url = (
         "https://raw.githubusercontent.com/apache/commons-lang/"
         + revision
-        + "/src/main/java/org/apache/commons/lang3/time/DateUtils.java"
+        + f"/src/main/java/org/apache/commons/lang3/{subdir}/{name}"
     )
     with urllib.request.urlopen(url, timeout=30) as response:
         data = response.read()
     if hashlib.sha256(data).hexdigest() != sha:
         raise ValueError("upstream bytes changed")
     src.write_bytes(data)
-    (folder / "CheckTimes.java").write_text(PROBE)
+    (folder / (main + ".java")).write_text(probe)
     subprocess.run(
-        ["javac", "-proc:none", "-d", ".", "lang/DateUtils.java", "CheckTimes.java"],
+        ["javac", "-proc:none", "-d", ".", "lang/" + name, main + ".java"],
         cwd=folder,
         check=True,
     )
     output = subprocess.check_output(
-        ["java", "-cp", ".", "CheckTimes"], cwd=folder, text=True
+        ["java", "-cp", ".", main], cwd=folder, text=True
     ).splitlines()
-    expected = ["true", "true" if variant == "before" else "false", "false"]
     if output != expected:
         raise ValueError("unexpected witness result")
     config = {
@@ -69,12 +113,12 @@ def run(kit, folder, variant, profile, live, focused):
             "lang": {
                 "active": True,
                 "revision": revision,
-                "paths": ["DateUtils.java"],
-                "hashes": {"DateUtils.java": sha},
+                "paths": [name],
+                "hashes": {name: sha},
             }
         },
     }
-    change = {"target": "lang/DateUtils.java", "line": 258, "diff": ""}
+    change = {"target": "lang/" + name, "line": line, "diff": ""}
     (folder / "config.json").write_text(json.dumps(config))
     (folder / "change.json").write_text(json.dumps(change))
 
@@ -110,6 +154,8 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--local-model")
     mode.add_argument("--allow-hosted-nemotron", action="store_true")
+    p.add_argument("--case", choices=["time", "fraction"], default="time")
+    p.add_argument("--only", choices=["before", "after"])
     p.add_argument("--focused", action="store_true")
     p.add_argument("--port", type=int, default=8000)
     args = p.parse_args()
@@ -123,7 +169,7 @@ if __name__ == "__main__":
             "provider": "nvidia",
             "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
         }
-    for v in PINS:
+    for v in [args.only] if args.only else PINS:
         receipt = run(
             args.kit.resolve(),
             args.folder / v,
@@ -131,6 +177,7 @@ if __name__ == "__main__":
             profile,
             bool(args.local_model or args.allow_hosted_nemotron),
             args.focused,
+            args.case,
         )
         (args.folder / (v + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
         print(v, receipt["observed"], receipt["verdict"], receipt["tokens"], flush=True)

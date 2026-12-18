@@ -12,7 +12,6 @@ from tree_sitter import Language, Parser
 from dashboard.indexer import (
     DEFS,
     GRAMMARS,
-    field,
     func_name,
     invocation,
     nodes,
@@ -24,7 +23,7 @@ from review_packet import route
 from .calculation import validate_flows
 from .knowledge import augment, java_types
 
-VERSION = 3
+VERSION = 4
 DOCS = {
     ".gradle",
     ".md",
@@ -138,6 +137,34 @@ def validate(config):
         )
 
 
+def recover_varargs(tree, source):
+    """Handle Java type-use markers before ... while preserving byte offsets."""
+    spans = []
+    for match in re.finditer(
+        rb"@[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?=\s*\.\.\.)", source
+    ):
+        node = tree.root_node.descendant_for_byte_range(*match.span())
+        while node and node.type != "formal_parameters":
+            if node.type in ("string_literal", "block_comment", "line_comment"):
+                break
+            node = node.parent
+        if node and node.type == "formal_parameters" and node.has_error:
+            spans.append(match.span())
+    if not spans:
+        return tree
+    masked = bytearray(source)
+    for start, end in spans:
+        masked[start:end] = b" " * (end - start)
+    retry = PARSERS[".java"].parse(bytes(masked))
+    if retry.root_node.has_error:
+        return tree
+    for start, end in spans:
+        node = retry.root_node.descendant_for_byte_range(start, end)
+        if node.type != "spread_parameter":
+            return tree
+    return retry
+
+
 def analyze(path, body):
     ext = Path(path).suffix
     if ext not in PARSERS:
@@ -152,18 +179,30 @@ def analyze(path, body):
             )
             for i, chunk in pages(body)
         ]
-    tree = PARSERS[ext].parse(body.encode())
+    source = body.encode()
+    tree = PARSERS[ext].parse(source)
+    recovered = False
+    if ext == ".java" and tree.root_node.has_error:
+        tree = recover_varargs(tree, source)
+        recovered = not tree.root_node.has_error
     types = java_types(tree) if ext == ".java" else {}
     spans = []
     for n in nodes(tree.root_node):
         if n.type not in DEFS or not (name := func_name(n)):
             continue
-        text = n.text.decode()
+        text = source[n.start_byte : n.end_byte].decode()
         data = facts(text)
         paths, verb = spring_endpoints(n)
         data["routes"] = sorted(set(data["routes"]) | {route(x) for x in paths})
         data["handler"] = verb
-        data["parameters"] = field(n, "parameters")
+        parameters = n.child_by_field_name("parameters")
+        data["parameters"] = (
+            source[parameters.start_byte : parameters.end_byte].decode()
+            if parameters
+            else ""
+        )
+        if recovered:
+            data["parserRecovery"] = "annotated-varargs"
         data["calls"] = sorted(
             {
                 (obj, method)

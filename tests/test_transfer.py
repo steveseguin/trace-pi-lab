@@ -28,6 +28,27 @@ class TransferTest(unittest.TestCase):
         self.addCleanup(self.db.close)
         refresh(self.db, ROOT, self.config)
 
+    def test_annotated_varargs_preserve_evidence(self):
+        code = """class Labels {
+    // café
+    void print(String @example.Optional ... labels) {
+        String pattern = "@Ignored...";
+    }
+}"""
+        status, spans = analyze("Labels.java", code)
+        self.assertEqual(status, "parsed")
+        self.assertEqual(spans[0][:3], (3, 5, "print"))
+        info = spans[0][4]
+        self.assertEqual(info["parameters"], "(String @example.Optional ... labels)")
+        self.assertEqual(info["parserRecovery"], "annotated-varargs")
+        self.assertIn("@Ignored...", info["fields"])
+        bad = code.replace("void print", "void ! print")
+        self.assertEqual(analyze("Labels.java", bad)[0], "parse-error")
+        config = export(self.dir, {"labels/Labels.java": code}, "demo")
+        refresh(self.db, self.dir, config)
+        p = packet(self.db, "labels/Labels.java", 3)
+        self.assertIn("String @example.Optional ... labels", p["excerpts"][0]["text"])
+
     def test_channel_boundaries(self):
         self.assertFalse(
             channel_terms('throw new IllegalArgumentException("missing");', {})
