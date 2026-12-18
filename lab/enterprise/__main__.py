@@ -87,12 +87,15 @@ def apply(conn, op, config=None, **values):
 
 
 def main():
+    from . import backlog
+
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--db", type=Path, default=Path("private/enterprise/trace.sqlite")
     )
     sub = parser.add_subparsers(dest="op", required=True)
+    backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):
         p = sub.add_parser(op)
         p.add_argument("--config", required=True)
@@ -143,6 +146,9 @@ def main():
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
     args = vars(parser.parse_args())
     db = args.pop("db")
+    if args["op"] == "backlog":
+        args.pop("op")
+        return backlog.run(**args)
     db.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     if args["op"] == "serve":
         from .web import serve
