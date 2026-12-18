@@ -1,0 +1,3 @@
+## Behavioral relations replay
+
+Development follow-up on the **previous** 88 pairs, including all hits and misses. Each whole file gets a fresh repetition of the previous medium prompt and a new review with a behavioral relations instruction. Same model, same effort, 12,288 output allowance from the start, one incomplete retry, shuffled order, no patch, original tests, outcomes or changed lines in either prompt. No retuning after inference starts. Score the same three-line window and causal target, including any matching claims on controls. Compare additions to the original three-pass union for each condition. This comparison is exploratory. Cases and previous scores are known to the designers.

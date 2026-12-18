@@ -15,12 +15,13 @@ from scripts.pass_report import load, read_rows, select, write
 from scripts.pass_study import run
 
 
-def build():
-    plan = load(OUT / "contracts-plan.json")
-    data = (ROOT / "contracts" / "attempts.jsonl").read_bytes()
+def build(kind="contracts"):
+    number = 2 if kind == "contracts" else 1
+    plan = load(OUT / f"{kind}-plan.json")
+    data = (ROOT / kind / "attempts.jsonl").read_bytes()
     claims = {}
     for r in select(read_rows(plan, data), False):
-        if r["pass"] == 2 and r["result"]["verdict"] == "bug":
+        if r["pass"] == number and r["result"]["verdict"] == "bug":
             meta = plan["items"][r["item"] - 1]
             claims[meta["generation"], meta["links"], meta["job"]] = r
     items = []
@@ -48,8 +49,12 @@ def build():
             db.close()
     require(not claims, "missing challenges")
     return {
-        "model": "gpt-6-luna",
-        "cells": [{"id": 1, "effort": "medium"}],
+        "model": plan["model"],
+        "cells": [
+            {"id": 1, "effort": "medium"}
+            if number == 2
+            else {"id": 1, "model": plan["model"]}
+        ],
         "items": items,
         "jobs": [[1, i, digest(p)] for (_, i), p in prompts.items()],
         "cap": 3000000,
@@ -59,7 +64,9 @@ def build():
 def review(meta, prompt, cell, attempt):
     return sweep.call(
         engine.trial,
-        {"provider": "openai", "model": "gpt-6-luna", "effort": cell["effort"]},
+        {"provider": "nvidia", "model": cell["model"]}
+        if "model" in cell
+        else {"provider": "openai", "model": "gpt-6-luna", "effort": cell["effort"]},
         prompt,
         meta,
         time.time() + 185,
@@ -71,16 +78,30 @@ def review(meta, prompt, cell, attempt):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--live-luna", action="store_true")
+    parser.add_argument("--nemotron", action="store_true")
+    parser.add_argument("--live-nemotron", action="store_true")
     args = parser.parse_args()
-    plan, prompts = build()
-    path = OUT / "check-plan.json"
+    basic = args.nemotron or args.live_nemotron
+    require(not (basic and args.live_luna), "select one provider")
+    name = "nemotron-check" if basic else "check"
+    plan, prompts = build("nemotron" if basic else "contracts")
+    path = OUT / f"{name}-plan.json"
     print(len(prompts), flush=True)
-    if args.live_luna:
+    if args.live_luna or args.live_nemotron:
         require(plan == load(path), "challenge plan changed")
-        folder = ROOT / "check"
+        folder = ROOT / name
         folder.mkdir(exist_ok=True)
         for attempt in [1, 2]:
-            run(plan, prompts, 10, len(prompts), attempt, folder, reviewer=review)
+            run(
+                plan,
+                prompts,
+                7 if basic else 10,
+                len(prompts),
+                attempt,
+                folder,
+                reviewer=review,
+                interval=1.7 if basic else 0.055,
+            )
     elif path.exists():
         require(plan == load(path), "challenge plan changed")
     else:
