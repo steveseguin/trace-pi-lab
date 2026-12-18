@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Trace • Transfer pilots</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162e39;background:#f5f6f3;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 20px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}
+header{display:flex;gap:16px;justify-content:space-between;align-items:center;font-weight:700;color:#126359;letter-spacing:.1em;font-size:13px}
+strong{background:#f7ebcd;color:#70471d;padding:5px 10px;border-radius:4px}p{margin:6px 0 14px;max-width:85ch}
+label{font-weight:600}select{margin:12px 0 16px 8px;padding:7px;background:white;border:1px solid #a7b9b8;border-radius:5px;font:inherit;max-width:80%}
+section{background:white;border:1px solid #d5dfdc;border-radius:10px;overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:7px 12px;border-bottom:1px solid #e8efed}thead th{font-size:14px;background:#e7eeed}small{display:block;font-size:12px;color:#50666e;font-weight:400}
+button{width:100%;font:inherit;font-size:14px;font-weight:550;border:0;color:#354c58;background:#ecf0f4;cursor:pointer;padding:7px 10px;border-radius:5px}
+.match{background:#d7eee6;color:#165a4e}.miss{background:#fde0db;color:#8e3227}
+button:hover,button[aria-pressed=true]{outline:2px solid #184a58;outline-offset:1px}article{margin-top:16px;border-left:4px solid #147668;padding:10px 18px;background:white;overflow-wrap:anywhere}
+h2{font-size:18px;margin:3px 0 10px}article p{margin:6px 0}footer{font-size:13px;color:#485c65;margin-top:14px}
+</style>
+<main>
+<header><span>TRACE &nbsp; / &nbsp; DEVELOPMENT</span><strong>INCONCLUSIVE</strong></header>
+<h1>Transfer pilot results</h1>
+<p>Four generated cases were repeated across model and prompt changes. Select a result to compare the model’s rationale with the reference calculation. No finding has an independent grade.</p>
+<label>Model <select id="model"><option value="">All models</option></select></label>
+<p id="totals"></p>
+<section><table><thead><tr><th>Run</th><th>Reported tokens</th><th>Settlement<small>Valid</small></th><th>Rebate<small>Valid</small></th><th>Returns<small>Defect</small></th><th>Tariff<small>Defect</small></th></tr></thead><tbody></tbody></table></section>
+<article aria-live="polite"></article>
+<footer>Verdicts are historical model outputs. A match only compares the verdict with the generated reference. Missing meters make the token totals lower bounds. The separate provider diagnostic is excluded. DeepSeek was unavailable.</footer>
+</main>
+<script>
+const report=REPORT_DATA
+const q=s=>document.querySelector(s), add=(p,t,s)=>{const e=document.createElement(t);e.textContent=s;p.appendChild(e);return e}
+const num=n=>n.toLocaleString('en-US'), model=q('select')
+for(const m of Object.keys(report.models))add(model,'option',m).value=m
+function inspect(button,name,b,d){
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)))
+ const a=q('article');a.replaceChildren()
+ add(a,'h2',name+' / '+d.system+' · '+d.verdict)
+ add(a,'small',b.model+' · '+b.code.slice(0,12)+' · '+(d.metered?num(d.tokens)+' tokens':'Usage unknown')+' · '+d.seconds+' s · '+d.stages.join(' → '))
+ const f=d.witness.first[0]
+ add(a,'p',f?'For input '+f[0]+', the reference gives '+f[1]+' and the implementation gives '+f[2]+'.':'The generated implementation agreed on all '+d.witness.checked+' bounded inputs.')
+ if(d.dispute)add(a,'p','Initial model claim — '+d.dispute)
+ add(a,'p',d.rationale?'Recorded model response — '+d.rationale:'No usable model response.')
+ if(d.states.length)add(a,'p','Recorded claims — '+d.states.map((s,i)=>d.priority[i]+' '+s).join(', '))
+}
+function draw(){
+ const body=q('tbody');body.replaceChildren()
+ let n=0,t=0,u=0
+ for(const [name,b] of Object.entries(report.blocks)){
+  if(model.value&&b.model!==model.value)continue
+  const row=add(body,'tr',''), title=add(row,'th',name)
+  add(title,'small',b.model.split('/')[0]+' · '+b.code.slice(0,7))
+  add(row,'td',b.knownTokens?num(b.knownTokens):'Unknown')
+  for(const d of b.outcomes){
+   n++;t+=d.tokens;u+=Number(!d.metered)
+   const wrong=d.expected!==d.verdict, label=d.verdict==='incomplete'?d.stages.at(-1):wrong&&d.verdict==='bug'?'False alarm':wrong&&d.verdict==='clean'?'Miss':d.verdict
+   const btn=add(add(row,'td',''),'button',label)
+   btn.className=!wrong?'match':['bug','clean'].includes(d.verdict)?'miss':''
+   btn.setAttribute('aria-label',name+' '+d.system+' '+label)
+   btn.onclick=()=>inspect(btn,name,b,d)
+  }
+  for(const _ of b.unattempted)add(add(row,'td',''),'small','No attempt')
+ }
+ q('#totals').textContent=n+' attempts · '+num(t)+' reported tokens · '+u+' missing meters'
+ const focus=q('button[aria-label="challenged returns Miss"]')||q('button')
+ if(focus)focus.click()
+}
+model.onchange=draw;draw()
+</script></html>
