@@ -177,14 +177,18 @@ def compact(result):
     return result
 
 
-def run(plan, prompts, workers, limit, attempt):
+def run(plan, prompts, workers, limit, attempt, folder=RUN):
     require(1 <= workers <= 96 and 1 <= attempt <= 3, "invalid settings")
-    path = RUN / "attempts.jsonl"
+    path = folder / "attempts.jsonl"
     old = (
         [json.loads(s) for s in path.read_text().splitlines()] if path.exists() else []
     )
     latest = {(r["pass"], r["item"]): r for r in old}
+    frozen = {(p, i): h for p, i, h in plan["jobs"]}
+    for r in old:
+        require(frozen.get((r["pass"], r["item"])) == r["prompt"], "stale ledger")
     spent = sum(r["result"].get("metrics", {}).get("tokens", 0) for r in old)
+    reserved = sum(sweep.RESERVE for r in old if not r["result"].get("metered"))
     jobs = []
     for p, i, h in plan["jobs"]:
         prev = latest.get((p, i))
@@ -207,13 +211,14 @@ def run(plan, prompts, workers, limit, attempt):
     start = time.time()
     counts = Counter()
     pause = 0
+    consecutive = 0
     with (
         path.open("a", buffering=1) as log,
         ThreadPoolExecutor(max_workers=workers) as pool,
     ):
         while not stop or pending:
             while not stop and len(pending) < workers and time.time() >= pause:
-                if spent + (len(pending) + 1) * sweep.RESERVE > CAP:
+                if spent + reserved + (len(pending) + 1) * sweep.RESERVE > plan["cap"]:
                     stop = True
                     break
                 job = next(todo, None)
@@ -253,6 +258,9 @@ def run(plan, prompts, workers, limit, attempt):
                 m = result.get("metrics", {})
                 spent += m.get("tokens", 0)
                 counts[result["verdict"]] += 1
+                if not result.get("metered"):
+                    reserved += sweep.RESERVE
+                consecutive = 0 if result.get("metered") else consecutive + 1
                 if m.get("lastStatus") == 429:
                     pause = time.time() + max(10, m.get("retryAfter", 0))
                     workers = max(2, workers // 2)
@@ -261,7 +269,12 @@ def run(plan, prompts, workers, limit, attempt):
                         stop = True
                 elif not result.get("metered"):
                     counts["unmetered"] += 1
-                    if counts["unmetered"] >= 3 or m.get("lastStatus") in (401, 403):
+                    if (
+                        consecutive >= 3
+                        or counts["unmetered"] >= 20
+                        or m.get("lastStatus") in (401, 403)
+                        or m.get("status") == "quota"
+                    ):
                         stop = True
                 if (
                     len(latest)

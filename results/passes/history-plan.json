@@ -1,0 +1,4871 @@
+{
+ "model": "gpt-6-luna",
+ "cells": [
+  {
+   "id": 1,
+   "effort": "low"
+  },
+  {
+   "id": 2,
+   "effort": "medium"
+  },
+  {
+   "id": 3,
+   "effort": "high"
+  }
+ ],
+ "items": [
+  {
+   "project": "Cli",
+   "number": "1",
+   "state": "buggy",
+   "first": 1,
+   "last": 316
+  },
+  {
+   "project": "Cli",
+   "number": "1",
+   "state": "fixed",
+   "first": 1,
+   "last": 317
+  },
+  {
+   "project": "Cli",
+   "number": "12",
+   "state": "buggy",
+   "first": 1,
+   "last": 111
+  },
+  {
+   "project": "Cli",
+   "number": "12",
+   "state": "fixed",
+   "first": 1,
+   "last": 116
+  },
+  {
+   "project": "Cli",
+   "number": "3",
+   "state": "buggy",
+   "first": 1,
+   "last": 254
+  },
+  {
+   "project": "Cli",
+   "number": "3",
+   "state": "fixed",
+   "first": 1,
+   "last": 264
+  },
+  {
+   "project": "Cli",
+   "number": "15",
+   "state": "buggy",
+   "first": 1,
+   "last": 265
+  },
+  {
+   "project": "Cli",
+   "number": "15",
+   "state": "fixed",
+   "first": 1,
+   "last": 274
+  },
+  {
+   "project": "Cli",
+   "number": "22",
+   "state": "buggy",
+   "first": 1,
+   "last": 272
+  },
+  {
+   "project": "Cli",
+   "number": "22",
+   "state": "fixed",
+   "first": 1,
+   "last": 276
+  },
+  {
+   "project": "Cli",
+   "number": "17",
+   "state": "buggy",
+   "first": 1,
+   "last": 311
+  },
+  {
+   "project": "Cli",
+   "number": "17",
+   "state": "fixed",
+   "first": 1,
+   "last": 312
+  },
+  {
+   "project": "Cli",
+   "number": "27",
+   "state": "buggy",
+   "first": 1,
+   "last": 175
+  },
+  {
+   "project": "Cli",
+   "number": "27",
+   "state": "fixed",
+   "first": 1,
+   "last": 175
+  },
+  {
+   "project": "Cli",
+   "number": "19",
+   "state": "buggy",
+   "first": 1,
+   "last": 297
+  },
+  {
+   "project": "Cli",
+   "number": "19",
+   "state": "fixed",
+   "first": 1,
+   "last": 297
+  },
+  {
+   "project": "Csv",
+   "number": "16",
+   "state": "buggy",
+   "first": 1,
+   "last": 625
+  },
+  {
+   "project": "Csv",
+   "number": "16",
+   "state": "fixed",
+   "first": 1,
+   "last": 629
+  },
+  {
+   "project": "Csv",
+   "number": "6",
+   "state": "buggy",
+   "first": 1,
+   "last": 225
+  },
+  {
+   "project": "Csv",
+   "number": "6",
+   "state": "fixed",
+   "first": 1,
+   "last": 227
+  },
+  {
+   "project": "Csv",
+   "number": "10",
+   "state": "buggy",
+   "first": 1,
+   "last": 440
+  },
+  {
+   "project": "Csv",
+   "number": "10",
+   "state": "fixed",
+   "first": 1,
+   "last": 443
+  },
+  {
+   "project": "Csv",
+   "number": "5",
+   "state": "buggy",
+   "first": 1,
+   "last": 428
+  },
+  {
+   "project": "Csv",
+   "number": "5",
+   "state": "fixed",
+   "first": 1,
+   "last": 430
+  },
+  {
+   "project": "Csv",
+   "number": "2",
+   "state": "buggy",
+   "first": 1,
+   "last": 167
+  },
+  {
+   "project": "Csv",
+   "number": "2",
+   "state": "fixed",
+   "first": 1,
+   "last": 174
+  },
+  {
+   "project": "Csv",
+   "number": "12",
+   "state": "buggy",
+   "first": 1,
+   "last": 1010
+  },
+  {
+   "project": "Csv",
+   "number": "12",
+   "state": "fixed",
+   "first": 1,
+   "last": 1010
+  },
+  {
+   "project": "Csv",
+   "number": "9",
+   "state": "buggy",
+   "first": 1,
+   "last": 227
+  },
+  {
+   "project": "Csv",
+   "number": "9",
+   "state": "fixed",
+   "first": 1,
+   "last": 230
+  },
+  {
+   "project": "Csv",
+   "number": "3",
+   "state": "buggy",
+   "first": 1,
+   "last": 181
+  },
+  {
+   "project": "Csv",
+   "number": "3",
+   "state": "fixed",
+   "first": 1,
+   "last": 184
+  },
+  {
+   "project": "Collections",
+   "number": "11",
+   "state": "buggy",
+   "first": 1,
+   "last": 275
+  },
+  {
+   "project": "Collections",
+   "number": "11",
+   "state": "fixed",
+   "first": 1,
+   "last": 279
+  },
+  {
+   "project": "Collections",
+   "number": "18",
+   "state": "buggy",
+   "first": 1,
+   "last": 399
+  },
+  {
+   "project": "Collections",
+   "number": "18",
+   "state": "fixed",
+   "first": 1,
+   "last": 405
+  },
+  {
+   "project": "Collections",
+   "number": "21",
+   "state": "buggy",
+   "first": 1,
+   "last": 439
+  },
+  {
+   "project": "Collections",
+   "number": "21",
+   "state": "fixed",
+   "first": 1,
+   "last": 440
+  },
+  {
+   "project": "Collections",
+   "number": "5",
+   "state": "buggy",
+   "first": 1,
+   "last": 350
+  },
+  {
+   "project": "Collections",
+   "number": "5",
+   "state": "fixed",
+   "first": 1,
+   "last": 354
+  },
+  {
+   "project": "Collections",
+   "number": "1",
+   "state": "buggy",
+   "first": 1,
+   "last": 1132
+  },
+  {
+   "project": "Collections",
+   "number": "1",
+   "state": "fixed",
+   "first": 1,
+   "last": 1138
+  },
+  {
+   "project": "Collections",
+   "number": "8",
+   "state": "buggy",
+   "first": 1,
+   "last": 316
+  },
+  {
+   "project": "Collections",
+   "number": "8",
+   "state": "fixed",
+   "first": 1,
+   "last": 318
+  },
+  {
+   "project": "Collections",
+   "number": "17",
+   "state": "buggy",
+   "first": 1,
+   "last": 121
+  },
+  {
+   "project": "Collections",
+   "number": "17",
+   "state": "fixed",
+   "first": 1,
+   "last": 125
+  },
+  {
+   "project": "Collections",
+   "number": "16",
+   "state": "buggy",
+   "first": 1,
+   "last": 356
+  },
+  {
+   "project": "Collections",
+   "number": "16",
+   "state": "fixed",
+   "first": 1,
+   "last": 375
+  },
+  {
+   "project": "Lang",
+   "number": "28",
+   "state": "buggy",
+   "first": 1,
+   "last": 68
+  },
+  {
+   "project": "Lang",
+   "number": "28",
+   "state": "fixed",
+   "first": 1,
+   "last": 74
+  },
+  {
+   "project": "Lang",
+   "number": "27",
+   "state": "buggy",
+   "first": 1,
+   "last": 1420
+  },
+  {
+   "project": "Lang",
+   "number": "27",
+   "state": "fixed",
+   "first": 1,
+   "last": 1423
+  },
+  {
+   "project": "Lang",
+   "number": "36",
+   "state": "buggy",
+   "first": 1,
+   "last": 1408
+  },
+  {
+   "project": "Lang",
+   "number": "36",
+   "state": "fixed",
+   "first": 1,
+   "last": 1416
+  },
+  {
+   "project": "Lang",
+   "number": "52",
+   "state": "buggy",
+   "first": 1,
+   "last": 687
+  },
+  {
+   "project": "Lang",
+   "number": "52",
+   "state": "fixed",
+   "first": 1,
+   "last": 691
+  },
+  {
+   "project": "Lang",
+   "number": "33",
+   "state": "buggy",
+   "first": 1,
+   "last": 1052
+  },
+  {
+   "project": "Lang",
+   "number": "33",
+   "state": "fixed",
+   "first": 1,
+   "last": 1052
+  },
+  {
+   "project": "Lang",
+   "number": "5",
+   "state": "buggy",
+   "first": 1,
+   "last": 301
+  },
+  {
+   "project": "Lang",
+   "number": "5",
+   "state": "fixed",
+   "first": 1,
+   "last": 322
+  },
+  {
+   "project": "Lang",
+   "number": "51",
+   "state": "buggy",
+   "first": 1,
+   "last": 972
+  },
+  {
+   "project": "Lang",
+   "number": "51",
+   "state": "fixed",
+   "first": 1,
+   "last": 973
+  },
+  {
+   "project": "Lang",
+   "number": "10",
+   "state": "buggy",
+   "first": 1,
+   "last": 876
+  },
+  {
+   "project": "Lang",
+   "number": "10",
+   "state": "fixed",
+   "first": 1,
+   "last": 867
+  },
+  {
+   "project": "Math",
+   "number": "64",
+   "state": "buggy",
+   "first": 1,
+   "last": 872
+  },
+  {
+   "project": "Math",
+   "number": "64",
+   "state": "fixed",
+   "first": 1,
+   "last": 886
+  },
+  {
+   "project": "Math",
+   "number": "46",
+   "state": "buggy",
+   "first": 1,
+   "last": 1185
+  },
+  {
+   "project": "Math",
+   "number": "46",
+   "state": "fixed",
+   "first": 1,
+   "last": 1185
+  },
+  {
+   "project": "Math",
+   "number": "92",
+   "state": "buggy",
+   "first": 1,
+   "last": 1118
+  },
+  {
+   "project": "Math",
+   "number": "92",
+   "state": "fixed",
+   "first": 1,
+   "last": 1161
+  },
+  {
+   "project": "Math",
+   "number": "70",
+   "state": "buggy",
+   "first": 1,
+   "last": 109
+  },
+  {
+   "project": "Math",
+   "number": "70",
+   "state": "fixed",
+   "first": 1,
+   "last": 109
+  },
+  {
+   "project": "Math",
+   "number": "58",
+   "state": "buggy",
+   "first": 1,
+   "last": 336
+  },
+  {
+   "project": "Math",
+   "number": "58",
+   "state": "fixed",
+   "first": 1,
+   "last": 336
+  },
+  {
+   "project": "Math",
+   "number": "40",
+   "state": "buggy",
+   "first": 1,
+   "last": 397
+  },
+  {
+   "project": "Math",
+   "number": "40",
+   "state": "fixed",
+   "first": 1,
+   "last": 403
+  },
+  {
+   "project": "Math",
+   "number": "33",
+   "state": "buggy",
+   "first": 1,
+   "last": 623
+  },
+  {
+   "project": "Math",
+   "number": "33",
+   "state": "fixed",
+   "first": 1,
+   "last": 623
+  },
+  {
+   "project": "Math",
+   "number": "57",
+   "state": "buggy",
+   "first": 1,
+   "last": 333
+  },
+  {
+   "project": "Math",
+   "number": "57",
+   "state": "fixed",
+   "first": 1,
+   "last": 333
+  },
+  {
+   "project": "JxPath",
+   "number": "2",
+   "state": "buggy",
+   "first": 1,
+   "last": 145
+  },
+  {
+   "project": "JxPath",
+   "number": "2",
+   "state": "fixed",
+   "first": 1,
+   "last": 154
+  },
+  {
+   "project": "JxPath",
+   "number": "5",
+   "state": "buggy",
+   "first": 1,
+   "last": 706
+  },
+  {
+   "project": "JxPath",
+   "number": "5",
+   "state": "fixed",
+   "first": 1,
+   "last": 704
+  },
+  {
+   "project": "JxPath",
+   "number": "14",
+   "state": "buggy",
+   "first": 1,
+   "last": 718
+  },
+  {
+   "project": "JxPath",
+   "number": "14",
+   "state": "fixed",
+   "first": 1,
+   "last": 727
+  },
+  {
+   "project": "JxPath",
+   "number": "12",
+   "state": "buggy",
+   "first": 1,
+   "last": 727
+  },
+  {
+   "project": "JxPath",
+   "number": "12",
+   "state": "fixed",
+   "first": 1,
+   "last": 728
+  },
+  {
+   "project": "JxPath",
+   "number": "3",
+   "state": "buggy",
+   "first": 1,
+   "last": 224
+  },
+  {
+   "project": "JxPath",
+   "number": "3",
+   "state": "fixed",
+   "first": 1,
+   "last": 238
+  },
+  {
+   "project": "JxPath",
+   "number": "15",
+   "state": "buggy",
+   "first": 1,
+   "last": 65
+  },
+  {
+   "project": "JxPath",
+   "number": "15",
+   "state": "fixed",
+   "first": 1,
+   "last": 71
+  },
+  {
+   "project": "JxPath",
+   "number": "6",
+   "state": "buggy",
+   "first": 1,
+   "last": 141
+  },
+  {
+   "project": "JxPath",
+   "number": "6",
+   "state": "fixed",
+   "first": 1,
+   "last": 149
+  },
+  {
+   "project": "JxPath",
+   "number": "8",
+   "state": "buggy",
+   "first": 1,
+   "last": 113
+  },
+  {
+   "project": "JxPath",
+   "number": "8",
+   "state": "fixed",
+   "first": 1,
+   "last": 119
+  },
+  {
+   "project": "Time",
+   "number": "6",
+   "state": "buggy",
+   "first": 1,
+   "last": 1115
+  },
+  {
+   "project": "Time",
+   "number": "6",
+   "state": "fixed",
+   "first": 1,
+   "last": 1141
+  },
+  {
+   "project": "Time",
+   "number": "4",
+   "state": "buggy",
+   "first": 1,
+   "last": 998
+  },
+  {
+   "project": "Time",
+   "number": "4",
+   "state": "fixed",
+   "first": 1,
+   "last": 998
+  },
+  {
+   "project": "Time",
+   "number": "11",
+   "state": "buggy",
+   "first": 1,
+   "last": 848
+  },
+  {
+   "project": "Time",
+   "number": "11",
+   "state": "fixed",
+   "first": 1,
+   "last": 849
+  },
+  {
+   "project": "Time",
+   "number": "18",
+   "state": "buggy",
+   "first": 1,
+   "last": 1092
+  },
+  {
+   "project": "Time",
+   "number": "18",
+   "state": "fixed",
+   "first": 1,
+   "last": 1104
+  },
+  {
+   "project": "Time",
+   "number": "15",
+   "state": "buggy",
+   "first": 1,
+   "last": 327
+  },
+  {
+   "project": "Time",
+   "number": "15",
+   "state": "fixed",
+   "first": 1,
+   "last": 330
+  },
+  {
+   "project": "Time",
+   "number": "10",
+   "state": "buggy",
+   "first": 1,
+   "last": 345
+  },
+  {
+   "project": "Time",
+   "number": "10",
+   "state": "fixed",
+   "first": 1,
+   "last": 346
+  },
+  {
+   "project": "Time",
+   "number": "7",
+   "state": "buggy",
+   "first": 1,
+   "last": 953
+  },
+  {
+   "project": "Time",
+   "number": "7",
+   "state": "fixed",
+   "first": 1,
+   "last": 953
+  },
+  {
+   "project": "Time",
+   "number": "16",
+   "state": "buggy",
+   "first": 1,
+   "last": 949
+  },
+  {
+   "project": "Time",
+   "number": "16",
+   "state": "fixed",
+   "first": 1,
+   "last": 949
+  },
+  {
+   "project": "Gson",
+   "number": "17",
+   "state": "buggy",
+   "first": 1,
+   "last": 138
+  },
+  {
+   "project": "Gson",
+   "number": "17",
+   "state": "fixed",
+   "first": 1,
+   "last": 139
+  },
+  {
+   "project": "Gson",
+   "number": "3",
+   "state": "buggy",
+   "first": 1,
+   "last": 220
+  },
+  {
+   "project": "Gson",
+   "number": "3",
+   "state": "fixed",
+   "first": 1,
+   "last": 236
+  },
+  {
+   "project": "Gson",
+   "number": "6",
+   "state": "buggy",
+   "first": 1,
+   "last": 70
+  },
+  {
+   "project": "Gson",
+   "number": "6",
+   "state": "fixed",
+   "first": 1,
+   "last": 72
+  },
+  {
+   "project": "Gson",
+   "number": "2",
+   "state": "buggy",
+   "first": 1,
+   "last": 841
+  },
+  {
+   "project": "Gson",
+   "number": "2",
+   "state": "fixed",
+   "first": 1,
+   "last": 853
+  },
+  {
+   "project": "Gson",
+   "number": "12",
+   "state": "buggy",
+   "first": 1,
+   "last": 316
+  },
+  {
+   "project": "Gson",
+   "number": "12",
+   "state": "fixed",
+   "first": 1,
+   "last": 320
+  },
+  {
+   "project": "Gson",
+   "number": "8",
+   "state": "buggy",
+   "first": 1,
+   "last": 110
+  },
+  {
+   "project": "Gson",
+   "number": "8",
+   "state": "fixed",
+   "first": 1,
+   "last": 123
+  },
+  {
+   "project": "Gson",
+   "number": "5",
+   "state": "buggy",
+   "first": 1,
+   "last": 351
+  },
+  {
+   "project": "Gson",
+   "number": "5",
+   "state": "fixed",
+   "first": 1,
+   "last": 352
+  },
+  {
+   "project": "Gson",
+   "number": "11",
+   "state": "buggy",
+   "first": 1,
+   "last": 924
+  },
+  {
+   "project": "Gson",
+   "number": "11",
+   "state": "fixed",
+   "first": 1,
+   "last": 925
+  },
+  {
+   "project": "Mockito",
+   "number": "35",
+   "state": "buggy",
+   "first": 1,
+   "last": 719
+  },
+  {
+   "project": "Mockito",
+   "number": "35",
+   "state": "fixed",
+   "first": 1,
+   "last": 719
+  },
+  {
+   "project": "Mockito",
+   "number": "23",
+   "state": "buggy",
+   "first": 1,
+   "last": 130
+  },
+  {
+   "project": "Mockito",
+   "number": "23",
+   "state": "fixed",
+   "first": 1,
+   "last": 145
+  },
+  {
+   "project": "Mockito",
+   "number": "27",
+   "state": "buggy",
+   "first": 1,
+   "last": 110
+  },
+  {
+   "project": "Mockito",
+   "number": "27",
+   "state": "fixed",
+   "first": 1,
+   "last": 109
+  },
+  {
+   "project": "Mockito",
+   "number": "32",
+   "state": "buggy",
+   "first": 1,
+   "last": 68
+  },
+  {
+   "project": "Mockito",
+   "number": "32",
+   "state": "fixed",
+   "first": 1,
+   "last": 72
+  },
+  {
+   "project": "Mockito",
+   "number": "36",
+   "state": "buggy",
+   "first": 1,
+   "last": 217
+  },
+  {
+   "project": "Mockito",
+   "number": "36",
+   "state": "fixed",
+   "first": 1,
+   "last": 221
+  },
+  {
+   "project": "Mockito",
+   "number": "34",
+   "state": "buggy",
+   "first": 1,
+   "last": 112
+  },
+  {
+   "project": "Mockito",
+   "number": "34",
+   "state": "fixed",
+   "first": 1,
+   "last": 112
+  },
+  {
+   "project": "Mockito",
+   "number": "2",
+   "state": "buggy",
+   "first": 1,
+   "last": 28
+  },
+  {
+   "project": "Mockito",
+   "number": "2",
+   "state": "fixed",
+   "first": 1,
+   "last": 35
+  },
+  {
+   "project": "Mockito",
+   "number": "9",
+   "state": "buggy",
+   "first": 1,
+   "last": 38
+  },
+  {
+   "project": "Mockito",
+   "number": "9",
+   "state": "fixed",
+   "first": 1,
+   "last": 43
+  },
+  {
+   "project": "JacksonCore",
+   "number": "23",
+   "state": "buggy",
+   "first": 1,
+   "last": 419
+  },
+  {
+   "project": "JacksonCore",
+   "number": "23",
+   "state": "fixed",
+   "first": 1,
+   "last": 423
+  },
+  {
+   "project": "JacksonCore",
+   "number": "11",
+   "state": "buggy",
+   "first": 1,
+   "last": 1271
+  },
+  {
+   "project": "JacksonCore",
+   "number": "11",
+   "state": "fixed",
+   "first": 1,
+   "last": 1272
+  },
+  {
+   "project": "JacksonCore",
+   "number": "5",
+   "state": "buggy",
+   "first": 1,
+   "last": 269
+  },
+  {
+   "project": "JacksonCore",
+   "number": "5",
+   "state": "fixed",
+   "first": 1,
+   "last": 269
+  },
+  {
+   "project": "JacksonCore",
+   "number": "8",
+   "state": "buggy",
+   "first": 1,
+   "last": 733
+  },
+  {
+   "project": "JacksonCore",
+   "number": "8",
+   "state": "fixed",
+   "first": 1,
+   "last": 733
+  },
+  {
+   "project": "JacksonCore",
+   "number": "13",
+   "state": "buggy",
+   "first": 1,
+   "last": 197
+  },
+  {
+   "project": "JacksonCore",
+   "number": "13",
+   "state": "fixed",
+   "first": 1,
+   "last": 205
+  },
+  {
+   "project": "JacksonCore",
+   "number": "15",
+   "state": "buggy",
+   "first": 1,
+   "last": 887
+  },
+  {
+   "project": "JacksonCore",
+   "number": "15",
+   "state": "fixed",
+   "first": 1,
+   "last": 896
+  },
+  {
+   "project": "JacksonCore",
+   "number": "21",
+   "state": "buggy",
+   "first": 1,
+   "last": 909
+  },
+  {
+   "project": "JacksonCore",
+   "number": "21",
+   "state": "fixed",
+   "first": 1,
+   "last": 911
+  },
+  {
+   "project": "JacksonCore",
+   "number": "4",
+   "state": "buggy",
+   "first": 1,
+   "last": 714
+  },
+  {
+   "project": "JacksonCore",
+   "number": "4",
+   "state": "fixed",
+   "first": 1,
+   "last": 717
+  },
+  {
+   "project": "Jsoup",
+   "number": "33",
+   "state": "buggy",
+   "first": 1,
+   "last": 704
+  },
+  {
+   "project": "Jsoup",
+   "number": "33",
+   "state": "fixed",
+   "first": 1,
+   "last": 705
+  },
+  {
+   "project": "Jsoup",
+   "number": "69",
+   "state": "buggy",
+   "first": 1,
+   "last": 108
+  },
+  {
+   "project": "Jsoup",
+   "number": "69",
+   "state": "fixed",
+   "first": 1,
+   "last": 113
+  },
+  {
+   "project": "Jsoup",
+   "number": "49",
+   "state": "buggy",
+   "first": 1,
+   "last": 679
+  },
+  {
+   "project": "Jsoup",
+   "number": "49",
+   "state": "fixed",
+   "first": 1,
+   "last": 679
+  },
+  {
+   "project": "Jsoup",
+   "number": "13",
+   "state": "buggy",
+   "first": 1,
+   "last": 554
+  },
+  {
+   "project": "Jsoup",
+   "number": "13",
+   "state": "fixed",
+   "first": 1,
+   "last": 559
+  },
+  {
+   "project": "Jsoup",
+   "number": "36",
+   "state": "buggy",
+   "first": 1,
+   "last": 170
+  },
+  {
+   "project": "Jsoup",
+   "number": "36",
+   "state": "fixed",
+   "first": 1,
+   "last": 187
+  },
+  {
+   "project": "Jsoup",
+   "number": "39",
+   "state": "buggy",
+   "first": 1,
+   "last": 188
+  },
+  {
+   "project": "Jsoup",
+   "number": "39",
+   "state": "fixed",
+   "first": 1,
+   "last": 189
+  },
+  {
+   "project": "Jsoup",
+   "number": "20",
+   "state": "buggy",
+   "first": 1,
+   "last": 133
+  },
+  {
+   "project": "Jsoup",
+   "number": "20",
+   "state": "fixed",
+   "first": 1,
+   "last": 135
+  },
+  {
+   "project": "Jsoup",
+   "number": "27",
+   "state": "buggy",
+   "first": 1,
+   "last": 139
+  },
+  {
+   "project": "Jsoup",
+   "number": "27",
+   "state": "fixed",
+   "first": 1,
+   "last": 140
+  }
+ ],
+ "cap": 9000000,
+ "sources": {
+  "sources": {
+   "Cli": "apache/commons-cli",
+   "Csv": "apache/commons-csv",
+   "Collections": "apache/commons-collections",
+   "Lang": "apache/commons-lang",
+   "Math": "apache/commons-math",
+   "JxPath": "apache/commons-jxpath",
+   "Time": "JodaOrg/joda-time",
+   "Gson": "google/gson",
+   "Mockito": "mockito/mockito",
+   "JacksonCore": "FasterXML/jackson-core",
+   "Jsoup": "jhy/jsoup"
+  },
+  "catalog": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "pairs": [
+   {
+    "project": "Cli",
+    "number": "1",
+    "path": "src/java/org/apache/commons/cli/CommandLine.java",
+    "revision": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+    "sourcePatch": "5c696e0edc34cfca26a1b5c4cef8cf8e760941f4d717235952670da821dd55a1",
+    "trigger": "e1067eff4c1f9f082c53299670fd05f3f33b85c2739f211dc091b31a13e11251",
+    "fixed": "4000f382a138b952dbfc784318dbff32d21219c6b04ca5f22ee37396da944d35",
+    "buggy": "696a8a8f9458a00d237dd64786473f48002eb0efe02bb26252bac42def66fcc5"
+   },
+   {
+    "project": "Cli",
+    "number": "12",
+    "path": "src/java/org/apache/commons/cli/GnuParser.java",
+    "revision": "aa050a69b2395f496f953f4f9c4f63a475dcf430",
+    "sourcePatch": "0608d475d7956f3f10b818956aebb07d9044f2b33d77bd1dd2983db9e8a8d249",
+    "trigger": "97a964955c8829ba2680a9ae108cbc0dc50b54d16d9d5e1f951dd4aa84346722",
+    "fixed": "cf46abb0c8fc9084034b3194c763f1ebffe1e36d9456dbcab124ac36f0502404",
+    "buggy": "d1c0a1e7815271baa5c22efdf007ceaa1630cb78f97c7dd5b1aa32fd80df6cd1"
+   },
+   {
+    "project": "Cli",
+    "number": "3",
+    "path": "src/java/org/apache/commons/cli/TypeHandler.java",
+    "revision": "d35f2fa7a06457469a617677eeb4c1dc21484006",
+    "sourcePatch": "c3530512279c985331acbbdd78a9279e1baf4328d586fe0cc177b3866e83828e",
+    "trigger": "2a50ad531af2e4d3594c1b26f04879bba0badd18078c0952404787a413fbd1a5",
+    "fixed": "d90edb5c914b4103075852bf6d8b4e28b1d3311346a967b3cecc436876319ab7",
+    "buggy": "c2d8c0205346b97e707190290d3ffab2faf1c67f556cb56cbf339e734031c86c"
+   },
+   {
+    "project": "Cli",
+    "number": "15",
+    "path": "src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java",
+    "revision": "a93139165b160af1c908c85a06b0af6b3dda3387",
+    "sourcePatch": "52b6b7ec34d9d5106390291eddcc7282876e0d56e2ff9f4921f116ca8fbea6f8",
+    "trigger": "4693bef9e71bbad0b84cb6a554fbe405f5bc52275881a730522bfba0ca290a3c",
+    "fixed": "d2e718e5730311dd7deafea274913c9962390d2211b35b888c19d897a254aefd",
+    "buggy": "66962ac8004ca2a9fcbea8040209c82aaff9be6a67cbd93775ed6f376d666e95"
+   },
+   {
+    "project": "Cli",
+    "number": "22",
+    "path": "src/java/org/apache/commons/cli/PosixParser.java",
+    "revision": "db4a638cf642fd7d031fcaebffa306b0a16ba771",
+    "sourcePatch": "2545b3574596dc0b75db4be81b1cfc5fa6e57af81a8b7170d297a08001c6dc95",
+    "trigger": "7ed37757e192b57451ad68d788cae9ca8b63ccff280c148485b9fae7503fa984",
+    "fixed": "9a21ffb8d39cc01a4ac21367bb74938104861cbb307f029eb547fc32ae94783d",
+    "buggy": "bd80e09650b4cf4ae216a1ebee716cbd5e32b1d1f2c5e9218bb58fd8cb4a764c"
+   },
+   {
+    "project": "Cli",
+    "number": "17",
+    "path": "src/java/org/apache/commons/cli/PosixParser.java",
+    "revision": "9c5ce3501938cff01d78b7a1fff10a60abe9e0cf",
+    "sourcePatch": "95a2053b60fde8e83cf91af2e8afd05fbb211148b80e45f7c162fde87f8eb508",
+    "trigger": "64bba883bd1c2c26719e73d02e5b9381c3c185dd3c20e7b90a68e1e13623853c",
+    "fixed": "5d9785df2f92776cc146343f1964eca55257cc1501a6e432bb469f84c23a1fb8",
+    "buggy": "932264dabe8e88de52db735b99b69a7be8d73f939401d8e865378efc25644543"
+   },
+   {
+    "project": "Cli",
+    "number": "27",
+    "path": "src/java/org/apache/commons/cli/OptionGroup.java",
+    "revision": "4c971f08861e8cefb8ca9ac20799bfdad4e973a4",
+    "sourcePatch": "2331fb0ce179b868acc9c04bc437f7a1a2a4a6cb13926790af7de192fe84e665",
+    "trigger": "8811fcc9e9b89db47fbf0b070e4cd9c77b264a1484d90ba2cb7369f077e82ee5",
+    "fixed": "ab8d938ed5808aeb7f1fd0edb4383956818437ef194ec112180a892ba035b3b7",
+    "buggy": "00ed076a2785d5bb17e58f1b0c1f1b23ad0740469e337f5bbffceeae60e3d461"
+   },
+   {
+    "project": "Cli",
+    "number": "19",
+    "path": "src/java/org/apache/commons/cli/PosixParser.java",
+    "revision": "b1331806960001da95424315b6103d755107b519",
+    "sourcePatch": "215ca635475a3dd29ef9b2e38d9c1ad6ffef5aa6a18aa7d48a1ebd8bcd491777",
+    "trigger": "75e73c3992c0862a1226ad82cff5c5c8a6264ba3aea629427d30fbf39632f7d7",
+    "fixed": "a54acd8a5f1b15fe4d8e6c33b0a86984fbe799cf206cbda954aa3b332dd8c949",
+    "buggy": "4857fe91daf7f09f299628ecdee9445a2664cf3a5e3fe5006ea6b1a73637db16"
+   },
+   {
+    "project": "Csv",
+    "number": "16",
+    "path": "src/main/java/org/apache/commons/csv/CSVParser.java",
+    "revision": "f368f64fa7f9acdcc01084f676e8b9c2b86f946e",
+    "sourcePatch": "cea6cdf5dc012493146585ebdaf951ad1ab6b05c9f3cdd276dcb7d50f6f0f17b",
+    "trigger": "b2347140a84327e17d48c36bbf9cd1d796ffcbcb0a36d77ab7083cf346c5a596",
+    "fixed": "08b5bdfbd5cf5ac2efdd586224a0bd74c7be121d3ae2e7baf353a665728347e9",
+    "buggy": "58cba596c5da2774bff6fd926c6a62fbd1b0f8c2dd942d8fa67d3c081a2da692"
+   },
+   {
+    "project": "Csv",
+    "number": "6",
+    "path": "src/main/java/org/apache/commons/csv/CSVRecord.java",
+    "revision": "9f03b06a1ec8cb2cb64aec6068d2a6c1f663fbc9",
+    "sourcePatch": "6ad2706e7c2c8ed307453829d45e627d1b5c1b490fb3ae664930a3a57c2ede36",
+    "trigger": "1fc4af95e0f68ded67c560d2f94c48a39744786c0c52112d02edb880a4610837",
+    "fixed": "1228d6ab5cfc28d572bbdf67ca94d50588fd0fb59c2a07aa89b69dd1ccbe5e0e",
+    "buggy": "94c6924548926c6c0db86a93d0bd407a213c6a9df34f9ab375183de0b82ace69"
+   },
+   {
+    "project": "Csv",
+    "number": "10",
+    "path": "src/main/java/org/apache/commons/csv/CSVPrinter.java",
+    "revision": "1282503fb97d621b4225bd031757adbfada66181",
+    "sourcePatch": "7ea5a18781a6d32519cf8d5d0f28d5552ac6839740ca87a5e0190eec81d773ff",
+    "trigger": "4c12ce5af4d18d1d0d11e8468cec02303cb2cd2c840634d1e8856ae12d171133",
+    "fixed": "776936205cf0420e4965d0107ac6f533736f96a9df1a457adf71cb5abf604fed",
+    "buggy": "d2b8476a0a659371d0fc8e33e20bdd5f5e021155a97be1d4c57207c8f741b66e"
+   },
+   {
+    "project": "Csv",
+    "number": "5",
+    "path": "src/main/java/org/apache/commons/csv/CSVPrinter.java",
+    "revision": "73cc5246cf789db8f459e2f539831b6e91bedd26",
+    "sourcePatch": "0c7e87ff01984f42244520420dd349b8bb3195a7520acecda924b6d960b2cf4e",
+    "trigger": "09e8b55df174e6395fe864af7df9e674b0652bb221e39ade2cf1b33476b8e0a2",
+    "fixed": "b3819003fd73b9301c4adf35ea0b0192b1e767d6b7bd8b7f5a4411fc06de0357",
+    "buggy": "d23a2a9ae21bd4eae4ce5bac3b50316efded584045c17e7face28c930d424bac"
+   },
+   {
+    "project": "Csv",
+    "number": "2",
+    "path": "src/main/java/org/apache/commons/csv/CSVRecord.java",
+    "revision": "a0d975933d6fe9eb5f359088de43508c1d3109bf",
+    "sourcePatch": "c8eb6d40aa8718319989f19ba656e7e1a9fdda2c310ef76a18bd42f7f0ad603b",
+    "trigger": "e9ef748c7ae9b9b3021e04cb6c1809fdab1d011aac24e72d64ae0197627dccc5",
+    "fixed": "c60240c22cbda268bb8db4bf0b49a76917c397c868abb451bc2c6680d503627d",
+    "buggy": "df8843b35116435130e220b0d824c612489bc38f6c5b10871c8a251945d6cb4e"
+   },
+   {
+    "project": "Csv",
+    "number": "12",
+    "path": "src/main/java/org/apache/commons/csv/CSVFormat.java",
+    "revision": "c81ad0328eefb438cc875b9c9f081be93f9fdcc2",
+    "sourcePatch": "21215a96a4ad20978a27107d4df5625b1e66e0292ea53d6fd3bf07aacae104bc",
+    "trigger": "f1eb5cd3d916790d13498dc2ac96d1617166f0a442457ebda629f450b691a0a3",
+    "fixed": "1d74cacb69abcca63d5ccaedf53ca6de725c389cf0240362af8ea1c62bd93449",
+    "buggy": "175478e1af95c9cadd6f032e10d97593dc932b206b70a80b162e6fb127e92daf"
+   },
+   {
+    "project": "Csv",
+    "number": "9",
+    "path": "src/main/java/org/apache/commons/csv/CSVRecord.java",
+    "revision": "2480dffa6d8343b189c6fb57b88b325c45f0b83f",
+    "sourcePatch": "0df1063af3fc4612aaeb598d2bb017956ba77d8ba5bedf9b5769be5e39ea2666",
+    "trigger": "593e9ec6278c0534399c88f1e00807a187d44b312a4093b73c7800868f9b193e",
+    "fixed": "2e4aca0ac0c74a8d88f69874156b4ed097826a0a03a4b5dfe044511227fc52cd",
+    "buggy": "e81b748ea23384a2e5300976472015a313f992c4f5432280a47cffdb853e8a92"
+   },
+   {
+    "project": "Csv",
+    "number": "3",
+    "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+    "revision": "2c6120826245f89fedf2f936ab4a0c3edd8717f3",
+    "sourcePatch": "68621166b615b76117e08f2821175467da7bcd2e0a71f6a7e4f69cc222d489d7",
+    "trigger": "10dcbc07aa9a2e4d1fd3f9f594dc95f510e6ad1f3c7fbe1968ac80864da79e90",
+    "fixed": "0e5324ca072a31772ddd289e778a3f8608ee7741f5d1fd2e18ccdf2049c0f16c",
+    "buggy": "f9f2a4f017791ce41c36438b110d0953fecd8244e05b31d7fe31c5d12a65a753"
+   },
+   {
+    "project": "Collections",
+    "number": "11",
+    "path": "src/java/org/apache/commons/collections/keyvalue/MultiKey.java",
+    "revision": "d887c5913fddcecad8483ec9a0cbf407ed08c157",
+    "sourcePatch": "93f66018c096e23d1109b262e3abb4231da94272481b966afedf65ccd68595fb",
+    "trigger": "3e2ab196053b6d20f3642b92a19b344680c02933f1a03af50239cbd993046212",
+    "fixed": "1f5c87e8d943e68dfd9e6c4b7291431ea3159d278959e017de374b0b87cca51b",
+    "buggy": "5f26249e939dea639dbba07a4f591adad648d65ec08256b24413c1fde6edd6a3"
+   },
+   {
+    "project": "Collections",
+    "number": "18",
+    "path": "src/main/java/org/apache/commons/collections/set/ListOrderedSet.java",
+    "revision": "b10fa43d3e29af6c6e79577c305fad99df01dff0",
+    "sourcePatch": "35409253aabe46a06e74f12ad5638d85a3766b730b3b6d306a6fe940d2814bcd",
+    "trigger": "fa9f47e7883c1fef447f7563f3f2ff1a69bd12634d0a130abd2c133d5c29b3a2",
+    "fixed": "e41d32d48e729eefa19a08ceddd89422906979ceaf48d862e1af43e1503b4469",
+    "buggy": "389c3acbd84bfa2d7482208143a9a43dc16de75660efb1573524356bf25f0c6b"
+   },
+   {
+    "project": "Collections",
+    "number": "21",
+    "path": "src/main/java/org/apache/commons/collections4/list/SetUniqueList.java",
+    "revision": "803a9c6c17efbc98bc9513e6bf7e6900d4dbae2c",
+    "sourcePatch": "3ea39b39ac2342ab2735783519cbf6b822e1cd1cfcdd612487dc8d660d182dea",
+    "trigger": "dd5431464d34f3ab505b9e917bf7608d91cca59d516b8058d43cdfdd5b033570",
+    "fixed": "c15677211661632d66679502f597562002ca31162465983dd4afaf59b1a569ad",
+    "buggy": "4d4c0942d16a5a9a820a646856e332f45cebe9624dba184aec2308890a613531"
+   },
+   {
+    "project": "Collections",
+    "number": "5",
+    "path": "src/java/org/apache/commons/collections/list/SetUniqueList.java",
+    "revision": "f43e0a53c1f4d3335e720131973dfc8e1103f5f9",
+    "sourcePatch": "175532f61faa7cf8772d9ed14b8e4425a0995b4335a40f6edc2b954e76ab5b0e",
+    "trigger": "ca2d259a4aa07a9de8f1b06dcc56f5a287d544dc27ad9623734600c48a58c4b8",
+    "fixed": "4f018b7a4ca33e6c702473877d28bd4fa55612a874f2d9c98ce4f7ff53636612",
+    "buggy": "8386cce1566e560f261f17d36ceb2d19839d96992bd8111c17d1a20992f043a1"
+   },
+   {
+    "project": "Collections",
+    "number": "1",
+    "path": "src/java/org/apache/commons/collections/map/Flat3Map.java",
+    "revision": "f8aa3e033c1fde4a434864f666315b433498d32c",
+    "sourcePatch": "e4d4033db1555c6528818a638b0c2154cd7975af12e9c646b1f12e50b1bab0e5",
+    "trigger": "a7834ae0ef916f59e157e9ff39128d1893c0882fd85383974081593e08b275c0",
+    "fixed": "2793d9cccd16aee1a1844beaa56c4b11c8a60e0502e1bf8c470f73fa023b856c",
+    "buggy": "9f11b42fe08b3cc2123a62f12ba7dbefc7d2e68ab0a01d7f7fd846ddfefae381"
+   },
+   {
+    "project": "Collections",
+    "number": "8",
+    "path": "src/java/org/apache/commons/collections/buffer/UnboundedFifoBuffer.java",
+    "revision": "7cf943172b154019d7c6a66f4290272b2144e29a",
+    "sourcePatch": "e9d5cdc1f8d1896844a723a9c0b608556e8d6b1e986cc3464ed92df742cbc66a",
+    "trigger": "5beda2b7d02700c7ea938d6116d69c276190c3d9e901a3dacf9ba61403c32026",
+    "fixed": "95c8eb3743aa0d5c81ef8e53780efadff2904795a1f15664ea4eba586c180f8f",
+    "buggy": "136668338a533568847285411b30914f12e4c0aabab2787df11ada3053f6e5bd"
+   },
+   {
+    "project": "Collections",
+    "number": "17",
+    "path": "src/main/java/org/apache/commons/collections/functors/EqualPredicate.java",
+    "revision": "459f14b33c02509a4b9cc5360f3ff2f4edba9284",
+    "sourcePatch": "363ee63c948ddd2128befde9e690541960cf9b9c5db78d9d1143fa17b896d4ae",
+    "trigger": "5775bfd70565ae44eb5094f5cb4a3c73191f73533f8277e1f1fad6a6407fac66",
+    "fixed": "bbbcddb6250352fed19a05569d155e6f23f41a83bf48750223351fa3d5e6a6c6",
+    "buggy": "6668f3441472240dcb68bb113c5f25df4cd0af3f452ea9e04ae5667e119c4490"
+   },
+   {
+    "project": "Collections",
+    "number": "16",
+    "path": "src/java/org/apache/commons/collections/list/SetUniqueList.java",
+    "revision": "3290bbc85420176f53bad1968611bf53798b2770",
+    "sourcePatch": "bc2a13ba8a96f35adbfbaec4e765426aae0014caad01b863bbcb2c5f20136ac9",
+    "trigger": "d227e4e1c8dab34ca1e965d09e2754fab5ba0dc8e512522608b3f69f376a8bd1",
+    "fixed": "685a1308cca5cc1ae92ced0cac8aced142d6d57b8f5c61bb01b51c36dd011be4",
+    "buggy": "d7db4a709bca81e0d0c87d607843fcf8fc10bc6fc8b10f89e9bac5b754f72994"
+   },
+   {
+    "project": "Lang",
+    "number": "28",
+    "path": "src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+    "revision": "bef3eb6ed060d5ae14da6ce5a1909675b8cf5650",
+    "sourcePatch": "5109ae30bb4efcaa98181615870515ed5598f714f26c7c173630abea5f60f455",
+    "trigger": "fb2dc4b5377329701c3dc0efda445e698158e044e6e312ffa8c4daf12dfa09e7",
+    "fixed": "734065b03765baadd13057a4157c9691505e9dace973f8481e0d207b021b5ebb",
+    "buggy": "1c7a76b8a54ee3a080c6ef0de18606c7b01ffaff23be30be13c05f0433e0d704"
+   },
+   {
+    "project": "Lang",
+    "number": "27",
+    "path": "src/main/java/org/apache/commons/lang3/math/NumberUtils.java",
+    "revision": "50c1fdecb4ed33ec1bb0d449f294c299d5369701",
+    "sourcePatch": "102a8cbc9b01b7b64cb0b76b1f9a1b7ffe52e6374a6e6a1e73070c01602083c0",
+    "trigger": "321075368964d5162f5f8d2598a360e458636e611490e1980a0c480b884528d3",
+    "fixed": "28aeedc76f1e1c552e0289d74d28eb1286ca0f0df5590dc95bfcbb3b366aa64f",
+    "buggy": "3faffe02bb7a26fb0a9ed94fb1d20b7f5d095c76ad36035cbde3edd5cd56510c"
+   },
+   {
+    "project": "Lang",
+    "number": "36",
+    "path": "src/java/org/apache/commons/lang3/math/NumberUtils.java",
+    "revision": "26bc3fe010d5154d3ccac526ec22c429fc3af499",
+    "sourcePatch": "53bb30de098646a564338f20fb48c756f7e673902db7744d39703ad226136ddf",
+    "trigger": "4ec998db50f12aa5d78e12e9c1ce2f695e3529cfed14bc6494bb40fb2e29ccbc",
+    "fixed": "cd8b9b475c424a6bd044020bd2155f6e1e34608a7ee7393a3af6a82a58bafaa9",
+    "buggy": "45c6adbb718312643b62fa33eb53450c584fc945bb5482e7f3bde4641b97845a"
+   },
+   {
+    "project": "Lang",
+    "number": "52",
+    "path": "src/java/org/apache/commons/lang/StringEscapeUtils.java",
+    "revision": "c22d9d59e5b86c33f91d7fa93d71cdc514c2edd9",
+    "sourcePatch": "b27688e7adfb77db737d0c69c3a8b5463ca2e9af64fb8f69a15aa294c2121273",
+    "trigger": "e60658cf593fa11c2c80ccec8508e4fc9f9c35ea697b43ec866405bcd36c89d4",
+    "fixed": "255ea6b7ff86e714ebe7de3d306aa2547c7026d6fa7954828d3f981e330d39c5",
+    "buggy": "e779b2761cbf6a4fe678709fdb65ff511f2a06507b4396249a627321085e3784"
+   },
+   {
+    "project": "Lang",
+    "number": "33",
+    "path": "src/main/java/org/apache/commons/lang3/ClassUtils.java",
+    "revision": "8f675dd3cbfb8f552bdbbe1cfc646ba5b367983b",
+    "sourcePatch": "5866b8dddfe118a08fe30e4ce3c65321e7adddfa6040430472b0cc4713c0f767",
+    "trigger": "8d9d0105fef92bbbd5d59481c549381559a31cc107a16f07e206f84c150413ca",
+    "fixed": "3dd3a9ad403b17b6be6b1133fc1e6c7cbecc8119fd99d5bfc8b5c739552da5ff",
+    "buggy": "7fde73a9d617e394da039ebaafc2243a9f57b4e04114a878ecd6148c0545a6f2"
+   },
+   {
+    "project": "Lang",
+    "number": "5",
+    "path": "src/main/java/org/apache/commons/lang3/LocaleUtils.java",
+    "revision": "4d46f014fb8ee44386feb5fec52509f35d0e36ea",
+    "sourcePatch": "4742c0b5972295de0c0eb45d5c0f405c3606c9e35e633b445ffa068859670f17",
+    "trigger": "4f58345460b4708754e130966f2d31f637f5c60d3999df0241cef7017a7eecfd",
+    "fixed": "18fdb311033a23d9b956f7befaaf86f9caae5bc06b5b5f8cebbc5113e485c150",
+    "buggy": "07105235863b4aa396faafee0468e728f6d5f0984d4f40821b1f6415ddb30847"
+   },
+   {
+    "project": "Lang",
+    "number": "51",
+    "path": "src/java/org/apache/commons/lang/BooleanUtils.java",
+    "revision": "796b898281af571a510d96487dcd95699ac1e435",
+    "sourcePatch": "8ca588c1b110acc314a9620dce353a75ca1ae2b739524d5aaf57e9c037e18439",
+    "trigger": "f53930532206513d5565e5905db579cfe0c256408cdf91e2e98ace5e720fec5f",
+    "fixed": "0853d6d4df53ab6e8e78715b27a77fea581fdb9841381744ac06d56f41be360e",
+    "buggy": "ee5fe4714d2666a99e039eef4f97a6ab84113e12fd755e6660ceaeaaa7e7bf9b"
+   },
+   {
+    "project": "Lang",
+    "number": "10",
+    "path": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+    "revision": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+    "sourcePatch": "42968c8753e84024667d77992e6d098bf7d231abc10e37831bafff7c53ee151a",
+    "trigger": "f8c0347545dca813ee28228d28b89b2a150c8060aff75699ba2ab914bb245a4b",
+    "fixed": "91a3f58b660f50cd2660db2b3e9854cd8c25e3a192976763aff5f861ab323e87",
+    "buggy": "11159a0e7ebeeabb399b3602d55b121dc6f083be7b518e9f0d34050a8267aa4d"
+   },
+   {
+    "project": "Math",
+    "number": "64",
+    "path": "src/main/java/org/apache/commons/math/optimization/general/LevenbergMarquardtOptimizer.java",
+    "revision": "784e4f69ec67d511a0620a2b030688f186ebb959",
+    "sourcePatch": "26be46eee6ab289c7734488806086fd6648ece204740c1411be221beb0e25706",
+    "trigger": "4e092aff8d50d40d9ac339edf4bb079da40c008f6f00a0d520628b4f00879ee8",
+    "fixed": "9ccf731f331c17ff40bc29d1b677e739ef8bed066e5011f8accfb3eee4983366",
+    "buggy": "f66d30ea54ea90df8f12bdffe536d458d710c7586c69ecd955cd2feba12dc7d8"
+   },
+   {
+    "project": "Math",
+    "number": "46",
+    "path": "src/main/java/org/apache/commons/math/complex/Complex.java",
+    "revision": "97b440fc8e6ce8129bc2c32f23ac4d43a5d012fa",
+    "sourcePatch": "e3d95e1a040610beffb3ae6e39b8cf88fdea744c200d71223f7fd10c5b18a114",
+    "trigger": "d5604644c529df31546da51d0d52a07633d67b4ae2c1e1fe0241bb06b5abaad4",
+    "fixed": "a2d8a25836c81e6af7094a60011d15f06a638a92fd5ee5076ea9f0f58d069787",
+    "buggy": "2b01f2b77719cbb9a9f90b6b481641251faa32a9463fd85ddfc13f30acce3b1b"
+   },
+   {
+    "project": "Math",
+    "number": "92",
+    "path": "src/java/org/apache/commons/math/util/MathUtils.java",
+    "revision": "944446a1a8a3004ddd81298e0e922e4d47b99997",
+    "sourcePatch": "8fcf7b63a8636e7d07b749f11c42a7f9ae7db470cc242951b0eca713fd1d73b6",
+    "trigger": "411f70f9843e86a23ec465e9706fba20355f269fac613eb0a4c35731c4c6ab3c",
+    "fixed": "d54a629afa56ac4069c6608e019b16c282a8ece01fca35aa05bd169418a48f4c",
+    "buggy": "f42a4d01d507520496f6063063fa0721252b82ef087787af07be44f25fbcbb87"
+   },
+   {
+    "project": "Math",
+    "number": "70",
+    "path": "src/main/java/org/apache/commons/math/analysis/solvers/BisectionSolver.java",
+    "revision": "f4a4464beea8118386b84bace4b08e6c16443dab",
+    "sourcePatch": "db8ec4e5fa8b23d3647f85545b560717fc8cba70f34742e4470b315d714f8a25",
+    "trigger": "15917eebda23cc116cadfec2b98f54c73bbd359e13387fb9a96ba583c884b26f",
+    "fixed": "1dd07af77e0b8631490d4630ffa918e297951fc99debea050b7c908ebf1ee444",
+    "buggy": "eb14bb62aa158863177f36c2ddfbc94b73eebc89cc23408168ef714a332450e5"
+   },
+   {
+    "project": "Math",
+    "number": "58",
+    "path": "src/main/java/org/apache/commons/math/optimization/fitting/GaussianFitter.java",
+    "revision": "26a610776cefacb898994e8e4ea493b6b1263022",
+    "sourcePatch": "1fb66a235d33ec12a58a918be4c6beaa19078f091e956674f19353320650831c",
+    "trigger": "450ddb5766622b4be2a0f15b79e2aac0099745d591ab7d7029f9aba2af8475fb",
+    "fixed": "baface7ceb91b38447f02cb94ac1e3ff235e34f64847e19ea0610cd3a75bf298",
+    "buggy": "9a14d8a7c1dabd3d30d8c8bf207800336b481c37fafaa7b64e2ebc30a67ee0b3"
+   },
+   {
+    "project": "Math",
+    "number": "40",
+    "path": "src/main/java/org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.java",
+    "revision": "faa7785779c79578e38336853cb9de5abfae4813",
+    "sourcePatch": "d9f2f41671d6c80d8a4494898da635f95a6fa2fc8a590c52cdc41c484ef0d728",
+    "trigger": "af4edeb69a8e76d69e7830be573584a42c2ce5d048f682884b78746fd2070dc4",
+    "fixed": "fb708b3f7f9457084d5343d10bc3109828271d49b5fd9ff2455b970699477f97",
+    "buggy": "008944728cc8250c79574c6804cb3a1e7b1917ef4c687de1595d3c883a6cadf5"
+   },
+   {
+    "project": "Math",
+    "number": "33",
+    "path": "src/main/java/org/apache/commons/math3/optimization/linear/SimplexTableau.java",
+    "revision": "3c4cb189cc91c5ca78cab3ba95dc82bee715d39a",
+    "sourcePatch": "3c0615862b7fbf66d8455992ee7674b8d4ea93224238e6733a238ec3c0c64ae4",
+    "trigger": "ea3d9df8b62b7a84987fc3d475909efcb4e0fa6e932ca3606a25fd05f59b0437",
+    "fixed": "6b21f24d08ccf606154bcbb07ba88049c4c5003530130b3baf649406f608e9a3",
+    "buggy": "38bb9f641ba707dbf8037d6cb0a2d0e65aa8b7b4cd3c25b5184682e419fdaa9e"
+   },
+   {
+    "project": "Math",
+    "number": "57",
+    "path": "src/main/java/org/apache/commons/math/stat/clustering/KMeansPlusPlusClusterer.java",
+    "revision": "b6bf8f418ade5fc981f66109c0a2e5af512ac9c0",
+    "sourcePatch": "8c2e1b0d1359445eb704527f606e9aa8935234673a023073353064734bd29004",
+    "trigger": "0191422ad6bd3d74f8c5929c43cd7cd76576a61518d2ff47198f74e8e91bbfb1",
+    "fixed": "d111f24cca97c6875f642ce51b98bb8383e2c70856e90597626a231a8408cccb",
+    "buggy": "8a4576124f8ccbd90d91044f19696758d98780dbec23e691b0bdec4defbe78c0"
+   },
+   {
+    "project": "JxPath",
+    "number": "2",
+    "path": "src/java/org/apache/commons/jxpath/ri/compiler/Expression.java",
+    "revision": "716c03b3b12ec106974898451b149f6eb79c65da",
+    "sourcePatch": "1da2aec4d0fe7cd7aaa1b65a451fe487bf1063ac5d7795a7ef9b49e118e2c52f",
+    "trigger": "eaf19c404a54833425ac304c9e6dfde97239cd42f3ccbba0135d8de8af889adb",
+    "fixed": "11ca7bba56ac8a4f9db5879ce81ac0c183226571a07f2ad7d831258bba36d7d7",
+    "buggy": "4f3feb4e67d002dccae97ae57c90265c3a87b5d70e450763df71e666f368164d"
+   },
+   {
+    "project": "JxPath",
+    "number": "5",
+    "path": "src/java/org/apache/commons/jxpath/ri/model/NodePointer.java",
+    "revision": "2a01dfaf8d6abbabc7e4cd5cfd05d2e0b4886708",
+    "sourcePatch": "d2031df8395e4ff0c160b0d898806bb9ae03cba231fe6791931686f0a85a42b2",
+    "trigger": "969dc37884ed4775a8f2bd4ed04a1df3cb116d5fdba6ca41d984323996c36d0b",
+    "fixed": "d34db780a8dbe71644586bcfdda45dfa212aece752571ed9c7813b3bc37e6c9a",
+    "buggy": "4f5ff716bbd430596fd98ef408d741ccbeb5c4f728dedc6472aeb66566de9992"
+   },
+   {
+    "project": "JxPath",
+    "number": "14",
+    "path": "src/java/org/apache/commons/jxpath/ri/compiler/CoreFunction.java",
+    "revision": "8a04f62fa755ec165152a03a516c186d20e8cd46",
+    "sourcePatch": "3557881b6ad7adcd6f8f3526f59c996465873376efbcc1fed528a2dafc739bde",
+    "trigger": "e441128c3a48526c5f610715a5219cc83a84cd9c0e8a911e758896335a2a8c26",
+    "fixed": "12bd4edeaab20b1daa3f6aba38b3b8d8fbb3069e0180947321c37d3203f2fbe5",
+    "buggy": "493d53751f22d0d8fa5477c3e0eacb217390b13648e9509a0ad76c15ce1c6878"
+   },
+   {
+    "project": "JxPath",
+    "number": "12",
+    "path": "src/java/org/apache/commons/jxpath/ri/model/dom/DOMNodePointer.java",
+    "revision": "d52074012200f55cbd3635591b914e2c1b19674f",
+    "sourcePatch": "90b616205970464d862b9b1634018dc0ab5a916fccfe201b22c2ba54e0a189ee",
+    "trigger": "8f30f7d0e0bbfda16b2a867dbc3b26948b027746f8fbe164c33211ad6427931a",
+    "fixed": "d62723636c69a69a2f5553e9dfd1358ec985e2d67cb634e736f7cd0b7b06bfed",
+    "buggy": "f550ed1a9a7616aaa73a62ead1ae932360406c22b9d30fb61ef0a3d8de0b6861"
+   },
+   {
+    "project": "JxPath",
+    "number": "3",
+    "path": "src/java/org/apache/commons/jxpath/ri/model/beans/NullPropertyPointer.java",
+    "revision": "984778f3c264df5d608eb9697df2a268122ac66f",
+    "sourcePatch": "fd96d8ae39036fe993a0cd2bf84e968ae38f0a8c92fb3b6525961513eace7068",
+    "trigger": "b5ea6f68175e8374fb44827abbd1e9a524c936dc84c2c11b37277db6ccac6b71",
+    "fixed": "7ad2cd8cf65be7c7284c4fef26ba1c827bef96722a3ef3f48514048a4b90f670",
+    "buggy": "6aa4358cdbc08a35c6be6697e95d813f196d09b948491db901e860d356f57556"
+   },
+   {
+    "project": "JxPath",
+    "number": "15",
+    "path": "src/java/org/apache/commons/jxpath/ri/axes/UnionContext.java",
+    "revision": "497ed5f8b0bb95ad7a97ea5f0cc517a0420e422f",
+    "sourcePatch": "1321f6ee11288eeccdda72ea01e7b56dca97f0b167d1d6da635435f194412e9e",
+    "trigger": "faf695a92a659e68dcce00894b1902ce8b4eee5e67db2e0eec9bfd7274cd2014",
+    "fixed": "0ab8b4b702545fb663a4c667f91f9cb592b015ad63e60930b22f2b86f83d65a7",
+    "buggy": "13e8215697fa127d586b258cb77609011158016f3dee7b867ccffac4c75e098d"
+   },
+   {
+    "project": "JxPath",
+    "number": "6",
+    "path": "src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationCompare.java",
+    "revision": "9b6406bf37af48e843b02fa8fd53dc673f3cbd1e",
+    "sourcePatch": "2a884e47a4998dfaa542b3af36c928b9e0ead71ce7e23c882cf35bee372034b6",
+    "trigger": "6ec2bc257edf36546945c3bc23d95e105f98247ca7c568afd8f53f29663f642a",
+    "fixed": "c5abb43856cd29cf02948e5fd5b31baa47c69958a84c40be65697dcfd461b20a",
+    "buggy": "81bec45ddfc672c1aec4462ec10a5df9fc64e7c19eb53e289992c7011dd3458b"
+   },
+   {
+    "project": "JxPath",
+    "number": "8",
+    "path": "src/java/org/apache/commons/jxpath/ri/compiler/CoreOperationRelationalExpression.java",
+    "revision": "1befe1b93eec887971e729b89dd4d900319a06b0",
+    "sourcePatch": "4a7a87e8ca24a2a5045b1782408a9542258e53860f59888fbe3bf2a85f3f68f4",
+    "trigger": "b0bc363d1313cf2e09d035ed3d22eef02b062f8c80e5cc5ff1369b300e1972e7",
+    "fixed": "5e46cb738e64510950d9206f1ca9fd53cbf59c6d655a8a17655381190f5e1f60",
+    "buggy": "b1e67726f11fff38b16fffad0d0618031d9a4a01ad33aad7b31fb9a0e0e34763"
+   },
+   {
+    "project": "Time",
+    "number": "6",
+    "path": "src/main/java/org/joda/time/chrono/GJChronology.java",
+    "revision": "28aeba952e838fb12c9b934ce6ef65658e45d7b2",
+    "sourcePatch": "3bc70a9ebdccd59d9d2f0334fe59fa9c92084871e7ee31f7ac43e7ae10bfba86",
+    "trigger": "7d18d255c0dc1570a86790145c6b8f13875162bf516c56d1421363b4e7f805ad",
+    "fixed": "09779f2f514afdad9f6ef99468a023a86fb08e9bc7a362bbc82a39fdb98ee159",
+    "buggy": "bcd5a7383976d72b1160834b0c00274d9fffe57ae5fd12791acae60de4ace019"
+   },
+   {
+    "project": "Time",
+    "number": "4",
+    "path": "src/main/java/org/joda/time/Partial.java",
+    "revision": "3ba9ba799b3261b7332a467a88be142c83b298fd",
+    "sourcePatch": "89af5b92bd380a665470ca8853597d8c0031b3cfcb328ce380239a6c7ac420db",
+    "trigger": "0b503a181d2ce394946038150539cede87e3a845e5cf294b53223fe4f120d5e3",
+    "fixed": "a0a4fc755770074fb1f9209b6abc4261460f438ce526d86be1b0597f16ec52fa",
+    "buggy": "3bbb84f6b4255c788a1c847f3fee908dad53475b368c76bcd21c776004daacff"
+   },
+   {
+    "project": "Time",
+    "number": "11",
+    "path": "src/main/java/org/joda/time/tz/ZoneInfoCompiler.java",
+    "revision": "57eb4cbb9044771cd46a9eee0c62016618930226",
+    "sourcePatch": "33bb567e2427f5afe5cdeb841373b05f57440608516c9ff69cced67243846272",
+    "trigger": "3aaa95df45f025c31674c1c231ac7838b5d9f90f26357df242d4bd78a2cd0a6c",
+    "fixed": "d18f1f4a9b208eab725c8a7ee98ab59dae68688cc918987a3008de67ceaa9309",
+    "buggy": "7c3d55cdabcd369f672fae9037a89ab53356b850bed18bb7c1a4f4efe2f4efb6"
+   },
+   {
+    "project": "Time",
+    "number": "18",
+    "path": "src/main/java/org/joda/time/chrono/GJChronology.java",
+    "revision": "b609d7d66d180f2eb537b27f5d605d0596e096ce",
+    "sourcePatch": "2591bbc519b68df7ff3451cce0e69ca5cee2aacc2158ec7074542b690b0e1f2d",
+    "trigger": "b65a5e3eed5669bbf7a016000c03d804d09a3681215789dfdc1094398b76bc84",
+    "fixed": "a848ada629891aea0ad4e7d878205be0badfa10c9b99f2aff34abdd0e40f4ae8",
+    "buggy": "853a00b511b6999e58bd67d3abafcb6bb949d63827d1c37138841842d9b94372"
+   },
+   {
+    "project": "Time",
+    "number": "15",
+    "path": "src/main/java/org/joda/time/field/FieldUtils.java",
+    "revision": "0cefc4c212e92e5dccdfa658785c419483317558",
+    "sourcePatch": "22e194ba2d7a2c4abc60685ab37770c622c84a0afc84409b21a11971bee1378f",
+    "trigger": "e0b85388ab5348567a741948d4ed2ef5894ad455e293b513fe5368fa7c6c89f5",
+    "fixed": "f734a1fcd23f76857000d67107b50b50b6b319d11829b89d31e3c98c37365022",
+    "buggy": "c9f45d921ca58c23ae99c5243e98e21856c9a772e97ac46734ef7147e904f14a"
+   },
+   {
+    "project": "Time",
+    "number": "10",
+    "path": "src/main/java/org/joda/time/base/BaseSingleFieldPeriod.java",
+    "revision": "3a413d7844c22dc6ddd50bf5d0d55ff3589e47ac",
+    "sourcePatch": "fdd0514b2fbc9a011384ac8d752ddb564b8b922c28eec312e0875596f471d7c8",
+    "trigger": "e103e410a5370b59568006ecd67c1bb0577c743a4ed68c3d1c37afe4544b704f",
+    "fixed": "52984f15713735a27515d12d7fbacfcc13612aeab1120aebce2dbcc15983a646",
+    "buggy": "826c4f3c829f57e422a5885dbb828e48d181cd79200af5bdfa3cc39e224eb4b0"
+   },
+   {
+    "project": "Time",
+    "number": "7",
+    "path": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+    "revision": "1adb1e69863dcd1ff282692bf1452c422528eeb9",
+    "sourcePatch": "0788f8e304cf74955fc2570d425f2cdf7b24f4e0b15f8135291b577c7a2cba00",
+    "trigger": "6d5b45ebbcd3cdc619b3843fa11e9e098d91fb9ce2a57a5731019bcf2ea67a9a",
+    "fixed": "222a663fb65b6fc5fd95b6fec5e6736423f32d2fa6158682086bcd1e80e2f929",
+    "buggy": "cc2e954d2b44b7e0436a05243bec1f682d8e32a478d070a3cb769d366e4ad7f5"
+   },
+   {
+    "project": "Time",
+    "number": "16",
+    "path": "src/main/java/org/joda/time/format/DateTimeFormatter.java",
+    "revision": "706513d59425e7a9dc6bdb972f25b03b02e48558",
+    "sourcePatch": "10027fdd991e9c22874ca920d91bc1fa7c9054352f2a622d5c2946eb2db7057c",
+    "trigger": "bfc11deecdad94b176838726f1272cf6d791d2288afd34d61938f4342734defb",
+    "fixed": "a9ba1dad0ec1e68a8d404ae89d94ca3968b50cc3ce0b9fcc05e4c6c063f8660b",
+    "buggy": "41eb662dc3cb405d7259aaa628b6bc8ecd27db8cac89efa624db0f80a240f2b8"
+   },
+   {
+    "project": "Gson",
+    "number": "17",
+    "path": "gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java",
+    "revision": "7a9fd5962dce7f277efa15fcc996606be0733bac",
+    "sourcePatch": "12313cdc6029b7746890b11105df5f38924f1de85343d4f07bd3028d7f3a0190",
+    "trigger": "546ebe282c5df9923ec0134ce8a8ed0e7f46cafa2db9d6c257816330dcffcc33",
+    "fixed": "fa8d8741ee1226c2c87e9cd92408558101a602c20a9e54f3d4d0b0cdc2d7a389",
+    "buggy": "c8f23d1d16af38845b4a3b570cc989e43408e651e2a1eaa740bd910ce33a32d0"
+   },
+   {
+    "project": "Gson",
+    "number": "3",
+    "path": "gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java",
+    "revision": "64107353a37e623ed1f8fecb4422c24212cf6fe1",
+    "sourcePatch": "f28731f910e078c4d6e3c08caa299ec4506d01d41596f8dcbedb0d82e6abd2f5",
+    "trigger": "1cf75de7117d532c2576ce9a0d4558d270d9d9b1597a31c39d6cf732d129a1e1",
+    "fixed": "b4004f7542205c97bf4a47b9df08e1d7b48e4493abc08e62f7efb58c8c7ce756",
+    "buggy": "d3087e07b4f13cec7bba2c658c520105eb7c7ba814fa2ce665a87c2becfd0b7e"
+   },
+   {
+    "project": "Gson",
+    "number": "6",
+    "path": "gson/src/main/java/com/google/gson/internal/bind/JsonAdapterAnnotationTypeAdapterFactory.java",
+    "revision": "dea305503ad8827121e8212248c271f1f2f90048",
+    "sourcePatch": "84f4e29262cc4711d8b70e0f80bdf0d474916f36e85e6d94e8879d06f5b6cf10",
+    "trigger": "23651f14ca2f217b36b496b97dc6f93b664aaf8e91b594167fde64c511e9f2fe",
+    "fixed": "1222683ba842ec15d7dc327d7ebc3cb5a7ea22dc95d597204b600e15f6270854",
+    "buggy": "72055261f4745407a335b06d1c1e64bdc6b124218adbaa40c2a2fe1ec00c5d02"
+   },
+   {
+    "project": "Gson",
+    "number": "2",
+    "path": "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java",
+    "revision": "fe101c10bc3597d8e715a31d94d2cc0cc54b660f",
+    "sourcePatch": "26b29d48cf9fac61afd26c1e99c2c2507f8bd38d6667633906d8e737bd49762d",
+    "trigger": "3fcd1b3aca86038a491d664c0a418eaeceebc81c4c0059959b2c860f353ef80f",
+    "fixed": "9f04c2dd29c82ef4dae15a3e35950acf92b15d5b27d569ea3bf7cc057e86eb09",
+    "buggy": "0986068e6dffbd0cdc02fd8365a6a0c923ee8e3d629330d838e12e6fd27c7ebc"
+   },
+   {
+    "project": "Gson",
+    "number": "12",
+    "path": "gson/src/main/java/com/google/gson/internal/bind/JsonTreeReader.java",
+    "revision": "9e6f2bab20257b6823a5b753739f047d79e9dcbd",
+    "sourcePatch": "28ab0937d2df346edbbd5d5a973495a3ee7930f79022f58ab9385d4dc31d32db",
+    "trigger": "fbc56704a60b5bf48ecaa92b7ff9d28bfefab890336dc0e9979c279fbbeb7bee",
+    "fixed": "5659aeb8b0f1c259b3961b100a6469e58f1757cf524ace8cf5ee5f07ef5590f4",
+    "buggy": "575b715439740ec3ea7fd6d1ddd90408067c91662c358d11eb9a3a9347f1a455"
+   },
+   {
+    "project": "Gson",
+    "number": "8",
+    "path": "gson/src/main/java/com/google/gson/internal/UnsafeAllocator.java",
+    "revision": "0f66f4fac441f7d7d7bc4afc907454f3fe4c0faa",
+    "sourcePatch": "6bfd575d9cfa24c9b17f1787a7c994bb19e35665169daa88bcd80b43ace1dbaf",
+    "trigger": "0bf0d9e8a5d706e04ad24bd9d3ba87237d4359d4d24137cc22024354af826034",
+    "fixed": "04f694557329d17669a1d2a30839066706887366e5a4090b0e68b88928bf3f1d",
+    "buggy": "e25cd67ebe602bc71bbc3a260cd487a2ff3edc3f87f41906554b0eb087de2674"
+   },
+   {
+    "project": "Gson",
+    "number": "5",
+    "path": "gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java",
+    "revision": "8383f5c7fa34ae68323fe2816ef8c1307b5d0f84",
+    "sourcePatch": "63d9ce60b6d2e05b85e8559903acf97e2f0465e3d6b7801ffd1740f08132b401",
+    "trigger": "b82585297d3eb0c83c08715a1baf9ffffd8c2e6945190e6b82f348d74dad1239",
+    "fixed": "ad6975abb94172e65be4b3b45f861ae6d1afe947976ca7e43f6ecf28fe89d873",
+    "buggy": "68fb1652aa880d601469206ee275a46bfa17a48853c8a9880cbf8e1b07b4369e"
+   },
+   {
+    "project": "Gson",
+    "number": "11",
+    "path": "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java",
+    "revision": "44cad04a639b3a53f4205f93acda37b3f7d10871",
+    "sourcePatch": "e97e89ae22b923f039a72bdb763492a26bd87285ff79a9f54e2727aa8b8e96cf",
+    "trigger": "ff945a530dd47df1d5c5329a0168673571af98f5bd07c5d2549736c0b43f6c59",
+    "fixed": "0c46e8551196c2476244fdccbcb3a625781ace4fe1f37f6466d5a13e6ad1c9c5",
+    "buggy": "0fe0767fe80915937c9c2ed2926bcfec944c165f369aceb963e5499e5ac37123"
+   },
+   {
+    "project": "Mockito",
+    "number": "35",
+    "path": "src/org/mockito/Matchers.java",
+    "revision": "27a2f515197d4688c4df82afb791bf8ce20a5504",
+    "sourcePatch": "6ce61f663b572937c8051a10f3d9c042ed49ec0aad997d8529c93e16a7d14088",
+    "trigger": "a5253bb316286cb14327230a418c38e9b44bb07ba8c212ca036902e26ea4338d",
+    "fixed": "f174b3f0ecb8288935741ea323705456fb9aafec81e2de9d2398604bba366398",
+    "buggy": "4776e13d738f0b867fc2093ff3df2d9909a3ca4826d59fbc14e902f2de692737"
+   },
+   {
+    "project": "Mockito",
+    "number": "23",
+    "path": "src/org/mockito/internal/stubbing/defaultanswers/ReturnsDeepStubs.java",
+    "revision": "82935114a09390cbab0c6b6df9b6fd6788bf55d9",
+    "sourcePatch": "dcc55706973886a1334fa8d410caa7fd0e855d849873bf03aa9b66a6a0ad80f8",
+    "trigger": "2efac269c9fee2293c9b78ae8b21227d5ec6900d24c06909d69c1e134acae2b5",
+    "fixed": "de60ca2ea9f99a6a11f55d782ceda464148524c11d14e52e0d4f6d9348bcf527",
+    "buggy": "00d7dda7dfc4ac88fb068e54e9b2a6fa4b1741cf15706f36e0e065c21fbcf9ff"
+   },
+   {
+    "project": "Mockito",
+    "number": "27",
+    "path": "src/org/mockito/internal/util/MockUtil.java",
+    "revision": "a8ec4fa290bc1cdde060218d6bb811ac1fa6da6f",
+    "sourcePatch": "8a56cbdbdc18d0e583d7a93351a4d32501f27a901fda1f71f13f58c3d4694609",
+    "trigger": "463616a83a6bb108e111520095a512130b38ee45240bd91b900cb632844147b2",
+    "fixed": "246cf5336eff085384fce43b9135cfe133f984b13d69a4cbe920c0e9711f4604",
+    "buggy": "1cd238298cdabd93ef20dd4bc5e92af73e8b1357069cf7dbf7a58a94a6962ffa"
+   },
+   {
+    "project": "Mockito",
+    "number": "32",
+    "path": "src/org/mockito/internal/configuration/SpyAnnotationEngine.java",
+    "revision": "4f7060cc54bb50292ccfbf3b9fca27f0282abf51",
+    "sourcePatch": "e4fae886292e72fb0361aa4d32eeef1eaaa0f852a35ecf9b4ecabefe3afd5e67",
+    "trigger": "0a4fe59f8ba35349b3716bb45b6bd055e4ab6161faf6367c2bf430fec456ea58",
+    "fixed": "d683e7edf1c9a241f5e252dfacabc7155c5f75c83a63e42edc86131aea26359d",
+    "buggy": "b32789c22548eb964f0b4a2f0cda5d7613320a780b037c535b735a50843711b4"
+   },
+   {
+    "project": "Mockito",
+    "number": "36",
+    "path": "src/org/mockito/internal/invocation/Invocation.java",
+    "revision": "84c142f56fe971ed52ecfe42b42bc0aa7bef8354",
+    "sourcePatch": "795554414285a3aad514889e80d543ce7d1e363b51cdf5b19467ad18769cf5b8",
+    "trigger": "8150597c5154844bb88be2c39684e9157347fa38099cd939bba1de84ec1ebc11",
+    "fixed": "80653c2fda2e6d92e63d9bcfbf7cd75a8362e6be5c5d5114ceccf2d3bf5a33d7",
+    "buggy": "32f11fcb4dd751e9bc5067e9c113355e75efee9769e159f49fd7ff4286548ca3"
+   },
+   {
+    "project": "Mockito",
+    "number": "34",
+    "path": "src/org/mockito/internal/invocation/InvocationMatcher.java",
+    "revision": "e8cebe01abae49a09aadd6a26c6f7e2f90e5e772",
+    "sourcePatch": "bb119edc83d74ba45b23be8d1545c4b4774819f6f3a7627caba01d759d697896",
+    "trigger": "bd385f073d341cb895adef1190b27870562cae790993173250f54ee6e3913176",
+    "fixed": "e464118ed36c811690f6fffaba36bcbf1cdbc5b9fabcb7be32b4581968375bae",
+    "buggy": "fb06e37fa8dda24a91b285d554ccf414b9114c791881bd8eb3bae7fba02295ff"
+   },
+   {
+    "project": "Mockito",
+    "number": "2",
+    "path": "src/org/mockito/internal/util/Timer.java",
+    "revision": "80452c7a42777513c35fd30c4e12bcd7ee438fb9",
+    "sourcePatch": "d2c70a964946f3768d10fa87a1941cacdbf1e83099db1ab88de65504d4beef15",
+    "trigger": "696010e134e3bc69aec09a0d3283748aa992a3ceb12cc3e6eafecd6e17b1d8e9",
+    "fixed": "5caaef8c5fea8227e66ae21443d5cfc75aafd34b2cb3df37eda518520f3e0876",
+    "buggy": "18b7cef34cae07975441032883ae2c799d3f7c58e8b36f712a6df8cca5442c4b"
+   },
+   {
+    "project": "Mockito",
+    "number": "9",
+    "path": "src/org/mockito/internal/stubbing/answers/CallsRealMethods.java",
+    "revision": "31f908029b8cd9b1f32bed3a41651b30ebb47b9f",
+    "sourcePatch": "6381ab8d1d82673831c5825c7f4f851b20da73251f4a7713f55f54f1d1cda219",
+    "trigger": "49b500271277f0af7f0906ca08064948915e2cc2a02a888a456905fa329b6f9d",
+    "fixed": "31848a3c0b1f111ed2d5bc657c163cddef720ed84ac199904a8aaa6205d13bdb",
+    "buggy": "b0681c134d4000a9ceddff9dcf303336c356f9255ef997f810fe873f200d3859"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "23",
+    "path": "src/main/java/com/fasterxml/jackson/core/util/DefaultPrettyPrinter.java",
+    "revision": "157f2c490003c7494af8ecb7d57880cda1fde736",
+    "sourcePatch": "0b8e8c32837e94e51cc7eb7203d0a7fda65f18e53cb02e7c35e2e2947d545368",
+    "trigger": "f42afc68b4a754c4bcbb7924d15b9d27f34eea9b4e14d86c2daa96ac2d16ce1d",
+    "fixed": "11b277a142701479f36dcf2bb712ada9c8491340ead7e4efe650da47367c55cc",
+    "buggy": "270bddcd3a77b38fac9aa1f504c9bec2d32a55260ddbad92b0db345bd0d337f4"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "11",
+    "path": "src/main/java/com/fasterxml/jackson/core/sym/ByteQuadsCanonicalizer.java",
+    "revision": "be4386724ff18232aff492cb9145288df86ea61c",
+    "sourcePatch": "de101cfe7b199c9c118efc481ce28c6d2295ad7c68905c65293ce85c1fff6c87",
+    "trigger": "8c96f6406020b6cf44d13bfec1fb6666c8c8f2c2fa4423913bfc4925a638c5d6",
+    "fixed": "114e31a085dcb83af54f3f8475a2ce5938a999b9def0ce4532443421478e2a39",
+    "buggy": "b80af4a543d1b53934bf759debbefdd167529a64c9d40202c3ed532dad9b56d8"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "5",
+    "path": "src/main/java/com/fasterxml/jackson/core/JsonPointer.java",
+    "revision": "0d9cd9fa434c0070638332b7f2243af0277461eb",
+    "sourcePatch": "de31c0f03a50aca658f6d8b3c68e8c9559ddd90c40cdf730d258ec50ac600b71",
+    "trigger": "25d108902120f390ad7c70eb35d9bce16bc3e8e788a250d77dc2099b11eec9d9",
+    "fixed": "aa004312cee1b8d0f0b60b7c6ea99cc96cb8a8e70cabf0e6800ad06e53b0a88f",
+    "buggy": "9c8ee0ca0453ab7d263a7d94f408103e7fef89a26b9b86ac3b45767ca1fb832d"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "8",
+    "path": "src/main/java/com/fasterxml/jackson/core/util/TextBuffer.java",
+    "revision": "11f0b4090937b2aa998734aa2bf032ee8c428e84",
+    "sourcePatch": "86a8e93e961e7e9be80e79642278f5dc057a509f4a9f4ec0530d4caafd63b302",
+    "trigger": "5fd6db0fdf96af9976c0b83eb1cea1fed0ee0a6c262b792e9a41165bf5447fae",
+    "fixed": "76c3191ca4c50f2ea9cb6babf2d1f4e57a687068ab17ae55b58c0cc75d27d6c4",
+    "buggy": "00d38228db8d18ea6be91e8f727e9d7bdd43068c4edda58bb5363d8a9c4b10c5"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "13",
+    "path": "src/main/java/com/fasterxml/jackson/core/json/JsonGeneratorImpl.java",
+    "revision": "d58d420f116e854bfd7b155cc1aed4e32939e1da",
+    "sourcePatch": "af6e71b481964d9cfd40ec3a3f5e5603571b675279b310d058d920ae53aa6580",
+    "trigger": "7fb2e8ec7166288ec08d648f69a9f380a0d096b03a51eea0dd73650cb7a80931",
+    "fixed": "9ee156862bb7ad0595e6175cddd40d4f597bde863a40fcfb9d2697b383079e33",
+    "buggy": "74fd57df3b41fa6527d8e5f962cb1b8e0e75ed218a33029e7080717866323e83"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "15",
+    "path": "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "revision": "ecf088c391de0deb5a4297e51e9ce960b3924e09",
+    "sourcePatch": "53de338ccc7dbff07eb394b5b072500334772358ae21f21195edd626fcba7565",
+    "trigger": "9dcdd8bf4f3f9486f088641de60f4b7a291100d6a9f1d07ca4637617c13ee509",
+    "fixed": "f5c47e5a0505205eb452ac92e8203df7ce6a22c836c6809a31f8c88f265f705d",
+    "buggy": "ce5975dffa0e67b5176fa99bd5ea37c956923aa7ee58f66c712294c4ffb5d6ca"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "21",
+    "path": "src/main/java/com/fasterxml/jackson/core/filter/FilteringParserDelegate.java",
+    "revision": "96faf2ecd985dfc838e2bf6f6ae4d9d4b310861b",
+    "sourcePatch": "9cb62ef326e02a25dec645fbba333814a27fc2c317d56cf1d49cd5d315b1d638",
+    "trigger": "027178606445342872d494b557ad0ad612f0d42b35cda9986f8df0746e60c62b",
+    "fixed": "cde5b35dcced9994daee55fc1c567f8bf8c86c7d12442cbc153e312c3417e876",
+    "buggy": "55832b3797b2f3efda4e295eab8eb6b07760786e46eed46337616c2a7de75b5f"
+   },
+   {
+    "project": "JacksonCore",
+    "number": "4",
+    "path": "src/main/java/com/fasterxml/jackson/core/util/TextBuffer.java",
+    "revision": "3baa7d6742f7460bfb0af8edf48bf1575658109a",
+    "sourcePatch": "24aa692b2752afa7e087e3f48878c544953f4b34d5e764c3f891e99cd44915f8",
+    "trigger": "79966092ff20291e17b6e0e715aa1094f841606bc6883fdf1283bb37df238a78",
+    "fixed": "596f79d959d24932e9003e909713c92a644595bea49031e8dc0f6c25bf5bf0dc",
+    "buggy": "c210e816897c39b0a529bda505a3af4d92816dec6580b721c3d70f26fb891335"
+   },
+   {
+    "project": "Jsoup",
+    "number": "33",
+    "path": "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+    "revision": "2518e92a052d922d81d11e28b8e5205639fed9a7",
+    "sourcePatch": "fcaa17123a0cac261700b163e2693db6ce67c9afcd7c878d0cb45653eb1813f6",
+    "trigger": "5c9009f005248dcfaaa0267f2cdaf56d2cd6262e471b69131612f62386bef734",
+    "fixed": "55f72a0190ffa839f38f8bbf49adecac5db6722c7e7868f760da6fd6a95e818a",
+    "buggy": "df3fb98f45b8a3bb532a823988c799095f140289d5a58bb416a27b977bec573b"
+   },
+   {
+    "project": "Jsoup",
+    "number": "69",
+    "path": "src/main/java/org/jsoup/nodes/FormElement.java",
+    "revision": "f75f47397836ba2127f06c8390a87eada369f7cc",
+    "sourcePatch": "cf223139913b8716d3a608a3b6c27b2e332422dd2a0e52457eece530d44509ea",
+    "trigger": "12922436f2af106a74a89f0f6b243a74ff816ff443de26f3bd8a3e08fd785dba",
+    "fixed": "30f2f45b83626739eaa57c85fe78c84dea9e6ff19a6ebe12079e416b09883b1a",
+    "buggy": "6a31f5eef37fbed852651e2797971438e1f919b27d11978aacbb6fcc88faa502"
+   },
+   {
+    "project": "Jsoup",
+    "number": "49",
+    "path": "src/main/java/org/jsoup/nodes/Node.java",
+    "revision": "b2e37fca64877104cfdad3f56cdc2c8b98cb6be1",
+    "sourcePatch": "4827f0f424e8cc5629f1a09c8c7f2dd9161a89f06201e37d185247ebb18283e0",
+    "trigger": "bbd5ada711b44947a0657e003ccf6e8315eb92a168c6b5eeb187bc3c8cc63555",
+    "fixed": "2ef6089011868ceb6849ae69510723c338068f340766aea3e8305c4edd17d04e",
+    "buggy": "5eb30d3673c1a93cfa791615bede07e1a1424cb7c1437b18c8c17c30474b72a4"
+   },
+   {
+    "project": "Jsoup",
+    "number": "13",
+    "path": "src/main/java/org/jsoup/nodes/Node.java",
+    "revision": "411c01ff53f56f0b84bee210ad75c8c2114efa55",
+    "sourcePatch": "eb61f70db0c0198b952f7f67dbb2c07349f5d8b0d0ea39120c8206a3fc4acb34",
+    "trigger": "29e75c64ac1f4b2b8f8a57a01ea7bec00bb44555a6b58b2c41b9ce7f3dd7373b",
+    "fixed": "b97a60d8531fbb198df1142734fafcd6c5c864c7c3f932771ffccfba75e81b52",
+    "buggy": "8d2b42e81b3d887d002d834ded858f811929ac2e4de0542af8fb21bd5896e45d"
+   },
+   {
+    "project": "Jsoup",
+    "number": "36",
+    "path": "src/main/java/org/jsoup/helper/DataUtil.java",
+    "revision": "f052908ec90e12bdc6b67915ef2290aa9eefa48b",
+    "sourcePatch": "bd21e60bf507c3cbcc1bcee4da3bcc6e2b954aafa63e71b7a09525b3fe5ba1fd",
+    "trigger": "f6a0ab51dd0303209d98bdf01a821f499feb25f38cc2b4b5c6991f7a3f96d2b8",
+    "fixed": "4a5273225324be4d237cbd816d5684c787f17e7b1bfb28b4e078aa3d6f4437f1",
+    "buggy": "ac4e4f06006df28f47ace2cee177880c9ba25c672ba0f96f65236d500c38e5cf"
+   },
+   {
+    "project": "Jsoup",
+    "number": "39",
+    "path": "src/main/java/org/jsoup/helper/DataUtil.java",
+    "revision": "3f9f33d88355f22aefc7ea402da09fd1950289ce",
+    "sourcePatch": "560afadf0fb26adce094c7e0a5c661f90e4f5761b519d17d3947358882492ac0",
+    "trigger": "fb091b1350d5db5d68d7bbba2a667fbf9dab20641ae1caa7ea30bc9bac1d4993",
+    "fixed": "40ae18120f7cb957d0419e88f408fa66b9a74304d38174217243d887fed4af05",
+    "buggy": "c1a4c085b936b0a6661b54e81de8c55edb34e9c3dc09ace7f9c3bc7cfd204006"
+   },
+   {
+    "project": "Jsoup",
+    "number": "20",
+    "path": "src/main/java/org/jsoup/helper/DataUtil.java",
+    "revision": "1d31086acba06579c4e7d5928dbba9ca8a0128b1",
+    "sourcePatch": "fffc665c9b5e89b6b6746ccd733d6bb7a476027ace6c171e57fe4742ca309906",
+    "trigger": "3ae5cfcfcac6840da0bfc822f9bf646e872eed839bad3805616e27b24d4da288",
+    "fixed": "452612a090e2d584e6100f363b52399ae42449cf72c190f6b0680715b6b36ce0",
+    "buggy": "906142d931edac34eda8f1883b2b96c08d02547ca008caf9d1092bb22e650cb7"
+   },
+   {
+    "project": "Jsoup",
+    "number": "27",
+    "path": "src/main/java/org/jsoup/helper/DataUtil.java",
+    "revision": "8963e2ac79a97e694c388622e935a0471267e9eb",
+    "sourcePatch": "61135336451d86b9417fddc7519a8e6cc89213020075e79bfc1f019662b0304b",
+    "trigger": "65e60141811913ee8e87505451b09180d931c2b6f0f14ebbf97dc368cde88f0b",
+    "fixed": "1548c3b764789af30f46607823b649f990d2d8611b1f09414d6cebcd7955d774",
+    "buggy": "b9e0982c9e90006827105abad53ed9c79e7ab9a84c33f84605cee22a31091302"
+   }
+  ],
+  "exclusions": {
+   "Cli": {
+    "30": "unsupported patch",
+    "13": "unsupported patch"
+   },
+   "Csv": {
+    "15": "over 48k bytes",
+    "13": "unsupported patch",
+    "14": "over 48k bytes"
+   },
+   "Collections": {
+    "9": "over 48k bytes",
+    "25": "over 48k bytes",
+    "4": "different reconstructed blob",
+    "2": "over 48k bytes",
+    "19": "different reconstructed blob"
+   },
+   "Lang": {
+    "7": "over 48k bytes",
+    "40": "over 48k bytes",
+    "42": "not utf8",
+    "37": "over 48k bytes",
+    "38": "over 48k bytes",
+    "21": "excluded path",
+    "20": "over 48k bytes",
+    "62": "not utf8",
+    "60": "over 48k bytes",
+    "34": "over 48k bytes",
+    "49": "excluded path",
+    "65": "excluded path",
+    "58": "over 48k bytes",
+    "22": "excluded path"
+   },
+   "Math": {},
+   "JxPath": {
+    "9": "unsupported patch",
+    "22": "different reconstructed blob",
+    "7": "unsupported patch",
+    "17": "unsupported patch",
+    "19": "unsupported patch",
+    "13": "unsupported patch"
+   },
+   "Time": {
+    "26": "unsupported patch",
+    "22": "404",
+    "3": "over 48k bytes",
+    "5": "over 48k bytes",
+    "9": "over 48k bytes",
+    "12": "unsupported patch",
+    "8": "over 48k bytes",
+    "24": "404"
+   },
+   "Gson": {
+    "18": "unsupported patch",
+    "4": "unsupported patch",
+    "13": "over 48k bytes",
+    "9": "unsupported patch",
+    "7": "over 48k bytes"
+   },
+   "Mockito": {
+    "15": "outside functional scope",
+    "14": "unsupported patch"
+   },
+   "JacksonCore": {
+    "9": "unsupported patch",
+    "10": "different reconstructed blob",
+    "24": "unsupported patch",
+    "17": "over 48k bytes",
+    "19": "unsupported patch"
+   },
+   "Jsoup": {
+    "52": "unsupported patch",
+    "63": "unsupported patch",
+    "31": "unsupported patch",
+    "38": "over 48k bytes",
+    "12": "different reconstructed blob",
+    "22": "unsupported patch"
+   }
+  }
+ },
+ "jobs": [
+  [
+   3,
+   160,
+   "cd344ba30981e6954facc35d823cae1c9f9d556018f7269c8f0a23246c1e3470"
+  ],
+  [
+   1,
+   65,
+   "8294df3dca89feda63602bde0f93957ac69df048660e6fa4b77cba9e2251eaa2"
+  ],
+  [
+   2,
+   147,
+   "3b00c1b7fbdc1bf4d2ea4c3113cc24757e3a447961145bf1af67cffa028f9f71"
+  ],
+  [
+   3,
+   76,
+   "a3e171fadfd771ce760f4fd750eba5eaaa49ccdb6683086a0629b647b473efcf"
+  ],
+  [
+   3,
+   2,
+   "a48c6b865bad74b7f32b9b38ecbda23caa02af0c902b2a1adb96fc08d8a4de17"
+  ],
+  [
+   2,
+   145,
+   "4a429af7151b02d3af8b96c690b90f4716bc487cf8b9e815ac288937766cf383"
+  ],
+  [
+   2,
+   7,
+   "65760f3b116df7da37a6289a27f0664ab6d084e3168b6ca284e66365f88c796c"
+  ],
+  [
+   1,
+   117,
+   "80e9c61b0637708372aa91f3b6954038b32566c9d86318627f9f46ccca1d6344"
+  ],
+  [
+   3,
+   113,
+   "8f27fe33a410041fafef1d3f588b2b298bda5e046d0978d595f4599bf8df8274"
+  ],
+  [
+   3,
+   176,
+   "db89aa54db2d1c0fe2f7a40a97a27f9ab58c81d8fdfc382864e2872421f33c8b"
+  ],
+  [
+   3,
+   135,
+   "0e16d5ff6d8e623b11add4af8754d1d1858da49c5fb3849f79d51980a4525030"
+  ],
+  [
+   2,
+   127,
+   "4a47bb03fe3d22ad4a6ead7b15c6926736819e6261e6c4fe87350762e18c89b5"
+  ],
+  [
+   3,
+   60,
+   "d23858bf75edf5d5a2293e096f65c85cab800e4d682a0ad1520db0f6c4cf2550"
+  ],
+  [
+   3,
+   115,
+   "d7be5e7e1feb16a7ee189c9b92a1f3b800d2e859bf53ac66e0a5b79ba5c3624b"
+  ],
+  [
+   1,
+   92,
+   "d74f2b04ffd738d393598203d8817e43acc423b761619a7b970af9b6c35dd7ba"
+  ],
+  [
+   1,
+   20,
+   "48a3e0df7a63b769a28a74f7293157174a940d35a660d743eeead30abe362874"
+  ],
+  [
+   2,
+   105,
+   "37eb7bd4aa5a24cd537e9f8309a72dffbf6913542baa5c56d5871c3661028db7"
+  ],
+  [
+   2,
+   52,
+   "9f40ae67be072634d22b92adf003b90c39bd600ff6dc438938ca3eab037a78f9"
+  ],
+  [
+   3,
+   143,
+   "2cd1e75d0af6319016b35e5edcea7ce50ecc5ab89c95015f94dadd5a2b1a6277"
+  ],
+  [
+   2,
+   166,
+   "98cd1ea96f9c58a4db3d33db7f20f5a137ad2a11c04caa00cddaef25859d10e9"
+  ],
+  [
+   3,
+   117,
+   "80e9c61b0637708372aa91f3b6954038b32566c9d86318627f9f46ccca1d6344"
+  ],
+  [
+   2,
+   22,
+   "9cb9998eea3205d456088036bf614d41a7d54a052ec193585151dc370ca18d15"
+  ],
+  [
+   2,
+   133,
+   "7bee5564fadb02f0e9f49ee90e8587e7bfed9a1524f4a5fa722110a8e9bc1188"
+  ],
+  [
+   1,
+   16,
+   "dc272a1ba56e81340b81d623af6de3bdb407307abc9db05990c1120fc4621412"
+  ],
+  [
+   1,
+   125,
+   "a8dc1a793e02e5be2c682bdef822ed8a8d1e1017378c5b0045490d2be0fccb6c"
+  ],
+  [
+   3,
+   119,
+   "dbe54fd2a213f939fab5a70d91194948d3c799f2a1053697c95c7601fb1a1e36"
+  ],
+  [
+   2,
+   48,
+   "a70d405b672c8500a22dd42763b72825df595064e6d89b7a05af6df2a156ce10"
+  ],
+  [
+   2,
+   171,
+   "dcebaa0a9356cd83a0a61939ef30dacea7735b16c852e9c13879bad1095d64f6"
+  ],
+  [
+   1,
+   30,
+   "101edf9f00b926e172a4a200522eb0e493b654ae5d5880366d733da6a6e81733"
+  ],
+  [
+   2,
+   163,
+   "51a6b6d67b5376fb443c03ea1eb87d9c0db80545c4575f5ff6599012afc4916e"
+  ],
+  [
+   1,
+   79,
+   "8f7d630c2448710bd48477f37f37b342dca1b553b68f94b57cdf378df9571b0c"
+  ],
+  [
+   1,
+   110,
+   "2d342a66840da59fc356d580c1f82cfb1d2ef7dc0a9e9a573bbb2b7ac730528f"
+  ],
+  [
+   3,
+   173,
+   "0e49449552e80f572aac709e2ba9c4ede78f09fcf3a71820d82c5563b7f07b2c"
+  ],
+  [
+   2,
+   33,
+   "c20fbccbb816eac4938eeebadf7509c6345131b01806ceba551edec99096a4cc"
+  ],
+  [
+   3,
+   145,
+   "4a429af7151b02d3af8b96c690b90f4716bc487cf8b9e815ac288937766cf383"
+  ],
+  [
+   2,
+   81,
+   "4e66a693a4be18d47285baf44b9a84bb6f6dfd5dd4050ed50d1afeaa3e613559"
+  ],
+  [
+   1,
+   78,
+   "f19eb02d44243bee6faac9906229f67e440da3bd0d019bad0467a2c16f974984"
+  ],
+  [
+   1,
+   86,
+   "e0fbe03b53820602ea83337f295d6d364cf0f2f625cb82789c2c2c929d2d3fae"
+  ],
+  [
+   3,
+   9,
+   "9b59d2196921f47811bc084f36449badc845e51f70b98a57f5c7c8e0004bde06"
+  ],
+  [
+   2,
+   157,
+   "99778bf1ae91bc4193fa68da5533b9e48427606be5ece0822242a257547d5529"
+  ],
+  [
+   3,
+   136,
+   "709d392bc0fdfcb1671a630bc9a1fdb5f8209d4830bf0c2dfa12ab59acb48cec"
+  ],
+  [
+   1,
+   124,
+   "b28b0226141a19d49b973dbe02d1372c5d2508e1d6b481ba0c3d58375ec2dc76"
+  ],
+  [
+   3,
+   30,
+   "101edf9f00b926e172a4a200522eb0e493b654ae5d5880366d733da6a6e81733"
+  ],
+  [
+   3,
+   42,
+   "98b76d244c0f1f4dc8c29703de5f569eb79aa4a01fc61bd6e3c0bba18351a668"
+  ],
+  [
+   1,
+   165,
+   "073ab08c2fb9fc218dceb0dacdbb375b82d2ca2db55dcf048db6f6796a4bf286"
+  ],
+  [
+   2,
+   3,
+   "b84bc64fded64cf1aeac2e88e52babf16d6f87b6f508e804b5bb8ffb820dd540"
+  ],
+  [
+   2,
+   21,
+   "2c4874f9245d5de6bee9be72c1ee67af30db970901c2e5b20fd7b9c4d483ee01"
+  ],
+  [
+   3,
+   95,
+   "389467fa4193c1c6ce52cdb066ff68cc0f9b5fb15772203bc832d2b6f28ef583"
+  ],
+  [
+   2,
+   100,
+   "c40e7e8b60c8800ecf2feb6591af6ee076ae2ef8c06b0c3f649ff80178fbecb7"
+  ],
+  [
+   1,
+   149,
+   "46d0b52819a86e41eca868b45bef273e3d2d5977031e7ec38ab0aecbcfb7dd71"
+  ],
+  [
+   3,
+   172,
+   "fc49456bfc66e54ee3b8af7b1d97bca6f67af5b6798f9c37bd98136523759e32"
+  ],
+  [
+   1,
+   11,
+   "dcb9ca457ce8246191a80cba0954c3a5cc977faf1eb3f264697b48d5abc0af4c"
+  ],
+  [
+   1,
+   84,
+   "a0fec70e43803b8a0e9bf0a11ff99eeeb061233e4fd6d37cdf3a2c63e772a672"
+  ],
+  [
+   2,
+   91,
+   "1932e593ca964d5d288ca53ac6c959665431fcd77900bb8d690a309f07254dd1"
+  ],
+  [
+   2,
+   175,
+   "63398b56ea3ec928b52bc1a45b80150105b80e873eee2f4ed03c87cfce4feadf"
+  ],
+  [
+   3,
+   54,
+   "b2dc56d86539182a7b3dc04375e803b747e8d0ec5b5d88598b253af058f6219a"
+  ],
+  [
+   1,
+   71,
+   "92acfb4da0de8636af39ea89e2886cd40983fd8a9f0517a287912212455a2418"
+  ],
+  [
+   2,
+   174,
+   "7ede6e4c7db4f35c6e3f655b624ecdcb751641b85208f78983e0ffdce246f5cd"
+  ],
+  [
+   3,
+   162,
+   "2827f153e8cce77eff3c7c1e391a19ad5b0c8b766e09c77ccef99e084873e690"
+  ],
+  [
+   3,
+   4,
+   "1f931724398aa833cf32069e9f7dc1bdd1a99fca5f623ecfe6b6b4116d346eaa"
+  ],
+  [
+   2,
+   113,
+   "8f27fe33a410041fafef1d3f588b2b298bda5e046d0978d595f4599bf8df8274"
+  ],
+  [
+   3,
+   58,
+   "59ac322eac3d0694d80e53eb029cf5a239033a9b99e0c41da99a663fed09751f"
+  ],
+  [
+   2,
+   107,
+   "42b2a32cde35955fae26d65e9243bb6d7b2f50d57783dd0820e46cb0c435a932"
+  ],
+  [
+   2,
+   160,
+   "cd344ba30981e6954facc35d823cae1c9f9d556018f7269c8f0a23246c1e3470"
+  ],
+  [
+   2,
+   18,
+   "266c61724b007a9f159b748dc31b48f65628fe2b22627e3cd6c055b171a9a77d"
+  ],
+  [
+   3,
+   31,
+   "b7b2efd50dcf5bff5f1755dd9f00d7524e112bfe2185b81ac3c3dce1750a8b8d"
+  ],
+  [
+   1,
+   113,
+   "8f27fe33a410041fafef1d3f588b2b298bda5e046d0978d595f4599bf8df8274"
+  ],
+  [
+   3,
+   34,
+   "dc5afaa023ef7c9e732b0b8b48e38510c89075f6fe0597b1cc0fc988c9af88d6"
+  ],
+  [
+   2,
+   112,
+   "71d8428839527e495d637ea6d11e66aa659291550348f011389c0b1461c88f70"
+  ],
+  [
+   1,
+   132,
+   "cfc2136087a8ac316a9277277f379544e6e1ce8e322caad96e37026aabc739bd"
+  ],
+  [
+   3,
+   90,
+   "f9ec472a1a87e7b6f51892ba9caac0de3509da09d318175e66f6e9ef870c353e"
+  ],
+  [
+   2,
+   108,
+   "f80544308f08543bdbb777494418f4ff0ebc4992a89dd0b679897dfc4e501050"
+  ],
+  [
+   3,
+   61,
+   "517ae7920e88987b8169420be6f9f4f6e2348d8c36d2d64049f63def4ffb802c"
+  ],
+  [
+   2,
+   136,
+   "709d392bc0fdfcb1671a630bc9a1fdb5f8209d4830bf0c2dfa12ab59acb48cec"
+  ],
+  [
+   1,
+   157,
+   "99778bf1ae91bc4193fa68da5533b9e48427606be5ece0822242a257547d5529"
+  ],
+  [
+   3,
+   17,
+   "253ebad5bdd89c21e940c123786866eb8cce431aba6ce2754754cee455289b03"
+  ],
+  [
+   1,
+   64,
+   "52f596ad3287270722152420e3a2cfc189b4fb8b1f859a1d097b2cc87f4df0c2"
+  ],
+  [
+   1,
+   91,
+   "1932e593ca964d5d288ca53ac6c959665431fcd77900bb8d690a309f07254dd1"
+  ],
+  [
+   2,
+   6,
+   "20acb7369046978413440afd701d8ee3887d19af9bec8bfb97e55461086070e2"
+  ],
+  [
+   2,
+   132,
+   "cfc2136087a8ac316a9277277f379544e6e1ce8e322caad96e37026aabc739bd"
+  ],
+  [
+   3,
+   28,
+   "5e3a5232a39cd0fd922be526138e25df112323a7bdc3c5abf5e5aeab8553220d"
+  ],
+  [
+   3,
+   83,
+   "65fd964d7b7e845dc27b211ffe4ec65eb68f179e9bd41adaed15b3243fc32da3"
+  ],
+  [
+   1,
+   1,
+   "405aaf2125b46219f991768dfdd9f4385eecb579932873514b7e6cd3e88fae6f"
+  ],
+  [
+   3,
+   43,
+   "7c7ed3e2ea6a71c0f0d68c8e5852b516d9dc186158a50356b1ab985e3763feab"
+  ],
+  [
+   3,
+   3,
+   "b84bc64fded64cf1aeac2e88e52babf16d6f87b6f508e804b5bb8ffb820dd540"
+  ],
+  [
+   2,
+   170,
+   "1f69e51da27d099f30f6e2f730e9053de2b0ac3e71936895d4631da2d5ff8f72"
+  ],
+  [
+   2,
+   153,
+   "9a3ed1e67bd8373ec7654ae7a1f3c055f568f7315fa52b9c26a0e8f2d1f1c7b5"
+  ],
+  [
+   2,
+   119,
+   "dbe54fd2a213f939fab5a70d91194948d3c799f2a1053697c95c7601fb1a1e36"
+  ],
+  [
+   1,
+   152,
+   "2b905870c82f321abc6f0e169d41f769b6efdfad3776023fb3e0ea6979d827e2"
+  ],
+  [
+   2,
+   30,
+   "101edf9f00b926e172a4a200522eb0e493b654ae5d5880366d733da6a6e81733"
+  ],
+  [
+   1,
+   69,
+   "3f0349d92beacef65afb2cc807b76485f66f0ca54c9fdf9b63a2524007208fed"
+  ],
+  [
+   2,
+   85,
+   "5e9639769d3d4a86a4ef1cfb0d78e3be2c9703551831d93668b0dc8c73d40ada"
+  ],
+  [
+   1,
+   145,
+   "4a429af7151b02d3af8b96c690b90f4716bc487cf8b9e815ac288937766cf383"
+  ],
+  [
+   1,
+   148,
+   "31da603f05f48b13dd480cb328809b155c606d3e0d2099de3384b742aa443d64"
+  ],
+  [
+   3,
+   100,
+   "c40e7e8b60c8800ecf2feb6591af6ee076ae2ef8c06b0c3f649ff80178fbecb7"
+  ],
+  [
+   2,
+   103,
+   "2d54a8f8e6178526a002d658243ea0920c6e8cee59f1a02c74cef2cd7e426d8d"
+  ],
+  [
+   3,
+   109,
+   "05bf21594a89a278980cab917ac8de26fbb97b8892ab394526c9cc616521b348"
+  ],
+  [
+   1,
+   34,
+   "dc5afaa023ef7c9e732b0b8b48e38510c89075f6fe0597b1cc0fc988c9af88d6"
+  ],
+  [
+   3,
+   174,
+   "7ede6e4c7db4f35c6e3f655b624ecdcb751641b85208f78983e0ffdce246f5cd"
+  ],
+  [
+   1,
+   142,
+   "47867dd63f8d5546b544be167113357ae95377c6bed3ea28eb754d1c11a6659f"
+  ],
+  [
+   1,
+   105,
+   "37eb7bd4aa5a24cd537e9f8309a72dffbf6913542baa5c56d5871c3661028db7"
+  ],
+  [
+   1,
+   141,
+   "9ff6a9bfd0329d8d17bcc31958835503fe20a40831b124e28cb29effaa54c696"
+  ],
+  [
+   2,
+   60,
+   "d23858bf75edf5d5a2293e096f65c85cab800e4d682a0ad1520db0f6c4cf2550"
+  ],
+  [
+   1,
+   120,
+   "a45b7e900e3a2787dd1a3a5c781ddf8eb054c41bc6d4c86e9cb3870df78c2610"
+  ],
+  [
+   1,
+   103,
+   "2d54a8f8e6178526a002d658243ea0920c6e8cee59f1a02c74cef2cd7e426d8d"
+  ],
+  [
+   2,
+   31,
+   "b7b2efd50dcf5bff5f1755dd9f00d7524e112bfe2185b81ac3c3dce1750a8b8d"
+  ],
+  [
+   2,
+   84,
+   "a0fec70e43803b8a0e9bf0a11ff99eeeb061233e4fd6d37cdf3a2c63e772a672"
+  ],
+  [
+   2,
+   120,
+   "a45b7e900e3a2787dd1a3a5c781ddf8eb054c41bc6d4c86e9cb3870df78c2610"
+  ],
+  [
+   1,
+   4,
+   "1f931724398aa833cf32069e9f7dc1bdd1a99fca5f623ecfe6b6b4116d346eaa"
+  ],
+  [
+   3,
+   165,
+   "073ab08c2fb9fc218dceb0dacdbb375b82d2ca2db55dcf048db6f6796a4bf286"
+  ],
+  [
+   3,
+   5,
+   "cf5a7bb6dc3c8f3289db86aaefff5a52009b3ceef08a3d624628bf3c1bb8bdec"
+  ],
+  [
+   3,
+   146,
+   "b1d39cedfc5fe1937b68a7cff817ae7cf4802ab4392bc72829518cfe57418df2"
+  ],
+  [
+   3,
+   64,
+   "52f596ad3287270722152420e3a2cfc189b4fb8b1f859a1d097b2cc87f4df0c2"
+  ],
+  [
+   1,
+   108,
+   "f80544308f08543bdbb777494418f4ff0ebc4992a89dd0b679897dfc4e501050"
+  ],
+  [
+   1,
+   55,
+   "ffb833646dd53815ef9e78092f0de337980973253d1cf06373700b97e2429bb6"
+  ],
+  [
+   3,
+   124,
+   "b28b0226141a19d49b973dbe02d1372c5d2508e1d6b481ba0c3d58375ec2dc76"
+  ],
+  [
+   3,
+   18,
+   "266c61724b007a9f159b748dc31b48f65628fe2b22627e3cd6c055b171a9a77d"
+  ],
+  [
+   1,
+   57,
+   "d95a40b206eedcd4e8353dc6c72f8bdd16ce222473f797a36394323cc88c1b88"
+  ],
+  [
+   1,
+   13,
+   "4cbfbfe1a270fca610669eb27cccd279f5e56c1fe3fcfbec0d384aa4bc6c08a7"
+  ],
+  [
+   1,
+   17,
+   "253ebad5bdd89c21e940c123786866eb8cce431aba6ce2754754cee455289b03"
+  ],
+  [
+   1,
+   85,
+   "5e9639769d3d4a86a4ef1cfb0d78e3be2c9703551831d93668b0dc8c73d40ada"
+  ],
+  [
+   1,
+   102,
+   "d52b3bd7b01399fbbdc7573818ba6ab1fc8b6c5e7fdf3446620290b7282e69e2"
+  ],
+  [
+   2,
+   40,
+   "1daf287bd1426ae544992182aa588c3d7177d3c2a04b3e5b937dc642a694d54a"
+  ],
+  [
+   1,
+   167,
+   "150ddc75aba7b94a0e45c0570505c6c4118711d04183cedbff15f1f1445562be"
+  ],
+  [
+   2,
+   34,
+   "dc5afaa023ef7c9e732b0b8b48e38510c89075f6fe0597b1cc0fc988c9af88d6"
+  ],
+  [
+   1,
+   74,
+   "64681ece79821cf53252223db3e954853b8d7612963474d9f60972a883b1f8cd"
+  ],
+  [
+   2,
+   142,
+   "47867dd63f8d5546b544be167113357ae95377c6bed3ea28eb754d1c11a6659f"
+  ],
+  [
+   3,
+   154,
+   "61be625e42f9e28161c904231f26d458b16b2bd3fb65a3484493ee5a40cf4e60"
+  ],
+  [
+   3,
+   65,
+   "8294df3dca89feda63602bde0f93957ac69df048660e6fa4b77cba9e2251eaa2"
+  ],
+  [
+   3,
+   137,
+   "211141104e3d0f20a6ae508743bc4b69e0251acb00e7913a58751a59a8b34633"
+  ],
+  [
+   1,
+   137,
+   "211141104e3d0f20a6ae508743bc4b69e0251acb00e7913a58751a59a8b34633"
+  ],
+  [
+   2,
+   73,
+   "8e8a25af701f3113209f254c19ca30534ce6d76f1b2ea2ed097fa3c01aade637"
+  ],
+  [
+   3,
+   152,
+   "2b905870c82f321abc6f0e169d41f769b6efdfad3776023fb3e0ea6979d827e2"
+  ],
+  [
+   2,
+   139,
+   "3c55d621dd2990033a4a3fa72c995d1f85d857058cccd4ddddc8ee7a6991f20a"
+  ],
+  [
+   1,
+   62,
+   "6467777d439c00e1435d814d44bd81115cae5ee1e10cda22efca6ec66940bb9f"
+  ],
+  [
+   1,
+   23,
+   "d03c4d26a54e448e40a7cbc5b0a36c37b541432eb9e631ea1584f9a6efc6e511"
+  ],
+  [
+   2,
+   141,
+   "9ff6a9bfd0329d8d17bcc31958835503fe20a40831b124e28cb29effaa54c696"
+  ],
+  [
+   3,
+   19,
+   "90c72ec8ac21c2ac077043393d8c0d9c32bce86b7b33ff5faccc59a6da64a9bc"
+  ],
+  [
+   1,
+   147,
+   "3b00c1b7fbdc1bf4d2ea4c3113cc24757e3a447961145bf1af67cffa028f9f71"
+  ],
+  [
+   3,
+   78,
+   "f19eb02d44243bee6faac9906229f67e440da3bd0d019bad0467a2c16f974984"
+  ],
+  [
+   2,
+   122,
+   "6bf3acd6a6023ee38ab200cea8e478bc701c5cf98f0e92931eda704c55a1057d"
+  ],
+  [
+   2,
+   88,
+   "463c5783ee0c45dca968bbdaa9293071621eca9b618e09ada2f0343443a6ccda"
+  ],
+  [
+   1,
+   40,
+   "1daf287bd1426ae544992182aa588c3d7177d3c2a04b3e5b937dc642a694d54a"
+  ],
+  [
+   3,
+   134,
+   "775beed44410cef4de8a0c1290e0ca8ffe7bb9688ccc3199208affb7e3f32fce"
+  ],
+  [
+   3,
+   161,
+   "f43394b5a8bbe59a9ed115c0a39dc2a3cb8983fdbdb94588af221c7df840984c"
+  ],
+  [
+   1,
+   47,
+   "8f7b2f32bf89b5b4c86ea8547495a525e7d6632461ef3ba4b0f0db124a995410"
+  ],
+  [
+   3,
+   112,
+   "71d8428839527e495d637ea6d11e66aa659291550348f011389c0b1461c88f70"
+  ],
+  [
+   2,
+   138,
+   "5214c3fbb3de580acff3bb18c6e9af85e2abb0717d88844096c78f95c3ac1825"
+  ],
+  [
+   2,
+   156,
+   "6af2902fab08c22923df002c1f2409ba6f42a6a38484348f967af6144e207c19"
+  ],
+  [
+   2,
+   58,
+   "59ac322eac3d0694d80e53eb029cf5a239033a9b99e0c41da99a663fed09751f"
+  ],
+  [
+   2,
+   96,
+   "bfd7272014f38cde9a231d369511a2eb59b1fc3943b21ebaffd3fc86201a8465"
+  ],
+  [
+   1,
+   173,
+   "0e49449552e80f572aac709e2ba9c4ede78f09fcf3a71820d82c5563b7f07b2c"
+  ],
+  [
+   2,
+   121,
+   "15e2b8b6f0f9c106063927d2890615d686a57352e9efb2cddf162c7e84043f66"
+  ],
+  [
+   2,
+   124,
+   "b28b0226141a19d49b973dbe02d1372c5d2508e1d6b481ba0c3d58375ec2dc76"
+  ],
+  [
+   2,
+   129,
+   "1a3f515dc788e7f6bd3ffa18e28523ee9b3e7af622b4b631184cad8ee1ffc148"
+  ],
+  [
+   2,
+   4,
+   "1f931724398aa833cf32069e9f7dc1bdd1a99fca5f623ecfe6b6b4116d346eaa"
+  ],
+  [
+   2,
+   59,
+   "082b3adc74b236df4935c55d4e9fecb21338078f8e8ade8a91f04b169a267b27"
+  ],
+  [
+   2,
+   37,
+   "ab9d80c3280093d9e01a5a08da83768f6f83f0b080e8ae5396a06dc32daf7e55"
+  ],
+  [
+   1,
+   14,
+   "649b1b2cd5b8f2a4ef0762a1b38efcc25f51f3a3f50cc22c70af0cb81b10ad9c"
+  ],
+  [
+   1,
+   131,
+   "e5f444047fb748bf813001b1f3be0dd2d2894acac040867d1246d2d56ddb4c3d"
+  ],
+  [
+   1,
+   143,
+   "2cd1e75d0af6319016b35e5edcea7ce50ecc5ab89c95015f94dadd5a2b1a6277"
+  ],
+  [
+   2,
+   161,
+   "f43394b5a8bbe59a9ed115c0a39dc2a3cb8983fdbdb94588af221c7df840984c"
+  ],
+  [
+   2,
+   27,
+   "b6e459de4dba7aca812ee984cd261d1d03affaaceaaaf26ccc96dd20fce8b86f"
+  ],
+  [
+   3,
+   49,
+   "7f4f72fcc47d181fbfc1b775ca720c140e06602b1d9e85ae1cd32153b63265a4"
+  ],
+  [
+   3,
+   62,
+   "6467777d439c00e1435d814d44bd81115cae5ee1e10cda22efca6ec66940bb9f"
+  ],
+  [
+   1,
+   112,
+   "71d8428839527e495d637ea6d11e66aa659291550348f011389c0b1461c88f70"
+  ],
+  [
+   2,
+   23,
+   "d03c4d26a54e448e40a7cbc5b0a36c37b541432eb9e631ea1584f9a6efc6e511"
+  ],
+  [
+   2,
+   115,
+   "d7be5e7e1feb16a7ee189c9b92a1f3b800d2e859bf53ac66e0a5b79ba5c3624b"
+  ],
+  [
+   1,
+   154,
+   "61be625e42f9e28161c904231f26d458b16b2bd3fb65a3484493ee5a40cf4e60"
+  ],
+  [
+   2,
+   97,
+   "5101a9ba79aa6a77f07a39714477630e3761d7ca4ca3901e5a8a71f51c34d366"
+  ],
+  [
+   1,
+   155,
+   "f607bbaeebee4c06bc122a3d22991358935ed8163d1850316a646cda87db6d43"
+  ],
+  [
+   3,
+   148,
+   "31da603f05f48b13dd480cb328809b155c606d3e0d2099de3384b742aa443d64"
+  ],
+  [
+   1,
+   12,
+   "f565e83d61430c29e897c6b627ae71239721dfa39a0b9b140bbe0a1b6dddc074"
+  ],
+  [
+   1,
+   29,
+   "6b7e6752795a6b6541c5d3402c9c6215a89465d0c512617631db4ebbe196a545"
+  ],
+  [
+   3,
+   130,
+   "42a27549fad793216f73c9ecf27dc762be2cba88deeef07911144c25d8a68c61"
+  ],
+  [
+   1,
+   19,
+   "90c72ec8ac21c2ac077043393d8c0d9c32bce86b7b33ff5faccc59a6da64a9bc"
+  ],
+  [
+   3,
+   27,
+   "b6e459de4dba7aca812ee984cd261d1d03affaaceaaaf26ccc96dd20fce8b86f"
+  ],
+  [
+   3,
+   133,
+   "7bee5564fadb02f0e9f49ee90e8587e7bfed9a1524f4a5fa722110a8e9bc1188"
+  ],
+  [
+   3,
+   88,
+   "463c5783ee0c45dca968bbdaa9293071621eca9b618e09ada2f0343443a6ccda"
+  ],
+  [
+   3,
+   98,
+   "af157697f2875c4196dff6084567ce8a81b5c742cca1ae1774205a6c0a8a6588"
+  ],
+  [
+   1,
+   99,
+   "e9d885d421059648783b5de7f4647b30a4865aa232a0bd772c76a76dfec90d75"
+  ],
+  [
+   1,
+   122,
+   "6bf3acd6a6023ee38ab200cea8e478bc701c5cf98f0e92931eda704c55a1057d"
+  ],
+  [
+   1,
+   36,
+   "56b62f712864433f58a30f6ce7b2d2d72ad1fa20648dc0eed080537fc0ef7fc7"
+  ],
+  [
+   3,
+   167,
+   "150ddc75aba7b94a0e45c0570505c6c4118711d04183cedbff15f1f1445562be"
+  ],
+  [
+   2,
+   102,
+   "d52b3bd7b01399fbbdc7573818ba6ab1fc8b6c5e7fdf3446620290b7282e69e2"
+  ],
+  [
+   2,
+   87,
+   "eb341a9d45f04e4ba2b5d9fb7f6973aa3b60f0b9c25beec87d3903c0e3d67e95"
+  ],
+  [
+   2,
+   131,
+   "e5f444047fb748bf813001b1f3be0dd2d2894acac040867d1246d2d56ddb4c3d"
+  ],
+  [
+   3,
+   123,
+   "1f5e598210574b7e9c4855862ec3f90f0984fc89290fd6ded62d2b36603b6712"
+  ],
+  [
+   1,
+   37,
+   "ab9d80c3280093d9e01a5a08da83768f6f83f0b080e8ae5396a06dc32daf7e55"
+  ],
+  [
+   1,
+   127,
+   "4a47bb03fe3d22ad4a6ead7b15c6926736819e6261e6c4fe87350762e18c89b5"
+  ],
+  [
+   2,
+   51,
+   "3546a8b3bc71d9567e7e8fc477258e3013ee64c04ab9ece3c48aa3018724f56a"
+  ],
+  [
+   3,
+   44,
+   "f6b3eb7ff6866f71410ed2b9071c518963390db491995a71ee360c62fd3a4c36"
+  ],
+  [
+   1,
+   76,
+   "a3e171fadfd771ce760f4fd750eba5eaaa49ccdb6683086a0629b647b473efcf"
+  ],
+  [
+   1,
+   107,
+   "42b2a32cde35955fae26d65e9243bb6d7b2f50d57783dd0820e46cb0c435a932"
+  ],
+  [
+   2,
+   45,
+   "e35a1c73d45679af3f5181027e01fa790066e31326896d5984cde350a9c5c8f8"
+  ],
+  [
+   1,
+   24,
+   "fc9053c2ffebf97ece28398cfde9a767be4955ecaa91f9a2e8c3a3dcbe3678bf"
+  ],
+  [
+   1,
+   63,
+   "7a888665576845c594598b041349a909f317e62391fe95cc84cc79401a6fbb2e"
+  ],
+  [
+   2,
+   24,
+   "fc9053c2ffebf97ece28398cfde9a767be4955ecaa91f9a2e8c3a3dcbe3678bf"
+  ],
+  [
+   1,
+   133,
+   "7bee5564fadb02f0e9f49ee90e8587e7bfed9a1524f4a5fa722110a8e9bc1188"
+  ],
+  [
+   3,
+   85,
+   "5e9639769d3d4a86a4ef1cfb0d78e3be2c9703551831d93668b0dc8c73d40ada"
+  ],
+  [
+   3,
+   45,
+   "e35a1c73d45679af3f5181027e01fa790066e31326896d5984cde350a9c5c8f8"
+  ],
+  [
+   3,
+   166,
+   "98cd1ea96f9c58a4db3d33db7f20f5a137ad2a11c04caa00cddaef25859d10e9"
+  ],
+  [
+   3,
+   55,
+   "ffb833646dd53815ef9e78092f0de337980973253d1cf06373700b97e2429bb6"
+  ],
+  [
+   3,
+   96,
+   "bfd7272014f38cde9a231d369511a2eb59b1fc3943b21ebaffd3fc86201a8465"
+  ],
+  [
+   1,
+   5,
+   "cf5a7bb6dc3c8f3289db86aaefff5a52009b3ceef08a3d624628bf3c1bb8bdec"
+  ],
+  [
+   1,
+   169,
+   "2a92519745603570bb39e6a7b6571526e750c80a39a2a6e75653a30650fa3078"
+  ],
+  [
+   1,
+   58,
+   "59ac322eac3d0694d80e53eb029cf5a239033a9b99e0c41da99a663fed09751f"
+  ],
+  [
+   1,
+   54,
+   "b2dc56d86539182a7b3dc04375e803b747e8d0ec5b5d88598b253af058f6219a"
+  ],
+  [
+   2,
+   155,
+   "f607bbaeebee4c06bc122a3d22991358935ed8163d1850316a646cda87db6d43"
+  ],
+  [
+   3,
+   132,
+   "cfc2136087a8ac316a9277277f379544e6e1ce8e322caad96e37026aabc739bd"
+  ],
+  [
+   3,
+   138,
+   "5214c3fbb3de580acff3bb18c6e9af85e2abb0717d88844096c78f95c3ac1825"
+  ],
+  [
+   2,
+   148,
+   "31da603f05f48b13dd480cb328809b155c606d3e0d2099de3384b742aa443d64"
+  ],
+  [
+   2,
+   43,
+   "7c7ed3e2ea6a71c0f0d68c8e5852b516d9dc186158a50356b1ab985e3763feab"
+  ],
+  [
+   2,
+   66,
+   "d78f1e47cb7717e11c5a34ee482b507bd5e57ea7115131a30fe443efc6c3372f"
+  ],
+  [
+   3,
+   153,
+   "9a3ed1e67bd8373ec7654ae7a1f3c055f568f7315fa52b9c26a0e8f2d1f1c7b5"
+  ],
+  [
+   3,
+   50,
+   "eb284e689aaa1595489eb86a92416fd732630e8689c2754d512bb0b231620d55"
+  ],
+  [
+   3,
+   21,
+   "2c4874f9245d5de6bee9be72c1ee67af30db970901c2e5b20fd7b9c4d483ee01"
+  ],
+  [
+   3,
+   22,
+   "9cb9998eea3205d456088036bf614d41a7d54a052ec193585151dc370ca18d15"
+  ],
+  [
+   3,
+   35,
+   "49be01e2bef810ab36b6754c3152ce1f0eb0e8b618048fd0e9aed2faaf6b1384"
+  ],
+  [
+   1,
+   136,
+   "709d392bc0fdfcb1671a630bc9a1fdb5f8209d4830bf0c2dfa12ab59acb48cec"
+  ],
+  [
+   2,
+   55,
+   "ffb833646dd53815ef9e78092f0de337980973253d1cf06373700b97e2429bb6"
+  ],
+  [
+   3,
+   37,
+   "ab9d80c3280093d9e01a5a08da83768f6f83f0b080e8ae5396a06dc32daf7e55"
+  ],
+  [
+   2,
+   162,
+   "2827f153e8cce77eff3c7c1e391a19ad5b0c8b766e09c77ccef99e084873e690"
+  ],
+  [
+   3,
+   51,
+   "3546a8b3bc71d9567e7e8fc477258e3013ee64c04ab9ece3c48aa3018724f56a"
+  ],
+  [
+   3,
+   48,
+   "a70d405b672c8500a22dd42763b72825df595064e6d89b7a05af6df2a156ce10"
+  ],
+  [
+   2,
+   152,
+   "2b905870c82f321abc6f0e169d41f769b6efdfad3776023fb3e0ea6979d827e2"
+  ],
+  [
+   2,
+   61,
+   "517ae7920e88987b8169420be6f9f4f6e2348d8c36d2d64049f63def4ffb802c"
+  ],
+  [
+   3,
+   149,
+   "46d0b52819a86e41eca868b45bef273e3d2d5977031e7ec38ab0aecbcfb7dd71"
+  ],
+  [
+   2,
+   151,
+   "c00b3d05dbe4d945d6b96244e2b4950bd1b7b713e752c91aa5dd6dd349f2a28a"
+  ],
+  [
+   2,
+   94,
+   "0f6091d778b7f8e29e227e52722b56900fcbb4d9ff65c0920192ced67a44a18d"
+  ],
+  [
+   1,
+   101,
+   "29ff521e4bdc789bb60e7d9054c4185546a9cdf9fb285acd4b4ba6a824d15c91"
+  ],
+  [
+   2,
+   42,
+   "98b76d244c0f1f4dc8c29703de5f569eb79aa4a01fc61bd6e3c0bba18351a668"
+  ],
+  [
+   1,
+   162,
+   "2827f153e8cce77eff3c7c1e391a19ad5b0c8b766e09c77ccef99e084873e690"
+  ],
+  [
+   1,
+   138,
+   "5214c3fbb3de580acff3bb18c6e9af85e2abb0717d88844096c78f95c3ac1825"
+  ],
+  [
+   3,
+   11,
+   "dcb9ca457ce8246191a80cba0954c3a5cc977faf1eb3f264697b48d5abc0af4c"
+  ],
+  [
+   1,
+   77,
+   "163eabe5e8fa515f38d660396a96e8be1181926fe89b20b0eaccda79d662833c"
+  ],
+  [
+   2,
+   57,
+   "d95a40b206eedcd4e8353dc6c72f8bdd16ce222473f797a36394323cc88c1b88"
+  ],
+  [
+   3,
+   59,
+   "082b3adc74b236df4935c55d4e9fecb21338078f8e8ade8a91f04b169a267b27"
+  ],
+  [
+   1,
+   48,
+   "a70d405b672c8500a22dd42763b72825df595064e6d89b7a05af6df2a156ce10"
+  ],
+  [
+   2,
+   41,
+   "9603515829218130781e9fde7a0ee8164f661a2498c771a0bf0a9222f950d083"
+  ],
+  [
+   1,
+   73,
+   "8e8a25af701f3113209f254c19ca30534ce6d76f1b2ea2ed097fa3c01aade637"
+  ],
+  [
+   1,
+   60,
+   "d23858bf75edf5d5a2293e096f65c85cab800e4d682a0ad1520db0f6c4cf2550"
+  ],
+  [
+   2,
+   164,
+   "791b7c94473759294697816b7b1defce953b919b1543591df81ce7527e032fb7"
+  ],
+  [
+   1,
+   118,
+   "a9ea13df9221855a3326aa9e1fef1d7c665e1c50a384e09b8c0bc070c5e4b431"
+  ],
+  [
+   3,
+   84,
+   "a0fec70e43803b8a0e9bf0a11ff99eeeb061233e4fd6d37cdf3a2c63e772a672"
+  ],
+  [
+   3,
+   121,
+   "15e2b8b6f0f9c106063927d2890615d686a57352e9efb2cddf162c7e84043f66"
+  ],
+  [
+   3,
+   104,
+   "7114d1acfcf90fe860588c64b7307690b01a92e628d3fd5fc551127e249bb9c5"
+  ],
+  [
+   3,
+   141,
+   "9ff6a9bfd0329d8d17bcc31958835503fe20a40831b124e28cb29effaa54c696"
+  ],
+  [
+   1,
+   6,
+   "20acb7369046978413440afd701d8ee3887d19af9bec8bfb97e55461086070e2"
+  ],
+  [
+   2,
+   63,
+   "7a888665576845c594598b041349a909f317e62391fe95cc84cc79401a6fbb2e"
+  ],
+  [
+   3,
+   7,
+   "65760f3b116df7da37a6289a27f0664ab6d084e3168b6ca284e66365f88c796c"
+  ],
+  [
+   3,
+   128,
+   "f68ef6292727a2a696e1927d0e6dfb4328364b4a0c502a74fd6331b0f9fbf68c"
+  ],
+  [
+   2,
+   106,
+   "fd1bce260a80e20d37ddf1a96aca3fe8b213962d030fdc64ee379fba1ca1c7fd"
+  ],
+  [
+   1,
+   129,
+   "1a3f515dc788e7f6bd3ffa18e28523ee9b3e7af622b4b631184cad8ee1ffc148"
+  ],
+  [
+   2,
+   169,
+   "2a92519745603570bb39e6a7b6571526e750c80a39a2a6e75653a30650fa3078"
+  ],
+  [
+   2,
+   1,
+   "405aaf2125b46219f991768dfdd9f4385eecb579932873514b7e6cd3e88fae6f"
+  ],
+  [
+   3,
+   131,
+   "e5f444047fb748bf813001b1f3be0dd2d2894acac040867d1246d2d56ddb4c3d"
+  ],
+  [
+   3,
+   57,
+   "d95a40b206eedcd4e8353dc6c72f8bdd16ce222473f797a36394323cc88c1b88"
+  ],
+  [
+   1,
+   153,
+   "9a3ed1e67bd8373ec7654ae7a1f3c055f568f7315fa52b9c26a0e8f2d1f1c7b5"
+  ],
+  [
+   3,
+   169,
+   "2a92519745603570bb39e6a7b6571526e750c80a39a2a6e75653a30650fa3078"
+  ],
+  [
+   3,
+   40,
+   "1daf287bd1426ae544992182aa588c3d7177d3c2a04b3e5b937dc642a694d54a"
+  ],
+  [
+   2,
+   20,
+   "48a3e0df7a63b769a28a74f7293157174a940d35a660d743eeead30abe362874"
+  ],
+  [
+   1,
+   80,
+   "8ca2e97e64af983f1dc7c15fbea9fe983ffc092ac57cc6d627860a4061511a97"
+  ],
+  [
+   3,
+   140,
+   "4c7116e623b5dc2fafa8c33afa897eaea0c9c4da087fbac94fe0f59a6448e9dc"
+  ],
+  [
+   3,
+   151,
+   "c00b3d05dbe4d945d6b96244e2b4950bd1b7b713e752c91aa5dd6dd349f2a28a"
+  ],
+  [
+   3,
+   79,
+   "8f7d630c2448710bd48477f37f37b342dca1b553b68f94b57cdf378df9571b0c"
+  ],
+  [
+   3,
+   73,
+   "8e8a25af701f3113209f254c19ca30534ce6d76f1b2ea2ed097fa3c01aade637"
+  ],
+  [
+   3,
+   107,
+   "42b2a32cde35955fae26d65e9243bb6d7b2f50d57783dd0820e46cb0c435a932"
+  ],
+  [
+   1,
+   7,
+   "65760f3b116df7da37a6289a27f0664ab6d084e3168b6ca284e66365f88c796c"
+  ],
+  [
+   1,
+   168,
+   "c8c62c5524d688e4758170f77a16edd593c31ebf99315e337f983ebbc8980cba"
+  ],
+  [
+   2,
+   72,
+   "cdd3d28491ab14251b32c31a57f6abe248ac23525c47be9113533389c8bc3340"
+  ],
+  [
+   3,
+   67,
+   "a2ead66d147bdd53cd8eca371fae8b99fc3112b8fbf5245a278473b5ce23ab15"
+  ],
+  [
+   2,
+   68,
+   "303e383316a28930185a13c179c3f314d759ca28e2fe9956101b045d7500a27c"
+  ],
+  [
+   2,
+   46,
+   "60b9cda771ef02935676f35a8014db0b19ae2832ab19bbfde4d7204a98bd38c5"
+  ],
+  [
+   1,
+   43,
+   "7c7ed3e2ea6a71c0f0d68c8e5852b516d9dc186158a50356b1ab985e3763feab"
+  ],
+  [
+   3,
+   32,
+   "ecf93312081682c64a711c60e7a784fe1fbcf25fd23890ab4539ee1dd845b181"
+  ],
+  [
+   2,
+   126,
+   "aa9d52a7ee1b0063e2a889612f6859a62d8ad9157499fdefe62dc86fb21b937a"
+  ],
+  [
+   2,
+   47,
+   "8f7b2f32bf89b5b4c86ea8547495a525e7d6632461ef3ba4b0f0db124a995410"
+  ],
+  [
+   3,
+   39,
+   "d0483cd6127717332050d201147166440dbb307e06f42b1034598e16ae2568b8"
+  ],
+  [
+   3,
+   77,
+   "163eabe5e8fa515f38d660396a96e8be1181926fe89b20b0eaccda79d662833c"
+  ],
+  [
+   2,
+   56,
+   "dd71802caf0948de0877db2e41526544c9ebd1b06424661a6ffd4d748476af0c"
+  ],
+  [
+   2,
+   65,
+   "8294df3dca89feda63602bde0f93957ac69df048660e6fa4b77cba9e2251eaa2"
+  ],
+  [
+   2,
+   70,
+   "9b095e1d77d8879946d0e69bcfd4767c55d3cf3a1a9a7444440d1c5f0318698a"
+  ],
+  [
+   2,
+   13,
+   "4cbfbfe1a270fca610669eb27cccd279f5e56c1fe3fcfbec0d384aa4bc6c08a7"
+  ],
+  [
+   3,
+   71,
+   "92acfb4da0de8636af39ea89e2886cd40983fd8a9f0517a287912212455a2418"
+  ],
+  [
+   2,
+   90,
+   "f9ec472a1a87e7b6f51892ba9caac0de3509da09d318175e66f6e9ef870c353e"
+  ],
+  [
+   1,
+   21,
+   "2c4874f9245d5de6bee9be72c1ee67af30db970901c2e5b20fd7b9c4d483ee01"
+  ],
+  [
+   2,
+   9,
+   "9b59d2196921f47811bc084f36449badc845e51f70b98a57f5c7c8e0004bde06"
+  ],
+  [
+   2,
+   123,
+   "1f5e598210574b7e9c4855862ec3f90f0984fc89290fd6ded62d2b36603b6712"
+  ],
+  [
+   2,
+   158,
+   "a6aa4868432fb44e171a3a3b5e96e10037b0e4006d3bada20e53eefa66bfe91b"
+  ],
+  [
+   3,
+   41,
+   "9603515829218130781e9fde7a0ee8164f661a2498c771a0bf0a9222f950d083"
+  ],
+  [
+   2,
+   150,
+   "67945d231aba4f47346a3c462c9b150af8490ce10375cb28b74e088e1a811aa8"
+  ],
+  [
+   3,
+   99,
+   "e9d885d421059648783b5de7f4647b30a4865aa232a0bd772c76a76dfec90d75"
+  ],
+  [
+   3,
+   168,
+   "c8c62c5524d688e4758170f77a16edd593c31ebf99315e337f983ebbc8980cba"
+  ],
+  [
+   1,
+   87,
+   "eb341a9d45f04e4ba2b5d9fb7f6973aa3b60f0b9c25beec87d3903c0e3d67e95"
+  ],
+  [
+   3,
+   118,
+   "a9ea13df9221855a3326aa9e1fef1d7c665e1c50a384e09b8c0bc070c5e4b431"
+  ],
+  [
+   1,
+   61,
+   "517ae7920e88987b8169420be6f9f4f6e2348d8c36d2d64049f63def4ffb802c"
+  ],
+  [
+   1,
+   121,
+   "15e2b8b6f0f9c106063927d2890615d686a57352e9efb2cddf162c7e84043f66"
+  ],
+  [
+   1,
+   123,
+   "1f5e598210574b7e9c4855862ec3f90f0984fc89290fd6ded62d2b36603b6712"
+  ],
+  [
+   1,
+   89,
+   "eefd7e87f06c3b555c7ca3acd6bbf2568bdbee04052257c8931ed75e2951acf8"
+  ],
+  [
+   3,
+   1,
+   "405aaf2125b46219f991768dfdd9f4385eecb579932873514b7e6cd3e88fae6f"
+  ],
+  [
+   1,
+   25,
+   "a78d9a9aee6a0153f9987a48ea79301ed71b74d1882fe06f3cfbf413d1e3ff05"
+  ],
+  [
+   3,
+   72,
+   "cdd3d28491ab14251b32c31a57f6abe248ac23525c47be9113533389c8bc3340"
+  ],
+  [
+   3,
+   8,
+   "768bd2f2b9936c3702a8bca8bcd103cca67cd1b48ec2cd3458ba1d23d3265ca7"
+  ],
+  [
+   2,
+   154,
+   "61be625e42f9e28161c904231f26d458b16b2bd3fb65a3484493ee5a40cf4e60"
+  ],
+  [
+   2,
+   149,
+   "46d0b52819a86e41eca868b45bef273e3d2d5977031e7ec38ab0aecbcfb7dd71"
+  ],
+  [
+   2,
+   29,
+   "6b7e6752795a6b6541c5d3402c9c6215a89465d0c512617631db4ebbe196a545"
+  ],
+  [
+   3,
+   23,
+   "d03c4d26a54e448e40a7cbc5b0a36c37b541432eb9e631ea1584f9a6efc6e511"
+  ],
+  [
+   2,
+   130,
+   "42a27549fad793216f73c9ecf27dc762be2cba88deeef07911144c25d8a68c61"
+  ],
+  [
+   3,
+   142,
+   "47867dd63f8d5546b544be167113357ae95377c6bed3ea28eb754d1c11a6659f"
+  ],
+  [
+   2,
+   16,
+   "dc272a1ba56e81340b81d623af6de3bdb407307abc9db05990c1120fc4621412"
+  ],
+  [
+   1,
+   75,
+   "41d2240fe7bc64742645cff204f64f93c7569e41994b23e008525fafa71e0d75"
+  ],
+  [
+   1,
+   49,
+   "7f4f72fcc47d181fbfc1b775ca720c140e06602b1d9e85ae1cd32153b63265a4"
+  ],
+  [
+   1,
+   144,
+   "c6e23dc2d25f6d843277b9a195ad3961af4f17c8c0151b2b14c7861f8c21906b"
+  ],
+  [
+   3,
+   86,
+   "e0fbe03b53820602ea83337f295d6d364cf0f2f625cb82789c2c2c929d2d3fae"
+  ],
+  [
+   1,
+   18,
+   "266c61724b007a9f159b748dc31b48f65628fe2b22627e3cd6c055b171a9a77d"
+  ],
+  [
+   3,
+   81,
+   "4e66a693a4be18d47285baf44b9a84bb6f6dfd5dd4050ed50d1afeaa3e613559"
+  ],
+  [
+   2,
+   28,
+   "5e3a5232a39cd0fd922be526138e25df112323a7bdc3c5abf5e5aeab8553220d"
+  ],
+  [
+   1,
+   90,
+   "f9ec472a1a87e7b6f51892ba9caac0de3509da09d318175e66f6e9ef870c353e"
+  ],
+  [
+   1,
+   2,
+   "a48c6b865bad74b7f32b9b38ecbda23caa02af0c902b2a1adb96fc08d8a4de17"
+  ],
+  [
+   1,
+   67,
+   "a2ead66d147bdd53cd8eca371fae8b99fc3112b8fbf5245a278473b5ce23ab15"
+  ],
+  [
+   3,
+   53,
+   "fc51b7a82e70b7a2f56e1f100c3ff3b526f363113f04a715b8672f6a1e6b2345"
+  ],
+  [
+   3,
+   69,
+   "3f0349d92beacef65afb2cc807b76485f66f0ca54c9fdf9b63a2524007208fed"
+  ],
+  [
+   1,
+   126,
+   "aa9d52a7ee1b0063e2a889612f6859a62d8ad9157499fdefe62dc86fb21b937a"
+  ],
+  [
+   3,
+   14,
+   "649b1b2cd5b8f2a4ef0762a1b38efcc25f51f3a3f50cc22c70af0cb81b10ad9c"
+  ],
+  [
+   3,
+   38,
+   "324eb7ff987958324d41f0da59769707148933cd3db82d36c6c12710dfefdbb2"
+  ],
+  [
+   3,
+   16,
+   "dc272a1ba56e81340b81d623af6de3bdb407307abc9db05990c1120fc4621412"
+  ],
+  [
+   1,
+   176,
+   "db89aa54db2d1c0fe2f7a40a97a27f9ab58c81d8fdfc382864e2872421f33c8b"
+  ],
+  [
+   1,
+   45,
+   "e35a1c73d45679af3f5181027e01fa790066e31326896d5984cde350a9c5c8f8"
+  ],
+  [
+   3,
+   127,
+   "4a47bb03fe3d22ad4a6ead7b15c6926736819e6261e6c4fe87350762e18c89b5"
+  ],
+  [
+   3,
+   24,
+   "fc9053c2ffebf97ece28398cfde9a767be4955ecaa91f9a2e8c3a3dcbe3678bf"
+  ],
+  [
+   3,
+   144,
+   "c6e23dc2d25f6d843277b9a195ad3961af4f17c8c0151b2b14c7861f8c21906b"
+  ],
+  [
+   1,
+   161,
+   "f43394b5a8bbe59a9ed115c0a39dc2a3cb8983fdbdb94588af221c7df840984c"
+  ],
+  [
+   2,
+   89,
+   "eefd7e87f06c3b555c7ca3acd6bbf2568bdbee04052257c8931ed75e2951acf8"
+  ],
+  [
+   2,
+   128,
+   "f68ef6292727a2a696e1927d0e6dfb4328364b4a0c502a74fd6331b0f9fbf68c"
+  ],
+  [
+   1,
+   135,
+   "0e16d5ff6d8e623b11add4af8754d1d1858da49c5fb3849f79d51980a4525030"
+  ],
+  [
+   2,
+   26,
+   "0d83dd3023d802b932f61b744d0f6f98844dd37eabdc64d20b2bdb4394aaceef"
+  ],
+  [
+   1,
+   70,
+   "9b095e1d77d8879946d0e69bcfd4767c55d3cf3a1a9a7444440d1c5f0318698a"
+  ],
+  [
+   3,
+   89,
+   "eefd7e87f06c3b555c7ca3acd6bbf2568bdbee04052257c8931ed75e2951acf8"
+  ],
+  [
+   3,
+   80,
+   "8ca2e97e64af983f1dc7c15fbea9fe983ffc092ac57cc6d627860a4061511a97"
+  ],
+  [
+   1,
+   104,
+   "7114d1acfcf90fe860588c64b7307690b01a92e628d3fd5fc551127e249bb9c5"
+  ],
+  [
+   1,
+   66,
+   "d78f1e47cb7717e11c5a34ee482b507bd5e57ea7115131a30fe443efc6c3372f"
+  ],
+  [
+   3,
+   150,
+   "67945d231aba4f47346a3c462c9b150af8490ce10375cb28b74e088e1a811aa8"
+  ],
+  [
+   1,
+   83,
+   "65fd964d7b7e845dc27b211ffe4ec65eb68f179e9bd41adaed15b3243fc32da3"
+  ],
+  [
+   2,
+   67,
+   "a2ead66d147bdd53cd8eca371fae8b99fc3112b8fbf5245a278473b5ce23ab15"
+  ],
+  [
+   3,
+   56,
+   "dd71802caf0948de0877db2e41526544c9ebd1b06424661a6ffd4d748476af0c"
+  ],
+  [
+   3,
+   111,
+   "8865221cde0baa37f9f2607fa5f1933465964155f9ebcb5866e844d791eccc34"
+  ],
+  [
+   2,
+   111,
+   "8865221cde0baa37f9f2607fa5f1933465964155f9ebcb5866e844d791eccc34"
+  ],
+  [
+   3,
+   108,
+   "f80544308f08543bdbb777494418f4ff0ebc4992a89dd0b679897dfc4e501050"
+  ],
+  [
+   3,
+   82,
+   "5c31e6d86d38418b5beca0bd44779a752edffc221a789b6c595782bafa7b01a8"
+  ],
+  [
+   3,
+   106,
+   "fd1bce260a80e20d37ddf1a96aca3fe8b213962d030fdc64ee379fba1ca1c7fd"
+  ],
+  [
+   1,
+   35,
+   "49be01e2bef810ab36b6754c3152ce1f0eb0e8b618048fd0e9aed2faaf6b1384"
+  ],
+  [
+   3,
+   52,
+   "9f40ae67be072634d22b92adf003b90c39bd600ff6dc438938ca3eab037a78f9"
+  ],
+  [
+   2,
+   114,
+   "bd5cf10d9fabbe5c43d651d74f4587107332a4273f2280a380a53649e4eb3ce0"
+  ],
+  [
+   2,
+   104,
+   "7114d1acfcf90fe860588c64b7307690b01a92e628d3fd5fc551127e249bb9c5"
+  ],
+  [
+   3,
+   66,
+   "d78f1e47cb7717e11c5a34ee482b507bd5e57ea7115131a30fe443efc6c3372f"
+  ],
+  [
+   2,
+   80,
+   "8ca2e97e64af983f1dc7c15fbea9fe983ffc092ac57cc6d627860a4061511a97"
+  ],
+  [
+   2,
+   76,
+   "a3e171fadfd771ce760f4fd750eba5eaaa49ccdb6683086a0629b647b473efcf"
+  ],
+  [
+   3,
+   10,
+   "1f67c50ca3ddefae228fdbe07fe54affc1677ee03b0f1fa035a862b2c6086f00"
+  ],
+  [
+   3,
+   139,
+   "3c55d621dd2990033a4a3fa72c995d1f85d857058cccd4ddddc8ee7a6991f20a"
+  ],
+  [
+   1,
+   88,
+   "463c5783ee0c45dca968bbdaa9293071621eca9b618e09ada2f0343443a6ccda"
+  ],
+  [
+   3,
+   159,
+   "f07b81f096123cb764a79d5a29f6be5aa672f66325764f6c752b78e275a954a5"
+  ],
+  [
+   1,
+   146,
+   "b1d39cedfc5fe1937b68a7cff817ae7cf4802ab4392bc72829518cfe57418df2"
+  ],
+  [
+   1,
+   56,
+   "dd71802caf0948de0877db2e41526544c9ebd1b06424661a6ffd4d748476af0c"
+  ],
+  [
+   1,
+   44,
+   "f6b3eb7ff6866f71410ed2b9071c518963390db491995a71ee360c62fd3a4c36"
+  ],
+  [
+   1,
+   111,
+   "8865221cde0baa37f9f2607fa5f1933465964155f9ebcb5866e844d791eccc34"
+  ],
+  [
+   1,
+   139,
+   "3c55d621dd2990033a4a3fa72c995d1f85d857058cccd4ddddc8ee7a6991f20a"
+  ],
+  [
+   3,
+   33,
+   "c20fbccbb816eac4938eeebadf7509c6345131b01806ceba551edec99096a4cc"
+  ],
+  [
+   3,
+   129,
+   "1a3f515dc788e7f6bd3ffa18e28523ee9b3e7af622b4b631184cad8ee1ffc148"
+  ],
+  [
+   2,
+   146,
+   "b1d39cedfc5fe1937b68a7cff817ae7cf4802ab4392bc72829518cfe57418df2"
+  ],
+  [
+   2,
+   116,
+   "49703ae117105a82d592e6362f599fb3a7934cf26a27d0356ceb7db5b82c2ec7"
+  ],
+  [
+   1,
+   72,
+   "cdd3d28491ab14251b32c31a57f6abe248ac23525c47be9113533389c8bc3340"
+  ],
+  [
+   2,
+   83,
+   "65fd964d7b7e845dc27b211ffe4ec65eb68f179e9bd41adaed15b3243fc32da3"
+  ],
+  [
+   3,
+   94,
+   "0f6091d778b7f8e29e227e52722b56900fcbb4d9ff65c0920192ced67a44a18d"
+  ],
+  [
+   1,
+   93,
+   "8fd778eb7abd244c3fd8cb10b4ae869e07fc633a91a4531c0fc5e569c849344c"
+  ],
+  [
+   2,
+   75,
+   "41d2240fe7bc64742645cff204f64f93c7569e41994b23e008525fafa71e0d75"
+  ],
+  [
+   1,
+   109,
+   "05bf21594a89a278980cab917ac8de26fbb97b8892ab394526c9cc616521b348"
+  ],
+  [
+   1,
+   22,
+   "9cb9998eea3205d456088036bf614d41a7d54a052ec193585151dc370ca18d15"
+  ],
+  [
+   1,
+   100,
+   "c40e7e8b60c8800ecf2feb6591af6ee076ae2ef8c06b0c3f649ff80178fbecb7"
+  ],
+  [
+   3,
+   6,
+   "20acb7369046978413440afd701d8ee3887d19af9bec8bfb97e55461086070e2"
+  ],
+  [
+   1,
+   158,
+   "a6aa4868432fb44e171a3a3b5e96e10037b0e4006d3bada20e53eefa66bfe91b"
+  ],
+  [
+   3,
+   158,
+   "a6aa4868432fb44e171a3a3b5e96e10037b0e4006d3bada20e53eefa66bfe91b"
+  ],
+  [
+   1,
+   38,
+   "324eb7ff987958324d41f0da59769707148933cd3db82d36c6c12710dfefdbb2"
+  ],
+  [
+   1,
+   115,
+   "d7be5e7e1feb16a7ee189c9b92a1f3b800d2e859bf53ac66e0a5b79ba5c3624b"
+  ],
+  [
+   3,
+   93,
+   "8fd778eb7abd244c3fd8cb10b4ae869e07fc633a91a4531c0fc5e569c849344c"
+  ],
+  [
+   2,
+   54,
+   "b2dc56d86539182a7b3dc04375e803b747e8d0ec5b5d88598b253af058f6219a"
+  ],
+  [
+   1,
+   156,
+   "6af2902fab08c22923df002c1f2409ba6f42a6a38484348f967af6144e207c19"
+  ],
+  [
+   2,
+   36,
+   "56b62f712864433f58a30f6ce7b2d2d72ad1fa20648dc0eed080537fc0ef7fc7"
+  ],
+  [
+   2,
+   167,
+   "150ddc75aba7b94a0e45c0570505c6c4118711d04183cedbff15f1f1445562be"
+  ],
+  [
+   1,
+   59,
+   "082b3adc74b236df4935c55d4e9fecb21338078f8e8ade8a91f04b169a267b27"
+  ],
+  [
+   1,
+   150,
+   "67945d231aba4f47346a3c462c9b150af8490ce10375cb28b74e088e1a811aa8"
+  ],
+  [
+   2,
+   93,
+   "8fd778eb7abd244c3fd8cb10b4ae869e07fc633a91a4531c0fc5e569c849344c"
+  ],
+  [
+   1,
+   51,
+   "3546a8b3bc71d9567e7e8fc477258e3013ee64c04ab9ece3c48aa3018724f56a"
+  ],
+  [
+   2,
+   173,
+   "0e49449552e80f572aac709e2ba9c4ede78f09fcf3a71820d82c5563b7f07b2c"
+  ],
+  [
+   1,
+   159,
+   "f07b81f096123cb764a79d5a29f6be5aa672f66325764f6c752b78e275a954a5"
+  ],
+  [
+   1,
+   97,
+   "5101a9ba79aa6a77f07a39714477630e3761d7ca4ca3901e5a8a71f51c34d366"
+  ],
+  [
+   2,
+   165,
+   "073ab08c2fb9fc218dceb0dacdbb375b82d2ca2db55dcf048db6f6796a4bf286"
+  ],
+  [
+   2,
+   79,
+   "8f7d630c2448710bd48477f37f37b342dca1b553b68f94b57cdf378df9571b0c"
+  ],
+  [
+   3,
+   15,
+   "2643c437eb0007b1afe9a2eaaf5d6dcccb7f1cbb90cc215ba3f6b29eb4a70d90"
+  ],
+  [
+   2,
+   135,
+   "0e16d5ff6d8e623b11add4af8754d1d1858da49c5fb3849f79d51980a4525030"
+  ],
+  [
+   3,
+   29,
+   "6b7e6752795a6b6541c5d3402c9c6215a89465d0c512617631db4ebbe196a545"
+  ],
+  [
+   2,
+   110,
+   "2d342a66840da59fc356d580c1f82cfb1d2ef7dc0a9e9a573bbb2b7ac730528f"
+  ],
+  [
+   1,
+   128,
+   "f68ef6292727a2a696e1927d0e6dfb4328364b4a0c502a74fd6331b0f9fbf68c"
+  ],
+  [
+   1,
+   26,
+   "0d83dd3023d802b932f61b744d0f6f98844dd37eabdc64d20b2bdb4394aaceef"
+  ],
+  [
+   1,
+   27,
+   "b6e459de4dba7aca812ee984cd261d1d03affaaceaaaf26ccc96dd20fce8b86f"
+  ],
+  [
+   2,
+   77,
+   "163eabe5e8fa515f38d660396a96e8be1181926fe89b20b0eaccda79d662833c"
+  ],
+  [
+   3,
+   75,
+   "41d2240fe7bc64742645cff204f64f93c7569e41994b23e008525fafa71e0d75"
+  ],
+  [
+   2,
+   86,
+   "e0fbe03b53820602ea83337f295d6d364cf0f2f625cb82789c2c2c929d2d3fae"
+  ],
+  [
+   1,
+   174,
+   "7ede6e4c7db4f35c6e3f655b624ecdcb751641b85208f78983e0ffdce246f5cd"
+  ],
+  [
+   2,
+   140,
+   "4c7116e623b5dc2fafa8c33afa897eaea0c9c4da087fbac94fe0f59a6448e9dc"
+  ],
+  [
+   1,
+   15,
+   "2643c437eb0007b1afe9a2eaaf5d6dcccb7f1cbb90cc215ba3f6b29eb4a70d90"
+  ],
+  [
+   2,
+   17,
+   "253ebad5bdd89c21e940c123786866eb8cce431aba6ce2754754cee455289b03"
+  ],
+  [
+   2,
+   35,
+   "49be01e2bef810ab36b6754c3152ce1f0eb0e8b618048fd0e9aed2faaf6b1384"
+  ],
+  [
+   3,
+   156,
+   "6af2902fab08c22923df002c1f2409ba6f42a6a38484348f967af6144e207c19"
+  ],
+  [
+   2,
+   25,
+   "a78d9a9aee6a0153f9987a48ea79301ed71b74d1882fe06f3cfbf413d1e3ff05"
+  ],
+  [
+   1,
+   96,
+   "bfd7272014f38cde9a231d369511a2eb59b1fc3943b21ebaffd3fc86201a8465"
+  ],
+  [
+   1,
+   31,
+   "b7b2efd50dcf5bff5f1755dd9f00d7524e112bfe2185b81ac3c3dce1750a8b8d"
+  ],
+  [
+   2,
+   11,
+   "dcb9ca457ce8246191a80cba0954c3a5cc977faf1eb3f264697b48d5abc0af4c"
+  ],
+  [
+   2,
+   176,
+   "db89aa54db2d1c0fe2f7a40a97a27f9ab58c81d8fdfc382864e2872421f33c8b"
+  ],
+  [
+   1,
+   46,
+   "60b9cda771ef02935676f35a8014db0b19ae2832ab19bbfde4d7204a98bd38c5"
+  ],
+  [
+   1,
+   119,
+   "dbe54fd2a213f939fab5a70d91194948d3c799f2a1053697c95c7601fb1a1e36"
+  ],
+  [
+   1,
+   160,
+   "cd344ba30981e6954facc35d823cae1c9f9d556018f7269c8f0a23246c1e3470"
+  ],
+  [
+   1,
+   53,
+   "fc51b7a82e70b7a2f56e1f100c3ff3b526f363113f04a715b8672f6a1e6b2345"
+  ],
+  [
+   2,
+   78,
+   "f19eb02d44243bee6faac9906229f67e440da3bd0d019bad0467a2c16f974984"
+  ],
+  [
+   3,
+   155,
+   "f607bbaeebee4c06bc122a3d22991358935ed8163d1850316a646cda87db6d43"
+  ],
+  [
+   2,
+   144,
+   "c6e23dc2d25f6d843277b9a195ad3961af4f17c8c0151b2b14c7861f8c21906b"
+  ],
+  [
+   2,
+   95,
+   "389467fa4193c1c6ce52cdb066ff68cc0f9b5fb15772203bc832d2b6f28ef583"
+  ],
+  [
+   3,
+   70,
+   "9b095e1d77d8879946d0e69bcfd4767c55d3cf3a1a9a7444440d1c5f0318698a"
+  ],
+  [
+   1,
+   52,
+   "9f40ae67be072634d22b92adf003b90c39bd600ff6dc438938ca3eab037a78f9"
+  ],
+  [
+   1,
+   42,
+   "98b76d244c0f1f4dc8c29703de5f569eb79aa4a01fc61bd6e3c0bba18351a668"
+  ],
+  [
+   1,
+   164,
+   "791b7c94473759294697816b7b1defce953b919b1543591df81ce7527e032fb7"
+  ],
+  [
+   3,
+   163,
+   "51a6b6d67b5376fb443c03ea1eb87d9c0db80545c4575f5ff6599012afc4916e"
+  ],
+  [
+   2,
+   49,
+   "7f4f72fcc47d181fbfc1b775ca720c140e06602b1d9e85ae1cd32153b63265a4"
+  ],
+  [
+   3,
+   103,
+   "2d54a8f8e6178526a002d658243ea0920c6e8cee59f1a02c74cef2cd7e426d8d"
+  ],
+  [
+   2,
+   172,
+   "fc49456bfc66e54ee3b8af7b1d97bca6f67af5b6798f9c37bd98136523759e32"
+  ],
+  [
+   3,
+   68,
+   "303e383316a28930185a13c179c3f314d759ca28e2fe9956101b045d7500a27c"
+  ],
+  [
+   3,
+   87,
+   "eb341a9d45f04e4ba2b5d9fb7f6973aa3b60f0b9c25beec87d3903c0e3d67e95"
+  ],
+  [
+   1,
+   32,
+   "ecf93312081682c64a711c60e7a784fe1fbcf25fd23890ab4539ee1dd845b181"
+  ],
+  [
+   2,
+   69,
+   "3f0349d92beacef65afb2cc807b76485f66f0ca54c9fdf9b63a2524007208fed"
+  ],
+  [
+   2,
+   19,
+   "90c72ec8ac21c2ac077043393d8c0d9c32bce86b7b33ff5faccc59a6da64a9bc"
+  ],
+  [
+   2,
+   99,
+   "e9d885d421059648783b5de7f4647b30a4865aa232a0bd772c76a76dfec90d75"
+  ],
+  [
+   3,
+   125,
+   "a8dc1a793e02e5be2c682bdef822ed8a8d1e1017378c5b0045490d2be0fccb6c"
+  ],
+  [
+   1,
+   82,
+   "5c31e6d86d38418b5beca0bd44779a752edffc221a789b6c595782bafa7b01a8"
+  ],
+  [
+   3,
+   122,
+   "6bf3acd6a6023ee38ab200cea8e478bc701c5cf98f0e92931eda704c55a1057d"
+  ],
+  [
+   1,
+   170,
+   "1f69e51da27d099f30f6e2f730e9053de2b0ac3e71936895d4631da2d5ff8f72"
+  ],
+  [
+   2,
+   15,
+   "2643c437eb0007b1afe9a2eaaf5d6dcccb7f1cbb90cc215ba3f6b29eb4a70d90"
+  ],
+  [
+   2,
+   5,
+   "cf5a7bb6dc3c8f3289db86aaefff5a52009b3ceef08a3d624628bf3c1bb8bdec"
+  ],
+  [
+   1,
+   140,
+   "4c7116e623b5dc2fafa8c33afa897eaea0c9c4da087fbac94fe0f59a6448e9dc"
+  ],
+  [
+   1,
+   94,
+   "0f6091d778b7f8e29e227e52722b56900fcbb4d9ff65c0920192ced67a44a18d"
+  ],
+  [
+   2,
+   143,
+   "2cd1e75d0af6319016b35e5edcea7ce50ecc5ab89c95015f94dadd5a2b1a6277"
+  ],
+  [
+   3,
+   91,
+   "1932e593ca964d5d288ca53ac6c959665431fcd77900bb8d690a309f07254dd1"
+  ],
+  [
+   3,
+   114,
+   "bd5cf10d9fabbe5c43d651d74f4587107332a4273f2280a380a53649e4eb3ce0"
+  ],
+  [
+   3,
+   12,
+   "f565e83d61430c29e897c6b627ae71239721dfa39a0b9b140bbe0a1b6dddc074"
+  ],
+  [
+   2,
+   92,
+   "d74f2b04ffd738d393598203d8817e43acc423b761619a7b970af9b6c35dd7ba"
+  ],
+  [
+   2,
+   98,
+   "af157697f2875c4196dff6084567ce8a81b5c742cca1ae1774205a6c0a8a6588"
+  ],
+  [
+   1,
+   98,
+   "af157697f2875c4196dff6084567ce8a81b5c742cca1ae1774205a6c0a8a6588"
+  ],
+  [
+   1,
+   81,
+   "4e66a693a4be18d47285baf44b9a84bb6f6dfd5dd4050ed50d1afeaa3e613559"
+  ],
+  [
+   2,
+   10,
+   "1f67c50ca3ddefae228fdbe07fe54affc1677ee03b0f1fa035a862b2c6086f00"
+  ],
+  [
+   1,
+   10,
+   "1f67c50ca3ddefae228fdbe07fe54affc1677ee03b0f1fa035a862b2c6086f00"
+  ],
+  [
+   3,
+   101,
+   "29ff521e4bdc789bb60e7d9054c4185546a9cdf9fb285acd4b4ba6a824d15c91"
+  ],
+  [
+   1,
+   9,
+   "9b59d2196921f47811bc084f36449badc845e51f70b98a57f5c7c8e0004bde06"
+  ],
+  [
+   1,
+   41,
+   "9603515829218130781e9fde7a0ee8164f661a2498c771a0bf0a9222f950d083"
+  ],
+  [
+   1,
+   95,
+   "389467fa4193c1c6ce52cdb066ff68cc0f9b5fb15772203bc832d2b6f28ef583"
+  ],
+  [
+   3,
+   92,
+   "d74f2b04ffd738d393598203d8817e43acc423b761619a7b970af9b6c35dd7ba"
+  ],
+  [
+   3,
+   63,
+   "7a888665576845c594598b041349a909f317e62391fe95cc84cc79401a6fbb2e"
+  ],
+  [
+   2,
+   71,
+   "92acfb4da0de8636af39ea89e2886cd40983fd8a9f0517a287912212455a2418"
+  ],
+  [
+   1,
+   28,
+   "5e3a5232a39cd0fd922be526138e25df112323a7bdc3c5abf5e5aeab8553220d"
+  ],
+  [
+   2,
+   39,
+   "d0483cd6127717332050d201147166440dbb307e06f42b1034598e16ae2568b8"
+  ],
+  [
+   3,
+   120,
+   "a45b7e900e3a2787dd1a3a5c781ddf8eb054c41bc6d4c86e9cb3870df78c2610"
+  ],
+  [
+   2,
+   2,
+   "a48c6b865bad74b7f32b9b38ecbda23caa02af0c902b2a1adb96fc08d8a4de17"
+  ],
+  [
+   3,
+   116,
+   "49703ae117105a82d592e6362f599fb3a7934cf26a27d0356ceb7db5b82c2ec7"
+  ],
+  [
+   2,
+   74,
+   "64681ece79821cf53252223db3e954853b8d7612963474d9f60972a883b1f8cd"
+  ],
+  [
+   3,
+   13,
+   "4cbfbfe1a270fca610669eb27cccd279f5e56c1fe3fcfbec0d384aa4bc6c08a7"
+  ],
+  [
+   1,
+   151,
+   "c00b3d05dbe4d945d6b96244e2b4950bd1b7b713e752c91aa5dd6dd349f2a28a"
+  ],
+  [
+   1,
+   114,
+   "bd5cf10d9fabbe5c43d651d74f4587107332a4273f2280a380a53649e4eb3ce0"
+  ],
+  [
+   2,
+   32,
+   "ecf93312081682c64a711c60e7a784fe1fbcf25fd23890ab4539ee1dd845b181"
+  ],
+  [
+   3,
+   110,
+   "2d342a66840da59fc356d580c1f82cfb1d2ef7dc0a9e9a573bbb2b7ac730528f"
+  ],
+  [
+   2,
+   134,
+   "775beed44410cef4de8a0c1290e0ca8ffe7bb9688ccc3199208affb7e3f32fce"
+  ],
+  [
+   2,
+   109,
+   "05bf21594a89a278980cab917ac8de26fbb97b8892ab394526c9cc616521b348"
+  ],
+  [
+   3,
+   74,
+   "64681ece79821cf53252223db3e954853b8d7612963474d9f60972a883b1f8cd"
+  ],
+  [
+   3,
+   102,
+   "d52b3bd7b01399fbbdc7573818ba6ab1fc8b6c5e7fdf3446620290b7282e69e2"
+  ],
+  [
+   1,
+   163,
+   "51a6b6d67b5376fb443c03ea1eb87d9c0db80545c4575f5ff6599012afc4916e"
+  ],
+  [
+   3,
+   157,
+   "99778bf1ae91bc4193fa68da5533b9e48427606be5ece0822242a257547d5529"
+  ],
+  [
+   3,
+   97,
+   "5101a9ba79aa6a77f07a39714477630e3761d7ca4ca3901e5a8a71f51c34d366"
+  ],
+  [
+   1,
+   33,
+   "c20fbccbb816eac4938eeebadf7509c6345131b01806ceba551edec99096a4cc"
+  ],
+  [
+   1,
+   166,
+   "98cd1ea96f9c58a4db3d33db7f20f5a137ad2a11c04caa00cddaef25859d10e9"
+  ],
+  [
+   3,
+   164,
+   "791b7c94473759294697816b7b1defce953b919b1543591df81ce7527e032fb7"
+  ],
+  [
+   1,
+   175,
+   "63398b56ea3ec928b52bc1a45b80150105b80e873eee2f4ed03c87cfce4feadf"
+  ],
+  [
+   2,
+   168,
+   "c8c62c5524d688e4758170f77a16edd593c31ebf99315e337f983ebbc8980cba"
+  ],
+  [
+   1,
+   8,
+   "768bd2f2b9936c3702a8bca8bcd103cca67cd1b48ec2cd3458ba1d23d3265ca7"
+  ],
+  [
+   1,
+   134,
+   "775beed44410cef4de8a0c1290e0ca8ffe7bb9688ccc3199208affb7e3f32fce"
+  ],
+  [
+   2,
+   159,
+   "f07b81f096123cb764a79d5a29f6be5aa672f66325764f6c752b78e275a954a5"
+  ],
+  [
+   1,
+   39,
+   "d0483cd6127717332050d201147166440dbb307e06f42b1034598e16ae2568b8"
+  ],
+  [
+   1,
+   106,
+   "fd1bce260a80e20d37ddf1a96aca3fe8b213962d030fdc64ee379fba1ca1c7fd"
+  ],
+  [
+   3,
+   105,
+   "37eb7bd4aa5a24cd537e9f8309a72dffbf6913542baa5c56d5871c3661028db7"
+  ],
+  [
+   3,
+   171,
+   "dcebaa0a9356cd83a0a61939ef30dacea7735b16c852e9c13879bad1095d64f6"
+  ],
+  [
+   1,
+   130,
+   "42a27549fad793216f73c9ecf27dc762be2cba88deeef07911144c25d8a68c61"
+  ],
+  [
+   2,
+   101,
+   "29ff521e4bdc789bb60e7d9054c4185546a9cdf9fb285acd4b4ba6a824d15c91"
+  ],
+  [
+   3,
+   25,
+   "a78d9a9aee6a0153f9987a48ea79301ed71b74d1882fe06f3cfbf413d1e3ff05"
+  ],
+  [
+   3,
+   126,
+   "aa9d52a7ee1b0063e2a889612f6859a62d8ad9157499fdefe62dc86fb21b937a"
+  ],
+  [
+   3,
+   36,
+   "56b62f712864433f58a30f6ce7b2d2d72ad1fa20648dc0eed080537fc0ef7fc7"
+  ],
+  [
+   2,
+   125,
+   "a8dc1a793e02e5be2c682bdef822ed8a8d1e1017378c5b0045490d2be0fccb6c"
+  ],
+  [
+   2,
+   137,
+   "211141104e3d0f20a6ae508743bc4b69e0251acb00e7913a58751a59a8b34633"
+  ],
+  [
+   1,
+   171,
+   "dcebaa0a9356cd83a0a61939ef30dacea7735b16c852e9c13879bad1095d64f6"
+  ],
+  [
+   2,
+   38,
+   "324eb7ff987958324d41f0da59769707148933cd3db82d36c6c12710dfefdbb2"
+  ],
+  [
+   2,
+   8,
+   "768bd2f2b9936c3702a8bca8bcd103cca67cd1b48ec2cd3458ba1d23d3265ca7"
+  ],
+  [
+   3,
+   170,
+   "1f69e51da27d099f30f6e2f730e9053de2b0ac3e71936895d4631da2d5ff8f72"
+  ],
+  [
+   3,
+   26,
+   "0d83dd3023d802b932f61b744d0f6f98844dd37eabdc64d20b2bdb4394aaceef"
+  ],
+  [
+   2,
+   117,
+   "80e9c61b0637708372aa91f3b6954038b32566c9d86318627f9f46ccca1d6344"
+  ],
+  [
+   2,
+   64,
+   "52f596ad3287270722152420e3a2cfc189b4fb8b1f859a1d097b2cc87f4df0c2"
+  ],
+  [
+   3,
+   46,
+   "60b9cda771ef02935676f35a8014db0b19ae2832ab19bbfde4d7204a98bd38c5"
+  ],
+  [
+   2,
+   50,
+   "eb284e689aaa1595489eb86a92416fd732630e8689c2754d512bb0b231620d55"
+  ],
+  [
+   2,
+   118,
+   "a9ea13df9221855a3326aa9e1fef1d7c665e1c50a384e09b8c0bc070c5e4b431"
+  ],
+  [
+   2,
+   82,
+   "5c31e6d86d38418b5beca0bd44779a752edffc221a789b6c595782bafa7b01a8"
+  ],
+  [
+   1,
+   50,
+   "eb284e689aaa1595489eb86a92416fd732630e8689c2754d512bb0b231620d55"
+  ],
+  [
+   1,
+   68,
+   "303e383316a28930185a13c179c3f314d759ca28e2fe9956101b045d7500a27c"
+  ],
+  [
+   1,
+   116,
+   "49703ae117105a82d592e6362f599fb3a7934cf26a27d0356ceb7db5b82c2ec7"
+  ],
+  [
+   2,
+   14,
+   "649b1b2cd5b8f2a4ef0762a1b38efcc25f51f3a3f50cc22c70af0cb81b10ad9c"
+  ],
+  [
+   2,
+   12,
+   "f565e83d61430c29e897c6b627ae71239721dfa39a0b9b140bbe0a1b6dddc074"
+  ],
+  [
+   2,
+   44,
+   "f6b3eb7ff6866f71410ed2b9071c518963390db491995a71ee360c62fd3a4c36"
+  ],
+  [
+   3,
+   47,
+   "8f7b2f32bf89b5b4c86ea8547495a525e7d6632461ef3ba4b0f0db124a995410"
+  ],
+  [
+   1,
+   172,
+   "fc49456bfc66e54ee3b8af7b1d97bca6f67af5b6798f9c37bd98136523759e32"
+  ],
+  [
+   3,
+   20,
+   "48a3e0df7a63b769a28a74f7293157174a940d35a660d743eeead30abe362874"
+  ],
+  [
+   2,
+   53,
+   "fc51b7a82e70b7a2f56e1f100c3ff3b526f363113f04a715b8672f6a1e6b2345"
+  ],
+  [
+   1,
+   3,
+   "b84bc64fded64cf1aeac2e88e52babf16d6f87b6f508e804b5bb8ffb820dd540"
+  ],
+  [
+   3,
+   175,
+   "63398b56ea3ec928b52bc1a45b80150105b80e873eee2f4ed03c87cfce4feadf"
+  ],
+  [
+   3,
+   147,
+   "3b00c1b7fbdc1bf4d2ea4c3113cc24757e3a447961145bf1af67cffa028f9f71"
+  ],
+  [
+   2,
+   62,
+   "6467777d439c00e1435d814d44bd81115cae5ee1e10cda22efca6ec66940bb9f"
+  ]
+ ]
+}
