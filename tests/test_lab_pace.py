@@ -15,7 +15,7 @@ from tests.project import SyntheticProject
 
 class PaceTest(SyntheticProject):
     def test_timing_and_retry_metadata(self):
-        timestamps, requests = [], []
+        timestamps, requests, replies = [], [], []
 
         class Host(BaseHTTPRequestHandler):
             def log_message(self, *args):
@@ -32,6 +32,9 @@ class PaceTest(SyntheticProject):
                     self.end_headers()
                     self.wfile.write(b'{"error":{"message":"limited","type":"rate_limit_error"}}')
                     return
+                if len(timestamps) == 1:
+                    time.sleep(0.3)
+                    replies.append(time.monotonic())
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
                 self.end_headers()
@@ -108,6 +111,7 @@ class PaceTest(SyntheticProject):
         self.assertEqual(single["httpResponses"], 1)
         self.assertEqual(report, {"verdict": "clean"})
         self.assertGreaterEqual(timestamps[1] - timestamps[0], 0.8)
+        self.assertGreaterEqual(timestamps[1] - replies[0], 0.8)
         self.assertEqual(requests[1]["reasoning_budget"], 1024)
         self.assertEqual(
             {t["function"]["name"] for t in requests[0]["tools"]}, {"read", "find", "grep", "ls"}

@@ -75,6 +75,10 @@ done
 
 Challenges are separate calls with their own limits. They preserve the original claims and add evidence for the selected pass. Check each claim against reachable inputs, real contracts and an executable control wherever possible. Never resolve an uncertain job based on agreement alone.
 
+### Inspect candidates together
+
+Use `./trace triage --csv private/candidates.csv` to write all current candidate claims across existing passes and scopes into a new file. Keep this export inside the approved environment. It contains source paths, proposed links and model descriptions. Pick a new filename for later exports. Sort by file and line to see overlapping investigations. The distinct pass count is a navigation aid. Two claims at one line can describe unrelated issues. One defect can also appear on several lines. Read the individual triggers and outcomes before grouping. The latest challenge and its reason travel with each claim, including contradictions. A candidate remains unverified until independently checked.
+
 ### Working with one queue
 
 Add `--pass connected` or `--pass behavior` to the following sweep commands to use the corresponding queue. The default is `general`. Use separate export folders for each scope and pass.

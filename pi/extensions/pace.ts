@@ -14,6 +14,9 @@ export default function pace(pi) {
     // Returning undefined leaves Pi's request intact.
   });
   pi.on("after_provider_response", (event) => {
+    // Setup and CPU contention can delay the first send well past its hook.
+    // Re-anchor on receipt to preserve the minimum interval between real calls.
+    next = Math.max(next, performance.now() + interval);
     // Emit only controlled numeric telemetry in headless JSON mode.
     const status = event.status;
     if (!Number.isInteger(status) || status < 100 || status > 599) return;

@@ -28,18 +28,21 @@ class CampaignTests(unittest.TestCase):
         def trial(work, prompt, deadline, budget, **kwargs):
             self.sent.append((prompt, budget.output))
             self.assertEqual(kwargs["local_port"], 8000)
-            metrics = dict(
-                status="ok", httpResponses=1, turns=1, tokens=0 if unknown else 125
-            )
+            metrics = {
+                "status": "ok",
+                "httpResponses": 1,
+                "turns": 1,
+                "tokens": 0 if unknown else 125,
+            }
             if len(self.sent) in failures:
                 return dict(metrics, status="length"), None
             line = int(re.search(r"Cite a real integer line from (\d+)", prompt)[1])
-            return metrics, dict(
-                line=line,
-                summary="triaged",
-                verdict="uncertain" if uncertain else "clean",
-                findings=[],
-            )
+            return metrics, {
+                "line": line,
+                "summary": "triaged",
+                "verdict": "uncertain" if uncertain else "clean",
+                "findings": [],
+            }
 
         p = argparse.ArgumentParser()
         campaign.configure(p.add_subparsers())

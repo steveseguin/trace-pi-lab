@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "triage":
+        from . import triage
+
+        return triage.apply(conn, **values)
     if op == "campaign":
         from . import campaign
 
@@ -121,8 +125,9 @@ def main():
     )
     sub = parser.add_subparsers(dest="op", required=True)
     onsite.configure(sub)
-    from . import campaign, sweep
+    from . import campaign, sweep, triage
 
+    triage.configure(sub)
     campaign.configure(sub)
     sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))

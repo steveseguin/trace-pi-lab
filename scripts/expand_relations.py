@@ -4,11 +4,12 @@ import argparse
 import fcntl
 import random
 import time
+
 from lab import engine
 from lab.enterprise import sweep
 from lab.v2.index import digest, require
 from scripts import pass_history
-from scripts.expand_public import ROOT, OUT
+from scripts.expand_public import OUT, ROOT
 from scripts.pass_report import load, write
 from scripts.pass_study import run
 
