@@ -1,0 +1,391 @@
+{
+  "tokens": 20224,
+  "attempts": [
+    {
+      "case": "time",
+      "revisionType": "before",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "run": "75c6ab1f086ab4066510a0ad0ed1440e018f9dfd54fdf237c69b2f510c8dd59f",
+      "modelVerdict": "bug",
+      "summary": "Calendar.HOUR (12-hour) used instead of Calendar.HOUR_OF_DAY (24-hour), causing AM/PM-equal times to be incorrectly deemed equal",
+      "check": {
+        "rule": "local-equality",
+        "basis": "comment",
+        "sampleCount": 9,
+        "evaluated": 9,
+        "differences": 1,
+        "status": "counterexample",
+        "commentLine": 247,
+        "firstDifference": {
+          "input": [
+            "2024-02-29T03:17:48.002",
+            "2024-02-29T15:17:48.002"
+          ],
+          "expected": false,
+          "actual": true,
+          "returns": [
+            [
+              "E1",
+              262,
+              true
+            ]
+          ],
+          "observations": [
+            [
+              "E1",
+              265,
+              "cal1",
+              "Calendar.HOUR",
+              3
+            ],
+            [
+              "E1",
+              265,
+              "cal2",
+              "Calendar.HOUR",
+              3
+            ],
+            [
+              "E1",
+              268,
+              "cal1",
+              "Calendar.ERA",
+              1
+            ],
+            [
+              "E1",
+              268,
+              "cal2",
+              "Calendar.ERA",
+              1
+            ]
+          ]
+        }
+      },
+      "candidates": [
+        {
+          "title": "Calendar.HOUR (12-hour) used instead of Calendar.HOUR_OF_DAY (24-hour), causing AM/PM-equal times to be incorrectly deemed equal",
+          "priority": "P2",
+          "trigger": "2024-02-29T03:17:48.002 and 2024-02-29T15:17:48.002",
+          "behavior": "Expected false, observed true",
+          "impact": "Method reports 3 AM and 3 PM as the same local time, violating the method's documented contract of comparing local time equality",
+          "test": "Use 2024-02-29T03:17:48.002 and 2024-02-29T15:17:48.002 and compare the final result with false.",
+          "id": "e5825e4e0d6bdbae403c4249c9434e9fa5021dda4180ee2cc94904694d666a06",
+          "state": "candidate",
+          "lines": [
+            265
+          ]
+        }
+      ],
+      "revision": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+      "sha256": "161a74890481a592a64d41749e64db305881e8245be4d0c654082e0a35fcf0d6",
+      "observed": [
+        "true",
+        "true",
+        "false"
+      ],
+      "verdict": "bug",
+      "tokens": 2790,
+      "accounted": true,
+      "stages": [
+        {
+          "resources": {
+            "seconds": 12.033,
+            "cpuSeconds": 0.97,
+            "peakRssMiB": 153.8,
+            "peakPssMiB": 127.1,
+            "samples": 154,
+            "processes": 3
+          },
+          "status": "ok",
+          "format": "wrapped",
+          "answerCharacters": 544,
+          "seconds": 12.044,
+          "turns": 1,
+          "httpResponses": 1,
+          "lastStatus": 200,
+          "retryAfter": 0,
+          "tools": {},
+          "opened": 0,
+          "skillRead": false,
+          "errors": 0,
+          "repeated": 0,
+          "tokens": 2790,
+          "inputTokens": 1562,
+          "outputTokens": 1228,
+          "cached": 0,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 1023,
+          "budget": {
+            "seconds": 179,
+            "idle": 75,
+            "tools": 20,
+            "turns": 1,
+            "tokens": 64000,
+            "output": 4096,
+            "reasoning": 1024,
+            "thinking": true,
+            "interval_ms": 10000
+          },
+          "promptHash": "93d772dda881b0ffa9384c38f44053c30fef2a40dac044641632eb05a0ebe84a",
+          "stage": "hypothesis"
+        }
+      ]
+    },
+    {
+      "case": "time",
+      "revisionType": "after",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "run": "60859d0024010095d3bd876176e07d37e3428a61af2aa15568f4c08be5a4980d",
+      "modelVerdict": "incomplete",
+      "summary": "",
+      "check": {
+        "rule": "local-equality",
+        "basis": "comment",
+        "sampleCount": 9,
+        "evaluated": 9,
+        "differences": 0,
+        "status": "sampled",
+        "commentLine": 247
+      },
+      "candidates": [],
+      "revision": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+      "sha256": "e8edfaf16d37f23c852071feedc7df6569511fd3362f614d7bae1b86cf2398c1",
+      "observed": [
+        "true",
+        "false",
+        "false"
+      ],
+      "verdict": "incomplete",
+      "tokens": 3061,
+      "accounted": true,
+      "stages": [
+        {
+          "resources": {
+            "seconds": 26.468,
+            "cpuSeconds": 1.04,
+            "peakRssMiB": 142.07,
+            "peakPssMiB": 115.46,
+            "samples": 340,
+            "processes": 3
+          },
+          "status": "format",
+          "format": "invalid",
+          "answerCharacters": 3621,
+          "seconds": 26.477,
+          "turns": 1,
+          "httpResponses": 1,
+          "lastStatus": 200,
+          "retryAfter": 0,
+          "tools": {},
+          "opened": 0,
+          "skillRead": false,
+          "errors": 0,
+          "repeated": 0,
+          "tokens": 3061,
+          "inputTokens": 1396,
+          "outputTokens": 1665,
+          "cached": 0,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 626,
+          "budget": {
+            "seconds": 179,
+            "idle": 75,
+            "tools": 20,
+            "turns": 1,
+            "tokens": 64000,
+            "output": 4096,
+            "reasoning": 1024,
+            "thinking": true,
+            "interval_ms": 10000
+          },
+          "promptHash": "3d7af9428f1610ee58ebc44c7bcba974eb59ffc1d9db30a9cd12101bb2b830a0",
+          "stage": "hypothesis"
+        }
+      ]
+    },
+    {
+      "case": "fraction",
+      "revisionType": "before",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "run": "9b7c6565c148fa628c743155ca3604cbf011fd4a642ce26e19bddbc7bb275665",
+      "modelVerdict": "bug",
+      "summary": "Math.abs(Integer.MIN_VALUE) overflows returning negative value, causing incorrect early return of 1 instead of proper gcd calculation",
+      "check": {
+        "rule": "gcd",
+        "basis": "comment",
+        "sampleCount": 15,
+        "evaluated": 15,
+        "differences": 2,
+        "status": "counterexample",
+        "commentLine": 572,
+        "firstDifference": {
+          "input": [
+            -2147483648,
+            2
+          ],
+          "expected": 2,
+          "actual": 1,
+          "returns": [
+            [
+              "E1",
+              584,
+              1
+            ]
+          ],
+          "observations": [
+            [
+              "E1",
+              583,
+              "Math.abs",
+              -2147483648,
+              -2147483648
+            ]
+          ]
+        }
+      },
+      "candidates": [
+        {
+          "title": "Math.abs(Integer.MIN_VALUE) overflows returning negative value, causing incorrect early return of 1 instead of proper gcd calculation",
+          "priority": "P2",
+          "trigger": "[-2147483648, 2]",
+          "behavior": "Expected 2, observed 1",
+          "impact": "gcd returns wrong value for Integer.MIN_VALUE boundary case",
+          "test": "Use [-2147483648, 2] and compare the final result with 2.",
+          "id": "e4684d287a829661281bc575cb736f6af0bbd542122a1674089bb1cdacdeae09",
+          "state": "candidate",
+          "lines": [
+            583,
+            584
+          ]
+        }
+      ],
+      "revision": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+      "sha256": "e892a61c1439e7ac6ff645a44c903189e09db8af84d7207ffb3aee7e8919e54b",
+      "observed": [
+        "3/1",
+        "-2147483648/2",
+        "-4/1"
+      ],
+      "verdict": "bug",
+      "tokens": 6593,
+      "accounted": true,
+      "stages": [
+        {
+          "resources": {
+            "seconds": 9.207,
+            "cpuSeconds": 0.84,
+            "peakRssMiB": 161.02,
+            "peakPssMiB": 134.5,
+            "samples": 119,
+            "processes": 3
+          },
+          "status": "ok",
+          "format": "strict",
+          "answerCharacters": 366,
+          "seconds": 9.215,
+          "turns": 1,
+          "httpResponses": 1,
+          "lastStatus": 200,
+          "retryAfter": 0,
+          "tools": {},
+          "opened": 0,
+          "skillRead": false,
+          "errors": 0,
+          "repeated": 0,
+          "tokens": 6593,
+          "inputTokens": 5460,
+          "outputTokens": 1133,
+          "cached": 0,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 1023,
+          "budget": {
+            "seconds": 179,
+            "idle": 75,
+            "tools": 20,
+            "turns": 1,
+            "tokens": 64000,
+            "output": 4096,
+            "reasoning": 1024,
+            "thinking": true,
+            "interval_ms": 10000
+          },
+          "promptHash": "3096c85ecf215eacfc48381ccb6c26b85e8c5504c2377668259694ac520058a0",
+          "stage": "hypothesis"
+        }
+      ]
+    },
+    {
+      "case": "fraction",
+      "revisionType": "after",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "run": "5130f7b5bbf5f6da4593818b2d6a009e890ca444d80c1fcbe28e71ed6b0ddda4",
+      "modelVerdict": "incomplete",
+      "summary": "",
+      "check": {
+        "rule": "gcd",
+        "basis": "comment",
+        "sampleCount": 15,
+        "evaluated": 15,
+        "differences": 0,
+        "status": "sampled",
+        "commentLine": 572
+      },
+      "candidates": [],
+      "revision": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+      "sha256": "f2f36409f36e4128e82680734cf94f439646a4941bc2bcd37f0008bdff8ecddd",
+      "observed": [
+        "3/1",
+        "-1073741824/1",
+        "-4/1"
+      ],
+      "verdict": "incomplete",
+      "tokens": 7780,
+      "accounted": true,
+      "stages": [
+        {
+          "resources": {
+            "seconds": 20.464,
+            "cpuSeconds": 1.01,
+            "peakRssMiB": 160.87,
+            "peakPssMiB": 134.09,
+            "samples": 263,
+            "processes": 3
+          },
+          "status": "format",
+          "format": "ambiguous",
+          "answerCharacters": 3502,
+          "seconds": 20.473,
+          "turns": 1,
+          "httpResponses": 1,
+          "lastStatus": 200,
+          "retryAfter": 0,
+          "tools": {},
+          "opened": 0,
+          "skillRead": false,
+          "errors": 0,
+          "repeated": 0,
+          "tokens": 7780,
+          "inputTokens": 5464,
+          "outputTokens": 2316,
+          "cached": 0,
+          "cacheWriteTokens": 0,
+          "reasoningTokens": 1023,
+          "budget": {
+            "seconds": 179,
+            "idle": 75,
+            "tools": 20,
+            "turns": 1,
+            "tokens": 64000,
+            "output": 4096,
+            "reasoning": 1024,
+            "thinking": true,
+            "interval_ms": 10000
+          },
+          "promptHash": "c082d9fdeab8508faae1bd1c8351dae3446dbf47509ddeefd5d18d9d5835d4a5",
+          "stage": "hypothesis"
+        }
+      ]
+    }
+  ]
+}

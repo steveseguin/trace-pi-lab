@@ -1,0 +1,867 @@
+{
+  "generation": "a6714da1ef839d2ef96b7965df1f9911d7cba823d5f1cc581d62745d9e97d6b6",
+  "assumptions": "Conditional on the stated contract, legal inputs, Java standard types and proposed static bindings. A sample cannot prove correctness.",
+  "version": 1,
+  "providerCalls": 0,
+  "candidatesExamined": 40,
+  "truncated": false,
+  "counterexamples": 0,
+  "checks": [
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+      "line": 1004,
+      "sources": {
+        "E1": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E2": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E3": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E4": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/chrono/ZonedChronology.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E5": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/chrono/ZonedChronology.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E6": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/chrono/ZonedChronology.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ]
+      },
+      "rule": "local-equality",
+      "basis": "comment",
+      "sampleCount": 9,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1000
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+      "line": 1053,
+      "sources": {
+        "E1": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E2": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E3": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E4": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E5": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDate.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E6": [
+          "FasterXML--jackson-datatype-joda/src/main/java/tools/jackson/datatype/joda/ser/DateTimeZoneSerializer.java",
+          "b77ab9d9687b4af72597e53d707185f3bae10621"
+        ]
+      },
+      "rule": "local-equality",
+      "basis": "comment",
+      "sampleCount": 9,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1048
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+      "line": 1106,
+      "sources": {
+        "E1": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E2": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E3": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E4": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E5": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E6": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeZone.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ]
+      },
+      "rule": "local-equality",
+      "basis": "comment",
+      "sampleCount": 9,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1097
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+      "line": 753,
+      "sources": {
+        "E1": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E2": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E3": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeUtils.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E4": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E5": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E6": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ]
+      },
+      "rule": "local-equality",
+      "basis": "comment",
+      "sampleCount": 9,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 747
+    },
+    {
+      "path": "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+      "line": 770,
+      "sources": {
+        "E1": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E2": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/DateTimeUtils.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E3": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E4": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E5": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ],
+        "E6": [
+          "JodaOrg--joda-time/src/main/java/org/joda/time/LocalDateTime.java",
+          "21de5266d166b555a0cef56343c9c18cfa5c7a01"
+        ]
+      },
+      "rule": "local-equality",
+      "basis": "comment",
+      "sampleCount": 9,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 763
+    },
+    {
+      "path": "apache--calcite/core/src/main/java/org/apache/calcite/util/NumberUtil.java",
+      "line": 197,
+      "sources": {
+        "E1": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/util/NumberUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E2": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/metadata/RelMdDistinctRowCount.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E3": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/metadata/RelMdRowCount.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E4": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/plan/volcano/RelSubset.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E5": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/plan/volcano/RelSubset.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E6": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/metadata/RelMetadataQuery.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 194
+    },
+    {
+      "path": "apache--calcite/core/src/main/java/org/apache/calcite/util/NumberUtil.java",
+      "line": 211,
+      "sources": {
+        "E1": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/util/NumberUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E2": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/metadata/RelMdUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E3": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/plan/RelOptUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E4": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/plan/RelOptUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E5": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/metadata/RelMdUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ],
+        "E6": [
+          "apache--calcite/core/src/main/java/org/apache/calcite/rel/metadata/RelMdUtil.java",
+          "fdddfc9ae8e087f5c2e642d74b075f9ff709f441"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 209
+    },
+    {
+      "path": "apache--commons-imaging/src/main/java/org/apache/commons/imaging/common/RationalNumber.java",
+      "line": 85,
+      "sources": {
+        "E1": [
+          "apache--commons-imaging/src/main/java/org/apache/commons/imaging/common/RationalNumber.java",
+          "2aab5cd62ba1165f63331242d1f265683226bf14"
+        ],
+        "E2": [
+          "apache--commons-imaging/src/main/java/org/apache/commons/imaging/common/RationalNumber.java",
+          "2aab5cd62ba1165f63331242d1f265683226bf14"
+        ],
+        "E3": [
+          "apache--commons-imaging/src/main/java/org/apache/commons/imaging/common/RationalNumber.java",
+          "2aab5cd62ba1165f63331242d1f265683226bf14"
+        ],
+        "E4": [
+          "apache--commons-imaging/src/main/java/org/apache/commons/imaging/common/RationalNumber.java",
+          "2aab5cd62ba1165f63331242d1f265683226bf14"
+        ],
+        "E5": [
+          "apache--commons-imaging/src/main/java/org/apache/commons/imaging/common/RationalNumber.java",
+          "2aab5cd62ba1165f63331242d1f265683226bf14"
+        ],
+        "E6": [
+          "apache--commons-imaging/src/main/java/org/apache/commons/imaging/formats/tiff/fieldtypes/FieldTypeRational.java",
+          "2aab5cd62ba1165f63331242d1f265683226bf14"
+        ]
+      },
+      "rule": "gcd",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 83
+    },
+    {
+      "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+      "line": 355,
+      "sources": {
+        "E1": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ],
+        "E2": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ],
+        "E3": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ],
+        "E4": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ],
+        "E5": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ],
+        "E6": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/math/Fraction.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ]
+      },
+      "rule": "gcd",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 15,
+      "differences": 0,
+      "status": "sampled",
+      "commentLine": 345
+    },
+    {
+      "path": "apache--commons-lang/src/main/java/org/apache/commons/lang3/time/DateUtils.java",
+      "line": 1054,
+      "sources": {
+        "E1": [
+          "apache--commons-lang/src/main/java/org/apache/commons/lang3/time/DateUtils.java",
+          "93e7a572b404ea135884fd167424e6aa209d9372"
+        ]
+      },
+      "rule": "local-equality",
+      "basis": "comment",
+      "sampleCount": 9,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1041
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3509,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 15,
+      "differences": 0,
+      "status": "sampled",
+      "commentLine": 3504
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3518,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 3513
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3527,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 3522
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3552,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 3547
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3577,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 15,
+      "differences": 0,
+      "status": "sampled",
+      "commentLine": 3572
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3586,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 3581
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3595,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 3590
+    },
+    {
+      "path": "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+      "line": 3620,
+      "sources": {
+        "E1": [
+          "apache--commons-math/commons-math-core/src/main/java/org/apache/commons/math4/core/jdkmath/AccurateMath.java",
+          "be05bf552a9fa967ce575e932d76adb1ab3cd7f4"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 3615
+    },
+    {
+      "path": "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+      "line": 427,
+      "sources": {
+        "E1": [
+          "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E2": [
+          "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E3": [
+          "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E4": [
+          "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E5": [
+          "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E6": [
+          "apache--commons-numbers/commons-numbers-fraction/src/main/java/org/apache/commons/numbers/fraction/Fraction.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ]
+      },
+      "rule": "gcd",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 420
+    },
+    {
+      "path": "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostTools.java",
+      "line": 216,
+      "sources": {
+        "E1": [
+          "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostTools.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E2": [
+          "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostTools.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E3": [
+          "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostTools.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E4": [
+          "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostBeta.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E5": [
+          "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostTools.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ],
+        "E6": [
+          "apache--commons-numbers/commons-numbers-gamma/src/main/java/org/apache/commons/numbers/gamma/BoostGamma.java",
+          "ac4c80086767adc4e333461b5fa37a4da085f6ea"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 205
+    },
+    {
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "line": 1040,
+      "sources": {
+        "E1": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E2": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E3": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E4": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E5": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E6": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ]
+      },
+      "rule": "gcd",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1037
+    },
+    {
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "line": 1060,
+      "sources": {
+        "E1": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E2": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E3": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E4": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E5": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E6": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ]
+      },
+      "rule": "gcd",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1053
+    },
+    {
+      "path": "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+      "line": 1147,
+      "sources": {
+        "E1": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E2": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E3": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E4": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E5": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ],
+        "E6": [
+          "apache--commons-statistics/commons-statistics-inference/src/main/java/org/apache/commons/statistics/inference/KolmogorovSmirnovTest.java",
+          "7190a646b3a9662898c3e51905aca14a0981c214"
+        ]
+      },
+      "rule": "gcd",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1143
+    },
+    {
+      "path": "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+      "line": 243,
+      "sources": {
+        "E1": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E2": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E3": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E4": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E5": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E6": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 241
+    },
+    {
+      "path": "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+      "line": 1215,
+      "sources": {
+        "E1": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E2": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E3": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E4": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E5": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E6": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1207
+    },
+    {
+      "path": "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+      "line": 1234,
+      "sources": {
+        "E1": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E2": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E3": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E4": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E5": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/time/TimeSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E6": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/Range.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 1226
+    },
+    {
+      "path": "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+      "line": 629,
+      "sources": {
+        "E1": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E2": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E3": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E4": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E5": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYDataItem.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E6": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYDataItem.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ]
+      },
+      "rule": "minimum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 621
+    },
+    {
+      "path": "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+      "line": 648,
+      "sources": {
+        "E1": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E2": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E3": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E4": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYSeries.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E5": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYDataItem.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ],
+        "E6": [
+          "jfree--jfreechart/src/main/java/org/jfree/data/xy/XYDataItem.java",
+          "c5c7130c82b6352feb825fbb60e5837fd61bba96"
+        ]
+      },
+      "rule": "maximum",
+      "basis": "comment",
+      "sampleCount": 15,
+      "evaluated": 0,
+      "differences": 0,
+      "status": "unsupported",
+      "commentLine": 640
+    }
+  ]
+}

@@ -1,0 +1,2089 @@
+{
+  "historical": [
+    {
+      "case": "time",
+      "variant": "before",
+      "revision": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+      "sources": "c354a647ea6f571e556a8e30bc90ad45a3192e1f9c1310675c4da6ccb6f87811",
+      "testInputs": 9,
+      "jvmMatches": 9,
+      "javaOutputs": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "check": {
+        "path": "lang/DateUtils.java",
+        "line": 258,
+        "sources": {
+          "E1": [
+            "lang/DateUtils.java",
+            "2773677e5333a280a55c3d04e41e036e6050db81"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 9,
+        "evaluated": 9,
+        "differences": 1,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            "2024-02-29T03:17:48.002",
+            "2024-02-29T15:17:48.002"
+          ],
+          "expected": false,
+          "actual": true,
+          "returns": [
+            [
+              "E1",
+              262,
+              true
+            ]
+          ],
+          "observations": [
+            [
+              "E1",
+              265,
+              "cal1",
+              "Calendar.HOUR",
+              3
+            ],
+            [
+              "E1",
+              265,
+              "cal2",
+              "Calendar.HOUR",
+              3
+            ],
+            [
+              "E1",
+              268,
+              "cal1",
+              "Calendar.ERA",
+              1
+            ],
+            [
+              "E1",
+              268,
+              "cal2",
+              "Calendar.ERA",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "time",
+      "variant": "after",
+      "revision": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+      "sources": "36051b107e74645fe10fad5d15859ec9fdf35ebef59e9bfc200591b0b495ee96",
+      "testInputs": 9,
+      "jvmMatches": 9,
+      "javaOutputs": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "check": {
+        "path": "lang/DateUtils.java",
+        "line": 258,
+        "sources": {
+          "E1": [
+            "lang/DateUtils.java",
+            "c2502cbc3cffa9e8fd7f989c59cb055e81842b35"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 9,
+        "evaluated": 9,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "case": "fraction",
+      "variant": "before",
+      "revision": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+      "sources": "fc66ecd59f93b6a8053b68d081859d0eb0f9f8cbabbf23102004ce66c0ab191a",
+      "testInputs": 15,
+      "jvmMatches": 15,
+      "javaOutputs": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        6,
+        9,
+        1,
+        2147483647,
+        2,
+        32,
+        6
+      ],
+      "check": {
+        "path": "lang/Fraction.java",
+        "line": 581,
+        "sources": {
+          "E1": [
+            "lang/Fraction.java",
+            "7298cb6479c7bcdb05442669a782f0b1284f146e"
+          ],
+          "E2": [
+            "lang/Fraction.java",
+            "7298cb6479c7bcdb05442669a782f0b1284f146e"
+          ],
+          "E3": [
+            "lang/Fraction.java",
+            "7298cb6479c7bcdb05442669a782f0b1284f146e"
+          ],
+          "E4": [
+            "lang/Fraction.java",
+            "7298cb6479c7bcdb05442669a782f0b1284f146e"
+          ],
+          "E5": [
+            "lang/Fraction.java",
+            "7298cb6479c7bcdb05442669a782f0b1284f146e"
+          ],
+          "E6": [
+            "lang/Fraction.java",
+            "7298cb6479c7bcdb05442669a782f0b1284f146e"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 15,
+        "evaluated": 15,
+        "differences": 2,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            -2147483648,
+            2
+          ],
+          "expected": 2,
+          "actual": 1,
+          "returns": [
+            [
+              "E1",
+              584,
+              1
+            ]
+          ],
+          "observations": [
+            [
+              "E1",
+              583,
+              "Math.abs",
+              -2147483648,
+              -2147483648
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "fraction",
+      "variant": "after",
+      "revision": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+      "sources": "ac26ec1ad6e0e7d7a8a041cb66a91e02c6e690897c0346ee7fa9c114bdd94665",
+      "testInputs": 15,
+      "jvmMatches": 15,
+      "javaOutputs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        6,
+        9,
+        1,
+        2147483647,
+        2,
+        32,
+        6
+      ],
+      "check": {
+        "path": "lang/Fraction.java",
+        "line": 581,
+        "sources": {
+          "E1": [
+            "lang/Fraction.java",
+            "5795bfc48e2d7569dec25a20db8961ad692967d2"
+          ],
+          "E2": [
+            "lang/Fraction.java",
+            "5795bfc48e2d7569dec25a20db8961ad692967d2"
+          ],
+          "E3": [
+            "lang/Fraction.java",
+            "5795bfc48e2d7569dec25a20db8961ad692967d2"
+          ],
+          "E4": [
+            "lang/Fraction.java",
+            "5795bfc48e2d7569dec25a20db8961ad692967d2"
+          ],
+          "E5": [
+            "lang/Fraction.java",
+            "5795bfc48e2d7569dec25a20db8961ad692967d2"
+          ],
+          "E6": [
+            "lang/Fraction.java",
+            "5795bfc48e2d7569dec25a20db8961ad692967d2"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 15,
+        "evaluated": 15,
+        "differences": 0,
+        "status": "sampled"
+      }
+    }
+  ],
+  "generated": [
+    {
+      "name": "freight",
+      "broken": false,
+      "sources": "f062e522e7a36576c5fb5ab2f3c17a8a1a65c2579bf649fe30846e1fd3d265c4",
+      "testInputs": 30,
+      "jvmMatches": 30,
+      "javaOutputs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "152bc57450a58cb41f97ff191631dbd804a9515b"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 30,
+        "evaluated": 30,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "freight",
+      "broken": true,
+      "sources": "0c85ab090f55869bcb7440d3b8c9dcfbdfc2c7e7261c862f9184df421a8521dd",
+      "testInputs": 30,
+      "jvmMatches": 30,
+      "javaOutputs": [
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000,
+        12000,
+        13000,
+        14000,
+        15000,
+        16000,
+        17000,
+        18000,
+        19000,
+        20000,
+        21000,
+        22000,
+        23000,
+        24000,
+        25000,
+        26000,
+        27000,
+        28000,
+        29000,
+        30000
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 30,
+        "evaluated": 30,
+        "differences": 30,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            1000
+          ],
+          "expected": 1,
+          "actual": 1000,
+          "returns": [
+            [
+              "E3",
+              4,
+              1000
+            ],
+            [
+              "E2",
+              5,
+              1000
+            ],
+            [
+              "E1",
+              5,
+              1000
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "billing",
+      "broken": false,
+      "sources": "da9881c23154f4a5523682dffabfd82f3a34b1f2ccb494e582c03fc9776cafff",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "83a68d135c4e8723cc5798fe6c4933d956301072"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "6803ff9fbcafd869c7e07b662da5b263ed982ceb"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "billing",
+      "broken": true,
+      "sources": "5f9f76c0a9df7f0bd89f11a5c6e4cabe0b38a0065213ff15642fc9bbce3872aa",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "6803ff9fbcafd869c7e07b662da5b263ed982ceb"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 31,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            1
+          ],
+          "expected": 1,
+          "actual": 0,
+          "returns": [
+            [
+              "E3",
+              4,
+              0
+            ],
+            [
+              "E2",
+              5,
+              0
+            ],
+            [
+              "E1",
+              5,
+              0
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "renewal",
+      "broken": false,
+      "sources": "fb9d59a97e4a3d391deaf40950da6414cbcb83c1f5b1cb80e71e7f9224d8fc90",
+      "testInputs": 31,
+      "jvmMatches": 31,
+      "javaOutputs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "027de35abc35ead6216c14a91f0c8f19e00fb579"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 31,
+        "evaluated": 31,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "renewal",
+      "broken": true,
+      "sources": "0c85ab090f55869bcb7440d3b8c9dcfbdfc2c7e7261c862f9184df421a8521dd",
+      "testInputs": 31,
+      "jvmMatches": 31,
+      "javaOutputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 31,
+        "evaluated": 31,
+        "differences": 31,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            0
+          ],
+          "expected": 1,
+          "actual": 0,
+          "returns": [
+            [
+              "E3",
+              4,
+              0
+            ],
+            [
+              "E2",
+              5,
+              0
+            ],
+            [
+              "E1",
+              5,
+              0
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "returns",
+      "broken": false,
+      "sources": "72e5ce3e70082b042b3e337c5048ec54f7c64a2efcc8dc1b5e9552a1d80e8af9",
+      "testInputs": 30,
+      "jvmMatches": 30,
+      "javaOutputs": [
+        37,
+        77,
+        117,
+        157,
+        197,
+        237,
+        277,
+        317,
+        357,
+        397,
+        437,
+        477,
+        517,
+        557,
+        597,
+        637,
+        677,
+        717,
+        757,
+        797,
+        837,
+        877,
+        917,
+        957,
+        997,
+        1037,
+        1077,
+        1117,
+        1157,
+        1197
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "09970abd5f73186fa41c219814b78930010f4906"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "971e2ed5cf7772755ec75151d8b36152c37bb103"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 30,
+        "evaluated": 30,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "returns",
+      "broken": true,
+      "sources": "ca7d5ac9cc2b3ee50e7fc8850e05a783e5084855db9a0a6e592e9049f8a31662",
+      "testInputs": 30,
+      "jvmMatches": 30,
+      "javaOutputs": [
+        37,
+        74,
+        111,
+        148,
+        185,
+        222,
+        259,
+        296,
+        333,
+        370,
+        407,
+        444,
+        481,
+        518,
+        555,
+        592,
+        629,
+        666,
+        703,
+        740,
+        777,
+        814,
+        851,
+        888,
+        925,
+        962,
+        999,
+        1036,
+        1073,
+        1110
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "09970abd5f73186fa41c219814b78930010f4906"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "808ba86650a5d3bf0149dcceb1b33e7a60c7f787"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 30,
+        "evaluated": 30,
+        "differences": 29,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            2
+          ],
+          "expected": 77,
+          "actual": 74,
+          "returns": [
+            [
+              "E3",
+              4,
+              74
+            ],
+            [
+              "E2",
+              5,
+              74
+            ],
+            [
+              "E1",
+              5,
+              74
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "packing",
+      "broken": false,
+      "sources": "e2b65e1dbbd5a373bd0cfb6fcf4bbf7a7df1d2128389fb34b8107dc5438a0673",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "4b34b604c18eb53564a9d506e07503dbc4d00524"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "packing",
+      "broken": true,
+      "sources": "31c777172506618b7c468d6563f20f1cef97792387f6cf45f4b592d014b44b8e",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "b3a5e87fa9b8d3ee478d5dc291d2cc324b8e7a72"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "4b34b604c18eb53564a9d506e07503dbc4d00524"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 29,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            1
+          ],
+          "expected": 0,
+          "actual": 1,
+          "returns": [
+            [
+              "E3",
+              4,
+              1
+            ],
+            [
+              "E2",
+              5,
+              1
+            ],
+            [
+              "E1",
+              5,
+              1
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "settlement",
+      "broken": false,
+      "sources": "6a8e4fda7363d83d313d04375343e6d68d5df73e282b28c5616985a40b375fc4",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        -1,
+        -2,
+        -4,
+        -5,
+        -7,
+        -8,
+        -10,
+        -12,
+        -13,
+        -15,
+        -16,
+        -18,
+        -19,
+        -21,
+        -23,
+        -24,
+        -26,
+        -27,
+        -29,
+        -31,
+        -32,
+        -34,
+        -35,
+        -37,
+        -38,
+        -40,
+        -42,
+        -43,
+        -45,
+        -46,
+        -48,
+        -50
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "6fa7db76334f2548a9a3e1edd127a92bc13326bf"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "settlement",
+      "broken": true,
+      "sources": "e5012eef731c40d6379ed533e4150d82d0f53085440f063362f8f561993a544f",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        12,
+        13,
+        15,
+        16,
+        18,
+        19,
+        21,
+        23,
+        24,
+        26,
+        27,
+        29,
+        31,
+        32,
+        34,
+        35,
+        37,
+        38,
+        40,
+        42,
+        43,
+        45,
+        46,
+        48,
+        50
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "6fa7db76334f2548a9a3e1edd127a92bc13326bf"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "fce9b49aa1156958399039cd5fab879112b907b6"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 32,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            1
+          ],
+          "expected": -1,
+          "actual": 1,
+          "returns": [
+            [
+              "E3",
+              4,
+              1
+            ],
+            [
+              "E2",
+              5,
+              1
+            ],
+            [
+              "E1",
+              5,
+              1
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "archive",
+      "broken": false,
+      "sources": "49b6c442c35fdad578ecf43a36e44c3d24a835af1e12047e7e1e849d4e942ed6",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        12,
+        13,
+        15,
+        16,
+        18,
+        19,
+        21,
+        23,
+        24,
+        26,
+        27,
+        29,
+        31,
+        32,
+        34,
+        35,
+        37,
+        38,
+        40,
+        42,
+        43,
+        45,
+        46,
+        48,
+        50
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "380a7aae7eae9fcba7a2204907731ccfcf988bfb"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "027de35abc35ead6216c14a91f0c8f19e00fb579"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "archive",
+      "broken": true,
+      "sources": "dd91ee9c87547d1b3b445b0488c7ffb24aab5d01d3a3943f163e9919001096e4",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        22,
+        23,
+        25,
+        26,
+        28,
+        30,
+        31,
+        33,
+        34,
+        36,
+        37,
+        39,
+        41,
+        42,
+        44,
+        45,
+        47,
+        49
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "380a7aae7eae9fcba7a2204907731ccfcf988bfb"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 32,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            1
+          ],
+          "expected": 1,
+          "actual": 0,
+          "returns": [
+            [
+              "E3",
+              4,
+              0
+            ],
+            [
+              "E2",
+              5,
+              0
+            ],
+            [
+              "E1",
+              5,
+              0
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "rebate",
+      "broken": false,
+      "sources": "932d12f5d75ee5fa10ea3be2376a16f487adf9c2a1beffad5ca6c52e20bbaee1",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "f050a4acd303574b26a2e074cdef3a7d35b663b2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "972a27a9a922a04cd5394cb3be2c950f5eebbf11"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "rebate",
+      "broken": true,
+      "sources": "264836d805caea121a31d760e29b4ac132d81fe21208ba8077f6a32f1d3de150",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        170
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "f050a4acd303574b26a2e074cdef3a7d35b663b2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 12,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            21
+          ],
+          "expected": 100,
+          "actual": 105,
+          "returns": [
+            [
+              "E3",
+              4,
+              105
+            ],
+            [
+              "E2",
+              5,
+              105
+            ],
+            [
+              "E1",
+              5,
+              105
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "inventory",
+      "broken": false,
+      "sources": "388bd4a744dc0701cb1c4d9ba5fea43ff381f8b903fc75974c6b71e2cc8e63c3",
+      "testInputs": 25,
+      "jvmMatches": 25,
+      "javaOutputs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ebb6d2e9e464a20193491c9abc88023bfba6e906"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "a991d1f2f8b1b1f0c7f98aaef6cea6254db62d02"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 25,
+        "evaluated": 25,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "inventory",
+      "broken": true,
+      "sources": "1e0e5f9bb806f3d22707cfba0dd1aab8d3de8fc8fc357ea65fe4757d424f21ed",
+      "testInputs": 25,
+      "jvmMatches": 25,
+      "javaOutputs": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ebb6d2e9e464a20193491c9abc88023bfba6e906"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 25,
+        "evaluated": 25,
+        "differences": 4,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            0
+          ],
+          "expected": 0,
+          "actual": -4,
+          "returns": [
+            [
+              "E3",
+              4,
+              -4
+            ],
+            [
+              "E2",
+              5,
+              -4
+            ],
+            [
+              "E1",
+              5,
+              -4
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "schedule",
+      "broken": false,
+      "sources": "bdb2deac2d2645d93eb39cc696bd919d5b07eb3bc83b3cd151365087103ae388",
+      "testInputs": 24,
+      "jvmMatches": 24,
+      "javaOutputs": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        0,
+        1,
+        2
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "e59de772e6dc614306ffce4abb76d37ae4a9b01d"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "b7282be11782c87e4093537e20b74e0a3c44e06f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 24,
+        "evaluated": 24,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "schedule",
+      "broken": true,
+      "sources": "18e6e96e1320ff1d458319df2261e5e07117dc0a7151d896f8a21c0d5d5db5bb",
+      "testInputs": 24,
+      "jvmMatches": 24,
+      "javaOutputs": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "e59de772e6dc614306ffce4abb76d37ae4a9b01d"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 24,
+        "evaluated": 24,
+        "differences": 3,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            21
+          ],
+          "expected": 0,
+          "actual": 24,
+          "returns": [
+            [
+              "E3",
+              4,
+              24
+            ],
+            [
+              "E2",
+              5,
+              24
+            ],
+            [
+              "E1",
+              5,
+              24
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "tariff",
+      "broken": false,
+      "sources": "e4396ceba066362a555fd9ccab83ca26a8130e7e9a163267cfbc612a0f2a55bd",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        10
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "8249c5715a5e3d6cbfb9a1f726d0d5d7a1404900"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "64aa353f4f3e3f60cb892d86f144101a891cb081"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "tariff",
+      "broken": true,
+      "sources": "e5264561d94a5dab6c9607ca5bf20f3d0a2914a975a36cb24735c9765f3de222",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "d40aba81af46cf27884cdf47c4be5adf25462d9f"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "64aa353f4f3e3f60cb892d86f144101a891cb081"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 14,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            7
+          ],
+          "expected": 1,
+          "actual": 0,
+          "returns": [
+            [
+              "E3",
+              4,
+              0
+            ],
+            [
+              "E2",
+              5,
+              0
+            ],
+            [
+              "E1",
+              5,
+              0
+            ]
+          ],
+          "observations": []
+        }
+      }
+    },
+    {
+      "name": "voucher",
+      "broken": false,
+      "sources": "4bda1cc29fd25ef23e712d65d425c7ddc57a5b590147ba8f0a0fb28bb196aee3",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        17,
+        18,
+        21,
+        22,
+        24,
+        25,
+        28,
+        29,
+        30,
+        32,
+        34,
+        36,
+        37,
+        38,
+        41,
+        42,
+        44,
+        45,
+        48,
+        49,
+        50,
+        53
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "a0320764df0308078859318336baced179d271ad"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 0,
+        "status": "sampled"
+      }
+    },
+    {
+      "name": "voucher",
+      "broken": true,
+      "sources": "818aaf020b5d19dc25a5894cbb4247a1bfac84845f2761e3d248daca6e7d0d5d",
+      "testInputs": 32,
+      "jvmMatches": 32,
+      "javaOutputs": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        11,
+        12,
+        15,
+        16,
+        18,
+        19,
+        22,
+        23,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32,
+        35,
+        36,
+        38,
+        39,
+        42,
+        43,
+        44,
+        46,
+        48,
+        50,
+        51,
+        54
+      ],
+      "check": {
+        "path": "origin/Begin.java",
+        "line": 4,
+        "sources": {
+          "E1": [
+            "origin/Begin.java",
+            "ecb9f9750c46f51ffccb33f90f9f2877121840d2"
+          ],
+          "E2": [
+            "middle/Translate.java",
+            "f5483c438a2ef1a66a13aa735d926e1cc061b704"
+          ],
+          "E3": [
+            "finalstep/End.java",
+            "a4f0c02ae9d23092e78a4cbe39569f6a80494f8f"
+          ]
+        },
+        "rule": "examples",
+        "basis": "operator",
+        "sampleCount": 32,
+        "evaluated": 32,
+        "differences": 22,
+        "status": "counterexample",
+        "firstDifference": {
+          "input": [
+            1
+          ],
+          "expected": 1,
+          "actual": 2,
+          "returns": [
+            [
+              "E3",
+              4,
+              2
+            ],
+            [
+              "E2",
+              5,
+              2
+            ],
+            [
+              "E1",
+              5,
+              2
+            ]
+          ],
+          "observations": []
+        }
+      }
+    }
+  ],
+  "totalInputs": 776,
+  "matchedJava": 776
+}

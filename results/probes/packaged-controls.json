@@ -1,0 +1,236 @@
+{
+  "broken": {
+    "auto": {
+      "generation": "857445a050bc7fd022348f5396385cb477da484814b170b8df15fc53b233a2f9",
+      "assumptions": "Conditional on the stated contract, legal inputs, Java standard types and proposed static bindings. A sample cannot prove correctness.",
+      "version": 1,
+      "providerCalls": 0,
+      "candidatesExamined": 1,
+      "truncated": false,
+      "counterexamples": 1,
+      "checks": [
+        {
+          "path": "sender/Rate.java",
+          "line": 5,
+          "sources": {
+            "E1": [
+              "sender/Rate.java",
+              "0fe07133c58a506c0105ad4c330d40f638fec6c1"
+            ],
+            "E2": [
+              "bridge/Unit.java",
+              "32a4f37115f2acbc7849bf075af63af45cdedb41"
+            ],
+            "E3": [
+              "receiver/Final.java",
+              "6e83485a29e66774145e369ab22749bd2d0745f4"
+            ]
+          },
+          "rule": "minutes-to-seconds",
+          "basis": "comment",
+          "sampleCount": 9,
+          "evaluated": 9,
+          "differences": 9,
+          "status": "counterexample",
+          "commentLine": 4,
+          "firstDifference": {
+            "input": [
+              1
+            ],
+            "expected": 60,
+            "actual": 1,
+            "returns": [
+              [
+                "E3",
+                4,
+                1
+              ],
+              [
+                "E2",
+                6,
+                1
+              ],
+              [
+                "E1",
+                6,
+                1
+              ]
+            ],
+            "observations": []
+          }
+        }
+      ]
+    },
+    "cases-report": {
+      "generation": "857445a050bc7fd022348f5396385cb477da484814b170b8df15fc53b233a2f9",
+      "assumptions": "Conditional on the stated contract, legal inputs, Java standard types and proposed static bindings. A sample cannot prove correctness.",
+      "version": 1,
+      "providerCalls": 0,
+      "candidatesExamined": 1,
+      "truncated": false,
+      "counterexamples": 1,
+      "checks": [
+        {
+          "path": "sender/Rate.java",
+          "line": 5,
+          "sources": {
+            "E1": [
+              "sender/Rate.java",
+              "0fe07133c58a506c0105ad4c330d40f638fec6c1"
+            ],
+            "E2": [
+              "bridge/Unit.java",
+              "32a4f37115f2acbc7849bf075af63af45cdedb41"
+            ],
+            "E3": [
+              "receiver/Final.java",
+              "6e83485a29e66774145e369ab22749bd2d0745f4"
+            ]
+          },
+          "rule": "examples",
+          "basis": "operator",
+          "sampleCount": 3,
+          "evaluated": 3,
+          "differences": 3,
+          "status": "counterexample",
+          "firstDifference": {
+            "input": [
+              2
+            ],
+            "expected": 120,
+            "actual": 2,
+            "returns": [
+              [
+                "E3",
+                4,
+                2
+              ],
+              [
+                "E2",
+                6,
+                2
+              ],
+              [
+                "E1",
+                6,
+                2
+              ]
+            ],
+            "observations": []
+          }
+        }
+      ]
+    },
+    "preview": {
+      "notesThrough": 0,
+      "graphVersion": 1,
+      "behaviorChecks": {
+        "counterexample": 1
+      },
+      "folder": "private/pilot",
+      "generation": "857445a050bc7fd022348f5396385cb477da484814b170b8df15fc53b233a2f9",
+      "files": 3,
+      "lines": 22,
+      "repositories": 3,
+      "reused": 0,
+      "parseFailures": 0,
+      "ruleClaims": 0,
+      "starts": 3,
+      "multiRepositoryPackets": 3,
+      "setupTokens": 0,
+      "providerCalls": 0
+    }
+  },
+  "fixed": {
+    "auto": {
+      "generation": "e6eaa0a1b49f7714a7b8201ed22a2165492dc3fde329eab3218c4296538df5ca",
+      "assumptions": "Conditional on the stated contract, legal inputs, Java standard types and proposed static bindings. A sample cannot prove correctness.",
+      "version": 1,
+      "providerCalls": 0,
+      "candidatesExamined": 1,
+      "truncated": false,
+      "counterexamples": 0,
+      "checks": [
+        {
+          "path": "sender/Rate.java",
+          "line": 5,
+          "sources": {
+            "E1": [
+              "sender/Rate.java",
+              "0fe07133c58a506c0105ad4c330d40f638fec6c1"
+            ],
+            "E2": [
+              "bridge/Unit.java",
+              "5b91df9b0acbe824008211586cf74fb5bea9024b"
+            ],
+            "E3": [
+              "receiver/Final.java",
+              "6e83485a29e66774145e369ab22749bd2d0745f4"
+            ]
+          },
+          "rule": "minutes-to-seconds",
+          "basis": "comment",
+          "sampleCount": 9,
+          "evaluated": 9,
+          "differences": 0,
+          "status": "sampled",
+          "commentLine": 4
+        }
+      ]
+    },
+    "cases-report": {
+      "generation": "e6eaa0a1b49f7714a7b8201ed22a2165492dc3fde329eab3218c4296538df5ca",
+      "assumptions": "Conditional on the stated contract, legal inputs, Java standard types and proposed static bindings. A sample cannot prove correctness.",
+      "version": 1,
+      "providerCalls": 0,
+      "candidatesExamined": 1,
+      "truncated": false,
+      "counterexamples": 0,
+      "checks": [
+        {
+          "path": "sender/Rate.java",
+          "line": 5,
+          "sources": {
+            "E1": [
+              "sender/Rate.java",
+              "0fe07133c58a506c0105ad4c330d40f638fec6c1"
+            ],
+            "E2": [
+              "bridge/Unit.java",
+              "5b91df9b0acbe824008211586cf74fb5bea9024b"
+            ],
+            "E3": [
+              "receiver/Final.java",
+              "6e83485a29e66774145e369ab22749bd2d0745f4"
+            ]
+          },
+          "rule": "examples",
+          "basis": "operator",
+          "sampleCount": 3,
+          "evaluated": 3,
+          "differences": 0,
+          "status": "sampled"
+        }
+      ]
+    },
+    "preview": {
+      "notesThrough": 0,
+      "graphVersion": 1,
+      "behaviorChecks": {
+        "sampled": 1
+      },
+      "folder": "private/pilot",
+      "generation": "e6eaa0a1b49f7714a7b8201ed22a2165492dc3fde329eab3218c4296538df5ca",
+      "files": 3,
+      "lines": 22,
+      "repositories": 3,
+      "reused": 0,
+      "parseFailures": 0,
+      "ruleClaims": 0,
+      "starts": 3,
+      "multiRepositoryPackets": 3,
+      "setupTokens": 0,
+      "providerCalls": 0
+    }
+  }
+}
