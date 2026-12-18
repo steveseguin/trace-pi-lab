@@ -1,0 +1,5 @@
+# Transfer and connected review study
+
+Use the same pinned public Apache Commons Statistics and Numbers production source exports for all passes. Treat both as visible for this lab snapshot without assuming deployment. Run general, connected and behavior reviews over every region and every proposed external link. Use fresh Pi sessions, Luna medium and 4,096 output tokens initially. Retry incomplete work separately with 12,288 tokens. Never turn an uncertain case into a negative or count a repeat as an independent defect. Compare cumulative token use and coverage. These inventories have no independent defect labels.
+
+Separately assess newly authored Java integration cases with executable controls. Test every source file and static link without identifying the entry point to the reviewer. Score causal agreement against the contract and Java outputs. Keep faulty and valid variants in separate generations. No case-specific improvements to retrieval after opening results. Also compare the three passes on new historical cases drawn before the new inference, with neither patch nor test location in the prompt. These remain development evaluations.
