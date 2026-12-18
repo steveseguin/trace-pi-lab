@@ -7,12 +7,13 @@ from operator import itemgetter
 
 from lab.v2.index import digest, require
 
+from . import csv_assertions
 from .assertions import extract
 from .catalog import pin
 from .contract_java import Resolver, documentation
 from .java_values import Unsupported
 
-VERSION = 1
+VERSION = 3
 SCHEMA = """
 create table if not exists contract_runs(id text primary key,metrics text);
 create table if not exists contract_records(run text,id integer,state text,data text,primary key(run,id)) without rowid;
@@ -25,6 +26,11 @@ def configure(sub):
     p = sub.add_parser("contracts", help=__doc__)
     p.add_argument(
         "--state", choices=("matches", "difference", "unsupported", "conflict")
+    )
+    p.add_argument(
+        "--boundaries",
+        action="store_true",
+        help="compare neighboring test inputs that require different outcomes",
     )
     p.add_argument("--after", type=int, default=0)
     p.add_argument("--count", type=int, default=50)
@@ -51,7 +57,11 @@ def observations(db, gen, config, resolver, metrics):
             metrics["unparsed"] += 1
             continue
         source = f["source"]
-        for rows in (extract(f["path"], source), documentation(f["path"], source)):
+        for rows in (
+            extract(f["path"], source, parent_lookup=resolver.parent_source),
+            csv_assertions.extract(f["path"], source),
+            documentation(source),
+        ):
             for sample in rows:
                 origin = {
                     "path": f["path"],
@@ -59,6 +69,8 @@ def observations(db, gen, config, resolver, metrics):
                     "framework": sample["framework"],
                     "revision": config["repos"][f["repo"]]["revision"],
                 }
+                if "row" in sample:
+                    origin["row"] = sample["row"]
                 db.execute(
                     "insert or ignore into obligations values(?,?,?,?,?)",
                     (
@@ -132,7 +144,14 @@ def prepare(db, gen, audit=False):
             states[row["status"]] += 1
             encoded = json.dumps(row, sort_keys=True)
             marker = digest([marker, encoded])
-            spans = {(m["path"], m["start"], m["end"]) for m in row.get("methods", [])}
+            # A branch may return before reaching another method in its static graph.
+            # Never attach a discrepancy to a method skipped on this input.
+            reached = {ret["method"] for ret in row.get("trace", [])}
+            spans = {
+                (m["path"], m["start"], m["end"])
+                for idx, m in enumerate(row.get("methods", []))
+                if not reached or idx in reached
+            }
             sites += len(spans)
             if saved:
                 found = db.execute(
@@ -190,22 +209,79 @@ def prepare(db, gen, audit=False):
     return info
 
 
-def apply(db, *, state=None, count=50, after=0, audit=False):
+def boundary_page(db, gen, after, count):
+    """Contrast only explicitly tested adjacent points. Do not fit or extrapolate a rule."""
+    rows = db.execute(
+        """
+        with points as (
+          select r.id, r.data, json_extract(data,'$.target') as owner,
+             json_extract(data,'$.method') as name,j.key as axis,j.value as x,
+             json_remove(json_extract(data,'$.input'),'$['||j.key||']') as fixed
+          from contract_records r join json_each(r.data,'$.input') j
+          where run=? and state in ('matches','difference')
+        ), pairs as (
+           select id,axis,x,data,lag(data) over (partition by owner,name,axis,fixed order by x) as prev
+           from points
+        ), changes as (
+           select row_number() over(order by id,axis) as number,axis,prev,data
+           from pairs where x=json_extract(prev,'$.input['||axis||']')+1
+           and json_extract(data,'$.expected')!=json_extract(prev,'$.expected')
+        )
+        select number,axis,prev,data from changes where number>? order by number limit ?
+    """,
+        (key(gen), after, count + 1),
+    )
+    out = []
+    for i, axis, previous, current in rows:
+        a, b = json.loads(previous), json.loads(current)
+        out.append(
+            {
+                "id": i,
+                "target": a["target"],
+                "method": a["method"],
+                "argument": axis + 1,
+                "outcomesDifferInReplay": a["actual"] != b["actual"],
+                "points": [
+                    {
+                        k: r[k]
+                        for k in (
+                            "id",
+                            "input",
+                            "expected",
+                            "actual",
+                            "status",
+                            "expectations",
+                        )
+                    }
+                    for r in (a, b)
+                ],
+            }
+        )
+    return out
+
+
+def apply(db, *, state=None, count=50, after=0, audit=False, boundaries=False):
     require(1 <= count <= 10000 and after >= 0, "invalid contract page")
     gen, cfg = pin(db)
     info = prepare(db, gen, audit)
-    rows = [
-        json.loads(r[0])
-        for r in db.execute(
-            """select data from contract_records where run=? and id>? and (? is null or state=?) order by id limit ?""",
-            (key(gen), after, state, state, count + 1),
-        )
-    ]
+    require(not (boundaries and state), "choose a state or boundaries")
+    rows = (
+        boundary_page(db, gen, after, count)
+        if boundaries
+        else [
+            json.loads(r[0])
+            for r in db.execute(
+                """select data from contract_records where run=? and id>? and (? is null or state=?) order by id limit ?""",
+                (key(gen), after, state, state, count + 1),
+            )
+        ]
+    )
     require(pin(db)[0] == gen, "stale contract inventory")
     return {
         **info,
         "promptEvidence": bool(cfg.get("contractEvidence")),
         "audit": audit,
+        "view": "neighboring observed examples" if boundaries else "examples",
         "more": len(rows) > count,
         "records": rows[:count],
     }

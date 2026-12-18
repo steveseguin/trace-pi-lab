@@ -2,6 +2,7 @@
 
 Trace is a LAN dashboard and a separate, reproducible test runner for functional code review with [Pi](https://github.com/earendil-works/pi). The lab measures whether a change finds more real behavior differences under a fixed budget. The dashboard still uses the existing implementation. The experimental reviewer is opt-in.
 
+- [Project north star](NORTH-STAR.md) · [Recover Java contracts and verify examples](docs/WORK-COMPUTER.md#recover-contracts-from-java-tests) · [Nemotron comparison and real-code coverage](results/obligations/README.md)
 - [Connected reviews on two Apache exports, executable Java pairs and historical comparisons](results/expand/README.md) · [Offline explorer](results/expand/index.html) · [Run all six queues](docs/WORK-COMPUTER.md#run-all-three-passes)
 - [Twelve full Luna passes and 88 historical regression pairs](results/passes/README.md) · [Offline comparison dashboard](results/passes/index.html)
 - [Review the whole approved codebase](docs/WORK-COMPUTER.md#review-the-whole-approved-codebase) · [Full-project Luna tests, coverage and reproduced cases](results/whole/README.md)

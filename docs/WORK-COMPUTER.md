@@ -20,7 +20,7 @@ Place one archive and its separate checksum in an empty directory. Check the dig
 sha256sum -c trace-enterprise-*.tar.gz.sha256
 tar -xzf trace-enterprise-*.tar.gz
 cd trace-enterprise-*-linux-x86_64
-./setup.sh /path/to/approved-checkouts --all-source --model BASIC_MODEL_ID --port 8000
+./setup.sh /path/to/approved-checkouts --all-source --contracts --model BASIC_MODEL_ID --port 8000
 ```
 
 The setup script installs the kit and drafts an inventory of the Git checkouts under that directory. The standard installer sends one synthetic test through Pi to a temporary loopback fixture. The manual installer checks a generated prompt. Neither contacts the configured model. To run the steps separately, use the installer in the table, then `./trace prepare /path/to/approved-checkouts` with the same model and port options as applicable.
@@ -43,6 +43,29 @@ Use `--all-source` when preparing the inventory. It adds tests, generated and ve
 ```
 
 The first audit checks a contiguous partition of every approved file, down to long lines and final fragments. It preserves identical files at different paths. Every nonempty region is eligible even when parsing fails or a revision's deployment is unknown. Empty files are counted separately. The second audit constructs an independent queue for every proposed cross-repository link in the current map. No model calls occur during these steps. Auditing the map cannot reveal links that the extractor missed.
+
+### Recover contracts from Java tests
+
+Use `--all-source --contracts` on setup or prepare to include approved tests and make their recovered examples available to connected and behavioral reviews, including counterchecks. The general pass remains independent. For an existing inventory, include the approved test paths and add `"contractEvidence": 1` at the top level of a new copy, then refresh with that config. This creates a new generation. Omitting the option still allows the following local inspection commands, without adding evidence to prompts.
+
+```sh
+./trace contracts --audit > private/contracts.json
+./trace contracts --state difference
+./trace contracts --state conflict
+./trace contracts --state unsupported
+./trace contracts --boundaries
+```
+
+The first scan saves a ledger for the pinned generation. It parses code locally without running the repository, calling a model or requiring a JDK. Audit rebuilds and checks the records and line references. The report gives totals and one page of up to 50 examples. When `more` is true, use `--after ID` with the last record ID and repeat the same filter. Each record links the expected value to its source, line and revision. The trace uses zero-based indexes into the methods list. A boundary compares two cited inputs that differ by one in exactly one argument and have different expected outputs. It says nothing about untested inputs.
+
+- **difference** means a bounded Java interpreter calculated a different return value. Check whether the input is legal, the test is current and the deployed versions match. Reproduce it and an ordinary control independently before escalating.
+- **matches** covers just that example. Keep reviewing other paths.
+- **conflict** preserves competing expectations for one method and input. Resolve the requirement with the owning team.
+- **unsupported** retains an unresolved binding, type, operation or budget limit. A missing example may also mean the extractor could not recognize the test. No code is dropped from the source queues.
+
+Supported examples include direct JUnit 3, 4 and 5 assertions, simple literal JUnit 5 CsvSource rows and adjacent Javadoc input/output examples. Replay requires an active, uniquely resolved top-level Java class in a file of the same name, exact primitive int arguments and an int or boolean return. Static calls and a subset of Java arithmetic are supported. Reflection, mutable service state, long and floating-point workflows, most fixtures, custom conversions and dynamic dispatch remain outside this check. Tests, documentation and pinned source can all be wrong. Claims remain candidates.
+
+Connected and behavior prompts use up to 3,500 additional characters for relevant examples. Differences and conflicts take precedence. Review the full ledger for omitted cases. Tests must belong to the assessed snapshot. When evaluating transfer, keep later regression tests, labels and fixes outside the indexed files.
 
 ### Run all three passes
 

@@ -52,7 +52,17 @@ def unit(source):
     return package, imports, classes
 
 
-def documentation(path, source):
+def int_signature(member, arity):
+    params = parts(field(member, "parameters"))
+    return len(params) == arity and all(
+        x.type == "formal_parameter"
+        and text(field(x, "type")) == "int"
+        and x.child_by_field_name("dimensions") is None
+        for x in params
+    )
+
+
+def documentation(source):
     """Accept only concrete examples in an adjacent Javadoc attached to the named method."""
     if "/**" not in source or not EXAMPLE.search(source):
         return
@@ -69,6 +79,10 @@ def documentation(path, source):
                 or doc.type != "block_comment"
                 or not doc.text.startswith(b"/**")
             ):
+                continue
+            if not int_signature(
+                m, len(parts(field(m, "parameters")))
+            ) or "static" not in modifiers(m):
                 continue
             name = text(field(m, "name"))
             found = contract(
@@ -101,16 +115,29 @@ class Resolver:
             self.paths[PurePosixPath(path).stem].append((path, active))
 
         @lru_cache(maxsize=32)
-        def load(path):
+        def source(path):
             source = db.execute(
                 "select source from files join blobs using(blob) where gen=? and path=?",
                 (gen, path),
             ).fetchone()[0]
-            return unit(source)
+            return source
+
+        self.source = source
+
+        @lru_cache(maxsize=32)
+        def load(path):
+            return unit(source(path))
 
         self.load = load
 
-    def resolve(self, owner, name, arity):
+    def parent_source(self, owner):
+        try:
+            path, _, _ = self.owner(owner)
+        except Unsupported:
+            return None
+        return self.source(path)
+
+    def owner(self, owner):
         package, _, short = owner.rpartition(".")
         matches = []
         for path, active in self.paths.get(short, []):
@@ -121,6 +148,10 @@ class Resolver:
         require_binding(len(matches) == 1, "ambiguous owner")
         path, active, imports, cls = matches[0]
         require_binding(active == 1, "unconfirmed revision")
+        return path, imports, cls
+
+    def resolve(self, owner, name, arity):
+        path, imports, cls = self.owner(owner)
         methods = []
         for member in parts(field(cls, "body")):
             if (
@@ -128,13 +159,7 @@ class Resolver:
                 or text(field(member, "name")) != name
             ):
                 continue
-            params = parts(field(member, "parameters"))
-            if len(params) == arity and all(
-                x.type == "formal_parameter"
-                and text(field(x, "type")) == "int"
-                and x.child_by_field_name("dimensions") is None
-                for x in params
-            ):
+            if int_signature(member, arity):
                 methods.append(member)
         require_binding(methods, "no exact int signature")
         require_binding(len(methods) == 1, "ambiguous signature")

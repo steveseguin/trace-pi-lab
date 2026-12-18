@@ -142,3 +142,77 @@ class Example {
         ):
             with self.subTest(line=line):
                 self.assertFalse(cases(line))
+
+    def test_parent_requires_explicit_unique_source(self):
+        source = """package billing;
+        import org.junit.jupiter.api.Test;
+        import static org.junit.jupiter.api.Assertions.assertTrue;
+        import helpers.Support;
+        class Checks extends Support {
+            @Test void counts(){ assertTrue(Invoice.valid(1)); }
+        }"""
+        self.assertFalse(list(extract("Checks.java", source)))
+
+        def run(parent):
+            def lookup(name):
+                self.assertEqual(name, "helpers.Support")
+                return parent
+
+            return list(extract("Checks.java", source, parent_lookup=lookup))
+
+        rows = run(
+            "package helpers; public abstract class Support { @AfterEach public void after() {} }"
+        )
+        self.assertEqual(rows[0]["target"], "billing.Invoice")
+        for parent in (
+            None,
+            "package helpers; public class Support {",
+            "package different; public class Support {}",
+            "package helpers; @Disabled public class Support {}",
+            "package helpers; public class Support extends Base {}",
+            "package helpers; public class Support implements Methods {}",
+            "package helpers; public class Support { boolean Invoice; }",
+            "package helpers; public class Support { void assertTrue(boolean x){} }",
+            "package helpers; class Support {}",
+        ):
+            with self.subTest(parent=parent):
+                self.assertFalse(run(parent))
+
+    def test_parent_can_shadow_static_target(self):
+        source = """package billing;
+        import org.junit.jupiter.api.Test;
+        import static billing.Invoice.valid;
+        import static org.junit.jupiter.api.Assertions.assertTrue;
+        class Checks extends Base { @Test void counts(){ assertTrue(valid(1)); } }"""
+        parent = {
+            "billing.Base": "package billing; class Base { boolean valid(int x){ return false; } }"
+        }
+        self.assertFalse(list(extract("Checks.java", source, parent_lookup=parent.get)))
+        parent["billing.Base"] = "package billing; class Base {}"
+        self.assertEqual(
+            len(list(extract("Checks.java", source, parent_lookup=parent.get))), 1
+        )
+
+    def test_junit3_only_direct_public_testcase_methods(self):
+        src = """package billing;
+        import junit.framework.TestCase;
+        public class Checks extends TestCase {
+            public void testCents() { assertEquals("units", 10, Invoice.cents(1)); }
+            public void helper() { assertTrue(Invoice.valid(1)); }
+            private void testValid() { assertTrue(Invoice.valid(1)); }
+        }"""
+        (row,) = list(extract("Checks.java", src))
+        self.assertEqual(
+            (row["framework"], row["method"], row["expected"]), ("JUnit 3", "cents", 10)
+        )
+        for changed in (
+            src.replace("junit.framework.", "custom."),
+            src.replace("public class", "class"),
+            src.replace("TestCase;", "TestCase; import static other.A.assertEquals;"),
+            src.replace(
+                "public void testCents", "void assertEquals(){} public void testCents"
+            ),
+            src.replace("Invoice.cents", "this.Invoice.cents"),
+        ):
+            with self.subTest(changed=changed):
+                self.assertFalse(list(extract("Checks.java", changed)))

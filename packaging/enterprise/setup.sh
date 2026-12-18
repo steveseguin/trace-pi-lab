@@ -3,7 +3,7 @@
 set -eu
 umask 077
 usage() {
-    echo 'Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--all-source] [--repo NAME ...] [--model ID] [--port PORT]' >&2
+    echo 'Usage: ./setup.sh [--manual] REPOSITORY_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]' >&2
     exit 2
 }
 manual=no

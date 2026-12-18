@@ -107,6 +107,7 @@ class _Imports:
 
     def qualify(self, raw, shadow):
         first = raw.split(".")[0]
+        check(first not in ("this", "super"))
         check(first not in shadow | self.declared and first not in self.static)
         if "." in raw:
             check(first not in self.types and re.fullmatch(r"(?:[\w$]+\.)+[\w$]+", raw))
@@ -141,14 +142,32 @@ class _Imports:
 
 
 def _assertion(call, imports, shadow, methods, constants, framework):
-    owner, name, args = imports.call(call, shadow, methods)
-    check(name in NAMES and ASSERTS.get(owner) == framework)
+    if framework == "JUnit 3":
+        # Inherited junit.framework.Assert only. No competing static imports.
+        check(
+            call.type == "method_invocation"
+            and not call.child_by_field_name("object")
+            and not call.child_by_field_name("type_arguments")
+        )
+        name = text(field(call, "name"))
+        check(
+            name in NAMES
+            and name not in methods
+            and name not in imports.static
+            and not imports.junit
+        )
+        args = [_unwrap(a) for a in parts(field(call, "arguments"))]
+    else:
+        owner, name, args = imports.call(call, shadow, methods)
+        check(name in NAMES and ASSERTS.get(owner) == framework)
     required = 2 if name == "assertEquals" else 1
     if len(args) == required + 1:
         # A string message can be distinguished from a numeric delta or supplier.
-        check(args.pop(0 if framework == "JUnit 4" else -1).type == "string_literal")
+        check(args.pop(-1 if framework == "JUnit 5" else 0).type == "string_literal")
     check(len(args) == required)
     expected = _literal(args[0], constants) if required == 2 else name == "assertTrue"
+    if framework == "JUnit 3":
+        check(args[-1].child_by_field_name("object"))
     target, method, values = imports.call(args[-1], shadow, methods)
     check(target not in ASSERTS and 1 <= len(values) <= 4)
     inputs = [_literal(n, constants) for n in values]
@@ -163,17 +182,28 @@ def _assertion(call, imports, shadow, methods, constants, framework):
     }
 
 
-def _method(method, imports, fields, methods, public):
+def _method(method, imports, fields, methods, public, legacy):
     flags, annotations = _mods(method)
-    check(len(annotations) == 1 and not flags & {"private", "static", "abstract"})
-    anno = annotations[0]
-    check(
-        not anno.child_by_field_name("arguments") or not parts(field(anno, "arguments"))
-    )
-    name = imports.qualify(text(field(anno, "name")), fields)
-    check(name in TESTS)
-    framework = TESTS[name]
-    check(framework != "JUnit 4" or (public and "public" in flags))
+    check(not flags & {"private", "static", "abstract"})
+    if legacy:
+        check(
+            public
+            and not annotations
+            and "public" in flags
+            and text(field(method, "name")).startswith("test")
+        )
+        framework = "JUnit 3"
+    else:
+        check(len(annotations) == 1)
+        anno = annotations[0]
+        check(
+            not anno.child_by_field_name("arguments")
+            or not parts(field(anno, "arguments"))
+        )
+        name = imports.qualify(text(field(anno, "name")), fields)
+        check(name in TESTS)
+        framework = TESTS[name]
+        check(framework != "JUnit 4" or (public and "public" in flags))
     check(
         text(field(method, "type")) == "void" and not parts(field(method, "parameters"))
     )
@@ -211,8 +241,69 @@ def _method(method, imports, fields, methods, public):
             break
 
 
-def extract(path, source):
-    """Yield narrowly supported test cases in source order, including duplicates."""
+def _members(cls):
+    check(
+        not cls.child_by_field_name("interfaces")
+        and not cls.child_by_field_name("type_parameters")
+    )
+    members = parts(field(cls, "body"))
+    names = {
+        text(field(d, "name"))
+        for m in members
+        if m.type == "field_declaration"
+        for d in m.children_by_field_name("declarator")
+    }
+    names.update(
+        text(field(m, "name"))
+        for m in members
+        if m.type not in ("method_declaration", "constructor_declaration")
+        and m.child_by_field_name("name")
+    )
+    methods = [m for m in members if m.type == "method_declaration"]
+    return names, methods
+
+
+def _inherited(cls, imports, parent_lookup):
+    superclass = cls.child_by_field_name("superclass")
+    if not superclass:
+        return False, set(), set()
+    base = only(superclass)
+    check(base.type in ("type_identifier", "scoped_type_identifier"))
+    name = text(base)
+    if name == "TestCase" and imports.types.get(name) == "junit.framework.TestCase":
+        check(name not in imports.declared)
+        return True, set(), set()
+    check(parent_lookup is not None)
+    owner = imports.qualify(name, set())
+    source = parent_lookup(owner)
+    check(source and not re.search(r"\\u+[0-9a-fA-F]{4}", source))
+    root = Parser(LANGUAGE).parse(source.encode()).root_node
+    check(not root.has_error)
+    parent_imports = _Imports(root)
+    package, _, simple = owner.rpartition(".")
+    check(parent_imports.package == package)
+    matches = [
+        n
+        for n in parts(root)
+        if n.type == "class_declaration" and text(field(n, "name")) == simple
+    ]
+    check(len(matches) == 1)
+    parent = matches[0]
+    flags, annotations = _mods(parent)
+    check(
+        not annotations
+        and "final" not in flags
+        and not parent.child_by_field_name("superclass")
+    )
+    check("public" in flags or package == imports.package)
+    fields, methods = _members(parent)
+    inherited = {text(field(m, "name")) for m in methods}
+    check(not (fields | inherited) & (NAMES | imports.static.keys()))
+    return False, fields, inherited
+
+
+def extract(path, source, *, parent_lookup=None):
+    """Yield direct examples. Optional parent_lookup(FQCN) returns unique pinned source."""
     if (
         not str(path).endswith(".java")
         or "assert" not in source
@@ -227,35 +318,22 @@ def extract(path, source):
     except Unsupported:
         return
     for cls in parts(root):
-        if cls.type != "class_declaration" or any(
-            cls.child_by_field_name(k)
-            for k in ("superclass", "interfaces", "type_parameters")
-        ):
+        if cls.type != "class_declaration":
             continue
         flags, annotations = _mods(cls)
         if annotations or "abstract" in flags:
             continue
-        members = parts(field(cls, "body"))
-        fields = {
-            text(field(d, "name"))
-            for m in members
-            if m.type == "field_declaration"
-            for d in m.children_by_field_name("declarator")
-        }
-        fields.update(
-            text(field(m, "name"))
-            for m in members
-            if m.type not in ("method_declaration", "constructor_declaration")
-            and m.child_by_field_name("name")
-        )
-        methods = {
-            text(field(m, "name")) for m in members if m.type == "method_declaration"
-        }
-        for method in members:
-            if method.type == "method_declaration":
-                try:
-                    yield from _method(
-                        method, imports, fields, methods, "public" in flags
-                    )
-                except Unsupported:
-                    continue
+        try:
+            fields, methods = _members(cls)
+            legacy, inherited, names = _inherited(cls, imports, parent_lookup)
+        except Unsupported:
+            continue
+        fields.update(inherited)
+        names.update(text(field(m, "name")) for m in methods)
+        for method in methods:
+            try:
+                yield from _method(
+                    method, imports, fields, names, "public" in flags, legacy
+                )
+            except Unsupported:
+                continue
