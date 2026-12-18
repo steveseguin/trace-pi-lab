@@ -299,9 +299,22 @@ def public():
                 sweep.validate(r["result"], r)["verdict"] == r["result"]["verdict"],
                 "response changed",
             )
-    for label in {a for a, b in attempts}:
+    queues = {name + suffix for name in sweep.PASSES for suffix in ("", "-links")}
+    require({a for a, b in attempts} == queues, "missing queue")
+    latest = {(r["queue"], r["job"]): r["result"]["verdict"] for r in data}
+    for label in sorted(queues):
         audit = load(OUT / f"{label}.json")
         batch = [r for r in data if r["queue"] == label]
+        size = audit["proposedLinks" if label.endswith("-links") else "regions"]
+        require(
+            {job for queue, job in latest if queue == label} == set(range(1, size + 1)),
+            "missing assignment",
+        )
+        require(
+            Counter(v for (queue, _), v in latest.items() if queue == label)
+            == audit["states"],
+            "states changed",
+        )
         require(
             len(batch) == audit["audit"]["promptHashesChecked"]
             and audit["totalTokens"]
