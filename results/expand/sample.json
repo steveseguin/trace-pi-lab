@@ -1,0 +1,421 @@
+{
+  "pairs": [
+    {
+      "project": "Cli",
+      "number": "25",
+      "path": "src/java/org/apache/commons/cli/HelpFormatter.java",
+      "revision": "6a585453d385449dc23d90479488f92f02cd6b83",
+      "sourcePatch": "bd3ebc3af17d7ce14340d10cc1666cc8404826a929b067f530aa60061fb44328",
+      "trigger": "ab7565081f592700653f7eddcf3e5a6d4f05f2f9d93f2911b6febe053b3b45cf",
+      "fixed": "57d3c284e0daa0a923e4e8a7f44b7b9e46e7a7ab595d71d3d6ea50fd63979f33",
+      "buggy": "5792fb78a142153cff63a642066aca013ffc9359176b9d4e30eb01f5c23a084e"
+    },
+    {
+      "project": "Cli",
+      "number": "5",
+      "path": "src/java/org/apache/commons/cli/Util.java",
+      "revision": "3880640ee6268a2ecb2912e1ae896153dc2229e5",
+      "sourcePatch": "40f2a1e3b627d074d57fe2df97c5a723c28024ae1a156126bb4bebe0636b5e15",
+      "trigger": "52d6534e960a78d29af98e41725a0b190608037bd0bfd124516839a131ab0175",
+      "fixed": "c96f5c39f4c7919918935ad3a099de0c0968648d686d85be96805c3f7b87001e",
+      "buggy": "51630d9d420863d146ae0880ddf92b709ff3629112bba033d6c5ad1b895acc15"
+    },
+    {
+      "project": "Cli",
+      "number": "9",
+      "path": "src/java/org/apache/commons/cli/Parser.java",
+      "revision": "fea35870b69c0d37ab36ab6783edbc7aacc0842c",
+      "sourcePatch": "c96de242d546644e0d75b8cee7e08baf0bbd41b8cda011ee3f91d0d9712b700e",
+      "trigger": "c08ab06a9f0fd04fb1b4d553825a88d11fea5384a1dcbbd0a5871a8828d8dbe0",
+      "fixed": "052769bc1b9f495ab1232ebbee3354889574089def4d0660870741e09dba56a3",
+      "buggy": "356c5613e5cfc460a08e6cb25a266763597c5145349204f79c098ea43b9ebcb2"
+    },
+    {
+      "project": "Csv",
+      "number": "1",
+      "path": "src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java",
+      "revision": "de1838ea067f3fbc4c7c21b9eeae077c739ecb73",
+      "sourcePatch": "7e88015efc5e7403e460739c5507d8afd4a6410676e2e841f7cca1fe87637f22",
+      "trigger": "9e27753922114914e01ca1765397df256e1d11b1d611a7f9bd1276d235695ec8",
+      "fixed": "b09b4e6ae43f1914f8e53e0bad7ba5f9483dc9b3e7ae8889c1d9d40c0de19508",
+      "buggy": "4ddf7df1c7c8b9e3d45dc6a3410f802a2e5b641f37089655c3eb2f52cdfd5185"
+    },
+    {
+      "project": "Collections",
+      "number": "23",
+      "path": "src/main/java/org/apache/commons/collections4/trie/UnmodifiableTrie.java",
+      "revision": "72784c46f6a7d7644398db5c7ac8bd3822c523d4",
+      "sourcePatch": "0a32b8fc7c2f20427289d13294ad01a4f13e0b8ec9a52e94419e83d476585955",
+      "trigger": "bdeeeb4bea6b767e67423134e6a3fa58fb7c3471407297017d7fd1fc259be0e2",
+      "fixed": "13276e17fdae66d75f61a4c0996f67d01a43237e1a3cbf3adfd9e2e0fc22b83e",
+      "buggy": "05fbcb2a1f095bdd76244ce0e0a843a3b3d6147e6c76b88ad86dfefcae44bd58"
+    },
+    {
+      "project": "Collections",
+      "number": "14",
+      "path": "src/java/org/apache/commons/collections/map/CaseInsensitiveMap.java",
+      "revision": "0725e476d4cc66e6331bdceb4e29a54a9ce7f462",
+      "sourcePatch": "a65d4fa6d9f384b96adc8530b931893476cfcaec7b2c89afaf205e4e0e81ad09",
+      "trigger": "a7f23c01b1b7041ec5e9a7579fc69b5ec57a1bc258834f6ac570770cd7bc203f",
+      "fixed": "6ac0ca64b1ccc29b1bdf4a0edd592d888224a5dbedac4de9a71f06644f5b2076",
+      "buggy": "eaa7bbfd02fb0b15be48daf94ad9b3a423a3733f7677d2c814888b623e6bb03b"
+    },
+    {
+      "project": "Collections",
+      "number": "20",
+      "path": "src/main/java/org/apache/commons/collections/list/TreeList.java",
+      "revision": "b88692f83a938e31fd5f703c99db2a5720cd9f3e",
+      "sourcePatch": "485c1cf78ed3a9f0d3ef4e498dfe2f40a79c7079fbc7af1719348690e57eb746",
+      "trigger": "7f1559290e0725577a3855e8846a3ecd923a5ad397603400c61227a946088658",
+      "fixed": "0a0228f2469bd527a57d00b761b5600aeede76f0d9f039d04cb7cce8869e5803",
+      "buggy": "891a99e54c43d97ec13f0151cf9bcdced04398878e96dbfd97f265c9bb70fa14"
+    },
+    {
+      "project": "Lang",
+      "number": "6",
+      "path": "src/main/java/org/apache/commons/lang3/text/translate/CharSequenceTranslator.java",
+      "revision": "52bcd9b8e82d4d1d287b0d75df1e161aff8c65ab",
+      "sourcePatch": "3af46d22f5c1d17a7d57f26ff4bc80257cd9f19cf0cbc858b5868421b7c229ed",
+      "trigger": "0adb6b9aa6233674126d3afffdbf84a7b601de5dc6d630313b80352298f7243f",
+      "fixed": "9b01f3879126207180ec29f2dd63957de9d9144bd5a44807214ce50aa8b3cea3",
+      "buggy": "e10c49074084efdce9867cce111f1331091db7a36f1537823a6880d537eb8cd3"
+    },
+    {
+      "project": "Lang",
+      "number": "45",
+      "path": "src/java/org/apache/commons/lang/WordUtils.java",
+      "revision": "4342bd5d69d122a16c735416039b4b2ca27897ad",
+      "sourcePatch": "103ab2b6775499385b77438e6cdd12bea292a742f596992515d9ec97800e1930",
+      "trigger": "f360d8156f82c10970ffc68b591b310382482739a8f61b1c13f91e9c97dd60e2",
+      "fixed": "1812fd2e2a7525341ba6faf174aa9cc516148e62c45c9ac716b6765938d32f1e",
+      "buggy": "b74fff556e9818d8e7f3f5e03931ee744e1bf2e0af21aa99a1a9b3a51b8e935b"
+    },
+    {
+      "project": "Lang",
+      "number": "12",
+      "path": "src/main/java/org/apache/commons/lang3/RandomStringUtils.java",
+      "revision": "27bcbcc728434ffb2c45e81c0e75e6a3d6da3441",
+      "sourcePatch": "7197b4b2ffd7ea84d7231eb394a98700dd81a0163c66f2312d524c69584ccadd",
+      "trigger": "afa34930b168f61b4b3d4f6cd01aa391c2cb9d1f1bba6aa19e9ba29f7c51751c",
+      "fixed": "50033a86f5eef61c7b6e1c71a2d2073bf9e248f370fb73c77912a589949644a1",
+      "buggy": "29dd42d102e478a5979cc84df50fb9b93db5d69e0346c55f29f77563f8eca00d"
+    },
+    {
+      "project": "Math",
+      "number": "82",
+      "path": "src/main/java/org/apache/commons/math/optimization/linear/SimplexSolver.java",
+      "revision": "38983e820763c882e778c7d5c68b673fb45a210e",
+      "sourcePatch": "d51c011ed9a1505dd60dc3896e554b895737323b26848c1475588b3d1b37570f",
+      "trigger": "8d0aae40a0dae545a6607331a70429a0e9f7af4d46513f2f811b6d955933c587",
+      "fixed": "a0eacc7d5b3532a46ce331f3df04aa8324ba0c17227a3320cec9b472f0c816a3",
+      "buggy": "2d42460f0aac5ab72d91e6d780ae73f35e04aa79666c9e61245c236ebe6ba4fd"
+    },
+    {
+      "project": "Math",
+      "number": "106",
+      "path": "src/java/org/apache/commons/math/fraction/ProperFractionFormat.java",
+      "revision": "9ebfb870a2edb2fbf2741928efc53c2deb352e90",
+      "sourcePatch": "03c4c8d4cf28736cbbe478c7db96830f1ef6495a660743d81686e6ea64e6f077",
+      "trigger": "30915e6a0a1c82b3bc69d065e89eaf1be39dbb799f60da5621d48ea6598c04d5",
+      "fixed": "8c9edc459efcd8567d22a217fee4526ffa81a1973215990f578d1789d12ecffb",
+      "buggy": "730fc06f1049bb686183202bd2463071ad8f71ec8c4aea505f7523bae2c61dd1"
+    },
+    {
+      "project": "Math",
+      "number": "74",
+      "path": "src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java",
+      "revision": "8dd2239074e3e1bbadc9f6ce55cd2c2b02a7c9fc",
+      "sourcePatch": "add4ebadcbbc3708b9899335cb05d41d200474e751f90e0b2b7f37c9d8e1038f",
+      "trigger": "154eaf3172baebac05ca283f4fa9e369f81a4c1a5d97755c4ae71f104805c8ca",
+      "fixed": "cb160244585b6aeaf14d393c6ba0a9e3da02ae6c7967a00217e29587792b898b",
+      "buggy": "d4829c03bd5639ec0194aaab79f8f76b36ccca00ad61c665c321c97224cb6649"
+    },
+    {
+      "project": "JxPath",
+      "number": "18",
+      "path": "src/java/org/apache/commons/jxpath/ri/axes/AttributeContext.java",
+      "revision": "4882e4423ae7bfb80c65da4aa547ef5aed16a007",
+      "sourcePatch": "f3c90bce27d2a8139da3660ccd76761d83a74b4c7de6797eab35bd31e3e99b6e",
+      "trigger": "74dcf93072ecf67f1a5a08124eed5c4e9ee62d0261c7005d4bd37085869ef554",
+      "fixed": "d67aead8d696218b7e2514ccb4b9e0166312dea6edf38c3e3935a8d3c038cc73",
+      "buggy": "5bfd41b7375ef655b6e9764ca301bce0833507d5ee5c0de7eb334d3f7e491647"
+    },
+    {
+      "project": "JxPath",
+      "number": "21",
+      "path": "src/java/org/apache/commons/jxpath/ri/model/beans/PropertyPointer.java",
+      "revision": "99a20785daf2bfc018552e2eabed1067bf225013",
+      "sourcePatch": "d17722ac6da8505a1f617306cd2a2d091ea506ac7787755478e8bb6a54f32408",
+      "trigger": "2adc18d3a8869667fdad4343bf2303c12105fac47b39bf7e35176e99251fc293",
+      "fixed": "f8d65c735eb3033e8db35eab30ddb0045ffeb778dce0dcf06d35e1c06d66a156",
+      "buggy": "0be21b7e7d7167e19628361b65d0f1f4400b15952ca972326c0d180ba50c2f4b"
+    },
+    {
+      "project": "Time",
+      "number": "14",
+      "path": "src/main/java/org/joda/time/chrono/BasicMonthOfYearDateTimeField.java",
+      "revision": "2ea856328ed5710537778d755a5ff52a6831a2ee",
+      "sourcePatch": "5ecf837c089b1386265069448371d135d1e9fd493ac05663831c10d15cbab723",
+      "trigger": "6de0210fd99c40ba3fbcc9f404eab537e14cc659398fad2030744c2c3924272b",
+      "fixed": "7dd7a381d516b1fa622ba1dcec48635eb360afe91650e9ef664403f53d6c8928",
+      "buggy": "f8e21d6855c5814319db2887f7496cedaf557187ab7b1b472bf101fd580950cb"
+    },
+    {
+      "project": "Gson",
+      "number": "15",
+      "path": "gson/src/main/java/com/google/gson/stream/JsonWriter.java",
+      "revision": "ada597e69a78b8b99f79f79493cbf51e16045202",
+      "sourcePatch": "ea57bcdf09973f1a75367db461dea58a84dacb7515a7758900ef99b57eceb1c6",
+      "trigger": "10a3809fc6b8b957e2ce8177f1b1bdd6266d0e274fc8464e393403cc547bfffa",
+      "fixed": "3815df4d84b04ef8ca0d16af58ebdc458a6a472de7353ca18db9513bd5e83b6b",
+      "buggy": "6b8dab3c2fc0f1e995163e17a4bf98e0ff88e4bf76fc13155e634addcc7916d8"
+    },
+    {
+      "project": "Gson",
+      "number": "1",
+      "path": "gson/src/main/java/com/google/gson/TypeInfoFactory.java",
+      "revision": "c6a4f55d1a9b191dbbd958c366091e567191ccab",
+      "sourcePatch": "8419946669053c346fa3320c94314c308b308136de7b5b5b7bc6198c369cd08f",
+      "trigger": "79ee7d46ede6bc5722a961bc665ddf42845fffb5c30b411cfe0868174ce1f7c6",
+      "fixed": "53426632a38460714bc5d02460c41a9b83bc8318115e2cd9119fe7a39dd6db22",
+      "buggy": "da28c078ffb1fa693696f19ee3f2391f4d3158e86f7f4aa7da475819a85ba24e"
+    },
+    {
+      "project": "Gson",
+      "number": "10",
+      "path": "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java",
+      "revision": "bb451eac43313ae08b30ac0916718ca00c39656d",
+      "sourcePatch": "dab4db1d4698d09d6824941a40d37ac3df219578ff955222f9cdf39f6f59f7e0",
+      "trigger": "962bbff871d3b2c92109f455e9ac55681fba3cfd2d88db1817036bf4c035b884",
+      "fixed": "4a6c4c34d6444b72687d79c638570d0d7fc6c4ea387aaf8e070e6eef59eb4cde",
+      "buggy": "c6494ad0128719ca0ee8c1693781122d62fe888a1d46243c65bc3f7b3d031172"
+    },
+    {
+      "project": "Mockito",
+      "number": "5",
+      "path": "src/org/mockito/internal/verification/VerificationOverTimeImpl.java",
+      "revision": "42a24dde02923185db3f79ae57e7819f7d70af55",
+      "sourcePatch": "354a8032a47d01d2f6f0259fd76207b76e522a86ac11f337baa2ac11d5a64de8",
+      "trigger": "83969f353b43252780de7a3a28e92a6347652e50f824523208744dcba10e1de4",
+      "fixed": "bb95448f8cd95af5529c5e72d843720f8bfd556d0d11d284fda6eb9cb2ab9ea4",
+      "buggy": "68855ad775ca892cd427126c3da55e1723bf652d1d353152bf3fe0e30d291156"
+    },
+    {
+      "project": "Mockito",
+      "number": "7",
+      "path": "src/org/mockito/internal/util/reflection/GenericMetadataSupport.java",
+      "revision": "0aaa36ce6924ca87f88e3723771413b42b80dc5a",
+      "sourcePatch": "418a90a8432711cc730bc8e8e82080e1e79396422813c228c8a01af3d701b530",
+      "trigger": "4d4a2c1b04113c53ee34df843b578e97c9bfa26fe6a1803993e5394d7f8995ce",
+      "fixed": "a444ab9c71eb87465c67296d4ac7765552ab0336b4aaf2f2537e61f06def894c",
+      "buggy": "6c72b1c499bd52c992b07772d5c36fad569808947c797b539e62735ad0650327"
+    },
+    {
+      "project": "Mockito",
+      "number": "22",
+      "path": "src/org/mockito/internal/matchers/Equality.java",
+      "revision": "d0c872e4b0837aef1e1635bf5f15d33c3d8d9698",
+      "sourcePatch": "18d8c10dc36d0e97c9ca7d359110910d49ce66dd727ac2b51a71fe5d216cd666",
+      "trigger": "4201c7879fc9db5e1f1c59d8ededcf231c46c8796b1f7095bc5bbab4826c3bd8",
+      "fixed": "54253316889ad572b4390739850f4ed2ba84447dcf59d8bafc61af07b43521c3",
+      "buggy": "7e10de9ad34d8dc3d6146d98cc7c6901b4b9eeec812497bec476e3becfab2801"
+    },
+    {
+      "project": "JacksonCore",
+      "number": "16",
+      "path": "src/main/java/com/fasterxml/jackson/core/util/JsonParserSequence.java",
+      "revision": "e052c319eccd6086c28fa5371807d887ebe302cf",
+      "sourcePatch": "d7e6c3838eb39bcef10c06c846091a2cb04d9c3dfb9d004c843ad571990a76af",
+      "trigger": "5a865e05c88e9643b3818c4fbdaa2ed624bdf5dc5a55a2f3a0749398afb209fe",
+      "fixed": "48d66289267c5476524189c160862cb44b60ac6b4a8dbf2387bb96db43c5007e",
+      "buggy": "56d60c7c15c96c2a1dfb91bd49c1a0a6e288dd3089071da884180d1598d6de6c"
+    },
+    {
+      "project": "JacksonCore",
+      "number": "14",
+      "path": "src/main/java/com/fasterxml/jackson/core/io/IOContext.java",
+      "revision": "3c2c9610b6c76e2b348eb057d0a8268681d573a6",
+      "sourcePatch": "9a67c9cd545bd63e7d877a8b100eee89eff39f3c4391755fa6d0f5a47e6673ba",
+      "trigger": "9db6fdc9b86d448089e246ae277e6358f8138039396fc726775e0e4887857015",
+      "fixed": "0c056296dba28e8da0533f8aaa0dcdfb124bc8c79fcff283f148e80e2b9a59a1",
+      "buggy": "5b058faea391fd8b69d309370276e5c68c56f03b099934d1a4934713bd7cc42b"
+    },
+    {
+      "project": "JacksonCore",
+      "number": "7",
+      "path": "src/main/java/com/fasterxml/jackson/core/json/JsonWriteContext.java",
+      "revision": "5cddffa133e7de41fa9efb5962cf3d0cff9b3e89",
+      "sourcePatch": "f4215ff894713fd5786427b2c1c9dbeea86b840e041fc4f36b4ec263ef3deff2",
+      "trigger": "3adfea328670b9a71c3285353c19629aa6df136507c854bce82fccd2aca0f981",
+      "fixed": "0675ff2e2a79a481ce727069d0bcdc6b91278f2489ea70a662f497d8d5075cb1",
+      "buggy": "a52a6a0de77849fd188e9afc59369ef570fe302e6fdda28cf0d3bd32a76aa11f"
+    },
+    {
+      "project": "Jsoup",
+      "number": "51",
+      "path": "src/main/java/org/jsoup/parser/CharacterReader.java",
+      "revision": "25e0e1e9ffca9a350d060db7d2179c5c9e459055",
+      "sourcePatch": "4d0fda834c48b2a086b249a455c2666dd26679bb47e5102314d0458793a73377",
+      "trigger": "88bf49d6759d66962272b12d4a6ea115e2f95eb7fe51f2a36201e0643ee314c1",
+      "fixed": "2eaed3462a1693a17ea3da7dcbbec1c10b38874f3c75fad6505642412d91b3d0",
+      "buggy": "df744f1c14b824721a172cbcb95a24d44aac6036524a7b367e2b954c888a3162"
+    },
+    {
+      "project": "Jsoup",
+      "number": "26",
+      "path": "src/main/java/org/jsoup/safety/Cleaner.java",
+      "revision": "d7b5d5b28a6dd7ff198f02e1ee82160220135a74",
+      "sourcePatch": "acd4a96449cbb6c128b6fd98cdbfb95f3e390360203ce9c64176728d9151d959",
+      "trigger": "eba5a0097322f0db070bf0fff09e838f992c420b2f9a82b9950378caa1930fc1",
+      "fixed": "ef53a63c290d4a18e23cb664fbfa7e1927e08eb5920963fa5a4744708ff782b4",
+      "buggy": "5ed2ce201452d49b343938adb773243dc07e4d58031a85527e6545fc89e732e0"
+    },
+    {
+      "project": "Jsoup",
+      "number": "86",
+      "path": "src/main/java/org/jsoup/nodes/Comment.java",
+      "revision": "38c13b5ae97c294afb859c49ded903beb7b9b100",
+      "sourcePatch": "eae68190bab3711e0af593a201791fbfcfde723369aa97ca9b69fee1dfc1e0a0",
+      "trigger": "083ab649b7787b73fff2f910bd49778192d8f957f80f9fede628ca5ae0cea02f",
+      "fixed": "b8ccd927743412d083ae57b7fd63abccd9164ca2b835e7486412887375f341f3",
+      "buggy": "c4997150c5b5bc2316cd40bd2538d3dc9a6bc83cdea556af4edbcc76e6896e08"
+    }
+  ],
+  "exclusions": {
+    "Cli": {
+      "12": "previously covered filename",
+      "21": "unsupported patch",
+      "18": "previously covered filename",
+      "34": "unsupported patch",
+      "13": "unsupported patch",
+      "32": "previously covered filename",
+      "1": "previously covered filename"
+    },
+    "Csv": {
+      "15": "over 48k bytes",
+      "14": "over 48k bytes",
+      "3": "previously covered filename",
+      "2": "previously covered filename",
+      "12": "previously covered filename",
+      "7": "previously covered filename",
+      "4": "previously covered filename",
+      "10": "previously covered filename",
+      "8": "previously covered filename",
+      "5": "previously covered filename",
+      "9": "previously covered filename",
+      "11": "previously covered filename",
+      "16": "previously covered filename",
+      "13": "unsupported patch",
+      "6": "previously covered filename"
+    },
+    "Collections": {
+      "26": "previously covered filename",
+      "16": "previously covered filename",
+      "13": "over 48k bytes",
+      "2": "over 48k bytes"
+    },
+    "Lang": {
+      "42": "not utf8",
+      "50": "over 48k bytes",
+      "26": "over 48k bytes",
+      "62": "not utf8",
+      "33": "previously covered filename",
+      "44": "previously covered filename",
+      "22": "excluded path"
+    },
+    "Math": {
+      "37": "previously covered filename"
+    },
+    "JxPath": {
+      "13": "unsupported patch",
+      "8": "previously covered filename",
+      "12": "previously covered filename",
+      "7": "unsupported patch",
+      "17": "unsupported patch",
+      "3": "previously covered filename",
+      "15": "previously covered filename",
+      "5": "previously covered filename",
+      "2": "previously covered filename",
+      "20": "previously covered filename",
+      "16": "unsupported patch",
+      "22": "different reconstructed blob",
+      "4": "unsupported patch",
+      "19": "unsupported patch",
+      "14": "previously covered filename",
+      "9": "unsupported patch",
+      "11": "unsupported patch",
+      "1": "unsupported patch",
+      "10": "previously covered filename",
+      "6": "previously covered filename"
+    },
+    "Time": {
+      "15": "previously covered filename",
+      "1": "unsupported patch",
+      "13": "over 48k bytes",
+      "3": "over 48k bytes",
+      "12": "unsupported patch",
+      "25": "404",
+      "4": "previously covered filename",
+      "16": "previously covered filename",
+      "11": "previously covered filename",
+      "22": "404",
+      "8": "over 48k bytes",
+      "23": "404",
+      "27": "404",
+      "9": "over 48k bytes",
+      "19": "over 48k bytes",
+      "20": "over 48k bytes",
+      "24": "404",
+      "5": "over 48k bytes",
+      "18": "previously covered filename",
+      "17": "over 48k bytes",
+      "2": "unsupported patch",
+      "6": "previously covered filename",
+      "10": "previously covered filename",
+      "7": "previously covered filename",
+      "26": "unsupported patch"
+    },
+    "Gson": {
+      "9": "unsupported patch",
+      "13": "over 48k bytes",
+      "12": "previously covered filename",
+      "14": "unsupported patch",
+      "8": "previously covered filename",
+      "7": "over 48k bytes",
+      "5": "previously covered filename",
+      "4": "unsupported patch",
+      "17": "previously covered filename",
+      "16": "unsupported patch",
+      "11": "previously covered filename",
+      "6": "previously covered filename",
+      "18": "unsupported patch",
+      "2": "previously covered filename",
+      "3": "previously covered filename"
+    },
+    "Mockito": {
+      "32": "previously covered filename",
+      "25": "previously covered filename",
+      "10": "previously covered filename"
+    },
+    "JacksonCore": {
+      "19": "unsupported patch",
+      "12": "unsupported patch",
+      "10": "different reconstructed blob",
+      "6": "previously covered filename",
+      "24": "unsupported patch",
+      "13": "previously covered filename",
+      "20": "over 48k bytes"
+    },
+    "Jsoup": {
+      "28": "unsupported patch",
+      "10": "previously covered filename",
+      "81": "previously covered filename",
+      "17": "over 48k bytes",
+      "93": "previously covered filename",
+      "8": "previously covered filename",
+      "58": "unsupported patch",
+      "64": "over 48k bytes",
+      "62": "over 48k bytes"
+    }
+  }
+}

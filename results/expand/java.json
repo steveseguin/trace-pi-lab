@@ -1,0 +1,226 @@
+[
+  {
+    "name": "retry",
+    "broken": false,
+    "expected": "box7",
+    "actual": "box7",
+    "sources": "21210fdf5533b100f38e1b597a2e03166e2b101e48f55280db649cea7c6bebdd"
+  },
+  {
+    "name": "updates",
+    "broken": false,
+    "expected": "received",
+    "actual": "received",
+    "sources": "eb1d2f19a61e8e37b0a2bb8c7d31b5174b077d6775c808467f56bedea21f3787"
+  },
+  {
+    "name": "calendar",
+    "broken": false,
+    "expected": "2025-03-09T13:00:00Z",
+    "actual": "2025-03-09T13:00:00Z",
+    "sources": "3757300fce6399b03adcd0947758234510a2c3eb2b80d6ef99671177bafc97ab"
+  },
+  {
+    "name": "preferences",
+    "broken": false,
+    "expected": "fr",
+    "actual": "fr",
+    "sources": "d518591d9ab0e669e12769ae3c994bffd2f733e3f67ed0329c96d2b4e55dff4c"
+  },
+  {
+    "name": "paging",
+    "broken": false,
+    "expected": "C,D",
+    "actual": "C,D",
+    "sources": "60fb8293294c752633aa2ce0a47e83185d918ffdb100a7d839e1f2c2ec8fcc9b"
+  },
+  {
+    "name": "aliasing",
+    "broken": false,
+    "expected": "pen,pad",
+    "actual": "pen,pad",
+    "sources": "b2173ceef76a2394b059667613af50266db83c566be0ea6fef50890bae7647f4"
+  },
+  {
+    "name": "identity",
+    "broken": false,
+    "expected": "South",
+    "actual": "South",
+    "sources": "4654cb6385a36b7fdca0c16deb92230bcdde7bb6e19f207b022d6eb47512a245"
+  },
+  {
+    "name": "delimiter",
+    "broken": false,
+    "expected": "ok",
+    "actual": "ok",
+    "sources": "c81d87c39c407d9eb4703ebf624ba6f6704aedadf0ffb38397b2275b4056fb7f"
+  },
+  {
+    "name": "order",
+    "broken": false,
+    "expected": "Zoe",
+    "actual": "Zoe",
+    "sources": "45cd996099812a0c306ac93d706c510aeb1a64a327453f3f54390768582d1e6a"
+  },
+  {
+    "name": "quantity",
+    "broken": false,
+    "expected": "bundle",
+    "actual": "bundle",
+    "sources": "6304d2de7b20105e7071a3f619a936deb0968e1d6a742abfcb51a24d72fb5929"
+  },
+  {
+    "name": "fallback",
+    "broken": false,
+    "expected": "0",
+    "actual": "0",
+    "sources": "22f846ba6c55e3ebddc229823e4c860de6b57ddfca717b6838d084c9bbcd1149"
+  },
+  {
+    "name": "units",
+    "broken": false,
+    "expected": "fits",
+    "actual": "fits",
+    "sources": "2ce02c9eb45058d9f0d47d863ccfd9a24383146746ecb6f3e9998bf0666013d4"
+  },
+  {
+    "name": "retention",
+    "broken": false,
+    "expected": "active",
+    "actual": "active",
+    "sources": "1e569d0ed284710db13e233d45727d108ee24c3e6704c9273e610246b38dc4dc"
+  },
+  {
+    "name": "nested",
+    "broken": false,
+    "expected": "6",
+    "actual": "6",
+    "sources": "218c8fe891070661fa81a5fd2108cda3ab74cf72730da16e0a8454c9ad7ca31f"
+  },
+  {
+    "name": "locale",
+    "broken": false,
+    "expected": "aisle3",
+    "actual": "aisle3",
+    "sources": "60baade03344c05b43fd221880e66f0d0e86300ca768085d85283c855692db9d"
+  },
+  {
+    "name": "transactions",
+    "broken": false,
+    "expected": "declined:20",
+    "actual": "declined:20",
+    "sources": "fbcbb95c4466e0390dba5a15a2b5c751fb5565c5f2f244525c3fba710394dbd9"
+  },
+  {
+    "name": "retry",
+    "broken": true,
+    "expected": "box7",
+    "actual": "box7,box7",
+    "sources": "8091c8ab3602d8c1e7dd51b274ccf0f683fdc9af35c4a6bf5cf7c88beab278dd"
+  },
+  {
+    "name": "updates",
+    "broken": true,
+    "expected": "received",
+    "actual": "transit",
+    "sources": "b0d8e96b01baf35d5fcf6c89efcd50e08a23722fa57c0b25a87eaf1093f152ca"
+  },
+  {
+    "name": "calendar",
+    "broken": true,
+    "expected": "2025-03-09T13:00:00Z",
+    "actual": "2025-03-09T14:00:00Z",
+    "sources": "8ca79d309d516e01a0b815d78c98593c00756832cf1f9db888c66d83d4dcfd8c"
+  },
+  {
+    "name": "preferences",
+    "broken": true,
+    "expected": "fr",
+    "actual": "auto",
+    "sources": "05309657a50cfc4f9a309ec774825a4c2097407b4ff8376b129cf4d539d4ead4"
+  },
+  {
+    "name": "paging",
+    "broken": true,
+    "expected": "C,D",
+    "actual": "B,C",
+    "sources": "59e4cbea12bb282711a8492251dfe453961a7994b377ec937bd47e5bceba98b9"
+  },
+  {
+    "name": "aliasing",
+    "broken": true,
+    "expected": "pen,pad",
+    "actual": "tape",
+    "sources": "fc99ddb4f41063a3a82ec4bc5d1165c65034a227127d257489fa3a2850c2c3a0"
+  },
+  {
+    "name": "identity",
+    "broken": true,
+    "expected": "South",
+    "actual": "North",
+    "sources": "229a313323bc49e994dffb1c8654de904d80aba5c3eb63e4430cf5aac11191c0"
+  },
+  {
+    "name": "delimiter",
+    "broken": true,
+    "expected": "ok",
+    "actual": "shape",
+    "sources": "a99146e4b681fb9cc4ed0426df7cc4b211c3ec351110f0bccb2e1cc440fd328f"
+  },
+  {
+    "name": "order",
+    "broken": true,
+    "expected": "Zoe",
+    "actual": "Ana",
+    "sources": "4b58884d06a79a3638b9d3a0141f11becb3c4e00ec2df3225d667ba6e8176d79"
+  },
+  {
+    "name": "quantity",
+    "broken": true,
+    "expected": "bundle",
+    "actual": "standard",
+    "sources": "b57da8d72387a48478c5a1c8f9d2d6994ca23262e380e9e46a26b922930d4062"
+  },
+  {
+    "name": "fallback",
+    "broken": true,
+    "expected": "0",
+    "actual": "2",
+    "sources": "4c6c76b26536e33d387591eec22c43f75b4fbb4d37532993f292e6a488a0a2aa"
+  },
+  {
+    "name": "units",
+    "broken": true,
+    "expected": "fits",
+    "actual": "long",
+    "sources": "341a1414e12b58f9c6bde24034f41b7b0935df262eb974a30a5f0aaa9d13a516"
+  },
+  {
+    "name": "retention",
+    "broken": true,
+    "expected": "active",
+    "actual": "expired",
+    "sources": "b576d130a575ee0eb58a002038546167caf752bc409862b0d2c7af858cf1ce50"
+  },
+  {
+    "name": "nested",
+    "broken": true,
+    "expected": "6",
+    "actual": "3",
+    "sources": "b91e1084646b384ec037015825aaf7b7949fdefdc6c8f670aebe05dfb69f3670"
+  },
+  {
+    "name": "locale",
+    "broken": true,
+    "expected": "aisle3",
+    "actual": "unknown",
+    "sources": "fc0216b69c79b6e7222414c263093ba1d71e92e7d7c62ee050e93517f9f76390"
+  },
+  {
+    "name": "transactions",
+    "broken": true,
+    "expected": "declined:20",
+    "actual": "declined:-10",
+    "sources": "aa8534aa24a9420ec970b7783b3c7143039e33682b987edd63c0f3ea8a4b142b"
+  }
+]
