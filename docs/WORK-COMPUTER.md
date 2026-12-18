@@ -55,6 +55,24 @@ Each mapped review can contribute one short description of its first excerpt and
 
 Each batch reads a fixed snapshot. Use a new folder after collecting answers to let agents follow up on earlier questions. To withdraw an inaccurate observation, use its sequence number, for example `./trace notes --retire 12 --reason "Adapter handles the conversion"`. Existing batches preserve their original context for replay. New batches skip withdrawn notes. Changing the indexed generation excludes all its observations from future work, including those on unchanged files. Retain the old database for audit.
 
+## Check Java behavior before inference
+
+After indexing, run `./trace probe --limit 1000 > private/checks.json` to sample recognized contracts in active Java sources without a starting hint. The scan uses no model calls and never compiles or executes the application. It checks selected JavaDoc examples and a small vocabulary for comparisons, local times, greatest common divisors and unit conversions. Only a small fraction of methods may qualify. Inspect `truncated`, `evaluated` and `sampleCount` before interpreting results.
+
+Mapped previews also produce `probes.json` in their batch folder. A mapped reviewer sees the same check in its prompt. A clean answer that conflicts with a calculated difference becomes uncertain. The report keeps the original `modelVerdict`. An incomplete answer stays incomplete. A difference never counts as an independently verified bug.
+
+For an operator-supplied contract, replace the path and line below with an indexed method. This example tests a fee in cents against an independently maintained schedule. Keep the case file within the approved environment. Supplied examples are local to the command and never train the reviewer or affect autonomous sampling.
+
+```sh
+printf '%s\n' '[{"input":[1],"expected":37},{"input":[2],"expected":77}]' > private/fees.json
+./trace probe billing/src/main/java/example/Fee.java 42 --cases private/fees.json
+./trace probe --help
+```
+
+Use up to 64 input rows, each with one to four Java integers or UTC calendar timestamps like `2025-04-09T14:30:00.000` and an expected integer or Boolean. Use `--rule ordering` to compare integer results by sign. For documented checks, read the cited comment and verify the inputs are legal. A counterexample shows the first difference, the returning excerpts and lines, and selected intermediate values. Verify deployment, standard library bindings and downstream corrections independently.
+
+The interpreter supports a bounded subset of static int and boolean methods, branches, loops, common calendar fields, selected library calls and unambiguous proposed static links. It models Java signed 32-bit arithmetic, including overflow. Calendar checks assume modern Gregorian dates and a shared UTC zone. It skips unresolved calls, unknown or clipped code, exceptions and paths that exceed its budget. A sampled result covers the listed test set only. Partial and unsupported results leave work open. For older saved runs, keep the original kit and database together for replay.
+
 ## Run the basic model
 
 **Local API.** The server must accept streaming chat completions at `http://127.0.0.1:PORT/v1/chat/completions` and return token usage. The client uses a dummy credential. Confirm the server's data routing is approved at work. There is no automatic hosted fallback.

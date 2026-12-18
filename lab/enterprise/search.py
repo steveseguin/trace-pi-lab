@@ -227,7 +227,15 @@ def neighbors(conn, gen, uid, directional=False, focused=False):
 
 
 def packet(
-    conn, path, line, gen=None, *, directional=False, focused=False, notes_through=None
+    conn,
+    path,
+    line,
+    gen=None,
+    *,
+    directional=False,
+    focused=False,
+    notes_through=None,
+    behavior=True,
 ):
     gen, c = pin(conn, gen)
     first = conn.execute(
@@ -333,6 +341,17 @@ def packet(
     knowledge = guidance(excerpts, c)
     if mapped:
         knowledge["map"] = describe(conn, gen, rows, edges, notes_through, short=True)
+        if behavior:
+            from .probes import LABEL, probe
+
+            result = probe(excerpts, knowledge["map"])
+            if result:
+                knowledge["map"]["behaviorCheck"] = result
+                hint += (
+                    " "
+                    + LABEL
+                    + " Verify the input and recompute any difference. Returns are [excerpt,line,value] in execution order."
+                )
         trace = conditional_trace(excerpts, knowledge["map"])
         if trace:
             knowledge["map"]["conditionalArithmetic"] = trace

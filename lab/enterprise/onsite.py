@@ -187,12 +187,16 @@ def preview(conn, config, folder, count, seed, focused=False, mapped=False):
     focused = focused or mapped
     folder.mkdir(mode=0o700, parents=True)
     rows = []
+    checks = []
     for start in starts(
         conn, gen, seed, count, "mapped" if mapped else "linked", snapshot
     ):
         p, _, _, prompt = assignment(conn, gen, c, start, focused, snapshot)
         name = f"{len(rows) + 1:05d}"
         write(folder / (name + ".txt"), prompt)
+        behavior = p["knowledge"].get("map", {}).get("behaviorCheck")
+        if behavior:
+            checks.append({"packet": name, "start": start, **behavior})
         rows.append(
             {
                 "name": name,
@@ -202,6 +206,11 @@ def preview(conn, config, folder, count, seed, focused=False, mapped=False):
             }
         )
     require(rows, "no eligible start locations, inspect coverage")
+    if mapped:
+        write(
+            folder / "probes.json",
+            {"generation": gen, "checks": checks, "providerCalls": 0},
+        )
     require(pin(conn)[0] == gen, "inventory changed")
     write(
         folder / "plan.json",
@@ -219,6 +228,11 @@ def preview(conn, config, folder, count, seed, focused=False, mapped=False):
     )
     return {
         **({"notesThrough": snapshot, "graphVersion": GRAPH_VERSION} if mapped else {}),
+        **(
+            {"behaviorChecks": dict(Counter(x["status"] for x in checks))}
+            if mapped
+            else {}
+        ),
         "folder": str(folder),
         "generation": gen,
         "files": build["files"],

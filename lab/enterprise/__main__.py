@@ -38,6 +38,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "probe":
+        from .probes import inspect
+
+        return inspect(conn, **values)
     if op == "notes":
         from .shared import notebook
 
@@ -115,6 +119,17 @@ def main():
         p.add_argument("--config", required=True)
         if op == "serve":
             p.add_argument("--port", type=int, default=8732)
+    from .probes import RULES
+
+    p = sub.add_parser(
+        "probe", help="sample documented Java behavior without model calls"
+    )
+    p.add_argument("path", nargs="?")
+    p.add_argument("line", type=int, nargs="?")
+    p.add_argument("--limit", type=int, default=100)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--rule", choices=sorted(RULES))
+    mode.add_argument("--cases", dest="examples", type=load)
     sub.add_parser("coverage")
     p = sub.add_parser(
         "notes", help="inspect or retire unverified reviewer observations"

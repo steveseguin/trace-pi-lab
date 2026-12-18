@@ -2,6 +2,7 @@
 
 Trace is a LAN dashboard and a separate, reproducible test runner for functional code review with [Pi](https://github.com/earendil-works/pi). The lab measures whether a change finds more real behavior differences under a fixed budget. The dashboard still uses the existing implementation. The experimental reviewer is opt-in.
 
+- [Check Java behavior without inference](docs/WORK-COMPUTER.md#check-java-behavior-before-inference) · [Compiled Java comparisons, historical controls and limitations](results/probes/README.md)
 - [Map connected services and share cited observations](docs/WORK-COMPUTER.md#inspect-the-map-and-shared-notes) · [Graph measurements and Nemotron comparisons](results/knowledge/README.md)
 - [Work computer quick start](docs/WORK-COMPUTER.md) · [Packaged tests on 113 public projects, Flink, Jackson and historical Java defects](results/real-site/README.md)
 - [Audit P3 backlogs and missed defects locally](docs/P3-AUDIT.md) · independent sample review, duplicate causes, severity and engineering time

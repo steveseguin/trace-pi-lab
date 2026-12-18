@@ -108,6 +108,14 @@ def investigate(files, c, selection, p, trial, seconds, challenge=False, compact
 
 def screen(result, p):
     result["knowledge"] = p["knowledge"]
+    check = p["knowledge"].get("map", {}).get("behaviorCheck")
+    if check:
+        result["modelVerdict"] = result["verdict"]
+        if check["status"] == "counterexample" and result["verdict"] == "clean":
+            result["verdict"] = "uncertain"
+            result["reviewReason"] = (
+                "Model cleared a conditional counterexample. Check the contract and reproduce independently."
+            )
     # Model hypotheses are never promoted by a citation check alone.
     participants = contract_participants(p["excerpts"])
     for f in result["findings"]:
@@ -368,7 +376,7 @@ def execute(
             else {}
         ),
         **({"focused": True} if focused else {}),
-        "policyVersion": 6 if notes_through is not None else 5,
+        "policyVersion": 7 if notes_through is not None else 5,
         "memory": memory,
         "challenge": challenge,
         "compact": compact,
@@ -611,6 +619,7 @@ def verify(conn, bundle):
             directional=original["parameters"]["policyVersion"] >= 5,
             focused=original["parameters"].get("focused", False),
             notes_through=original["parameters"].get("notesThrough"),
+            behavior=original["parameters"]["policyVersion"] >= 7,
         )
         require(
             a.get("excerpts", a.get("packet", {}).get("excerpts")) == p["excerpts"],
