@@ -47,6 +47,12 @@ def inspect_runtime():
 
 def require_worker(provider, trial):
     """Reject known launch failures before reserving a review."""
+    from . import direct
+
+    if trial is direct.trial:
+        require(provider == "openai", "Direct packets require an approved OpenAI profile.")
+        engine.openai_key()
+        return
     if trial is not engine.trial:
         return  # Injected transports do not use the installed Pi worker.
     require(

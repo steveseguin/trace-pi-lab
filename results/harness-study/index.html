@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace · Pi vs direct API</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142c40;--muted:#52677a;--teal:#006854;--line:#d8e2e9;--tint:#ddf2ec;--bg:#f4f7fa}
+body{font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);margin:0}
+header{background:#122638;color:#cad9e5}
+header div,main{width:min(1080px,92%);margin:auto}
+header div,.row,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header div,.row{justify-content:space-between}
+header div{padding:14px 0;font-size:13px}
+header strong{color:white;font-size:18px}
+main{padding:28px 0 52px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.045em;line-height:1.25}
+h2{font-size:19px;letter-spacing:-.025em}
+p{max-width:86ch;color:var(--muted);margin-top:6px}
+button,select{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);border-radius:8px;border:1px solid #bfd0da;padding:8px 13px;background:white;font-size:14px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #d88e2b;outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:23px 0}
+article,.cards div,section{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+.cards div{display:grid;gap:3px}
+.cards strong{color:var(--teal);font-size:29px;line-height:1.3;letter-spacing:-.04em}
+.cards span,small,details{font-size:13px;color:var(--muted)}
+section{padding:22px;margin-top:14px}
+.choices{gap:6px}
+#note{border-left:3px solid #22917c;padding:4px 12px;color:var(--ink);margin:16px 0 8px}
+.track{display:grid;grid-template-columns:148px 1fr 106px;gap:12px;align-items:center;margin:13px 0;font-size:14px;font-weight:620}
+.track i,.track b{display:block;height:14px;border-radius:4px}
+.track i{background:#edf2f5}
+.track span:last-child{text-align:right}
+#chart{margin:22px 0 18px}
+#chartLabel{font-size:13px;color:var(--muted);font-weight:600}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap;margin:6px 0 12px}
+th,td{padding:11px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead{color:var(--muted);font-size:12px}
+tbody tr:hover{background:var(--bg)}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details p{max-width:95ch}
+#lower{margin-top:16px;align-items:flex-start}
+#lower p{max-width:78ch;font-size:13px}
+@media(max-width:720px){
+main{padding-top:18px}.cards{grid-template-columns:1fr;gap:8px;margin:16px 0}.cards div{padding:12px 15px;grid-template-columns:1fr auto;align-items:center}.cards strong{grid-column:2;grid-row:1/3;font-size:24px}.cards span{font-size:12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;width:100%}.choices button{padding:8px 4px;font-size:13px}
+.choices button:first-child{grid-column:1/-1}
+section{padding:15px}.track{grid-template-columns:112px 1fr 75px;gap:7px;font-size:12px}
+thead{display:none}table,tbody,tr{display:block}tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);gap:5px 12px;padding:10px 0}td,th{display:block;padding:0;border:0}th{grid-column:1/-1}
+td{display:flex;justify-content:space-between;font-size:13px;gap:7px}td:before{content:attr(data-title);color:var(--muted);font-size:12px}
+td[data-title="Est. USD"]{grid-column:1/-1}
+}
+@media(max-width:400px){tr{grid-template-columns:1fr}.cards b{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><strong>Trace / Studies</strong><span>21 Dec 2026 · Offline report</span></div></header>
+<main>
+<div class="row"><h1>Pi vs direct API</h1><button id="download">Download summary ↓</button></div>
+<p>We tested how much the worker, prompt and surrounding code change functional bug reviews. All 666 calls were metered. This study adds no coverage to your workspace.</p>
+<div class="cards">
+<div><b>Same request, less time</b><strong>15.9%</strong><span>Worker time saved vs fixed-prompt Pi</span></div>
+<div><b>Seeded bugs found by Luna</b><strong>38 / 48</strong><span>Direct API · stock Pi found 39 / 48</span></div>
+<div><b>With TypeScript context</b><strong>10 / 12</strong><span>Luna found 0 / 12 without the caller</span></div>
+</div>
+<div class="choices" aria-label="Comparison" role="group">
+<button data-key="workers">Worker performance</button><button data-key="ninja">Ninja bugs</button><button data-key="controls">Seeded bugs</button><button data-key="ninja-evidence">Ninja context</button><button data-key="ts-evidence">TypeScript context</button>
+</div>
+<section>
+<div class="row"><h2 id="heading"></h2><select aria-label="Model" id="model"><option value="all">Both models</option><option value="luna">GPT-6 Luna · low</option><option value="mini">GPT-4o mini</option></select></div>
+<div aria-live="polite"><p id="note"></p><div id="chart"></div></div>
+<div class="scroll"><table aria-labelledby="heading" id="data"></table></div>
+<small id="legend"></small>
+<details><summary>Reading the results</summary>
+<p>Stock Pi uses its default instructions. Fixed Pi and the direct worker sent matching request bodies including a short system prompt, source, effort and output limit. We checked all 174 paired hashes. The direct worker was faster on 141 pairs. Resampling the 30 source regions within each task type puts the worker time saving against fixed Pi at 11.5–20.1% in this sample.</p>
+<p>We rotated the submission order across three workers. Worker seconds include network and model time. Summed worker time differs from elapsed batch time. Input caching and generated answer length affect the estimates. The upper cost treats all fresh input in the early direct Luna runs as cache writes after a metering issue was found. We fixed the split before the repeat runs.</p>
+<p>The six Ninja regions, twelve faulty calculations and twelve working calculations are repeated samples. Luna reviewed each Ninja region six times and each calculation four times. Mini did three and one respectively. The separate context comparison used four TypeScript regions three times and 24 calculations once per model. The two models have different sample weights.</p>
+<p>Reviewers graded claims without model or condition labels. A detected fault needs the right mechanism. Any bug verdict on a working control counts as a false flag. Uncertain and incomplete reviews stay in the denominator. This study cannot establish production recall or prove that one model is always better.</p>
+</details>
+</section>
+<div id="lower" class="row"><p>For recurring scans, start with Luna at low effort. Try the direct worker for short reviews. Keep Pi available for independent follow-ups and check new claims against a test or a stated requirement.</p></div>
+</main>
+<script>
+const report={"groups":[{"study":"controls","model":"luna","worker":"direct","calls":96,"causes":12,"confirmed":38,"dismissed":0,"open":0,"detected":38,"faults":48,"flags":0,"working":48,"cleared":47,"uncertain":5,"incomplete":0,"median":1.5665,"seconds":168.733,"tokens":73007,"cost":0.0148347,"upper":0.015173275},{"study":"controls","model":"luna","worker":"fixed","calls":96,"causes":12,"confirmed":36,"dismissed":0,"open":0,"detected":36,"faults":48,"flags":0,"working":48,"cleared":47,"uncertain":6,"incomplete":0,"median":2.052,"seconds":211.191,"tokens":73214,"cost":0.0149382,"upper":0.0149382},{"study":"controls","model":"luna","worker":"pi","calls":96,"causes":11,"confirmed":39,"dismissed":1,"open":0,"detected":39,"faults":48,"flags":1,"working":48,"cleared":47,"uncertain":4,"incomplete":0,"median":1.907,"seconds":190.95,"tokens":108383,"cost":0.0177807,"upper":0.0177807},{"study":"controls","model":"mini","worker":"direct","calls":24,"causes":6,"confirmed":6,"dismissed":12,"open":2,"detected":6,"faults":12,"flags":9,"working":12,"cleared":3,"uncertain":0,"incomplete":0,"median":1.83,"seconds":41.93,"tokens":15580,"cost":0.00324285,"upper":0.00324285},{"study":"controls","model":"mini","worker":"fixed","calls":24,"causes":6,"confirmed":6,"dismissed":8,"open":2,"detected":6,"faults":12,"flags":8,"working":12,"cleared":2,"uncertain":1,"incomplete":3,"median":2.0845,"seconds":49.716,"tokens":15529,"cost":0.00321225,"upper":0.00321225},{"study":"controls","model":"mini","worker":"pi","calls":24,"causes":8,"confirmed":8,"dismissed":11,"open":1,"detected":8,"faults":12,"flags":10,"working":12,"cleared":0,"uncertain":1,"incomplete":1,"median":2.2205,"seconds":51.716,"tokens":25097,"cost":0.00473475,"upper":0.00473475},{"study":"ninja","model":"luna","worker":"direct","calls":36,"causes":2,"confirmed":9,"dismissed":0,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":1,"incomplete":0,"median":3.793,"seconds":121.427,"tokens":66475,"cost":0.00874112,"upper":0.00898007},{"study":"ninja","model":"luna","worker":"fixed","calls":36,"causes":2,"confirmed":9,"dismissed":0,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":2,"incomplete":0,"median":3.663,"seconds":132.167,"tokens":65789,"cost":0.00824951,"upper":0.00824951},{"study":"ninja","model":"luna","worker":"pi","calls":36,"causes":3,"confirmed":8,"dismissed":0,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":0,"incomplete":0,"median":3.435,"seconds":117.903,"tokens":78653,"cost":0.014252775,"upper":0.014252775},{"study":"ninja","model":"mini","worker":"direct","calls":18,"causes":0,"confirmed":0,"dismissed":2,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":1,"incomplete":0,"median":0.918,"seconds":19.754,"tokens":27049,"cost":0.0031983,"upper":0.0031983},{"study":"ninja","model":"mini","worker":"fixed","calls":18,"causes":0,"confirmed":0,"dismissed":0,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":2,"incomplete":2,"median":1.378,"seconds":25.197,"tokens":26974,"cost":0.0030573,"upper":0.0030573},{"study":"ninja","model":"mini","worker":"pi","calls":18,"causes":0,"confirmed":0,"dismissed":1,"open":1,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":0,"incomplete":2,"median":1.4475,"seconds":27.366,"tokens":34055,"cost":0.0054183,"upper":0.0054183},{"study":"ninja-evidence","model":"luna","worker":"direct","calls":12,"causes":0,"confirmed":0,"dismissed":0,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":1,"incomplete":0,"median":4.022,"seconds":51.948,"tokens":25759,"cost":0.00304595,"upper":0.003118025},{"study":"ninja-evidence","model":"luna","worker":"modules","calls":12,"causes":2,"confirmed":2,"dismissed":0,"open":1,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":1,"incomplete":0,"median":5.5215,"seconds":58.087,"tokens":37911,"cost":0.00441246,"upper":0.00467656},{"study":"ninja-evidence","model":"mini","worker":"direct","calls":12,"causes":0,"confirmed":0,"dismissed":3,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":0,"incomplete":0,"median":0.8865,"seconds":13.131,"tokens":21156,"cost":0.0021519,"upper":0.0021519},{"study":"ninja-evidence","model":"mini","worker":"modules","calls":12,"causes":0,"confirmed":0,"dismissed":1,"open":0,"detected":0,"faults":0,"flags":0,"working":0,"cleared":0,"uncertain":0,"incomplete":0,"median":1.0025,"seconds":13.414,"tokens":32056,"cost":0.0034632,"upper":0.0034632},{"study":"ts-evidence","model":"luna","worker":"direct","calls":24,"causes":0,"confirmed":0,"dismissed":0,"open":0,"detected":0,"faults":12,"flags":0,"working":12,"cleared":5,"uncertain":15,"incomplete":0,"median":1.18,"seconds":33.264,"tokens":16426,"cost":0.0031438,"upper":0.003460625},{"study":"ts-evidence","model":"luna","worker":"modules","calls":24,"causes":10,"confirmed":10,"dismissed":0,"open":0,"detected":10,"faults":12,"flags":0,"working":12,"cleared":12,"uncertain":2,"incomplete":0,"median":1.6635,"seconds":41.944,"tokens":22250,"cost":0.0041806,"upper":0.004614625},{"study":"ts-evidence","model":"mini","worker":"direct","calls":24,"causes":0,"confirmed":0,"dismissed":3,"open":1,"detected":0,"faults":12,"flags":2,"working":12,"cleared":10,"uncertain":0,"incomplete":0,"median":1.0625,"seconds":27.927,"tokens":13798,"cost":0.00256515,"upper":0.00256515},{"study":"ts-evidence","model":"mini","worker":"modules","calls":24,"causes":1,"confirmed":1,"dismissed":10,"open":2,"detected":1,"faults":12,"flags":7,"working":12,"cleared":2,"uncertain":0,"incomplete":8,"median":1.662,"seconds":39.146,"tokens":19405,"cost":0.00381975,"upper":0.00381975},{"study":"workers","model":"all","worker":"direct","calls":174,"causes":14,"confirmed":53,"dismissed":14,"open":2,"detected":44,"faults":60,"flags":9,"working":60,"cleared":50,"uncertain":7,"incomplete":0,"median":1.776,"seconds":351.844,"tokens":182111,"cost":0.03001697,"upper":0.030594495},{"study":"workers","model":"all","worker":"fixed","calls":174,"causes":14,"confirmed":51,"dismissed":8,"open":2,"detected":42,"faults":60,"flags":8,"working":60,"cleared":49,"uncertain":11,"incomplete":5,"median":2.1005,"seconds":418.271,"tokens":181506,"cost":0.02945726,"upper":0.02945726},{"study":"workers","model":"all","worker":"pi","calls":174,"causes":14,"confirmed":55,"dismissed":13,"open":2,"detected":47,"faults":60,"flags":11,"working":60,"cleared":47,"uncertain":5,"incomplete":3,"median":2.085,"seconds":387.935,"tokens":246188,"cost":0.042186525,"upper":0.042186525},{"study":"workers","model":"luna","worker":"direct","calls":132,"causes":14,"confirmed":47,"dismissed":0,"open":0,"detected":38,"faults":48,"flags":0,"working":48,"cleared":47,"uncertain":6,"incomplete":0,"median":1.9025,"seconds":290.16,"tokens":139482,"cost":0.02357582,"upper":0.024153345},{"study":"workers","model":"luna","worker":"fixed","calls":132,"causes":14,"confirmed":45,"dismissed":0,"open":0,"detected":36,"faults":48,"flags":0,"working":48,"cleared":47,"uncertain":8,"incomplete":0,"median":2.325,"seconds":343.358,"tokens":139003,"cost":0.02318771,"upper":0.02318771},{"study":"workers","model":"luna","worker":"pi","calls":132,"causes":14,"confirmed":47,"dismissed":1,"open":0,"detected":39,"faults":48,"flags":1,"working":48,"cleared":47,"uncertain":4,"incomplete":0,"median":2.133,"seconds":308.853,"tokens":187036,"cost":0.032033475,"upper":0.032033475},{"study":"workers","model":"mini","worker":"direct","calls":42,"causes":6,"confirmed":6,"dismissed":14,"open":2,"detected":6,"faults":12,"flags":9,"working":12,"cleared":3,"uncertain":1,"incomplete":0,"median":1.4695,"seconds":61.684,"tokens":42629,"cost":0.00644115,"upper":0.00644115},{"study":"workers","model":"mini","worker":"fixed","calls":42,"causes":6,"confirmed":6,"dismissed":8,"open":2,"detected":6,"faults":12,"flags":8,"working":12,"cleared":2,"uncertain":3,"incomplete":5,"median":1.6195,"seconds":74.913,"tokens":42503,"cost":0.00626955,"upper":0.00626955},{"study":"workers","model":"mini","worker":"pi","calls":42,"causes":8,"confirmed":8,"dismissed":12,"open":2,"detected":8,"faults":12,"flags":10,"working":12,"cleared":0,"uncertain":1,"incomplete":3,"median":1.9475,"seconds":79.082,"tokens":59152,"cost":0.01015305,"upper":0.01015305}],"timing":{"pi":{"pairs":174,"directFaster":121,"savings":0.09303362676737081,"interval":[0.023783472057381072,0.17135979968900128]},"fixed":{"pairs":174,"directFaster":141,"savings":0.15881330524946746,"interval":[0.11538761294722233,0.20097965960979658]}}};
+const $=id=>document.getElementById(id);
+const meta={
+ workers:["Worker time and spend","Total worker seconds","A shorter bar means less worker time. Compare fixed Pi with direct API to isolate the worker. The stock Pi comparison also changes the prompt."],
+ ninja:["Verified Ninja findings","Distinct confirmed causes","The same root cause counts once across repeated reviews. A claim is a single report. The sample covers five pinned files, including a circular buffer, an event bus and chat helpers."],
+ controls:["Seeded arithmetic faults","Correct detections","Each calculation includes its rule. Every fault has a working counterpart. Repetitions measure consistency on the same cases."],
+ "ninja-evidence":["Stream Deck with related source","Distinct confirmed causes","The same four TypeScript regions were reviewed with and without pinned callers, tests and runtime declarations. Two confirmed findings concerned double decoding and unquoted image labels."],
+ "ts-evidence":["Business rule in a separate caller","Correct detections","The business rule is deliberately outside the assigned function. Related excerpts include the caller and a test input selected at the midpoint of the allowed range."]};
+let key="workers";
+function draw(){
+ const model=$("model");
+ const workers=key==="workers", controls=key==="controls"||key==="ts-evidence", context=key.endsWith("evidence");
+ model.options[0].disabled=!workers;
+ if(!workers&&model.value==="all")model.value="luna";
+ document.querySelectorAll("[data-key]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===key)));
+ const [title,label,note]=meta[key];
+ $("heading").textContent=title;$("note").textContent=note;
+ const names={pi:"Stock Pi",fixed:"Fixed Pi",direct:context?"Source only":"Direct API",modules:"With excerpts"};
+ const colors={pi:"#8598ac",fixed:"#496b90",direct:context?"#496b90":"#087a65",modules:"#087a65"};
+ const rows=report.groups.filter(r=>r.study===key&&r.model===model.value).sort((a,b)=>Object.keys(names).indexOf(a.worker)-Object.keys(names).indexOf(b.worker));
+ const metric=workers?"seconds":controls?"detected":"causes";
+ const max=controls?rows[0].faults:Math.max(1,...rows.map(r=>r[metric]));
+ $("chart").innerHTML='<div id="chartLabel">'+label+'</div>'+rows.map(r=>'<div class="track"><span>'+names[r.worker]+'</span><i><b style="background:'+colors[r.worker]+';width:'+100*r[metric]/max+'%"></b></i><span>'+(workers?r.seconds.toFixed(1)+' s':controls?r.detected+' / '+r.faults:r.causes)+'</span></div>').join("");
+ const cols=workers?["Calls","Median","Tokens","Incomplete"]:controls?["Detected","False flags","Cleared","Uncertain","Incomplete"]:["Calls","Causes","Confirmed","Dismissed","Open","Uncertain","Incomplete"];
+ cols.push("Est. USD");
+ $("data").innerHTML='<thead><tr><th>Worker</th>'+cols.map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>{
+   const values=workers?[r.calls,r.median.toFixed(2)+" s",r.tokens.toLocaleString("en-US"),r.incomplete]:controls?[r.detected+"/"+r.faults,r.flags+"/"+r.working,r.cleared+"/"+r.working,r.uncertain,r.incomplete]:[r.calls,r.causes,r.confirmed,r.dismissed,r.open,r.uncertain,r.incomplete];
+   values.push("$"+r.cost.toFixed(5)+(r.upper!==r.cost?"–"+r.upper.toFixed(5):""));
+   return '<tr><th scope="row">'+names[r.worker]+'</th>'+values.map((v,i)=>'<td data-title="'+cols[i]+'">'+v+'</td>').join("")+'</tr>';
+ }).join("")+'</tbody>';
+ $("legend").textContent=workers?"Median time per review. Worker totals include every attempt. The cost range accounts for uncertain cache writes.":controls?"False flags and cleared decisions use working cases only. Uncertain and incomplete counts cover both types of case.":"Confirmed, dismissed and open count individual claims. Uncertain and incomplete count assignments.";
+}
+document.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{key=b.dataset.key;draw()});
+$("model").onchange=draw;
+$("download").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));a.download="trace-harness-study.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw();
+</script>
+</body></html>

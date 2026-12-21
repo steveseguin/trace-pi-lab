@@ -1,0 +1,254 @@
+"""One tool-free OpenAI Responses request. No agent, redirects or implicit retries."""
+
+import hashlib
+import http.client
+import json
+import socket
+import threading
+import time
+from contextlib import closing, suppress
+from dataclasses import asdict
+from datetime import UTC, datetime
+
+from lab import engine
+from lab.output import parse
+from lab.v2.index import require
+
+from . import pricing
+
+
+def request_body(model, effort, prompt, limit):
+    require(effort in engine.PACKET_MODELS.get(model, ()), "Invalid OpenAI profile")
+    require(type(limit) is int and 1 <= limit <= 12288, "Invalid output cap")
+    reasoning = effort != "default"
+    # Preserve field order for byte-level comparison with Pi 1.10.0.
+    payload = {
+        "model": model,
+        "input": [
+            {
+                "role": "developer" if reasoning else "system",
+                "content": engine.SHORT_SYSTEM,
+            },
+            {"role": "user", "content": [{"type": "input_text", "text": prompt}]},
+        ],
+        "stream": True,
+        "store": False,
+        "max_output_tokens": limit,
+    }
+    if reasoning:
+        payload.update(
+            reasoning={"effort": effort}, include=["reasoning.encrypted_content"]
+        )
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def meter(usage):
+    inputs, outputs, total = (
+        usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
+    )
+    details = usage.get("input_tokens_details") or {}
+    read = details.get("cached_tokens", 0)
+    write = details.get("cache_write_tokens", 0)
+    reasoning = (usage.get("output_tokens_details") or {}).get("reasoning_tokens", 0)
+    require(
+        all(
+            type(v) is int and v >= 0
+            for v in (inputs, outputs, total, read, write, reasoning)
+        )
+        and inputs + outputs == total > 0
+        and inputs >= read + write
+        and outputs >= reasoning,
+        "Invalid provider meter",
+    )
+    return {
+        "tokens": total,
+        "inputTokens": inputs - read - write,
+        "outputTokens": outputs,
+        "cached": read,
+        "cacheWriteTokens": write,
+        "reasoningTokens": reasoning,
+        "peakTurnTokens": total,
+    }
+
+
+def terminal(stream, deadline):
+    # Responses sends single-line data events. Read only the terminal envelope.
+    # Never concatenate deltas, reasoning text or partial messages into an answer.
+    left = 8 * 1024 * 1024
+    while left > 0:
+        if time.monotonic() >= deadline:
+            raise TimeoutError
+        line = stream.readline(left + 1)
+        if not line or len(line) > left:
+            break
+        left -= len(line)
+        if not line.startswith(b"data:"):
+            continue
+        event = json.loads(line[5:])
+        kind = event["type"]
+        if kind in ("response.completed", "response.incomplete", "response.failed"):
+            response = event["response"]
+            require(
+                kind == "response." + response["status"], "Mismatched terminal event"
+            )
+            return response
+        if kind == "error":
+            return {"status": "failed", "error": event}
+    raise ValueError("No complete provider event")
+
+
+def exchange(body, key, deadline, idle, metrics):
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError
+    with closing(
+        http.client.HTTPSConnection("api.openai.com", timeout=min(remaining, idle))
+    ) as conn:
+        conn.connect()
+        if time.monotonic() >= deadline:
+            raise TimeoutError
+        # Idle timeouts alone cannot bound a stream that keeps sending deltas.
+        sock = conn.sock
+
+        def expire():
+            with suppress(OSError):
+                sock.shutdown(socket.SHUT_RDWR)
+
+        timer = threading.Timer(deadline - time.monotonic(), expire)
+        timer.daemon = True
+        timer.start()
+        try:
+            conn.request(
+                "POST",
+                "/v1/responses",
+                body,
+                {
+                    "Authorization": "Bearer " + key,
+                    "Content-Type": "application/json",
+                    "Accept": "text/event-stream",
+                },
+            )
+            with conn.getresponse() as response:
+                metrics.update(httpResponses=1, turns=1, lastStatus=response.status)
+                if response.status != 200:
+                    retry = response.getheader("Retry-After", "")
+                    if retry.isdecimal() and len(retry) <= 9:
+                        metrics["retryAfter"] = int(retry)
+                    detail = response.read(65536).decode(errors="replace")
+                    return {
+                        "status": "failed",
+                        "error": str(response.status) + " " + detail,
+                    }
+                return terminal(response, deadline)
+        finally:
+            timer.cancel()
+
+
+def trial(
+    work,
+    prompt,
+    until,
+    budget,
+    *,
+    model,
+    packet_only=False,
+    luna_effort=None,
+    observer=None,
+):
+    require(
+        packet_only and budget.tools == 0 and budget.turns == 1,
+        "Expected a single tool-free packet",
+    )
+    start = time.monotonic()
+    deadline = start + min(budget.seconds, until - time.time())
+    body = request_body(model, luna_effort, prompt, budget.output)
+    window = engine.OPENAI_WINDOWS[model]
+    metrics = {
+        "worker": "direct",
+        "contextWindow": window,
+        "peakTurnTokens": 0,
+        "contextLimitHits": 0,
+        "compactPacket": False,
+        "compactions": 0,
+        "compactionFailures": 0,
+        "compactionTokens": 0,
+        "compactionUnmetered": False,
+        "tokensBeforeCompaction": None,
+        "estimatedTokensAfter": None,
+        "format": "none",
+        "answerCharacters": 0,
+        "turns": 0,
+        "httpResponses": 0,
+        "lastStatus": 0,
+        "retryAfter": 0,
+        "tools": {},
+        "opened": 0,
+        "skillRead": False,
+        "errors": 0,
+        "repeated": 0,
+        "tokens": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cached": 0,
+        "cacheWriteTokens": 0,
+        "reasoningTokens": 0,
+        "budget": asdict(budget),
+        "pricingAsOf": pricing.AS_OF,
+        "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
+        "requestHash": hashlib.sha256(body).hexdigest(),
+    }
+    key = engine.openai_key()
+    reply = None
+    try:
+        response = exchange(body, key, deadline, budget.idle, metrics)
+        if response.get("usage"):
+            metrics.update(meter(response["usage"]))
+        if response["status"] == "failed":
+            status = engine.category(str(response.get("error")))
+        elif not metrics["tokens"]:
+            status = "unmetered"
+        elif metrics["tokens"] - metrics["outputTokens"] > window:
+            status = "context_limit"
+        elif response["status"] == "incomplete":
+            status = (
+                "length"
+                if (response.get("incomplete_details") or {}).get("reason")
+                == "max_output_tokens"
+                else "incomplete"
+            )
+        elif response["status"] != "completed" or time.monotonic() >= deadline:
+            status = "timeout"
+        else:
+            messages = [m for m in response["output"] if m["type"] != "reasoning"]
+            require(
+                len(messages) == 1
+                and messages[0]["type"] == "message"
+                and messages[0]["role"] == "assistant"
+                and messages[0]["status"] == "completed",
+                "Unexpected response",
+            )
+            parts = messages[0]["content"]
+            require(
+                all(p["type"] == "output_text" for p in parts), "Unexpected response"
+            )
+            text = "".join(p["text"] for p in parts)
+            require(key not in text, "Unexpected response")
+            metrics["format"], reply = (observer.parse if observer else parse)(text)
+            metrics["answerCharacters"] = len(text)
+            status = "ok" if reply else "format"
+    except TimeoutError:
+        status = "timeout"
+    except (OSError, http.client.HTTPException):
+        status = "network"
+    except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+        status = "provider"
+    if time.monotonic() >= deadline:
+        status, reply = "timeout", None
+    metrics.update(
+        status=status,
+        contextLimitHits=int(status == "context_limit"),
+        completedAt=datetime.now(UTC).isoformat(timespec="seconds"),
+        seconds=round(time.monotonic() - start, 3),
+        estimatedNanoUsd=pricing.estimate(model, metrics),
+    )
+    return metrics, reply

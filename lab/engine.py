@@ -234,6 +234,7 @@ def _stream(pipe, events):
                 events.put(None)
             elif event.get("type") in (
                 "trace_response",
+                "trace_request_hash",
                 "tool_execution_start",
                 "tool_execution_end",
                 "message_end",
@@ -248,7 +249,7 @@ def _stream(pipe, events):
 
 def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False,
           packet_only=False, observer=None, local_port=None, sampling=None, luna_effort=None,
-          context_window=None):
+          context_window=None, fixed_system=False):
     """Run Pi under one deadline. Only a rejected input may get a smaller envelope."""
     start = time.monotonic()
     deadline = min(start + budget.seconds, start + until - time.time())
@@ -259,12 +260,15 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
     ):
         raise ValueError("Invalid context window")
 
+    if fixed_system and (luna_effort is None or not packet_only or not budget.interval_ms):
+        raise ValueError("The fixed prompt comparison needs a metered OpenAI packet")
+
     def run(recovery):
         return _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
-                    observer, local_port, sampling, luna_effort, context_window, recovery)
+                    observer, local_port, sampling, luna_effort, context_window, recovery, fixed_system)
 
     first, reply = run(False)
-    if not (packet_only and first["status"] == "context_limit"
+    if fixed_system or not (packet_only and first["status"] == "context_limit"
             and not first["compactPacket"] and first["lastStatus"] in (400, 413, 422)
             and first["httpResponses"] == first["turns"] == 1 and not first["tokens"]
             and time.monotonic() + budget.interval_ms / 1000 + 1 < deadline):
@@ -289,7 +293,7 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
 
 
 def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
-         observer, local_port, sampling, luna_effort, context_window, recovery):
+         observer, local_port, sampling, luna_effort, context_window, recovery, fixed_system):
     start = time.monotonic()
     if DARWIN:
         if not packet_only or mount_skill or (local_port is None and luna_effort is None):
@@ -342,7 +346,7 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
     compact_packet = packet_only and (
         recovery or len(prompt.encode()) + selected["maxTokens"] + 1024 >= window
     )
-    system = SHORT_SYSTEM if compact_packet else None
+    system = SHORT_SYSTEM if compact_packet or fixed_system else None
     if luna_effort is not None:
         pass
     elif sampling is not None:
@@ -381,7 +385,7 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
         credential = openai_key() if luna_effort is not None else "trace-local-no-credential"
         proc = mac_worker.launch(
             control, folder, model, prompt, budget.interval_ms, credential,
-            openai_effort=luna_effort, system=system,
+            openai_effort=luna_effort, system=system, fixed_system=fixed_system,
         )
     else:
         cmd = pi.command(folder, model, "review", sources=work / "src")
@@ -415,6 +419,8 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
             env["NVIDIA_API_KEY"] = credential
         if budget.interval_ms:
             env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)
+        if fixed_system:
+            env["TRACE_FIXED_SYSTEM"] = SHORT_SYSTEM
         proc = control.launch(cmd, env)
     meter = WorkerMeter(proc.pid) if packet_only else None
     actions = {}
@@ -428,6 +434,7 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
     reply = None
     calls = errors = 0
     replies = retry_after = last_status = 0
+    request_hash = None
     hits = failures = summaries = summary_tokens = 0
     summary_unmetered = False
     compacting = False
@@ -483,6 +490,10 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
                     reason = "token_cap"
                     break
                 reason = "process"
+                continue
+            if kind == "trace_request_hash":
+                if fixed_system and re.fullmatch("[a-f0-9]{64}", event.get("sha256", "")):
+                    request_hash = event["sha256"]
                 continue
             if kind == "trace_response":
                 if budget.interval_ms and type(event.get("status")) is int:
@@ -581,6 +592,7 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
         control.finish()
     metrics = {
         **({"resources":resources} if resources else {}),
+        **({"requestHash": request_hash} if fixed_system else {}),
         "status": reason,
         "completedAt": datetime.now(UTC).isoformat(timespec="seconds"),
         "contextWindow": window,

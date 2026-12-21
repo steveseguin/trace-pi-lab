@@ -313,8 +313,9 @@ def followups(db, gen, plan, context, count):
     return rows
 
 
-def render(db, gen, job, attempt=None, *, fresh=False):
+def render(db, gen, job, attempt=None, *, fresh=False, include_modules=True):
     """Render an archived prompt or a first review without saved notes and follow-ups."""
+    require(fresh or include_modules, "Only fresh comparisons can withhold evidence")
     if fresh:
         require(attempt in (None, 1), "Fresh prompts use the first attempt.")
         attempt = 1
@@ -344,7 +345,7 @@ def render(db, gen, job, attempt=None, *, fresh=False):
             (p for p in INSTRUCTIONS if job["plan"] == plan_id(gen, edge, p)), None
         )
         require(review_pass, "incompatible pass or evidence version")
-        prompt += neighbors.render(db, gen, job)
+        prompt += neighbors.render(db, gen, job, include_modules=include_modules)
         from . import contracts
 
         prompt += contracts.render(db, gen, job)
@@ -772,8 +773,15 @@ def dispatch(
         type(output_tokens) is int and 1 <= output_tokens <= 12288,
         "invalid output token limit",
     )
-    for provider in {p.get("provider", "local") for p in profiles}:
-        require_worker(provider, trial)
+    # A comparison may schedule a different worker for each arm.
+    trials = trial if isinstance(trial, tuple) else (trial,) * len(profiles)
+    require(len(trials) == len(profiles), "Expected one worker per profile.")
+    checked = set()
+    for candidate, worker in zip(profiles, trials, strict=True):
+        provider = candidate.get("provider", "local")
+        if (provider, id(worker)) not in checked:
+            require_worker(provider, worker)
+            checked.add((provider, id(worker)))
     deadline = time.time() + seconds
     if campaign_deadline is not None:
         deadline = min(deadline, campaign_deadline)
@@ -877,7 +885,7 @@ def dispatch(
                 pending[
                     pool.submit(
                         call,
-                        trial,
+                        trials[job["arm"]] if replay else trials[0],
                         profiles[job["arm"]] if replay else profile,
                         prompt,
                         job,
@@ -1264,9 +1272,15 @@ def apply(
     after,
     links=False,
     review_pass="general",
+    direct_worker=False,
     **settings,
 ):
     require(1 <= count <= 100000 and after >= 0, "invalid region limit")
+    if direct_worker:
+        from . import direct
+
+        require(action in ("run", "challenge"), "--direct requires run or challenge")
+        settings["trial"] = direct.trial
     gen, _ = pin(db)
     if action == "compare":
         return compare(db, gen, links, after, count)
@@ -1350,6 +1364,10 @@ def configure(sub):
         "--context",
         type=lambda path: json.loads(Path(path).read_text()),
         help="JSON file of supporting source ranges for uncertain regions",
+    )
+    p.add_argument(
+        "--direct", action="store_true", dest="direct_worker",
+        help="use the tool-free OpenAI worker instead of Pi for this run or challenge",
     )
     p.add_argument("--live", action="store_true")
     p.add_argument("--allow-hosted", dest="hosted", action="store_true")

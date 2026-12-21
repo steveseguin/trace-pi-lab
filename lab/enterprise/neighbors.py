@@ -41,6 +41,10 @@ def prepare(db, gen):
     """The catalog and graph already index terms, spans and both edge directions."""
     require(pin(db)[0] == gen, "stale evidence generation")
     require(graph.build(db)["generation"] == gen, "stale evidence graph")
+    if pin(db, gen)[1].get("moduleEvidence"):
+        from . import module_evidence
+
+        module_evidence.prepare(db, gen)
 
 
 @dataclass(frozen=True)
@@ -156,7 +160,7 @@ def _render(lines, span, limit):
     return header + "".join(numbered(i) for i in range(lo, hi + 1))
 
 
-def render(db, gen, job):
+def render(db, gen, job, *, include_modules=True):
     """Return bounded supplementary source, with no previous claims or reviewer notes."""
     require(pin(db)[0] == gen, "stale evidence generation")
     require(
@@ -231,6 +235,12 @@ def render(db, gen, job):
             room -= len(text)
             return True
         return False
+
+    if include_modules and anchor[0] == 1 and pin(db, gen)[1].get("moduleEvidence"):
+        from . import module_evidence
+
+        for span, limit in module_evidence.candidates(db, gen, path, first, last, lines):
+            include(span, limit)
 
     # Preserve both directions and reserve space for a second hop along adapters.
     groups = []

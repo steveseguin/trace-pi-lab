@@ -1,17 +1,33 @@
+import { createHash } from "node:crypto";
 import { writeSync } from "node:fs";
 
-// Loaded explicitly in a fresh Pi process. Do not inspect request payloads.
+// Loaded explicitly in a fresh Pi process. Ordinary workers leave the payload alone.
 export default function pace(pi) {
   const interval = Number(process.env.TRACE_REQUEST_INTERVAL_MS);
   if (!Number.isInteger(interval) || interval < 1 || interval > 60000) {
     throw new Error("Invalid request interval");
   }
   let next = 0;
-  pi.on("before_provider_request", async () => {
+  pi.on("before_provider_request", async (event) => {
     const wait = Math.max(0, Math.ceil(next - performance.now()));
     if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
     next = performance.now() + interval;
-    // Returning undefined leaves Pi's request intact.
+    // Only in the paired OpenAI experiment. Eliminate Pi's random temporary
+    // working directory and session cache key. Emit a digest, never the text.
+    const fixed = process.env.TRACE_FIXED_SYSTEM;
+    if (fixed) {
+      const payload = { ...event.payload };
+      delete payload.prompt_cache_key;
+      const [system, user] = payload.input;
+      if (payload.input.length !== 2 || !["system", "developer"].includes(system.role)
+          || user.role !== "user" || !system.content.startsWith(fixed)) {
+        throw new Error("Unexpected Pi input shape");
+      }
+      payload.input = [{ ...system, content: fixed }, user];
+      const sha256 = createHash("sha256").update(JSON.stringify(payload)).digest("hex");
+      writeSync(1, JSON.stringify({ type: "trace_request_hash", sha256 }) + "\n");
+      return payload;
+    }
   });
   pi.on("after_provider_response", (event) => {
     // Setup and CPU contention can delay the first send well past its hook.

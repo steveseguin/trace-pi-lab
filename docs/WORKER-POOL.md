@@ -87,3 +87,39 @@ TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/hosted.sqlite sweep 
 ```
 
 The checked model list is in lab/engine.py under PACKET_MODELS. Pinned GPT-4o mini and GPT-4.1 mini use default effort. GPT-5.4 nano, GPT-5.6 Luna, GPT-6 Luna and GPT-6.1 Terra allow low, medium and high effort. Recheck access at the site. The benchmark used separate concise numeric tasks. Its profile scores do not establish how a model will perform under full enterprise prompts. Retain independent validation and keep candidate findings internal.
+
+## Direct OpenAI sweeps and JavaScript evidence
+
+For an explicitly approved OpenAI inventory, add `--direct` to an individual `sweep run` or `sweep challenge` command. The default remains Pi. This flag applies only to that command. The direct worker uses a single Responses API request, a short functional review prompt, `store: false`, no tools and no automatic retries. It needs the Python environment and key setup above. It can run from a manual installation without a local Pi runtime. It cannot use NVIDIA, a local model or MCP. Model limits and the hosted allowlist are shared with Pi.
+
+Use a **separate database** for comparisons. Resuming an existing pass with another worker continues pending regions and mixes workers in the model totals. The per-attempt ledger records `metrics.worker` as `direct` for direct requests. A missing meter stops admissions. Rejected, truncated or invalid answers stay incomplete. A direct packet already uses the short prompt, so it has no earlier conversation to compact and never drops source on overflow. The [paired worker and evidence study](../results/harness-study/README.md) includes timing, token counts, detection rates and false flags.
+
+**Optional cross-file evidence.** For JavaScript and TypeScript projects, include the relevant implementation, caller, tests and runtime manifests in the inventory's explicit paths. Set top-level `"moduleEvidence": 1` next to `"repos"` and `"profile"`. This creates a distinct inventory generation. Existing inventories retain their original prompts. For example, an approved inventory can include these settings alongside its existing root and repository pins.
+
+```json
+{
+  "moduleEvidence": 1,
+  "profile": {"provider": "openai", "model": "gpt-6-luna", "effort": "low"}
+}
+```
+
+The connected and behavior passes can include matching named relative imports, callers, definitions from the function outline, nearby `.test` and `.spec` examples and a Node runtime declaration. Only explicitly active files from the pinned revision can supply context. Trace skips ambiguous module paths. Shadowed names, dynamic imports, re-exports, compiler aliases and deployment wiring can still leave missing or misleading links. The 7,000-character supplementary source budget applies across all retrieved neighbors. These excerpts never earn coverage on the other files. Review the full inventory before enabling hosted inference, including tests and manifest content.
+
+After preparing `private/approved-openai.json`, inspect the plan offline.
+
+```sh
+./trace --db private/direct.sqlite init --config private/approved-openai.json
+./trace --db private/direct.sqlite sweep plan --pass connected
+```
+
+This command starts **one paid review** and then checks the ledger. Use the same owner-only key file as above.
+
+```sh
+TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/direct.sqlite sweep run \
+  --pass connected --direct --live --allow-hosted --workers 1 --count 1 \
+  --seconds 90 --tokens 64000 --output-tokens 1700
+./trace --db private/direct.sqlite sweep ledger --pass connected --count 1
+./trace --db private/direct.sqlite sweep audit --pass connected
+```
+
+For a paired test, use `scripts.harness_study` from the source checkout. It copies the database into memory and stores results in a separate private folder. A dry run prints the planned workload. The script compares stock Pi, Pi using fixed instructions, and the direct worker. With `--module-target repo/src/file.ts` it instead compares direct reviews with and without additional evidence for that file.
