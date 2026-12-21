@@ -12,8 +12,8 @@ from lab.v2.index import Graph, digest, sample, snapshot
 from lab.v2.review import ARMS, review
 from lab.v2.score import evaluate
 from lab.v2.slice import matrix, reference
+from scripts.browser_support import CHROMIUM_AVAILABLE, launch_chromium, sync_playwright
 from tests.project import SyntheticProject
-from tests.test_model_ui import CHROME, sync_playwright
 
 
 def synthetic():
@@ -229,7 +229,7 @@ class MatrixTest(unittest.TestCase):
                 cp.control(path, "run")
 
 
-@unittest.skipUnless(sync_playwright and CHROME, "Requires Playwright and Chrome")
+@unittest.skipUnless(sync_playwright and CHROMIUM_AVAILABLE, "Requires Playwright and Chrome")
 class BrowserTest(SyntheticProject):
     def test_experiments(self):
         import threading
@@ -283,7 +283,7 @@ class BrowserTest(SyntheticProject):
             t.start()
             try:
                 with sync_playwright() as pw:
-                    browser = pw.chromium.launch(executable_path=CHROME)
+                    browser = launch_chromium(pw)
                     page = browser.new_page()
                     page.set_default_timeout(5000)
                     page.goto(f"http://127.0.0.1:{http.server_port}/experiments")

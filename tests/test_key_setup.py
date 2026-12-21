@@ -3,15 +3,15 @@
 import io
 import secrets
 import tempfile
-import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 import pi_harness as pi
+from tests.project import SyntheticProject
 
 
-class SetupTests(unittest.TestCase):
+class SetupTests(SyntheticProject):
     def test_save_and_probe(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "agent.env"

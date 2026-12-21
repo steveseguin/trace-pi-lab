@@ -5,6 +5,7 @@ from pathlib import Path
 
 from lab import cases, run
 from studies import check_routes, routes
+from tests.prerequisites import requires_jdk
 
 
 class RoutedWorkflows(unittest.TestCase):
@@ -38,6 +39,7 @@ class RoutedWorkflows(unittest.TestCase):
                     ["1", "0", "1", "1"],
                 )
 
+    @requires_jdk
     def test_wiring_and_discovery(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

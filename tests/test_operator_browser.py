@@ -1,7 +1,6 @@
 """Drive the operator console end to end with an offline in-process model."""
 
 import json
-import os
 import re
 import tempfile
 import threading
@@ -15,9 +14,7 @@ from werkzeug.serving import make_server
 import pi_harness as pi
 from lab.enterprise import settings, web
 from lab.enterprise.operations import Operations
-from tests.test_model_ui import CHROME, sync_playwright
-
-BROWSER = os.environ.get("TRACE_TEST_BROWSER")
+from scripts.browser_support import BROWSER, CHROME, sync_playwright
 
 
 @unittest.skipUnless(

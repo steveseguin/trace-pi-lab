@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import shutil
 import tempfile
 import unittest
 from collections import defaultdict
@@ -12,6 +11,7 @@ from pathlib import Path
 from lab.enterprise import catalog, graph, probes
 from scripts.obligation_fixtures import cases, verify
 from scripts.transfer_cases import export
+from tests.prerequisites import requires_jdk
 
 
 class ObligationFixtures(unittest.TestCase):
@@ -87,9 +87,7 @@ class ObligationFixtures(unittest.TestCase):
                     # A changed guard may skip the last service.
                     self.assertIn(len(failure["returns"]), (2, 3))
 
-    @unittest.skipUnless(
-        shutil.which("javac") and shutil.which("java"), "requires JDK 17"
-    )
+    @requires_jdk
     def test_jvm_driver_matches_targets_and_controls(self):
         receipts = json.loads(json.dumps(verify()))
         index = {(r["name"], r["broken"]): r for r in receipts}

@@ -149,7 +149,7 @@ def validate():
             + ".map(read)))"
         )
         values = json.loads(
-            subprocess.check_output(["/usr/bin/node", "-e", js], timeout=3)
+            subprocess.check_output(["node", "-e", js], timeout=3)
         )
         require(values == [t[1] for t in truth.values()], "oracle disagreement")
 

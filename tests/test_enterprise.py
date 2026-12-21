@@ -431,9 +431,13 @@ class ConsoleTest(unittest.TestCase):
 
         from werkzeug.serving import make_server
 
-        from tests.test_model_ui import CHROME, sync_playwright
+        from scripts.browser_support import (
+            CHROMIUM_AVAILABLE,
+            launch_chromium,
+            sync_playwright,
+        )
 
-        if not (CHROME and sync_playwright):
+        if not (CHROMIUM_AVAILABLE and sync_playwright):
             self.skipTest("Chrome and Playwright required")
         with tempfile.TemporaryDirectory() as tmp:
             server = make_server("127.0.0.1", 0, lambda e, s: [])
@@ -444,7 +448,7 @@ class ConsoleTest(unittest.TestCase):
             worker.start()
             try:
                 with sync_playwright() as pw:
-                    b = pw.chromium.launch(executable_path=CHROME)
+                    b = launch_chromium(pw)
                     page = b.new_page()
                     page.set_default_timeout(4500)
                     page.goto(f"http://127.0.0.1:{server.server_port}/advanced")

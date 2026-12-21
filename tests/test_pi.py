@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+import sys
 import tempfile
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -12,9 +13,11 @@ import pi_harness as pi
 from dashboard import reviewer
 from dashboard.jobs import Queue
 from tests.project import SyntheticProject
+from tests.prerequisites import requires_linux_worker
 
 
 class PiTest(SyntheticProject):
+    @requires_linux_worker
     def test_sandbox(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -35,6 +38,7 @@ class PiTest(SyntheticProject):
             ]
             subprocess.run(probe, env={"PATH": "/usr/bin"}, check=True, timeout=10)
 
+    @requires_linux_worker
     def simulate(self, search_path, *, limit=20, glob=None, cancel=False, edit=False):
         """Use the real Pi process. Neither the key file nor a hosted model is used."""
         seen = []
@@ -172,7 +176,7 @@ class PiTest(SyntheticProject):
 
     def test_cancel_active_process_waits_for_exit(self):
         stop = reviewer.ReviewStop()
-        proc = stop.launch(["/usr/bin/sleep", "20"], {})
+        proc = stop.launch([sys.executable, "-c", "import time; time.sleep(20)"], {})
         self.addCleanup(stop.finish)
         stop.set()
         self.assertIsNotNone(proc.poll())

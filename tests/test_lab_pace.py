@@ -11,8 +11,10 @@ from unittest.mock import patch
 import pi_harness as pi
 from lab import engine
 from tests.project import SyntheticProject
+from tests.prerequisites import requires_linux_worker
 
 
+@requires_linux_worker
 class PaceTest(SyntheticProject):
     def test_timing_and_retry_metadata(self):
         timestamps, requests, replies = [], [], []

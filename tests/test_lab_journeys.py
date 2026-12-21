@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from lab import cases, engine, journeys
+from tests.prerequisites import requires_jdk
 
 
 class JourneysTest(unittest.TestCase):
@@ -30,6 +31,7 @@ class JourneysTest(unittest.TestCase):
                 hashes.add(entry["digest"])
         self.assertEqual(len(hashes), len(journeys.JOURNEYS) * 2)
 
+    @requires_jdk
     def test_lifecycle(self):
         f = journeys.JOURNEYS[0]
         self.assertEqual(f.expected(3, 100, 2), 235)

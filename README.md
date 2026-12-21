@@ -6,7 +6,7 @@ Review a collection of Git repositories for functional bugs with [Pi](https://gi
 
 ## Start on a work computer
 
-**MacBook or Linux server?** Start with the [platform checklist and remote access instructions](docs/INSTALL.md). You need Git and Python 3.12 with venv. The demo uses two example repositories. You can try it without Codex, credentials or a model.
+**On macOS or Linux**, start with Git and Python 3.12 with venv. On a Mac with Homebrew you can install both with `brew install git python@3.12`. The demo needs no model, credentials, Node, Java or Codex. See the [platform checklist](docs/INSTALL.md) for offline kits and remote access.
 
 ```sh
 git clone https://github.com/steveseguin/trace-pi-lab.git
@@ -16,9 +16,24 @@ cd trace-pi-lab
 
 Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and nine planned assignments. Choose **Coverage → Audit coverage**, then open **Manual review** to see a source prompt. Stop the demo with Ctrl+C.
 
-1. For your own projects, run `./setup.sh --manual /work/apps --all-source --contracts`. Replace `/work/apps` with a single checkout or the parent directory of approved checkouts. For automatic reviews, follow [the Pi prerequisites](docs/INSTALL.md) and omit `--manual`.
-2. Run `./trace serve`. In **Setup & Pi**, inspect the approved files and settings before selecting **Build index & queues**. Open **Coverage** and audit the six queues. Preparation makes no model calls.
-3. Use **Manual review** with an approved chat or configure a local model, rebuild after settings changes and try one assignment in **Processing**. Use the [operator guide](docs/DASHBOARD.md) to monitor reviews and inspect evidence.
+### Review a project
+
+Replace the example path with a Git checkout. To include several projects, pass their parent directory and add `--repo name` for each one. Trace reads the committed snapshot at HEAD. Uncommitted edits stay out of the review.
+
+```sh
+./setup.sh --manual "$HOME/Code/my-project" --all-source --contracts
+./trace serve
+```
+
+1. In **Setup & Pi**, inspect the draft file list and revisions. The broad `--all-source` option includes supported tests, scripts and configuration files. Remove anything outside your approved scope from `private/site.json`.
+2. Choose **Build index & queues**, then **Coverage → Audit coverage**. Both steps run locally without inference. Use **Manual review** to copy one prompt to an approved chat and save its JSON reply.
+3. Reopen the workspace with `./trace serve` or the practice example with `./trace demo`. Each has a separate database. For a new commit, [prepare a new inventory](docs/INSTALL.md#6-resume-update-and-troubleshoot).
+
+### Automate reviews on a Mac
+
+Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
+
+Bring your own local model server. In **Setup & Pi**, enter its exact model ID and loopback port, save and rebuild. The server must accept streaming requests at `/v1/chat/completions` and report token usage. Try one assignment in **Processing** before adding workers. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac workers run under your account with model tools disabled and no filesystem sandbox.
 
 ![Trace dashboard showing historical Apache results](docs/trace-dashboard.png)
 
@@ -80,6 +95,20 @@ Pi with a compact source map and checklist verified 9 of 12 assigned faults in a
 [309 measured assignments](results/README.md#overall-workload) include interrupted trials and diagnostics. [Replay the 75 executable examples](results/README.md#verify-reported-behavior-offline) with a JDK and no API access. See the [decision memo](docs/DECISION.md) for time limits, loop handling and a proposed next pilot.
 
 ## Development lab setup
+
+### Test the dashboard and worker on macOS
+
+From a checkout with `./install.sh` completed, run the following for the browser and loopback tests. No real model endpoint is needed.
+
+```sh
+.venv/bin/python -m pip install playwright
+.venv/bin/python -m playwright install --only-shell chromium
+TRACE_TEST_BROWSER=chromium .venv/bin/python -m unittest discover -s tests -v
+```
+
+The suite can also use Chrome in `/Applications`, `~/Applications` or on PATH. Set `TRACE_TEST_CHROME` to an explicit executable path if needed. The Mac suite skips Linux Bubblewrap tests. Java execution tests require a JDK and skip when none is installed. The [Mac qualification workflow](.github/workflows/mac-qualification.yml) also builds and reinstalls a native offline kit on Apple silicon and Intel.
+
+### Reproduce the Linux research runs
 
 These instructions are for reproducing the original research. For operator installation use [the work computer guide](docs/INSTALL.md).
 

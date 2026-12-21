@@ -11,12 +11,12 @@ from urllib.parse import urlsplit
 import pi_harness as pi
 from dashboard import server
 from dashboard.indexer import Index
+from scripts.browser_support import CHROMIUM_AVAILABLE, launch_chromium, sync_playwright
 from tests.project import SyntheticProject
 from tests.test_dashboard import sample_finding, wait_for
-from tests.test_model_ui import CHROME, sync_playwright
 
 
-@unittest.skipUnless(sync_playwright and CHROME, "Requires Playwright and Chrome")
+@unittest.skipUnless(sync_playwright and CHROMIUM_AVAILABLE, "Requires Playwright and Chrome")
 class BrowserSyncTest(SyntheticProject):
     def make_client(self, index, rev, db=":memory:"):
         with patch("dashboard.server.subprocess.check_output", return_value=rev):
@@ -53,7 +53,7 @@ class BrowserSyncTest(SyntheticProject):
         self.started, self.release = threading.Event(), threading.Event()
         self.client = self.make_client(self.index, "oldcode")
         pw = self.enterContext(sync_playwright())
-        self.browser = pw.chromium.launch(executable_path=CHROME)
+        self.browser = launch_chromium(pw)
         self.addCleanup(self.browser.close)
         self.browser_context = self.browser.new_context()
         self.browser_context.route("**/*", self.intercept)

@@ -12,8 +12,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pi_harness as pi
+from tests.prerequisites import requires_linux_worker
 
 
+@requires_linux_worker
 class ProbeTest(unittest.TestCase):
     def run_probe(self, status, *, stall=False, model=pi.DEFAULT):
         calls = []

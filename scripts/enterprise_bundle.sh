@@ -36,9 +36,16 @@ else
     pi=${PI_DIR:-$HOME/.local/lib/node_modules/@earendil-works/pi-coding-agent}
     fd=${FD_BIN:-$HOME/.local/bin/fd}
 fi
-test "$(node -p 'require(process.argv[1]).version' "$pi/package.json")" = '1.10.0'
+node_bin=/usr/bin/node
+copy_flags=-a
+if [[ $target == macos-* ]]; then
+    node_bin=$(.venv/bin/python -I lab/enterprise/node_runtime.py)
+    # Request copy-on-write clones when staging the runtime on APFS.
+    copy_flags=-ac
+fi
+test "$("$node_bin" -p 'require(process.argv[1]).version' "$pi/package.json")" = '1.10.0'
 mkdir "$kit/runtime/pi"
-cp -a "$pi/"{dist,node_modules,package.json,README.md} "$kit/runtime/pi/"
+cp "$copy_flags" "$pi/"{dist,node_modules,package.json,README.md} "$kit/runtime/pi/"
 if [[ -n ${PI_LICENSE:-} ]]; then
     cp "$PI_LICENSE" "$kit/runtime/pi/LICENSE"
 else

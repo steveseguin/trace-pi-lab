@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import shutil
 import tempfile
 import unittest
 from collections import defaultdict
@@ -11,6 +10,7 @@ from pathlib import Path
 from lab.enterprise import catalog, graph
 from scripts.contract_holdout import cases, verify
 from scripts.transfer_cases import export
+from tests.prerequisites import requires_jdk
 
 
 class ContractHoldout(unittest.TestCase):
@@ -79,9 +79,7 @@ class ContractHoldout(unittest.TestCase):
                 finally:
                     db.close()
 
-    @unittest.skipUnless(
-        shutil.which("java") and shutil.which("javac"), "JDK 17 required"
-    )
+    @requires_jdk
     def test_jvm_matches_python_oracles(self):
         records = verify()
         observed = {(r["name"], r["broken"]): r for r in records}

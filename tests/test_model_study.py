@@ -119,6 +119,7 @@ class ModelChecks(unittest.TestCase):
             gen = refresh(db, ROOT, m)["generation"]
             self.assertFalse(linked_starts(db, gen))
 
+    @patch.object(engine, "DARWIN", False)  # Inspect Linux arguments without launching Pi.
     def test_luna_exclusively_routes_single_packet(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

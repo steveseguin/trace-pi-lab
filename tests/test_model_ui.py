@@ -1,22 +1,16 @@
 """Browser regression for model choice. All HTTP traffic stays in the test."""
 
-import shutil
 import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import pi_harness as pi
-
-try:
-    from playwright.sync_api import sync_playwright
-except ImportError:
-    sync_playwright = None
+from scripts.browser_support import CHROMIUM_AVAILABLE, launch_chromium, sync_playwright
 
 STATIC = Path(__file__).resolve().parents[1] / "dashboard/static"
-CHROME = shutil.which("google-chrome") or shutil.which("chromium")
 
 
-@unittest.skipUnless(sync_playwright and CHROME, "Requires Playwright and Chrome")
+@unittest.skipUnless(sync_playwright and CHROMIUM_AVAILABLE, "Requires Playwright and Chrome")
 class ModelUITest(unittest.TestCase):
     def test_old_glm_default_and_later_explicit_choice(self):
         submitted = []
@@ -52,7 +46,7 @@ class ModelUITest(unittest.TestCase):
             return route.abort()
 
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=CHROME)
+            browser = launch_chromium(pw)
             page = browser.new_page()
             page.set_default_timeout(4000)
             page.route("**/*", serve)

@@ -12,8 +12,10 @@ import pi_harness as pi
 from lab.engine import trial
 from lab.skill import MOUNT
 from tests.project import SyntheticProject
+from tests.prerequisites import requires_linux_worker
 
 
+@requires_linux_worker
 class ExplicitSkillTest(SyntheticProject):
     def test_explicit_skill_is_discoverable_with_only_read_tools(self):
         seen = []

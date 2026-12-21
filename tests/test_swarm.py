@@ -217,7 +217,7 @@ class WorkerTest(unittest.TestCase):
                 self.assertEqual(
                     json.loads(
                         subprocess.check_output(
-                            ["/usr/bin/node", "-e", code], timeout=5
+                            ["node", "-e", code], timeout=5
                         )
                     ),
                     [actual(x, bad) for x in domain],

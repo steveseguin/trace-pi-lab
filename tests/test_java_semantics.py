@@ -1,12 +1,12 @@
 """Only compile fixed test fixtures. The probe interpreter never runs project code."""
 
-import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from lab.enterprise.java_values import MAX, MIN, Machine, Unsupported
+from tests.prerequisites import requires_jdk
 from tests.test_probes import sample
 
 
@@ -100,7 +100,7 @@ class JavaSemantics(unittest.TestCase):
             with self.assertRaises(Unsupported):
                 Machine([sample(body)], []).run([0, 1])
 
-    @unittest.skipUnless(shutil.which("javac") and shutil.which("java"), "requires JDK")
+    @requires_jdk
     def test_java_oracle(self):
         # All expressions and inputs are fixed here, independent of inspected files.
         exprs = [

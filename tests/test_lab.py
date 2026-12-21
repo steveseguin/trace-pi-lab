@@ -13,6 +13,7 @@ import pi_harness as pi
 from lab import cases, engine
 from lab.run import PROFILES, evaluate, schedule
 from tests.project import SyntheticProject
+from tests.prerequisites import requires_jdk, requires_linux_worker
 
 
 class LabTest(unittest.TestCase):
@@ -38,6 +39,7 @@ class LabTest(unittest.TestCase):
         self.assertEqual(engine.category("429 slow down"), "rate")
         self.assertEqual(engine.category("402 payment required"), "quota")
 
+    @requires_jdk
     def test_counterexamples_execute_not_just_match_a_label(self):
         with tempfile.TemporaryDirectory() as d:
             work = Path(d)
@@ -102,6 +104,7 @@ class LabTest(unittest.TestCase):
             self.assertEqual(len(changed), 1, flow.name)
 
 
+@requires_linux_worker
 class TransportTest(SyntheticProject):
     def test_installed_pi_enforces_model_config_and_stops_loop(self):
         seen = []

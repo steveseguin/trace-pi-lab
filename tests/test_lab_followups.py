@@ -9,9 +9,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 from lab import journeys, report, run, variants
+from tests.prerequisites import requires_jdk
 
 
 class FollowupTest(unittest.TestCase):
+    @requires_jdk
     def test_quote_resolves_off_by_one_without_replacing_score(self):
         flow = journeys.JOURNEYS[0]
         with tempfile.TemporaryDirectory() as d:
@@ -36,6 +38,7 @@ class FollowupTest(unittest.TestCase):
             self.assertFalse(raw["verified"])
             self.assertFalse(extra["usedProbe"])
 
+    @requires_jdk
     def test_complete_observation_pair(self):
         seen = []
 
@@ -78,8 +81,10 @@ class FollowupTest(unittest.TestCase):
             patch.object(run, "PRIVATE", Path(d)),
             patch.dict(run.STAGES, journey=journeys.JOURNEYS[:1]),
             patch.object(run, "trial", local_trial),
+            patch.object(run, "subprocess") as commands,
             patch.object(time, "sleep"),
         ):
+            commands.check_output.return_value = "1.10.0"
             self.assertEqual(run.run(args, time.time() + 100), "complete")
             self.assertEqual(run.run(args, time.time() + 100), "complete")
             folder = Path(d) / args.run

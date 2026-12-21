@@ -7,6 +7,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 from contextlib import contextmanager
@@ -14,6 +15,11 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from playwright.sync_api import expect, sync_playwright
+
+if __package__:
+    from .browser_support import BROWSER, CHROME
+else:
+    from browser_support import BROWSER, CHROME
 
 
 def invoke(root, *args, ok=True):
@@ -60,29 +66,31 @@ def check_guides(kit):
 
 def check(kit):
     check_guides(kit)
-    chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    engine = os.environ.get("TRACE_TEST_BROWSER")
-    if not engine and not chrome:
-        raise RuntimeError("Put google-chrome or chromium on PATH")
+    if not BROWSER and not CHROME:
+        raise RuntimeError(
+            "Install Chrome or use TRACE_TEST_BROWSER=chromium with Playwright."
+        )
     with (
         tempfile.TemporaryDirectory(prefix="Trace first run ") as temp,
         sync_playwright() as pw,
     ):
         root = Path(temp) / "Trace kit"
-        shutil.copytree(
-            kit,
-            root,
-            symlinks=True,
-            ignore=shutil.ignore_patterns(".venv", "private", "__pycache__"),
-        )
+        # Avoid a second full copy of Pi on APFS. Keep the kit and the
+        # disposable workspace independent, including file permissions.
+        ignore = [".venv", "private", "__pycache__"]
+        if sys.platform == "darwin":
+            ignore.append("runtime")
+        shutil.copytree(kit, root, symlinks=True, ignore=shutil.ignore_patterns(*ignore))
+        if sys.platform == "darwin":
+            invoke(root, "/bin/cp", "-ac", kit.resolve() / "runtime", root / "runtime")
         os.environ["HOME"] = str(Path(temp) / "fresh-home")
         Path.home().mkdir()
         os.environ["PIP_NO_INDEX"] = "1"
         errors = []
         browser = (
-            pw[engine].launch()
-            if engine
-            else pw.chromium.launch(executable_path=chrome)
+            pw[BROWSER].launch()
+            if BROWSER
+            else pw.chromium.launch(executable_path=CHROME)
         )
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         page.on("pageerror", lambda e: errors.append(str(e)))

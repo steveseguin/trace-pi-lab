@@ -14,7 +14,7 @@ from lab.enterprise import campaign, sweep, web
 from lab.enterprise.catalog import connect, refresh
 from lab.enterprise.operations import Operations
 from lab.enterprise.runner import coordinator
-from tests.test_model_ui import CHROME, sync_playwright
+from scripts.browser_support import CHROMIUM_AVAILABLE, launch_chromium, sync_playwright
 
 
 class ManualReviewTests(unittest.TestCase):
@@ -104,7 +104,7 @@ class ManualReviewTests(unittest.TestCase):
         self.assertIn("changed", self.post("answer", 400, **opts)["error"])
         self.assertEqual(campaign.apply(self.conn)["states"], {"pending": 9})
 
-    @unittest.skipUnless(CHROME and sync_playwright, "Chrome and Playwright required")
+    @unittest.skipUnless(CHROMIUM_AVAILABLE and sync_playwright, "Chrome and Playwright required")
     def test_browser_copy_correct_save_inspect_and_continue(self):
         from playwright.sync_api import expect
 
@@ -117,7 +117,7 @@ class ManualReviewTests(unittest.TestCase):
         self.addCleanup(worker.join, 5)
         self.addCleanup(server.shutdown)
         pw = self.enterContext(sync_playwright())
-        browser = pw.chromium.launch(executable_path=CHROME)
+        browser = launch_chromium(pw)
         self.addCleanup(browser.close)
         page = browser.new_page(permissions=["clipboard-read", "clipboard-write"])
         page.set_default_timeout(5000)
