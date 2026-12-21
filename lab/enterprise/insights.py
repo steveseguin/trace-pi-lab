@@ -239,16 +239,44 @@ SCORE_FIELDS = (
 )
 
 
-def _scorecard(rows):
+# Older automatic receipts were all produced by Pi. Keep manual entries separate
+# even if an imported response contains extraneous worker metadata.
+WORKER = """case when json_extract(r.result,'$.manual') is 1 then 'manual'
+            when json_extract(r.result,'$.metrics.worker')='direct' then 'direct'
+            else 'pi' end"""
+CHECK_FIELDS = (
+    "checkSupports",
+    "checkRejects",
+    "checkUncertain",
+    "checkIncomplete",
+    "supportedConfirmed",
+    "supportedDismissed",
+    "rejectedConfirmed",
+    "rejectedDismissed",
+)
+
+
+def _scorecard(rows, *, by_worker=False):
     """Weight rates by counts across generations, including those outside history."""
     groups = {}
+    seen = set()
     for row in rows:
         if row.get("manual"):
             continue
-        key = (row["provider"], row["model"], row["effort"])
+        key = (
+            row["provider"],
+            row["model"],
+            row["effort"],
+            row["worker"] if by_worker else None,
+        )
         totals = groups.setdefault(key, Counter())
-        totals["inventories"] += row.get("inventories", 1)
-        for name in SCORE_FIELDS:
+        # A model can use Pi and direct workers on the very same inventory.
+        if "generation" not in row:
+            totals["inventories"] += row.get("inventories", 1)
+        elif (key, row["generation"]) not in seen:
+            totals["inventories"] += 1
+            seen.add((key, row["generation"]))
+        for name in SCORE_FIELDS + (CHECK_FIELDS if by_worker else ()):
             if row.get(name) is not None:
                 totals[name] += row[name]
         if row.get("lastCompletedAt"):
@@ -259,16 +287,17 @@ def _scorecard(rows):
         {
             "provider": provider,
             "model": model,
+            **({"worker": worker} if by_worker else {}),
             "effort": effort,
             **stats,
             **_rates(stats),
         }
-        for (provider, model, effort), stats in groups.items()
+        for (provider, model, effort, worker), stats in groups.items()
     ]
 
 
 def _usage(conn, plans, tables, profile):
-    """One pass over recorded attempts. Separate operator imports from Pi."""
+    """Separate discovery, checker and manual receipts without rewriting old ledgers."""
     buckets = {}
     if not plans:
         return []
@@ -277,10 +306,11 @@ def _usage(conn, plans, tables, profile):
         if table not in tables:
             continue
         checking = table == "sweep_checks"
+        checker = "json_extract(r.result,'$.checker')" if checking else "null"
         cur = conn.cursor()
         cur.row_factory = sqlite3.Row
         for row in cur.execute(
-            f"""select json_extract(result,'$.manual') is 1 as manual,
+            f"""select {WORKER} as worker, {checker} as checker,
                 count(*) as attempts,
                 coalesce(sum(json_extract(result,'$.metrics.tokens')),0) as tokens,
                 sum(json_extract(result,'$.metrics.inputTokens')) as inputTokens,
@@ -321,10 +351,10 @@ def _usage(conn, plans, tables, profile):
                 sum(json_extract(result,'$.metrics.resources.cpuSeconds')) as cpu,
                 max(json_extract(result,'$.metrics.resources.peakPssMiB')) as peakPssMiB,
                 max(json_extract(result,'$.metrics.resources.peakRssMiB')) as peakRssMiB
-                from {table} where plan in ({marks}) group by 1""",
+                from {table} r where plan in ({marks}) group by 1,2""",
             plans,
         ):
-            bucket = buckets.setdefault(row["manual"], Counter())
+            bucket = buckets.setdefault((row["worker"], row["checker"]), Counter())
             bucket.update(
                 attempts=row["attempts"],
                 tokens=row["tokens"],
@@ -375,27 +405,60 @@ def _usage(conn, plans, tables, profile):
             for metric in ("peakPssMiB", "peakRssMiB"):
                 if row[metric] is not None:
                     bucket[metric] = max(bucket[metric], row[metric])
+        if checking:
+            # Compare individual advisory votes with the latest independent
+            # disposition. No check can label its own claim or change coverage.
+            disposition = (
+                """(select d.status from finding_decisions d
+                where d.plan=r.plan and d.job=r.job and d.attempt=j.tries and d.claim=c.key
+                order by d.version desc limit 1)"""
+                if "finding_decisions" in tables
+                else "null"
+            )
+            for worker, override, verdict, decision, n in conn.execute(
+                f"""select {WORKER}, {checker}, json_extract(c.value, '$.verdict'),
+                    {disposition}, count(*) from sweep_checks r join sweep_jobs j using(plan,job)
+                    left join json_each(r.result, '$.checks') c
+                    where r.plan in ({marks}) group by 1,2,3,4""",
+                plans,
+            ):
+                bucket = buckets[worker, override]
+                field = {
+                    "bug": "checkSupports",
+                    "clean": "checkRejects",
+                    "uncertain": "checkUncertain",
+                }.get(verdict, "checkIncomplete")
+                bucket[field] += n
+                if verdict in ("bug", "clean") and decision in (
+                    "confirmed",
+                    "dismissed",
+                ):
+                    prefix = "supported" if verdict == "bug" else "rejected"
+                    bucket[prefix + decision.title()] += n
         # Historical reviews predate price capture. Only price complete meters.
         if (
             profile.get("provider") == "openai"
             and profile.get("model") in pricing.RATES
         ):
-            for (encoded,) in conn.execute(
-                f"""select json_extract(result,'$.metrics') from {table} where plan in ({marks})
+            for worker, override, encoded in conn.execute(
+                f"""select {WORKER}, {checker}, json_extract(result,'$.metrics') from {table} r where plan in ({marks})
                     and json_extract(result,'$.manual') is not 1 and json_extract(result,'$.metered')=1
                     and json_extract(result,'$.metrics.pricingAsOf') is null""",
                 plans,
             ):
-                cost = pricing.recorded(profile, json.loads(encoded or "{}"))
+                cost = pricing.recorded(
+                    json.loads(override) if override else profile,
+                    json.loads(encoded or "{}"),
+                )
                 if cost is not None:
-                    buckets[0]["estimatedNanoUsd"] += cost
-                    buckets[0]["priced"] += 1
+                    buckets[worker, override]["estimatedNanoUsd"] += cost
+                    buckets[worker, override]["priced"] += 1
     if (
         "review_controls" in tables
         and conn.execute("select 1 from review_controls limit 1").fetchone()
     ):
-        for manual, label, count, flagged, abstained in conn.execute(
-            f"""select json_extract(r.result,'$.manual') is 1, c.status,
+        for worker, label, count, flagged, abstained in conn.execute(
+            f"""select {WORKER}, c.status,
                 sum(j.state in ('clean','bug')), sum(j.state='bug'), sum(j.state='uncertain')
                 from sweep_results r join sweep_jobs j using(plan,job)
                 join sweep_plans p on p.id=j.plan join files f on f.gen=p.gen and f.path=j.path
@@ -407,14 +470,14 @@ def _usage(conn, plans, tables, profile):
                 group by 1,2""",
             plans,
         ):
-            buckets[manual]["abstentions"] += abstained
+            buckets[worker, None]["abstentions"] += abstained
             if label == "clean":
-                buckets[manual].update(controls=count, falsePositives=flagged)
+                buckets[worker, None].update(controls=count, falsePositives=flagged)
             else:
-                buckets[manual].update(faults=count, flaggedFaults=flagged)
+                buckets[worker, None].update(faults=count, flaggedFaults=flagged)
     if "finding_decisions" in tables:
-        for manual, status, count, locations in conn.execute(
-            f"""select json_extract(r.result,'$.manual') is 1, d.status, count(*),
+        for worker, status, count, locations in conn.execute(
+            f"""select {WORKER}, d.status, count(*),
                 count(distinct json_array(j.path,
                   json_extract(r.result,'$.findings[' || d.claim || '].line')))
                 from finding_decisions d join sweep_results r using(plan,job,attempt)
@@ -426,20 +489,26 @@ def _usage(conn, plans, tables, profile):
                 group by 1,2""",
             plans,
         ):
-            if manual in buckets and status in ("confirmed", "dismissed"):
-                buckets[manual][status] += count
+            if (worker, None) in buckets and status in ("confirmed", "dismissed"):
+                buckets[worker, None][status] += count
                 if status == "confirmed":
-                    buckets[manual]["confirmedLocations"] = locations
+                    buckets[worker, None]["confirmedLocations"] = locations
     rows = []
-    for manual, stats in sorted(buckets.items()):
+    for (worker, override), stats in sorted(
+        buckets.items(),
+        key=lambda pair: (pair[0][0] == "manual", pair[0][0], pair[0][1] or ""),
+    ):
+        manual = worker == "manual"
         cpu = stats.pop("cpu", None)
         rows.append(
             {
                 "cpuSeconds": round(cpu, 3) if cpu is not None else None,
                 "peakPssMiB": stats.pop("peakPssMiB", None),
                 "peakRssMiB": stats.pop("peakRssMiB", None),
-                "manual": bool(manual),
-                **_identity(profile, manual),
+                "manual": manual,
+                "worker": worker,
+                **{k: stats[k] for k in CHECK_FIELDS},
+                **_identity(json.loads(override) if override else profile, manual),
                 "confirmed": stats["confirmed"],
                 "confirmedLocations": stats["confirmedLocations"],
                 "dismissed": stats["dismissed"],
@@ -460,6 +529,7 @@ def snapshot(conn, generation=None):
             "queues": [],
             "history": [],
             "scorecard": [],
+            "workerScorecard": [],
             "pricingAsOf": pricing.AS_OF,
             "models": [],
             "reference": REFERENCE,
@@ -494,7 +564,7 @@ def snapshot(conn, generation=None):
             models = _usage(
                 conn, [q["plan"] for q in queues if q["prepared"]], tables, profile
             )
-            all_rows.extend(models)
+            all_rows.extend(dict(m, generation=key) for m in models)
             if not recent:
                 continue
             inventory = _inventory(config, json.loads(metrics))
@@ -546,6 +616,7 @@ def snapshot(conn, generation=None):
                 result["totals"]["answered"] += answered
                 result["totals"]["outstanding"] += total - answered
         result["scorecard"] = _scorecard(all_rows)
+        result["workerScorecard"] = _scorecard(all_rows, by_worker=True)
         return result
 
 
@@ -559,6 +630,11 @@ def _attempt(number, value, profile):
     )
     return {
         "attempt": number,
+        "worker": "manual"
+        if manual
+        else "direct"
+        if metrics.get("worker") == "direct"
+        else "pi",
         "verdict": value["verdict"],
         "manual": manual,
         **_identity(profile, manual),
@@ -628,7 +704,10 @@ def _record(conn, tables, config, queue, job):
         ):
             value = json.loads(encoded)
             checks.append(
-                {**_attempt(number, value, profile), "checks": value.get("checks", [])}
+                {
+                    **_attempt(number, value, value.get("checker", profile)),
+                    "checks": value.get("checks", []),
+                }
             )
     if queue["scope"] == "links":
         edge = json.loads(
@@ -675,6 +754,8 @@ def records(
     generation=None,
     search="",
     by="",
+    checker="",
+    effort="",
 ):
     """Bounded keyset page. Pass next back as after with the same filters."""
     filters = {
@@ -683,12 +764,31 @@ def records(
         "ledger": "1",
         "activity": "state!='pending'",
     }
+    signals = {
+        "supported": "bug",
+        "rejected": "clean",
+        "undecided": "uncertain",
+        "unchecked": None,
+    }
     decision = kind in ("open", "confirmed", "dismissed")
+    if isinstance(kind, str) and kind in signals:
+        filters[kind] = filters["findings"]
     require(
         isinstance(kind, str) and (decision or kind in filters), "unknown ledger filter"
     )
     require(isinstance(search, str) and len(search) <= 512, "Invalid path search.")
-    require(by in ("", "manual", "model"), "Invalid reviewer.")
+    require(
+        by in ("", "manual", "model", "direct", "pi", "direct-check", "pi-check"),
+        "Invalid reviewer.",
+    )
+    require(
+        isinstance(checker, str)
+        and len(checker) <= 200
+        and isinstance(effort, str)
+        and len(effort) <= 20
+        and (not (checker or effort) or (checker and by.endswith("-check"))),
+        "Select a check worker to filter by checker model.",
+    )
     require(type(count) is int and 1 <= count <= 100, "page size must be 1 to 100")
     require(type(after) is int and 0 <= after < 2**53, "invalid cursor")
     with _reading(conn):
@@ -700,11 +800,52 @@ def records(
         if search:
             conditions.append("instr(lower(j.path),lower(?))>0")
             params.append(search)
-        if by:
-            conditions.append("""exists(select 1 from sweep_results r
-                where r.plan=j.plan and r.job=j.job and r.attempt=j.tries
-                and (json_extract(r.result,'$.manual') is 1)=?)""")
-            params.append(by == "manual")
+        if kind == "unchecked" and "sweep_checks" in tables:
+            conditions.append(
+                "not exists(select 1 from sweep_checks c where c.plan=j.plan and c.job=j.job)"
+            )
+        signal = signals.get(kind)
+        if signal or by.endswith("-check"):
+            if "sweep_checks" not in tables:
+                conditions.append("0")
+            else:
+                # Match the vote and reviewer on the same attempt. A manual
+                # retry may have superseded an incomplete check by another worker.
+                match = ["r.plan=j.plan", "r.job=j.job"]
+                votes = ""
+                if signal:
+                    votes = "left join json_each(r.result,'$.checks') v"
+                    match.append("""r.attempt=(select max(x.attempt) from sweep_checks x
+                        where x.plan=r.plan and x.job=r.job)""")
+                    match.append(
+                        "coalesce(json_extract(v.value,'$.verdict'),'uncertain')=?"
+                    )
+                    params.append(signal)
+                if by.endswith("-check"):
+                    match.append(f"{WORKER}=?")
+                    params.append(by.removesuffix("-check"))
+                if checker and gen:
+                    base = conn.execute(
+                        """select json_extract(manifest,'$.profile.model'),
+                           json_extract(manifest,'$.profile.effort') from builds where id=?""",
+                        (gen,),
+                    ).fetchone()
+                    match.append("""coalesce(json_extract(r.result,'$.checker.model'),?)=?
+                        and coalesce(json_extract(r.result,'$.checker.effort'),?,'')=?""")
+                    params.extend((base[0], checker, base[1], effort))
+                conditions.append(
+                    f"""exists(select 1 from sweep_checks r {votes} where {" and ".join(match)})"""
+                )
+        if by and not by.endswith("-check"):
+            condition = (
+                "json_extract(r.result,'$.manual') is not 1"
+                if by == "model"
+                else f"{WORKER}=?"
+            )
+            conditions.append(f"""exists(select 1 from sweep_results r
+                where r.plan=j.plan and r.job=j.job and r.attempt=j.tries and {condition})""")
+            if by != "model":
+                params.append(by)
         if decision and "finding_decisions" in tables:
             # Keep the full assignment, including claims with other decisions.
             conditions.append("""exists(select 1 from sweep_results r,
@@ -726,7 +867,7 @@ def records(
             start = 2 + (after - offset) // width
             for job in conn.execute(
                 f"""select job,path,first,last,state,tries from sweep_jobs j
-                    where plan=? and job>=? and {' and '.join(conditions)} order by job limit ?""",
+                    where plan=? and job>=? and {" and ".join(conditions)} order by job limit ?""",
                 (queue["plan"], start, *params, count + 1),
             ):
                 cursor = (job[0] - 1) * width + offset

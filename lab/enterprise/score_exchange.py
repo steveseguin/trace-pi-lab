@@ -7,7 +7,7 @@ import re
 import sqlite3
 import tempfile
 from contextlib import closing
-from datetime import date, datetime, UTC
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from lab.v2.index import require
@@ -59,7 +59,7 @@ def _check_row(row):
         and isinstance(model, str)
         and re.fullmatch(r"[\w][\w.:-]*(?:/[\w][\w.:-]*)?", model, re.ASCII)
         and len(model) <= 200
-        and not re.search(r"sk-|nvapi-|ghp_|github_pat_|://", model, re.I),
+        and not re.search(r"sk-|nvapi-|ghp_|github_pat_|://", model, re.IGNORECASE),
         "Check the provider, effort and model ID. Share only public model names.",
     )
     for name in FIELDS:
@@ -363,6 +363,8 @@ def command(db, *, all_sources, export_file, import_file, publish, forget, check
         with closing(sqlite3.connect(":memory:")) if empty else reader(db) as conn:
             data = insights.snapshot(conn)
             result = {k: data[k] for k in ("pricingAsOf", "scorecard")}
+            if not all_sources:
+                result["workerScorecard"] = data["workerScorecard"]
             if all_sources:
                 sharing = library(conn, data["scorecard"])
                 result.update(

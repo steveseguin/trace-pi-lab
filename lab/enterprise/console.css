@@ -1051,6 +1051,38 @@ dialog::backdrop {
   margin: 16px 0;
 }
 
+@media (max-width: 650px) {
+  #scores table, #scores tbody, #scores tr {
+    display: block;
+  }
+  #scores thead {
+    width: 1px;
+    left: 0;
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+  }
+  #scores td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    text-align: right;
+  }
+  #scores td:first-child {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-top: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  #scores td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+  }
+}
+
 #score-selector {
   margin: 15px 0;
 }

@@ -189,8 +189,29 @@ function switchView() {
 function selectedInventory(id) {
   return report.history.find((h) => h.generation === ($(id).value || report.generation));
 }
+function checkFilter(m, models) {
+  const worker = m.worker + "-check";
+  if (!models.some((other) => other !== m && other.worker === m.worker && other.checks))
+    return worker;
+  return JSON.stringify([worker, m.model, m.effort || ""]);
+}
 function populateQueues() {
-  const queues = selectedInventory("result-gen")?.queues || [];
+  const inventory = selectedInventory("result-gen");
+  const queues = inventory?.queues || [];
+  const reviewer = $("result-by");
+  const selected = reviewer.value;
+  for (const option of reviewer.querySelectorAll("[data-checker]")) option.remove();
+  for (const m of inventory?.models || []) {
+    if (!m.checks || !m.worker) continue;
+    const value = checkFilter(m, inventory.models);
+    if (!value.startsWith("[")) continue;
+    const option = new Option("Check · " + modelName(m), value);
+    option.dataset.checker = m.model;
+    option.dataset.effort = m.effort || "";
+    option.dataset.worker = m.worker + "-check";
+    reviewer.add(option);
+  }
+  if ([...reviewer.options].some((o) => o.value === selected)) reviewer.value = selected;
   const old = $("queue").value;
   set(
     "queue",
@@ -208,7 +229,8 @@ function selectResults(generation, kind, plan = "") {
   $("result-by").value = "";
 }
 function modelName(m) {
-  return m.model + (m.effort ? " · " + m.effort : "");
+  const worker = { direct: "Direct API", pi: "Pi" }[m.worker];
+  return m.model + (m.effort ? " · " + m.effort : "") + (worker ? " · " + worker : "");
 }
 function stats() {
   scorecard();
@@ -425,7 +447,9 @@ function stats() {
             "Inspect →",
             () => {
               selectResults(h.generation, m.candidates ? "findings" : "activity");
-              $("result-by").value = m.manual ? "manual" : "model";
+              $("result-by").value = m.manual ? "manual"
+                : m.worker && m.checks && !m.reviewAttempts ? checkFilter(m, h.models)
+                : m.worker || "model";
               location.hash = "results";
             },
             "queue-link",
@@ -461,7 +485,7 @@ function stats() {
           table(
             ["Model", "Input", "Cache read", "Cache write", "Output", "Reasoning", "Unmetered"],
             models.map((m) => [
-              m.model,
+              modelName(m),
               ...[
                 m.inputTokens,
                 m.cached,
@@ -473,7 +497,7 @@ function stats() {
             ]),
           ),
           para(
-            "Pi reports cache reads and writes separately from input. Reasoning is part of output. An asterisk marks partial totals. Missing values appear as a dash.",
+            "Cache reads and writes are reported separately from input. Reasoning is part of output. An asterisk marks partial totals. Missing values appear as a dash.",
           ),
         ]),
   );
@@ -494,7 +518,7 @@ function stats() {
             "Peak PSS (MiB)",
           ],
           models.map((m) => [
-            m.model,
+            modelName(m),
             m.provider,
             fmt(m.attempts),
             fmt(m.checks),
@@ -891,9 +915,11 @@ function inspect(item) {
     for (const field of ["trigger", "expected", "actual", "impact", "test"])
       if (f[field]) parts.push(node("b", cap(field)), para(f[field]));
     if (f.line) parts.push(source(item.path, f.line, gen, "Cited line"));
-    const reviews = item.checks.map((x) => x.checks[i]).filter(Boolean);
-    for (const review of reviews)
-      parts.push(para("Reviewer check · " + review.verdict + " · " + review.reason));
+    for (const attempt of item.checks) {
+      const review = attempt.checks[i];
+      if (review)
+        parts.push(para("Reviewer check · " + modelName(attempt) + " · " + review.verdict + " · " + review.reason));
+    }
     if (!report.example) parts.push(decisionEditor(item, i));
   }
   if (
@@ -984,12 +1010,16 @@ async function records(reset = true) {
     offset = 0;
   }
   const id = ++pageId;
+  const reviewer = $("result-by").selectedOptions[0];
   const params = {
     kind: $("kind").value,
     plan: $("queue").value,
     after: offset,
     search: $("result-search").value,
-    by: $("result-by").value,
+    by: reviewer?.dataset.worker || $("result-by").value,
+    ...(reviewer?.dataset.checker
+      ? { checker: reviewer.dataset.checker, effort: reviewer.dataset.effort }
+      : {}),
     generation: $("result-gen").value || report.generation || "",
   };
   // Never display or export rows from a previous filter while a new request

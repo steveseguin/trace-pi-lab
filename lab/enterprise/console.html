@@ -289,6 +289,10 @@
                 <option value="open">Open claims</option>
                 <option value="confirmed">Confirmed claims</option>
                 <option value="dismissed">Dismissed claims</option>
+                <option value="supported">Check supports a claim</option>
+                <option value="rejected">Check disputes a claim</option>
+                <option value="undecided">Check uncertain or incomplete</option>
+                <option value="unchecked">No second review</option>
                 <option value="gaps">Unanswered assignments</option>
                 <option value="activity">Attempted assignments</option>
                 <option value="ledger">All assignments</option>
@@ -299,6 +303,10 @@
               <select id="result-by" aria-label="Reviewer">
                 <option value="">All reviewers</option>
                 <option value="model">Model</option>
+                <option value="direct">Direct API review</option>
+                <option value="pi">Pi review</option>
+                <option value="direct-check">Direct API check</option>
+                <option value="pi-check">Pi check</option>
                 <option value="manual">Manual</option>
               </select>
               <input
@@ -469,7 +477,7 @@
           <h2>Reviews by model</h2>
           <div id="model-compare"></div>
           <p>
-            Each row covers one model in one recent inventory. Flagged assignments can contain
+            Each row covers one model and worker in a recent inventory. Flagged assignments can contain
             several claims. Operators confirm or dismiss claims. Sites count distinct confirmed file
             and line pairs, so repeated passes at one line count once.
           </p>

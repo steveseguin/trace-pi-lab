@@ -24,6 +24,51 @@ def tasks(db, plan, count, retry):
     ).fetchall()
 
 
+# Automatic checks are limited to previously metered model claims. Never send
+# manually entered claims or a previous check through unattended follow-ups.
+PENDING = """
+    from sweep_jobs j join sweep_results r on r.plan=j.plan and r.job=j.job and r.attempt=j.tries
+    where j.plan=? and j.job>? and j.state='bug'
+      and json_extract(r.result,'$.manual') is not 1 and json_extract(r.result,'$.metered')=1
+      and not exists(select 1 from sweep_checks c where c.plan=j.plan and c.job=j.job)
+      and exists(select 1 from json_each(r.result,'$.findings') f
+        where coalesce((select d.status from finding_decisions d
+          where d.plan=j.plan and d.job=j.job and d.attempt=j.tries and d.claim=f.key
+          order by d.version desc limit 1),'open')='open')
+"""
+
+
+def pending(db, plan):
+    """Page over unchecked flags in stable order without holding a write cursor."""
+    after = 0
+    while True:
+        rows = db.execute(
+            "select j.*,r.result as claims,0 as checks "
+            + PENDING
+            + " order by j.job limit 128",
+            (plan, after),
+        ).fetchall()
+        if not rows:
+            return
+        yield from rows
+        after = rows[-1]["job"]
+
+
+def eligible(db, job):
+    """Recheck the latest decisions under the write lock immediately before admission."""
+    return (
+        db.execute(
+            "select 1 " + PENDING + " and j.job=? and j.tries=?",
+            (job["plan"], job["job"] - 1, job["job"], job["tries"]),
+        ).fetchone()
+        is not None
+    )
+
+
+def pending_count(db, plan):
+    return db.execute("select count(*) " + PENDING, (plan, 0)).fetchone()[0]
+
+
 def render(db, gen, job):
     from .sweep import link_prompt, source
 

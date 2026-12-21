@@ -89,6 +89,58 @@ class OperatorBrowserTest(unittest.TestCase):
             ],
         }
 
+    def test_second_reviews_inspect_one_checker_on_a_shared_worker(self):
+        from lab.enterprise import campaign, catalog
+        from scripts.transfer_cases import export
+
+        p, expect = self.page, self.expect
+        root = self.config.parent
+        db = catalog.connect(root / "test.db")
+        self.addCleanup(db.close)
+        config = export(root, {"a/a.js": "let x = 1;", "b/b.js": "let y = 2;"}, "demo")
+        mini = "gpt-4o-mini-2024-07-18"
+        config["profile"] = {"provider": "openai", "model": mini, "effort": "default"}
+        catalog.refresh(db, root, config)
+        self.release.set()
+
+        def review(work, prompt, deadline, budget, **options):
+            if not prompt.startswith("Countercheck each"):
+                return self.trial(work, prompt, deadline, budget, **options)
+            verdict = "bug" if options["model"] == mini else "clean"
+            return {"tokens": 50, "turns": 1, "httpResponses": 1, "status": "ok"}, {
+                "verdict": verdict,
+                "checks": [{"verdict": verdict, "reason": "Synthetic reply."}],
+            }
+
+        opts = {
+            "live": True,
+            "hosted": True,
+            "trial": review,
+            "check_count": 1,
+            "review_pass": "connected",
+        }
+        campaign.apply(
+            db, count=3, check_model="gpt-6-luna", check_effort="low", **opts
+        )
+        campaign.apply(db, count=1, **opts)
+        p.reload()
+        p.click('nav a[href="#models"]')
+        p.get_by_role("button", name="Second reviews").click()
+        expect(p.locator("#scores tbody tr")).to_have_count(2)
+        p.set_viewport_size({"width": 375, "height": 780})
+        self.assertTrue(
+            p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        )
+        p.locator("#model-compare tr", has_text="gpt-6-luna").locator("button").click()
+        expect(p.locator("#records .record")).to_have_count(1)
+        p.select_option("#kind", "supported")
+        expect(p.locator("#records .record")).to_have_count(0)
+        p.select_option("#kind", "rejected")
+        p.locator("#records .record").click()
+        expect(p.locator("#details")).to_contain_text("Reviewer check · gpt-6-luna")
+        expect(p.locator("#details")).to_contain_text(mini)
+        self.assertFalse(self.errors)
+
     def test_imported_finding_to_blind_review_and_grade(self):
         p, expect = self.page, self.expect
         p.click('nav a[href="#setup"]')
@@ -285,6 +337,7 @@ class OperatorBrowserTest(unittest.TestCase):
 
     def test_score_sharing_and_archived_studies(self):
         from contextlib import closing
+
         from lab.enterprise import catalog
         from tests.test_score_exchange import seed
 
@@ -376,6 +429,7 @@ class OperatorBrowserTest(unittest.TestCase):
 
     def test_source_explorer_same_prompt_and_local_decisions(self):
         from contextlib import closing
+
         from lab.enterprise import catalog, sweep
         from scripts.transfer_cases import export
 
@@ -472,6 +526,7 @@ class OperatorBrowserTest(unittest.TestCase):
 
     def test_guide_search_review_and_markdown(self):
         from contextlib import closing
+
         from lab.enterprise import catalog, guide, sweep
         from tests.test_guide import NOTE, PATH, ROOT
 
@@ -482,9 +537,9 @@ class OperatorBrowserTest(unittest.TestCase):
         observed = "Receiver listens for events. <img src=x>"
 
         def trial(*args, **kwargs):
-            return dict(tokens=45, turns=1, httpResponses=1, status="ok"), dict(
-                documentation=dict(NOTE, observed=observed)
-            )
+            return {"tokens": 45, "turns": 1, "httpResponses": 1, "status": "ok"}, {
+                "documentation": dict(NOTE, observed=observed)
+            }
 
         with closing(catalog.connect(self.config.parent / "test.db")) as db:
             gen = catalog.refresh(db, ROOT, config)["generation"]

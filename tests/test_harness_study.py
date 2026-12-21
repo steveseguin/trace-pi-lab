@@ -1,5 +1,6 @@
 """Exercise the matched comparison and evidence retrieval without paid calls."""
 
+import csv
 import hashlib
 import json
 import tempfile
@@ -189,6 +190,40 @@ class PublishedComparisonTests(unittest.TestCase):
         self.assertEqual(
             (enriched["detected"], enriched["faults"], enriched["flags"]), (10, 12, 0)
         )
+
+    def test_campaign_pilot_pairs_and_costs(self):
+        from scripts import harness_report
+
+        with (harness_report.FOLDER / "campaign.csv").open() as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows), 98)
+        self.assertEqual(sum(int(r["tokens"]) for r in rows), 83125)
+        self.assertEqual(sum(int(r["nanoUsd"]) for r in rows), 15476050)
+        for model, found, flags in (("luna", 12, 0), ("mini", 5, 9)):
+            group = [r for r in rows if r["discovery"] == model]
+            scans = [r for r in group if r["stage"] == "discovery"]
+            self.assertEqual(len(scans), 24)
+            self.assertEqual(sum(r["decision"] == "confirmed" for r in scans), found)
+            self.assertEqual(
+                sum(r["expected"] == "clean" and r["verdict"] == "bug" for r in scans),
+                flags,
+            )
+            cases = {r["case"]: r["decision"] for r in scans if r["verdict"] == "bug"}
+            for checker in ["luna", "mini"] if model == "mini" else ["luna"]:
+                checks = [
+                    r for r in group if r["stage"] == "check" and r["model"] == checker
+                ]
+                self.assertEqual(len(checks), len(cases))
+                self.assertEqual({r["case"]: r["decision"] for r in checks}, cases)
+                backed = [r for r in checks if r["verdict"] == "bug"]
+                self.assertEqual(
+                    sum(r["expected"] == "clean" for r in backed),
+                    5 if checker == "mini" else 0,
+                )
+                self.assertEqual(
+                    sum(r["decision"] == "confirmed" for r in backed),
+                    3 if model == "mini" else 9,
+                )
 
     def test_module_controls_exercise_both_halves(self):
         import shutil

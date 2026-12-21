@@ -9,7 +9,7 @@ from pathlib import Path
 from lab import engine
 from lab.v2.index import digest, require
 
-from . import challenge, doc_notes
+from . import challenge, direct, doc_notes
 from .catalog import pin
 from .runner import coordinator
 from .runtime import require_worker
@@ -571,8 +571,9 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
             **options,
         )
     # Only a verified zero-token input rejection may precede the single generation.
-    billed = (metrics["tokens"] > 0 and metrics["httpResponses"] == metrics["turns"]
-              == 1 + metrics.get("rejectedRequests", 0))
+    billed = metrics["tokens"] > 0 and metrics["httpResponses"] == metrics[
+        "turns"
+    ] == 1 + metrics.get("rejectedRequests", 0)
     result = (
         validator(reply, job)
         if billed and metrics["status"] == "ok"
@@ -747,6 +748,7 @@ def dispatch(
     hosted,
     trial=engine.trial,
     countercheck=False,
+    check_profile=None,
     context=None,
     output_tokens=4096,
     schedule=None,
@@ -758,6 +760,18 @@ def dispatch(
     use_docs=False,
 ):
     profile = pin(db, gen)[1].get("profile", {})
+    checker = None
+    if check_profile is not None:
+        require(
+            countercheck
+            and replay is None
+            and profile.get("provider") == "openai"
+            and set(check_profile) == {"provider", "model", "effort"}
+            and check_profile["provider"] == "openai",
+            "invalid check profile",
+        )
+        if any(check_profile[k] != profile.get(k) for k in check_profile):
+            checker = profile = check_profile
     require(live, "configure a model and use --live")
     guard = guard or RunGuard()
     profiles = replay.profiles if replay else [profile]
@@ -794,7 +808,10 @@ def dispatch(
         require(schedule is not None, "replay requires an explicit schedule")
         make_prompt, store, review = replay.render, replay.save, replay.validate
     if schedule is not None:
-        require(context is None and not countercheck and not retry, "invalid schedule")
+        require(
+            context is None and not (countercheck and replay) and not retry,
+            "invalid schedule",
+        )
         queue = iter(schedule)
     elif context is not None:
         require(not countercheck and not retry, "context requires a separate follow-up")
@@ -851,6 +868,14 @@ def dispatch(
                         # Keep the prepared prompt for the next iteration.
                         if any(f.done() for f in pending):
                             break
+                        if (
+                            countercheck
+                            and schedule is not None
+                            and not challenge.eligible(db, scheduled)
+                        ):
+                            # An operator may have decided this claim during pacing.
+                            scheduled = prepared = None
+                            continue
                         # Read approval state under the claim lock so a retired note cannot slip into a waiting call.
                         if not countercheck and not replay:
                             suffix = doc_notes.supplement(
@@ -864,11 +889,19 @@ def dispatch(
                             if suffix:
                                 scheduled = dict(scheduled, doc_suffix=suffix)
                                 prepared += suffix
+                        selected_worker = (
+                            trials[scheduled["arm"]] if replay else trials[0]
+                        )
+                        reservation = {"verdict": "interrupted", "metered": False}
+                        if checker:
+                            reservation["checker"] = checker
+                        if selected_worker is direct.trial:
+                            reservation["metrics"] = {"worker": "direct"}
                         store(
                             db,
                             scheduled,
                             prepared,
-                            {"verdict": "interrupted", "metered": False},
+                            reservation,
                             True,
                         )
                 except Exception as exc:  # noqa: BLE001 - re-raised after draining
@@ -885,7 +918,7 @@ def dispatch(
                 pending[
                     pool.submit(
                         call,
-                        trials[job["arm"]] if replay else trials[0],
+                        selected_worker,
                         profiles[job["arm"]] if replay else profile,
                         prompt,
                         job,
@@ -896,6 +929,7 @@ def dispatch(
                 ] = (
                     job,
                     prompt,
+                    reservation,
                 )
             if not pending:
                 if delay:
@@ -909,15 +943,13 @@ def dispatch(
             for future in wait(
                 pending, timeout=delay, return_when=FIRST_COMPLETED
             ).done:
-                job, prompt = pending.pop(future)
+                job, prompt, reservation = pending.pop(future)
                 try:
                     result = future.result()
+                    if checker:
+                        result["checker"] = checker
                 except Exception as exc:  # noqa: BLE001 - preserve failed work and drain the worker pool
-                    result = {
-                        "verdict": "interrupted",
-                        "metered": False,
-                        "error": type(exc).__name__,
-                    }
+                    result = {**reservation, "error": type(exc).__name__}
                 spent += result.get("metrics", {}).get("tokens", 0)
                 store(db, job, prompt, result)
                 if observer:
@@ -1277,8 +1309,6 @@ def apply(
 ):
     require(1 <= count <= 100000 and after >= 0, "invalid region limit")
     if direct_worker:
-        from . import direct
-
         require(action in ("run", "challenge"), "--direct requires run or challenge")
         settings["trial"] = direct.trial
     gen, _ = pin(db)
@@ -1366,7 +1396,9 @@ def configure(sub):
         help="JSON file of supporting source ranges for uncertain regions",
     )
     p.add_argument(
-        "--direct", action="store_true", dest="direct_worker",
+        "--direct",
+        action="store_true",
+        dest="direct_worker",
         help="use the tool-free OpenAI worker instead of Pi for this run or challenge",
     )
     p.add_argument("--live", action="store_true")

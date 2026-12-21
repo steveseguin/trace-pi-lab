@@ -88,6 +88,7 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 ## Evidence and research
 
 - [Pi vs direct API and TypeScript evidence](results/harness-study/README.md) · [Interactive report](results/harness-study/index.html) · 666 metered calls. The direct worker saved 15.9% of summed worker time with identical requests. [Try an opt-in direct sweep](docs/WORKER-POOL.md#direct-openai-sweeps-and-javascript-evidence).
+- [Bounded campaigns and second reviews](docs/WORKER-POOL.md#bounded-campaigns-and-second-reviews) · [98-call pilot](results/harness-study/README.md#follow-up-campaign-pilot). Compare workers and give flagged assignments a second look under one shared budget.
 - [Guide A/B comparison across four affordable models](results/guide-study/README.md) · [Interactive report](results/guide-study/index.html) · 336 matched review calls on application code and generated controls.
 
 

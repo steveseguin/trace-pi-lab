@@ -1,6 +1,6 @@
 # Operating parallel Trace reviews
 
-For full coverage, use [Processing in the dashboard](DASHBOARD.md#3-run-one-assignment) or [the campaign CLI](WORK-COMPUTER.md#run-all-three-passes). This guide covers separate targeted runs with additional sampling and memory options. Their results do not advance the six campaign queues.
+For full coverage, use [Processing in the dashboard](DASHBOARD.md#3-run-one-assignment) or [the campaign CLI](WORK-COMPUTER.md#run-all-three-passes). The first examples below cover separate targeted runs with sampling and memory options. Their results do not advance the six campaign queues. [Bounded campaigns](#bounded-campaigns-and-second-reviews) use those queues directly.
 
 The enterprise runner uses one coordinator for a pinned inventory. It chooses the next start, prepares a bounded evidence packet and launches an isolated, tool-free Pi process for each inference. Workers have separate sessions. Only the coordinator writes the SQLite ledger. Parallelism increases the number of independent reviews in flight. It does not supply additional votes on a finding.
 
@@ -90,7 +90,7 @@ The checked model list is in lab/engine.py under PACKET_MODELS. Pinned GPT-4o mi
 
 ## Direct OpenAI sweeps and JavaScript evidence
 
-For an explicitly approved OpenAI inventory, add `--direct` to an individual `sweep run` or `sweep challenge` command. The default remains Pi. This flag applies only to that command. The direct worker uses a single Responses API request, a short functional review prompt, `store: false`, no tools and no automatic retries. It needs the Python environment and key setup above. It can run from a manual installation without a local Pi runtime. It cannot use NVIDIA, a local model or MCP. Model limits and the hosted allowlist are shared with Pi.
+For an explicitly approved OpenAI inventory, add `--direct` to a `sweep run`, `sweep challenge` or `campaign` command. The default remains Pi. This flag applies only to that command. The direct worker uses a single Responses API request, a short functional review prompt, `store: false`, no tools and no automatic retries. It needs the Python environment and key setup above. It can run from a manual installation without a local Pi runtime. It cannot use NVIDIA, a local model or MCP. Model limits and the hosted allowlist are shared with Pi.
 
 Use a **separate database** for comparisons. Resuming an existing pass with another worker continues pending regions and mixes workers in the model totals. The per-attempt ledger records `metrics.worker` as `direct` for direct requests. A missing meter stops admissions. Rejected, truncated or invalid answers stay incomplete. A direct packet already uses the short prompt, so it has no earlier conversation to compact and never drops source on overflow. The [paired worker and evidence study](../results/harness-study/README.md) includes timing, token counts, detection rates and false flags.
 
@@ -123,3 +123,33 @@ TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/direct.sqlite sweep 
 ```
 
 For a paired test, use `scripts.harness_study` from the source checkout. It copies the database into memory and stores results in a separate private folder. A dry run prints the planned workload. The script compares stock Pi, Pi using fixed instructions, and the direct worker. With `--module-target repo/src/file.ts` it instead compares direct reviews with and without additional evidence for that file.
+
+## Bounded campaigns and second reviews
+
+For a low-cost first pass, try direct GPT-6 Luna at low effort on the approved inventory above. Start with `--pass connected` to include both source and link assignments. Leave off `--pass` for all three passes. Without `--direct`, discovery uses Pi. Second reviews are off by default.
+
+**Preview without spending.** This prepares the queues and shows the count of eligible unchecked assignments. It assumes you initialized `private/direct.sqlite` above.
+
+```sh
+./trace --db private/direct.sqlite campaign --direct --pass connected \
+  --count 20 --check-count 4 --check-worker pi --workers 2 \
+  --seconds 300 --tokens 256000 --output-tokens 1700 --starts-per-minute 45
+```
+
+**Run one paid batch.** The example allows at most 20 attempts in total, including at most four advisory checks. It needs both Pi and the owner-only key file. Remove both `--check-count` and `--check-worker` for discovery alone.
+
+```sh
+TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/direct.sqlite campaign \
+  --direct --pass connected --live --allow-hosted \
+  --count 20 --check-count 4 --check-worker pi --workers 2 \
+  --seconds 300 --tokens 256000 --output-tokens 1700 --starts-per-minute 45
+./trace --db private/direct.sqlite scores
+./trace --db private/direct.sqlite sweep audit --pass connected
+./trace --db private/direct.sqlite sweep audit --pass connected --links
+```
+
+- Checks default to the discovery model and worker. For a Mini inventory, add `--check-model gpt-6-luna --check-effort low` to have Luna examine Mini's findings. Model overrides and the direct worker require an approved OpenAI inventory.
+- Each check reviews one previously metered automatic assignment with at least one open finding. It receives all findings in order and wider context. Operator labels stay private. Manual submissions, fully decided assignments and previously attempted checks are skipped, including interrupted checks.
+- The coordinator checks eligible backlog first, then runs discovery, optional `--recover-output` retries and any remaining checks. All stages share the start rate, token reservations, count, failure limit and deadline. If discovery fills the batch, the next invocation picks up unchecked flags first. Keep the check cap below the total count to leave room for discovery.
+- Inspect `batch.rounds`, `batch.checks`, `batch.stop` and `unchecked` before resuming. Each invocation gets a new budget. A missing meter stops new admissions. Resolve accounting gaps before spending more. No background schedule is installed.
+- In **Models → Second reviews**, compare the checker with later operator decisions. In **Results**, filter by the latest vote and open the evidence. Checks cannot close findings or increase coverage. The [campaign pilot](../results/harness-study/README.md#follow-up-campaign-pilot) shows why automatically hiding uncertain claims can lose real defects.

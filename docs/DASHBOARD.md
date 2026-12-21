@@ -146,6 +146,10 @@ Optionally select a cheaper profile with `--config PATH` for the same inventory.
 
 The **Model scorecard** updates when the six-queue ledger changes. It groups every saved inventory in this database by provider, model ID and effort. Reopening a decision, changing a control label or publishing a generation updates the totals. Earlier attempts remain in the ledger. Changing the active inventory leaves this history intact. Use distinct model IDs when changing the weights behind an endpoint.
 
+If you have direct API results, **This workspace · by worker** separates Pi and direct attempts, costs and timings for the same model. **This workspace** combines them by model. The local `scores` output includes both `workerScorecard` and `scorecard`. Shared score files retain the model totals. The workspace attributes findings to the original reviewer and check usage to the checker.
+
+After a [campaign with checks](WORKER-POOL.md#bounded-campaigns-and-second-reviews), choose **Results** and filter for support, dispute, uncertainty or no second review. The vote filters use the latest attempt and include the full assignment if any claim matches. Select a checker in the reviewer menu to narrow the results. Read its reason alongside the original finding and record your own evidence before confirming or dismissing it.
+
 | View | How to read it |
 | --- | --- |
 | Claims | Answered is the share of review attempts that returned a valid clean or flagged result. Retries count. Checks have their own count. Confirmation and dismissal rates use only claims with a final operator decision. See the counts below each rate. |
@@ -154,6 +158,7 @@ The **Model scorecard** updates when the six-queue ledger changes. It groups eve
 | Tokens | Fresh input, cache reads, cache writes and output for the selected sources. Reasoning is included in output. Unmetered calls may have additional costs. |
 | Reliability | Primary attempts that returned uncertain answers or failed to finish. Known causes include idle timeouts, rate limits, rejected output and unrecovered context limits. Interrupted or running work can lack a cause. |
 | Context limits | Measured shows the number of attempts that recorded context telemetry. Limit hits include recovered cases. Preflight shortening can prevent hits. Open a record for the exact status, window, peak turn and recovery. See [context limits and recovery](WORKER-POOL.md#context-limits-and-recovery). |
+| Second reviews | Available for local workspace data with checks. Each completed check can vote on several claims. Incomplete counts attempts with no usable votes. False support is dismissed claims among decided claims the checker supported. False rejection is confirmed claims among decided claims it disputed. Open claims and uncertain votes affect neither rate. |
 
 To measure false positives, independently test a representative set of clean and faulty source assignments, including ones where the model reported nothing. In **Results** choose **All assignments**, open the assignment, expand **Independent packet label**, choose **Clean** or **Faulty**, record the evidence and select **Save label**. Use **Unlabeled** to withdraw a label. This reference is shared across matching packet digests, file paths and pinned file content. It does not change the original answer, decision or coverage. A dismissed claim alone cannot establish that its entire assignment was clean. Scoring only flagged work creates selection bias. Repeated passes over one file are correlated.
 

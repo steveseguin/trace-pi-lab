@@ -60,7 +60,7 @@ def _matches(conn, generation, name, path, job, plan):
             continue
         other = sweep.plan_id(gen, False, name)
         row = conn.execute(
-            """select j.job,j.state,json_array_length(r.result,'$.findings') as candidates,
+            f"""select {insights.WORKER} as worker,j.job,j.state,json_array_length(r.result,'$.findings') as candidates,
                       json_extract(r.result,'$.metrics.tokens') as tokens,
                       json_extract(r.result,'$.manual') is 1 as manual,
                       json_extract(b.manifest,'$.profile') as profile

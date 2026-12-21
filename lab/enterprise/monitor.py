@@ -92,6 +92,8 @@ def pages(db, *, example=False):
                 generation=request.args.get("generation") or None,
                 search=request.args.get("search", ""),
                 by=request.args.get("by", ""),
+                checker=request.args.get("checker", ""),
+                effort=request.args.get("effort", ""),
             )
             if example:
                 for item in page["items"]:

@@ -17,7 +17,7 @@ function fraction(n, d) {
   );
 }
 function scorecard() {
-  const rows = scoreRows();
+  let rows = scoreRows();
   if (!rows.length) {
     set(
       "scores",
@@ -28,6 +28,9 @@ function scorecard() {
     return;
   }
   const kinds = ["Claims", "Controls", "Cost & speed", "Tokens", "Reliability", "Context limits"];
+  const local = !report.sharing || ["workspace", "workers"].includes($("score-source").value);
+  if (local && report.workerScorecard?.some(m => m.checks)) kinds.push("Second reviews");
+  if (!kinds.includes(scoreView)) scoreView = "Claims";
   const tabs = box(
     "flex score-tabs",
     ...kinds.map((k) => {
@@ -53,7 +56,18 @@ function scorecard() {
       ),
     );
   let head, fields, help;
-  if (scoreView === "Claims") {
+  if (scoreView === "Second reviews") {
+    rows = report.workerScorecard.filter((m) => m.checks);
+    head = ["Calls", "Supports", "Disputes", "Uncertain", "Incomplete", "False support", "False rejection"];
+    fields = (m) => [
+      fmt(m.checks), fmt(m.checkSupports), fmt(m.checkRejects), fmt(m.checkUncertain),
+      fmt(m.checkIncomplete),
+      fraction(m.supportedDismissed, m.supportedDismissed + m.supportedConfirmed),
+      fraction(m.rejectedConfirmed, m.rejectedConfirmed + m.rejectedDismissed),
+    ];
+    help =
+      "Per checker and worker. Votes count individual claims. Incomplete counts calls without a usable vote. False support measures how often an operator dismissed a claim the checker backed. False rejection measures how often an operator confirmed a claim the checker disputed. Both use decided claims only. Checks never change decisions.";
+  } else if (scoreView === "Claims") {
     head = ["Answered", "Claims", "Open", "Confirmed", "Dismissed", "Checks"];
     fields = (m) => [
       fraction(m.answered, m.reviewAttempts),
@@ -157,15 +171,13 @@ function scorecard() {
     help =
       "Limit hits include recovered overflows. Compactions include shortened system instructions and Pi summaries. Preflight shortening can prevent a hit. Measured counts attempts with context telemetry. Older attempts have no context history.";
   }
-  set(
-    "scores",
-    tabs,
-    table(
-      ["Model", ...head],
-      rows.map((m) => [names(m), ...fields(m)]),
-    ),
-    para(help),
+  const results = table(
+    ["Model", ...head],
+    rows.map((m) => [names(m), ...fields(m)]),
   );
+  for (const cell of results.querySelectorAll("td:not(:first-child)"))
+    cell.dataset.label = head[cell.cellIndex - 1];
+  set("scores", tabs, results, para(help));
 }
 
 function renderArchive() {
@@ -241,10 +253,12 @@ function scoreRows() {
   if (!sharing) return report.scorecard;
   const { peers, combined, issues } = sharing;
   const select = $("score-source");
-  const last = select.value || (report.scorecard.length || !peers.length ? "workspace" : "all");
+  const split = report.workerScorecard?.some(m => m.worker === "direct");
+  const last = select.value || (split ? "workers" : report.scorecard.length || !peers.length ? "workspace" : "all");
   const count = peers.length + Number(report.scorecard.length > 0);
   const choices = [
     ["This workspace", "workspace"],
+    ...(split ? [["This workspace · by worker", "workers"]] : []),
     ["All sources (" + count + ")", "all"],
     ...peers.map((p) => [
       cap(p.location) + " · " + p.source.slice(0, 10) + " · v" + p.revision,
@@ -258,7 +272,8 @@ function scoreRows() {
     select.value = choices.some(([, v]) => v === last) ? last : "workspace";
   }
   const other = peers.find((p) => p.source === select.value);
-  const rows = other ? other.scorecard : select.value === "all" ? combined : report.scorecard;
+  const rows = other ? other.scorecard : select.value === "all" ? combined
+    : select.value === "workers" ? report.workerScorecard : report.scorecard;
   const attempts = rows.reduce((total, r) => total + r.attempts, 0);
   const tokens = rows.reduce((total, r) => total + r.tokens, 0);
   const unmetered = rows.reduce((total, r) => total + r.unmetered, 0);

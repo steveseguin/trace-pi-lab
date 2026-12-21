@@ -95,3 +95,26 @@ Audit and export the private claims offline. Review the trigger, actual and expe
 ```
 
 Use `--truth` only for generated controls. The audit rebuilds assignments from the pinned snapshot and checks complete metering, order, limits and hashes. It does not independently re-grade decisions. The working database and coverage history remain unchanged.
+
+## Follow-up campaign pilot
+
+**Separate from the 666 calls above.** [Download 98 metered calls](campaign.csv) · 83,125 tokens · estimated $0.01548. This pilot tested the [bounded campaign command](../../docs/WORKER-POOL.md#bounded-campaigns-and-second-reviews). Direct discovery used the same 12 faulty and 12 working JavaScript calculations per model. The assistant running the pilot graded shuffled findings against the reference calculations with model names hidden. A detection required the right mechanism. All attempts count here, including missing and uncertain answers. The dashboard's control rates use only answered assignments.
+
+| Direct discovery | Confirmed mechanisms | Working cases flagged | Claims confirmed / dismissed / open | Tokens | Estimated USD |
+|---|---:|---:|---:|---:|---:|
+| Luna low | 12/12 | 0/12 | 12 / 0 / 0 | 18,654 | 0.003910 |
+| GPT-4o mini | 5/12 | 9/12 | 5 / 12 / 2 | 15,796 | 0.003372 |
+
+Both models checked their own flagged assignments through Pi. Each contained one claim. For a paired comparison, we also gave Luna the exact 19 Mini reports through Pi. Source pins, original receipts, check prompt hashes and grades matched across the pair. We counted the 24 Mini discovery calls once. Check prompts excluded the grades.
+
+| Reporter → checker | Calls | Backed confirmed | Backed false alarms on working code | Supported / disputed / uncertain / incomplete | Tokens | Estimated USD |
+|---|---:|---:|---:|---:|---:|---:|
+| Luna → Luna | 12 | 9/12 | No alarms | 9 / 0 / 3 / 0 | 12,645 | 0.002154 |
+| Mini → Mini | 19 | 3/5 | 5/9 | 9 / 0 / 3 / 7 | 17,229 | 0.003053 |
+| Mini → Luna | 19 | 3/5 | 0/9 | 6 / 5 / 8 / 0 | 18,801 | 0.002987 |
+
+**Use a second review for triage.** On Mini's nine false alarms on working code, Luna disputed five and was uncertain on four. It also backed one dismissed claim on faulty code and both open claims. Requiring a supporting vote would hide two of Mini's five confirmed findings and three of Luna's twelve. Luna discovery alone cost less than Mini discovery with either set of checks. These are repeated small calculations. The results cannot establish field accuracy or an advantage from switching transports.
+
+**Reproduction.** Use the JavaScript inventory generator above. Initialize a fresh database per profile. Run `campaign --pass connected --direct --check-count 24 --check-worker pi --count 48 --workers 3 --tokens 300000 --output-tokens 1700 --starts-per-minute 90` with the [paid-run flags](../../docs/WORKER-POOL.md#bounded-campaigns-and-second-reviews) only on an approved inventory. For a paired rerun, save a SQLite backup after discovery and before checks. Run the two checks on separate copies with discovery exhausted, setting `--check-model gpt-6-luna --check-effort low` on one copy. The pilot's three completed queues admitted zero calls on resume. In the CSV, `case` is the assignment ID. The same `decision` follows each finding through all checks. For checks, `bug` means support and `clean` means dispute. Verify the published pairs and totals offline with `.venv/bin/python -m unittest tests.test_harness_study.PublishedComparisonTests.test_campaign_pilot_pairs_and_costs`.
+
+**Separate Ninja smoke test.** The connected pass used direct Luna low on nine pinned files and Pi Luna low on both flagged regions. It returned eight clean answers, two flags and one uncertain answer. The source audit verified all 11 review hashes and both check hashes. Accepted reviews covered 812 of 860 lines, leaving 48 unresolved. This measures static review coverage. The checker supported the previously reproduced zero-deletion bug in the circular buffer. The numeric HTML entity claim remained uncertain because the final display contract was unclear. These 13 calls used 30,454 tokens at an estimated $0.00537 and are outside both CSV files.
