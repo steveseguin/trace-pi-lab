@@ -202,128 +202,6 @@ function selectResults(generation, kind, plan = "") {
 function modelName(m) {
   return m.model + (m.effort ? " · " + m.effort : "");
 }
-let scoreView = "Claims";
-function money(value) {
-  if (value == null) return "—";
-  return value > 0 && value < 0.000001 ? "< $0.000001" : "$" + value.toFixed(6);
-}
-function fraction(n, d) {
-  return box(
-    "score-value",
-    node("b", percent(n, d)),
-    node("div", fmt(n) + " / " + fmt(d), "subtle"),
-  );
-}
-function scorecard() {
-  const rows = report.scorecard || [];
-  if (!rows.length) {
-    set("scores", empty("Automatic reviews appear here once Pi has run."));
-    return;
-  }
-  const kinds = ["Claims", "Controls", "Cost & speed", "Context limits"];
-  const tabs = box(
-    "flex score-tabs",
-    ...kinds.map((k) => {
-      const b = button(k, () => {
-        scoreView = k;
-        scorecard();
-      });
-      b.setAttribute("aria-pressed", k === scoreView);
-      return b;
-    }),
-  );
-  const names = (m) =>
-    box(
-      "",
-      node("b", modelName(m)),
-      node(
-        "div",
-        m.provider +
-          " · " +
-          fmt(m.inventories) +
-          (m.inventories === 1 ? " inventory" : " inventories"),
-        "subtle",
-      ),
-    );
-  let head, fields, help;
-  if (scoreView === "Claims") {
-    head = ["Answered", "Claims", "Open", "Confirmed", "Dismissed", "Checks"];
-    fields = (m) => [
-      fraction(m.answered, m.reviewAttempts),
-      fmt(m.candidates),
-      fmt(m.open),
-      fraction(m.confirmed, m.decided),
-      fraction(m.dismissed, m.decided),
-      fmt(m.checks),
-    ];
-    help =
-      "Answered covers clean or flagged reviews per attempt, including retries. Confirmation and dismissal rates use decided claims only. An open claim or a model check carries no vote.";
-  } else if (scoreView === "Controls") {
-    head = ["False positives", "Flagged faulty", "Missed faulty", "Uncertain"];
-    fields = (m) => [
-      fraction(m.falsePositives, m.controls),
-      fraction(m.flaggedFaults, m.faults),
-      fmt(m.faults - m.flaggedFaults),
-      fmt(m.abstentions),
-    ];
-    help =
-      "In assignment details, add an independent label to a source packet. False positives are flags on verified clean packets. Flagged faulty counts any flag on a known faulty packet. Check the individual claim to verify the cause. Uncertain answers appear separately and are excluded from both rates.";
-  } else if (scoreView === "Cost & speed") {
-    head = [
-      "Attempts",
-      "Tokens",
-      "Tokens / answer",
-      "Est. USD",
-      "Priced",
-      "Mean time",
-      "Output / s",
-    ];
-    fields = (m) => [
-      fmt(m.attempts),
-      fmt(m.tokens) + (m.unmetered ? " *" : ""),
-      m.tokensPerAnswer == null ? "—" : fmt(Math.round(m.tokensPerAnswer)),
-      money(m.estimatedUsd) + (m.priced && m.priced < m.attempts ? " *" : ""),
-      fmt(m.priced) + " / " + fmt(m.attempts),
-      m.meanSeconds == null ? "—" : fmt(m.meanSeconds) + " s",
-      m.outputTokensPerSecond == null ? "—" : m.outputTokensPerSecond.toFixed(1),
-    ];
-    help =
-      "Includes checks and retries. Time covers the whole worker attempt. Output tokens per second include reasoning and startup time. Estimates use OpenAI standard text rates with 30-minute writes, as recorded or dated " +
-      report.pricingAsOf +
-      " for older usage. A star marks partial totals. Missing prices appear as a dash.";
-  } else {
-    head = [
-      "Measured",
-      "Limit hits",
-      "Compactions",
-      "Short packets",
-      "Failures",
-      "Summary tokens",
-      "Output limits",
-    ];
-    fields = (m) => [
-      fmt(m.contextMeasured) + " / " + fmt(m.attempts),
-      fmt(m.contextLimitHits),
-      fmt(m.compactions),
-      fmt(m.compactPackets),
-      fmt(m.compactionFailures),
-      fmt(m.compactionTokens),
-      fmt(m.outputLimits),
-    ];
-    help =
-      "Limit hits include recovered overflows. Compactions include shortened system instructions and Pi summaries. Preflight shortening can prevent a hit. Measured counts attempts with context telemetry. Older attempts have no context history.";
-  }
-  set(
-    "scores",
-    tabs,
-    table(
-      ["Model", ...head],
-      rows.map((m) => [names(m), ...fields(m)]),
-    ),
-    para(help),
-  );
-}
-
 function stats() {
   scorecard();
   const { inventory: i, totals: t, queues, history } = report;
@@ -641,24 +519,7 @@ function stats() {
         )
       : empty("The first successful build will appear here."),
   );
-  const ref = report.reference;
-  set("reference-title", ref.title);
-  set(
-    "reference",
-    table(
-      ["Model", "Setting", "Detected", "Controls cleared", "Tokens", "Median"],
-      ref.rows.map((r) => [
-        r.model,
-        r.setting,
-        r.hits + "/4",
-        r.controls + "/4",
-        fmt(r.tokens),
-        r.medianSeconds + " s",
-      ]),
-    ),
-    para(ref.note),
-    node("code", ref.source),
-  );
+  renderArchive();
 }
 function renderJob() {
   const j = job,
@@ -1275,6 +1136,7 @@ async function control(action, body) {
   location.hash = "activity";
 }
 function init() {
+  initScores();
   document.querySelectorAll("nav a").forEach((a) => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
       path = document.createElementNS(svg.namespaceURI, "path");
@@ -1300,7 +1162,10 @@ function init() {
     await refresh(true);
   });
   $("export").onclick = () => {
-    if (report) download(report, "summary");
+    if (report) {
+      const { sharing, ...workspace } = report;
+      download(workspace, "summary");
+    }
   };
   $("page-export").onclick = () => {
     if (latestPage) download(latestPage, "records");

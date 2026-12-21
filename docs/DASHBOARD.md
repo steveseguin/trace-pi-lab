@@ -105,6 +105,8 @@ The **Model scorecard** updates when the six-queue ledger changes. It groups eve
 | Claims | Answered is the share of review attempts that returned a valid clean or flagged result. Retries count. Checks have their own count. Confirmation and dismissal rates use only claims with a final operator decision. See the counts below each rate. |
 | Controls | False-positive rate is flagged clean controls divided by all clean controls answered clean or flagged. Flagged faulty is the share of answered faulty controls that received any flag. A flag can concern another issue, so inspect the claim before crediting a detection. Uncertain answers are listed separately. |
 | Cost & speed | Token totals, elapsed time and estimates include checks and retries. Tokens per answer divides all reported tokens by answered reviews. It stays blank if any meter is missing. Output per second divides reported output tokens by the corresponding total worker time, including startup, network and reasoning. Parallel attempts can overlap. |
+| Tokens | Fresh input, cache reads, cache writes and output for the selected sources. Reasoning is included in output. Unmetered calls may have additional costs. |
+| Reliability | Primary attempts that returned uncertain answers or failed to finish. Known causes include idle timeouts, rate limits, rejected output and unrecovered context limits. Interrupted or running work can lack a cause. |
 | Context limits | Measured shows the number of attempts that recorded context telemetry. Limit hits include recovered cases. Preflight shortening can prevent hits. Open a record for the exact status, window, peak turn and recovery. See [context limits and recovery](WORKER-POOL.md#context-limits-and-recovery). |
 
 To measure false positives, independently test a representative set of clean and faulty source assignments, including ones where the model reported nothing. In **Results** choose **All assignments**, open the assignment, expand **Independent packet label**, choose **Clean** or **Faulty**, record the evidence and select **Save label**. Use **Unlabeled** to withdraw a label. This reference is shared across matching packet digests, file paths and pinned file content. It does not change the original answer, decision or coverage. A dismissed claim alone cannot establish that its entire assignment was clean. Scoring only flagged work creates selection bias. Repeated passes over one file are correlated.
@@ -135,6 +137,33 @@ Use **Export summary** or run the read-only command below. JSON rates range from
 The local **Explore the studies** links open offline snapshots of model settings, worker capacity, repeated passes and connected reviews. The usage shown in these snapshots is historical.
 
 For a comparison, keep source revisions, evidence settings, budgets and completed passes matched. Record the actual model version behind each endpoint. Compare independently verified unique causes, missed defects, false alarms and total tokens. The historical example uses four faulty Java contracts and four valid controls per model with given context. **Detected** counts exact input and output matches on faulty cases. **Controls cleared** counts correct rejections on valid cases. The historical table reports median duration, unlike the current table’s mean. They cannot tell you which model will independently find the most enterprise defects.
+
+### Share results between machines
+
+**This workspace** uses this database alone. **All sources** includes the latest accepted revision from each contributing workspace. Select a single source to inspect its results. The scorecard combines counts before computing rates. It never changes workspace coverage, local evidence or decisions. **Historical studies** keeps generated tasks and transfer experiments separate because their definitions of a hit and a control differ. A recorded timeout with missing usage provides no score or price.
+
+1. In **Models**, choose **Share scores**. Expand **Inspect shared JSON** and check the model IDs and totals before sharing. The preview contains a random source ID, revision, date, model profiles, aggregate counts, estimated cost and timing. No source text, findings, reviewer notes, prompts, file paths or credentials are included. The full **Export summary** file is a different format.
+2. Choose **Download scores** to transfer a snapshot yourself. On another machine, choose **Import scores**. Check the sender, model list and revision before accepting. Imports stay in the receiving database. Re-exporting it includes only locally run scores. Use **Sources → Remove import** to remove that copy.
+3. For a Git checkout, **Save to checkout** writes `results/scorecards/<source>.json`. Review, commit and push that file to share it. Another checkout reads the file after pulling. Select **Refresh** for an immediate update. The dashboard never runs Git or sends a review on its own. Offline kits omit shared score files by default.
+4. Repeat the export after new reviews or decision changes. A new revision replaces an older one. A duplicate contributes once. Conflicting files at the same revision are flagged and excluded until resolved. Remove an outdated manual import or republish from the authoritative workspace. A local workspace always uses its own live scores. Copies made before this feature may receive different IDs, so share from just one copy.
+
+The CLI supports both routes. Use the actual database path. The first group writes a shareable checkout file and verifies it locally. It does not commit anything.
+
+```sh
+./trace --db private/enterprise/trace.sqlite scores --publish
+./trace scores --check
+./trace --db private/enterprise/trace.sqlite scores --all
+```
+
+For file transfer, export to a new path. Run the import on the receiving installation.
+
+```sh
+./trace --db private/enterprise/trace.sqlite scores --export review-scores.json
+./trace --db private/other.sqlite scores --import review-scores.json
+./trace --db private/other.sqlite scores --all
+```
+
+Use `scores --forget SOURCE` with the full imported source ID to remove a manual import. The checkout file, if present, will still be read. The shared scorecard tracks the six automatic review queues. Inspect targeted investigations using **Targeted review → Status**. Keep original ledgers for local auditing and only import snapshots from trusted sources.
 
 ## Troubleshooting and CLI alternatives
 

@@ -12,7 +12,7 @@ from unittest.mock import patch
 from werkzeug.serving import make_server
 
 import pi_harness as pi
-from lab.enterprise import settings, web
+from lab.enterprise import score_exchange, settings, web
 from lab.enterprise.operations import Operations
 from scripts.browser_support import BROWSER, CHROME, sync_playwright
 
@@ -28,6 +28,7 @@ class OperatorBrowserTest(unittest.TestCase):
         self.calls = []
         self.release = threading.Event()
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(score_exchange, "SHARED", root / "checkout"))
         self.config = root / "inventory.json"
         example = pi.ROOT / "examples/enterprise"
         data = json.loads((example / "inventory.json").read_text())
@@ -234,6 +235,67 @@ class OperatorBrowserTest(unittest.TestCase):
         expect(p.locator("#run")).to_be_enabled()
         self.assertFalse(self.errors, self.errors)
         self.assertFalse(self.calls)
+
+    def test_score_sharing_and_archived_studies(self):
+        from contextlib import closing
+        from lab.enterprise import catalog
+        from tests.test_score_exchange import seed
+
+        p, expect = self.page, self.expect
+        root = self.config.parent
+        with closing(catalog.connect(root / "test.db")) as db:
+            seed(db, root)
+        with closing(catalog.connect(":memory:")) as peer:
+            seed(
+                peer,
+                root,
+                model="peer-model",
+                state="incomplete",
+                tokens=0,
+                reason="idle",
+            )
+            external = score_exchange.export(peer)
+        upload = root / "peer.json"
+        upload.write_text(score_exchange.encode(external))
+        p.goto(p.url.split("#")[0] + "#models")
+        p.reload()
+        expect(p.locator("#scores")).to_contain_text("trace-model")
+        p.click("#share-scores")
+        expect(p.locator("#details")).not_to_contain_text("private.ts")
+        with p.expect_download() as download:
+            p.get_by_role("button", name="Download scores").click()
+        doc = score_exchange.read(download.value.path())
+        p.get_by_role("button", name="Save to checkout").click()
+        expect(p.locator("#dialog-title")).to_have_text("Saved to checkout")
+        path = score_exchange.SHARED / (doc["source"] + ".json")
+        self.assertEqual(doc, score_exchange.read(path))
+        p.keyboard.press("Escape")
+        p.set_input_files("#score-file", upload)
+        p.get_by_role("button", name="Import this snapshot").click()
+        expect(p.locator("#score-source")).to_have_value("all")
+        expect(p.locator("#scores tbody tr")).to_have_count(2)
+        expect(p.locator("#score-scope")).to_contain_text(
+            "2 attempts · 100 reported tokens"
+        )
+        p.select_option("#score-source", external["source"])
+        p.get_by_role("button", name="Reliability").click()
+        expect(p.locator("#scores tbody tr").first.locator("td").nth(4)).to_have_text(
+            "1"
+        )
+        p.click("#manage-sources")
+        p.get_by_role("button", name=re.compile("^Remove import ")).click()
+        p.get_by_role("button", name="Remove import", exact=True).click()
+        expect(p.locator("#scores")).not_to_contain_text("peer-model")
+        p.locator("#archive summary").first.click()
+        expect(p.locator("#archive")).to_contain_text("792,777")
+        p.locator("#archive summary").nth(1).click()
+        expect(p.locator("#archive")).to_contain_text("75 s, 135 s")
+        p.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(
+            p.evaluate("document.documentElement.scrollWidth-innerWidth"), 0
+        )
+        self.assertFalse(self.calls)
+        self.assertFalse(self.errors)
 
     def test_source_explorer_same_prompt_and_local_decisions(self):
         from contextlib import closing

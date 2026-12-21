@@ -1050,3 +1050,33 @@ dialog::backdrop {
   color: var(--brand);
   margin: 16px 0;
 }
+
+#score-selector {
+  margin: 15px 0;
+}
+#score-warning {
+  color: #8a450a;
+}
+#sharing-actions {
+  gap: 7px;
+}
+#archive details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+#archive summary,
+.share-preview summary {
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+.share-preview pre {
+  padding: 12px;
+  max-height: 240px;
+  overflow: auto;
+  background: var(--faint);
+}
+#archive details[open] summary,
+.share-preview details {
+  margin: 12px 0;
+}

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request
 
-from . import decisions, manual_web, source_map
+from . import decisions, manual_web, source_map, score_exchange
 from .catalog import connect, pin
 from .monitor import pages, reader
 from .operations import Operations
@@ -66,6 +66,24 @@ def app_for(db, config, port):
     @app.get("/pulse")
     def pulse():
         return ops.snapshot()
+
+    @app.post("/scores/<action>")
+    def share(action):
+        data = request.get_json()
+        if not isinstance(data, dict):
+            abort(400)
+        with closing(connect(db)) as conn:
+            if action == "export":
+                return score_exchange.export(conn)
+            if action == "publish":
+                return score_exchange.export(conn, publish=True, expected=data)
+            if action == "forget":
+                return score_exchange.remove(conn, data.get("source"))
+            if action in ("preview", "import"):
+                doc = score_exchange.decode(data.get("text"))
+                change = score_exchange.receive(conn, doc, preview=action == "preview")
+                return {"action": change, "snapshot": doc}
+        abort(404)
 
     @app.get("/scope")
     def scope():

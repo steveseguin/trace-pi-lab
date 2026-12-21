@@ -152,6 +152,10 @@ create table if not exists review_controls(
  prompt text, blob text, path text, version integer, status text not null, note text not null,
  reviewed text not null default current_timestamp,
  primary key(prompt,blob,path,version)) without rowid;
+create table if not exists score_origin(
+ singleton integer primary key check(singleton=1), source text not null,
+ revision integer not null default 0, previous text);
+create table if not exists score_imports(source text primary key, snapshot text not null);
 """
 
 
@@ -165,6 +169,10 @@ def connect(db):
     conn.row_factory = sqlite3.Row
     conn.execute("pragma journal_mode=wal")
     conn.executescript(SCHEMA + GRAPH_SCHEMA)
+    # Copies and restores of an initialized database keep their identity.
+    if not conn.execute("select 1 from score_origin").fetchone():
+        with conn:
+            conn.execute("insert or ignore into score_origin(singleton,source) values(1,lower(hex(randomblob(16))))")
     return conn
 
 

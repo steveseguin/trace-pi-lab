@@ -6,6 +6,7 @@
     <title>Trace · Review workspace</title>
     <link rel="stylesheet" href="console.css" />
     <script src="explorer.js" defer></script>
+    <script src="scores.js" defer></script>
     <script src="console.js" defer></script>
   </head>
   <body>
@@ -344,9 +345,29 @@
       </section>
       <section id="models" hidden>
         <article>
-          <h2>Model scorecard</h2>
-          <p>All six review queues across every inventory in this database. Models are grouped by provider and effort. Manual answers are separate.</p>
+          <div class="spread">
+            <h2>Model scorecard</h2>
+            <div id="sharing-actions" class="flex" hidden>
+              <button id="manage-sources">Sources</button>
+              <button id="import-scores">Import scores</button>
+              <input type="file" hidden id="score-file" accept="application/json,.json" />
+              <button id="share-scores" class="primary">Share scores</button>
+            </div>
+          </div>
+          <div id="score-selector" class="flex" hidden>
+            <select id="score-source" aria-label="Score source"></select>
+            <span class="subtle" id="score-scope"></span>
+          </div>
+          <div id="score-warning" role="status"></div>
           <div id="scores"></div>
+        </article>
+        <article id="benchmarks">
+          <div class="spread">
+            <h2>Historical studies</h2>
+            <small>Separate from workspace scores</small>
+          </div>
+          <p>GLM Flash, Nemotron, Qwen and Luna · generated tests and interrupted requests</p>
+          <div id="archive"></div>
         </article>
         <article>
           <h2>Reviews by model</h2>
@@ -374,11 +395,6 @@
             Compare workload only when source pins, budgets and number of completed passes match.
             Each row represents a separate inventory.
           </p>
-        </article>
-        <article>
-          <small>Historical benchmark · separate from this workspace</small>
-          <h2 id="reference-title"></h2>
-          <div id="reference"></div>
         </article>
         <article hidden id="studies">
           <h2>Explore the studies</h2>

@@ -25,6 +25,7 @@ jobs:
           uname -sm
           ./install.sh --manual
           ./install.sh
+          ./trace scores --check
       - name: Build and reinstall the exact native kit
         run: |
           scripts/enterprise_bundle.sh

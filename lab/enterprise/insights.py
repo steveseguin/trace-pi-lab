@@ -17,6 +17,47 @@ from . import decisions, pricing, sweep
 # Small enough for the offline kit. test_insights checks each published number
 # against the lab's full experiment receipt. Never merge with an operator's data.
 REFERENCE = {
+    # Separate cohorts with incompatible denominators. Keep these small for
+    # offline installs. The receipt tests compare them to the checked-in runs.
+    "interruptions": [
+        {
+            "model": "z-ai/glm-5.3-flash",
+            "study": "Java contract tuning",
+            "idleSeconds": [70, 70],
+            "source": "results/model-study/glm",
+        },
+        {
+            "model": "z-ai/glm-5.3-flash",
+            "study": "Transfer",
+            "idleSeconds": [75, 135],
+            "source": "results/transfer",
+        },
+    ],
+    "connected": [
+        {
+            "model": "gpt-6-luna",
+            "targets": 16,
+            "exact": 16,
+            "alerts": 2,
+            "checkedTargets": 16,
+            "checkedExact": 16,
+            "checkedAlerts": 1,
+            "tokens": 260014,
+            "checkTokens": 128058,
+        },
+        {
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "targets": 16,
+            "exact": 12,
+            "alerts": 15,
+            "checkedTargets": 15,
+            "checkedExact": 11,
+            "checkedAlerts": 7,
+            "tokens": 497176,
+            "checkTokens": 295601,
+        },
+    ],
+    "connectedSource": "results/expand/summary.json",
     "title": "Generated Java contracts · 17 December 2026",
     "source": "results/model-study/summary.json",
     "note": (
@@ -136,6 +177,7 @@ def _rates(row):
     reviews = row["attempts"] - row["checks"]
     return {
         "reviewAttempts": reviews,
+        "unfinished": reviews - row["answered"] - row["uncertain"],
         "answerRate": _ratio(row["answered"], reviews),
         "decided": decided,
         "open": row["candidates"] - decided,
@@ -155,51 +197,58 @@ def _rates(row):
     }
 
 
+SCORE_FIELDS = (
+    "attempts",
+    "tokens",
+    "inputTokens",
+    "outputTokens",
+    "cached",
+    "cacheWriteTokens",
+    "reasoningTokens",
+    "unmetered",
+    "candidates",
+    "flagged",
+    "answered",
+    "checks",
+    "confirmed",
+    "dismissed",
+    "controls",
+    "falsePositives",
+    "faults",
+    "flaggedFaults",
+    "abstentions",
+    "seconds",
+    "timed",
+    "timedOutput",
+    "outputSeconds",
+    "priced",
+    "estimatedNanoUsd",
+    "contextLimitHits",
+    "compactions",
+    "compactionFailures",
+    "compactionTokens",
+    "contextMeasured",
+    "compactPackets",
+    "rejectedRequests",
+    "outputLimits",
+    "uncertain",
+    "timeouts",
+    "rateLimits",
+    "contextStops",
+    "invalidReplies",
+)
+
+
 def _scorecard(rows):
     """Weight rates by counts across generations, including those outside history."""
     groups = {}
     for row in rows:
-        if row["manual"]:
+        if row.get("manual"):
             continue
         key = (row["provider"], row["model"], row["effort"])
         totals = groups.setdefault(key, Counter())
-        totals["inventories"] += 1
-        for name in (
-            "attempts",
-            "tokens",
-            "inputTokens",
-            "outputTokens",
-            "cached",
-            "cacheWriteTokens",
-            "reasoningTokens",
-            "unmetered",
-            "candidates",
-            "flagged",
-            "answered",
-            "checks",
-            "confirmed",
-            "dismissed",
-            "controls",
-            "falsePositives",
-            "faults",
-            "flaggedFaults",
-            "abstentions",
-            "seconds",
-            "timed",
-            "timedOutput",
-            "outputSeconds",
-            "priced",
-            "estimatedNanoUsd",
-            "contextLimitHits",
-            "compactions",
-            "compactionFailures",
-            "compactionTokens",
-            "contextMeasured",
-            "compactPackets",
-            "rejectedRequests",
-            "outputLimits",
-            "uncertain",
-        ):
+        totals["inventories"] += row.get("inventories", 1)
+        for name in SCORE_FIELDS:
             if row.get(name) is not None:
                 totals[name] += row[name]
         if row.get("lastCompletedAt"):
@@ -249,6 +298,11 @@ def _usage(conn, plans, tables, profile):
                 sum(json_extract(result,'$.metrics.rejectedRequests')) as rejectedRequests,
                 sum(json_extract(result,'$.metrics.status')='length') as outputLimits,
                 sum(json_extract(result,'$.verdict')='uncertain') as uncertain,
+                sum(json_extract(result,'$.metrics.status') in ('timeout','idle')) as timeouts,
+                sum(json_extract(result,'$.metrics.status') in ('quota','rate')) as rateLimits,
+                sum(json_extract(result,'$.metrics.status')='context_limit') as contextStops,
+                sum(json_extract(result,'$.metrics.status')='format'
+                    or json_extract(result,'$.validation') is not null) as invalidReplies,
                 count(json_extract(result,'$.metrics.estimatedNanoUsd'))
                     filter(where json_extract(result,'$.metered')=1) as priced,
                 sum(json_extract(result,'$.metrics.estimatedNanoUsd'))
@@ -280,6 +334,10 @@ def _usage(conn, plans, tables, profile):
                 answered=0 if checking else row["answered"],
                 checks=row["attempts"] if checking else 0,
                 uncertain=0 if checking else row["uncertain"] or 0,
+                timeouts=0 if checking else row["timeouts"] or 0,
+                rateLimits=0 if checking else row["rateLimits"] or 0,
+                contextStops=0 if checking else row["contextStops"] or 0,
+                invalidReplies=0 if checking else row["invalidReplies"] or 0,
                 seconds=row["seconds"],
                 timed=row["timed"],
                 timedOutput=row["timedOutput"] or 0,

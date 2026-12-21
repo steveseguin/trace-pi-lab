@@ -113,12 +113,18 @@ class PublicStudyTest(SyntheticProject):
             self.addCleanup(app.extensions["queue"].db.close)
             client = app.test_client()
             self.assertTrue(client.get("/api/index").json["publicStudy"])
-            self.assertTrue(client.get("/enterprise/summary").json["example"])
+            summary = client.get("/enterprise/summary").json
+            self.assertTrue(summary["example"])
+            self.assertNotIn("sharing", summary)
             for route in (
                 "coverage-files",
                 "source-files",
                 "source-chunk",
                 "decision",
+                "scores/preview",
+                "scores/import",
+                "scores/export",
+                "scores/publish",
                 "settings",
                 "pulse",
                 "control/profile",

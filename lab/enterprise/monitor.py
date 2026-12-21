@@ -8,7 +8,7 @@ from pathlib import Path
 
 from flask import Blueprint, abort, request, send_from_directory
 
-from . import insights
+from . import insights, score_exchange
 
 ROOT = Path(__file__).parent
 
@@ -43,21 +43,32 @@ def pages(db, *, example=False):
     def explorer():
         return send_from_directory(ROOT, "explorer.js")
 
+    @bp.get("/scores.js")
+    def scores():
+        return send_from_directory(ROOT, "scores.js")
+
     @bp.get("/summary")
     def summary():
         # Cache unchanged results, including across polls from multiple tabs.
         # A WAL write, checkpoint or database replacement invalidates the entry.
         with lock:
             stamps = []
-            for file in (Path(db), Path(str(db) + "-wal")):
+            shared = [] if example else score_exchange.files()
+            for file in (Path(db), Path(str(db) + "-wal"), *shared):
                 try:
-                    info = file.stat()
-                    stamps.append((info.st_ino, info.st_mtime_ns, info.st_size))
-                except FileNotFoundError:
+                    info = file.lstat()
+                    stamps.append(
+                        (file.name, info.st_ino, info.st_mtime_ns, info.st_size)
+                    )
+                except OSError:
                     stamps.append(None)
             if stamps != cached.get("stamp"):
                 with reader(db) as conn:
                     data = insights.snapshot(conn)
+                    if not example:
+                        data["sharing"] = score_exchange.library(
+                            conn, data["scorecard"]
+                        )
                 cached.update(stamp=stamps, data={**data, "example": example})
             return cached["data"]
 

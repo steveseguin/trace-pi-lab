@@ -23,6 +23,10 @@ Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and 
 - **[Results](http://127.0.0.1:8732/#results)** lets you record the evidence for confirming, dismissing or reopening an individual claim. Trace preserves the original answer.
 - **[Models](http://127.0.0.1:8732/#models)** shows cumulative confirmation and dismissal rates, false positives on labeled controls, estimated cost, speed and context limits. Run `./trace --db private/enterprise/trace.sqlite scores` for JSON. See [how to read these numbers](docs/DASHBOARD.md#5-compare-models-fairly).
 
+### Share results across machines
+
+Open **Models → Share scores** to preview a compact file of model measurements. Choose **Save to checkout** and commit the reviewed file under [results/scorecards](results/scorecards/README.md). After a pull, **Models → All sources** includes each workspace once. Use `./trace scores --all` to read the combined totals without starting inference. Earlier GLM, Nemotron, Qwen and Luna experiments are listed separately under **Historical studies**.
+
 ### Review a project
 
 Replace the example path with a Git checkout. To include several projects, pass their parent directory and add `--repo name` for each one. Trace reads the committed snapshot at HEAD. Uncommitted edits stay out of the review.
