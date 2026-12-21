@@ -83,6 +83,15 @@ class OperationsTests(unittest.TestCase):
     def run_job(self, **opts):
         return self.ops.start("run", generation=self.gen, **{"live": True, **opts})
 
+    def test_implicit_local_profile_matches_dashboard_defaults(self):
+        self.cfg["profile"] = {"model": "basic"}
+        self.config.write_text(json.dumps(self.cfg))
+        self.ops.start("refresh")
+        self.gen = self.finished()["generation"]
+        self.run_job()
+        self.assertEqual(self.finished()["attempted"], 1)
+        self.assertEqual(self.calls[0][2]["local_port"], 8000)
+
     def test_preparation_and_audit_are_offline_and_recover_all_six_queues(self):
         self.ops.start("prepare", generation=self.gen)
         self.finished()

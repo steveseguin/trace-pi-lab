@@ -233,7 +233,10 @@ class Operations:
             "inventory differs from the index, refresh before reviewing",
         )
         profile = manifest.get("profile", {})
-        require(profile.get("provider") == "local", "dashboard inference is local only")
+        require(
+            profile.get("provider", "local") == "local",
+            "dashboard inference is local only",
+        )
         model = profile.get("model")
         require(
             isinstance(model, str) and model.strip(), "configure a local model first"

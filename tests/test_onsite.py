@@ -50,6 +50,16 @@ class OnsiteTests(unittest.TestCase):
     def collect(self, live=False):
         return review_batch(self.db, self.folder, live, 1, 64000, 120)
 
+    def test_manual_preview_and_collection_without_a_model_profile(self):
+        config = json.loads((ROOT / "inventory.json").read_text())
+        config["root"] = str(ROOT)
+        del config["profile"]
+        self.config.write_text(json.dumps(config))
+        preview(self.db, self.config, self.folder, 1, 40721)
+        self.assertEqual(self.collect()["verdicts"], {"pending": 1})
+        with self.assertRaisesRegex(ValueError, "model ID"):
+            self.collect(True)
+
     def test_manual(self):
         with patch("lab.enterprise.onsite.execute", side_effect=AssertionError):
             self.stage()

@@ -506,7 +506,7 @@ def validate(answer, job):
 
 def call(trial, profile, prompt, job, deadline, validator=validate, output_tokens=4096):
     model = profile["model"]
-    if profile["provider"] == "local":
+    if profile.get("provider", "local") == "local":
         options = {"local_port": profile.get("port", 8000)}
     elif profile["provider"] == "openai":
         options = {"luna_effort": profile["effort"]}
@@ -595,7 +595,7 @@ def dispatch(
     campaign_deadline=None,
 ):
     profile = pin(db, gen)[1].get("profile", {})
-    provider = profile.get("provider")
+    provider = profile.get("provider", "local")
     require(
         live and profile.get("model") and provider in ("local", "openai", "nvidia"),
         "configure a model and use --live",

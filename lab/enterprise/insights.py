@@ -171,7 +171,7 @@ def _usage(conn, plans, tables, profile):
                 "peakPssMiB": stats.pop("peakPssMiB", None),
                 "peakRssMiB": stats.pop("peakRssMiB", None),
                 "manual": bool(manual),
-                "provider": "manual" if manual else profile.get("provider", "unknown"),
+                "provider": "manual" if manual else profile.get("provider", "local"),
                 "model": "Manual submission"
                 if manual
                 else profile.get("model", "Unknown model"),
@@ -239,7 +239,7 @@ def snapshot(conn, generation=None):
                     "models": models,
                     "answered": sum(row["answered"] for row in models),
                     "model": profile.get("model") or "Unconfigured",
-                    "provider": profile.get("provider") or "Unknown",
+                    "provider": profile.get("provider", "local"),
                     "effort": profile.get("effort"),
                 }
             )

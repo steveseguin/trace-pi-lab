@@ -194,7 +194,7 @@ def preview(conn, config, folder, count, seed, focused=False, mapped=False):
     require(not folder.exists(), "use a new folder for each preview")
     c = json.loads(config.read_text())
     require(
-        c.get("profile", {}).get("provider") == "local",
+        c.get("profile", {}).get("provider", "local") == "local",
         "onsite requires a local profile",
     )
     build = refresh(conn, config.resolve().parent / c["root"], c)
@@ -269,8 +269,9 @@ def preview(conn, config, folder, count, seed, focused=False, mapped=False):
 def review_batch(conn, folder, live, workers, tokens, seconds):
     plan = json.loads((folder / "plan.json").read_text())
     gen, c = pin(conn)
+    profile = c.get("profile", {})
     require(
-        gen == plan["generation"] and c["profile"].get("provider") == "local",
+        gen == plan["generation"] and profile.get("provider", "local") == "local",
         "stale or nonlocal review plan",
     )
     rows = plan["rows"]
@@ -288,7 +289,7 @@ def review_batch(conn, folder, live, workers, tokens, seconds):
     require(0 < len(rows) <= 100000, "invalid batch size")
     if live:
         require(
-            c["profile"].get("model"), "set the approved local model ID before preview"
+            profile.get("model"), "set the approved local model ID before preview"
         )
     results = []
     # Recreate prompts from the pinned database before admitting any inference.
