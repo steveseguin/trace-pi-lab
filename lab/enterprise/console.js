@@ -229,7 +229,7 @@ function stats() {
     ],
     [
       "Reported tokens",
-      fmt(t.tokens),
+      tokenTotal(t),
       fmt(t.attempts) + " attempts · " + fmt(t.unmetered) + " unmetered",
     ],
   ];
@@ -406,7 +406,7 @@ function stats() {
       fmt(m.confirmed),
       fmt(m.confirmedLocations),
       fmt(m.dismissed),
-      m.manual ? "Unmetered" : fmt(m.tokens) + (m.unmetered ? " *" : ""),
+      tokenTotal(m),
       report.example
         ? ""
         : button(
@@ -487,7 +487,7 @@ function stats() {
             fmt(m.attempts),
             fmt(m.checks),
             fmt(m.candidates),
-            m.manual ? "Unmetered" : fmt(m.tokens),
+            tokenTotal(m),
             m.meanSeconds == null ? "—" : fmt(m.meanSeconds) + " s",
             fmt(m.cpuSeconds),
             fmt(m.peakRssMiB),

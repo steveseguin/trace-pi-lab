@@ -126,7 +126,7 @@ Use **Export summary** or run the read-only command below. JSON rates range from
 | Claims | Individual findings, including those later dismissed |
 | Confirmed and dismissed | Latest operator decisions per claim. A model countercheck cannot confirm a bug for you. |
 | Sites | Distinct confirmed file and line pairs per reviewer and inventory. Repeated claims on one line count once. One underlying cause can affect multiple sites. |
-| Tokens | Pi's reported total across review attempts and checks. An asterisk indicates incomplete accounting. Manual submissions are unmetered. |
+| Tokens | Pi's reported total across review attempts and checks. An asterisk marks a partial total. **Unmetered** means usage is unknown, including manual submissions and timeouts without a meter. A reported zero is shown as 0. |
 
 **Token breakdown** displays the input, cache read, cache write and output fields Pi returned. Reasoning tokens are a subset of output. Do not add them again. The estimate uses the [published OpenAI standard text rates](https://developers.openai.com/api/docs/pricing) captured on December 21, 2026 in [pricing.py](../lab/enterprise/pricing.py). New hosted attempts save the rate date and estimated cost in billionths of a US dollar. Older complete meters are priced on read. The calculation assumes 30-minute writes where priced and applies the long-context multiplier above 272,000 input tokens on the applicable profiles. It omits account credits, custom rates, regional premiums and other service tiers. Verify actual charges with the provider. Unknown prices and incomplete token breakdowns receive no estimate. The **Priced** column shows how many attempts contributed.
 

@@ -275,9 +275,13 @@ class OperatorBrowserTest(unittest.TestCase):
         expect(p.locator("#score-source")).to_have_value("all")
         expect(p.locator("#scores tbody tr")).to_have_count(2)
         expect(p.locator("#score-scope")).to_contain_text(
-            "2 attempts · 100 reported tokens"
+            "2 attempts · 100 reported tokens · 1 unmetered"
         )
         p.select_option("#score-source", external["source"])
+        expect(p.locator("#score-scope")).to_contain_text("Usage unmetered")
+        for view, column in (("Tokens", 1), ("Cost & speed", 2)):
+            p.get_by_role("button", name=view, exact=True).click()
+            expect(p.locator("#scores tbody td").nth(column)).to_have_text("Unmetered")
         p.get_by_role("button", name="Reliability").click()
         expect(p.locator("#scores tbody tr").first.locator("td").nth(4)).to_have_text(
             "1"

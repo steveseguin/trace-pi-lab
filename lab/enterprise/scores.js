@@ -1,6 +1,10 @@
 "use strict";
 
 let scoreView = "Claims";
+function tokenTotal({ attempts, unmetered, tokens, manual }) {
+  if (manual || (unmetered && unmetered === attempts && !tokens)) return "Unmetered";
+  return fmt(tokens) + (unmetered ? " *" : "");
+}
 function money(value) {
   if (value == null) return "—";
   return value > 0 && value < 0.000001 ? "< $0.000001" : "$" + value.toFixed(6);
@@ -83,7 +87,7 @@ function scorecard() {
     ];
     fields = (m) => [
       fmt(m.attempts),
-      fmt(m.tokens) + (m.unmetered ? " *" : ""),
+      tokenTotal(m),
       m.tokensPerAnswer == null ? "—" : fmt(Math.round(m.tokensPerAnswer)),
       money(m.estimatedUsd) + (m.priced && m.priced < m.attempts ? " *" : ""),
       fmt(m.priced) + " / " + fmt(m.attempts),
@@ -96,18 +100,19 @@ function scorecard() {
       " for older usage. A star marks partial totals. Missing prices appear as a dash.";
   } else if (scoreView === "Tokens") {
     head = ["Total", "Input", "Cache read", "Cache write", "Output", "Reasoning", "Unmetered"];
-    fields = (m) =>
-      [
-        m.tokens,
+    fields = (m) => [
+      tokenTotal(m),
+      ...[
         m.inputTokens,
         m.cached,
         m.cacheWriteTokens,
         m.outputTokens,
         m.reasoningTokens,
         m.unmetered,
-      ].map(fmt);
+      ].map(fmt),
+    ];
     help =
-      "Only reported usage contributes. Reasoning is part of output. Cache reads and writes are separate from fresh input. Unmetered attempts can make the totals incomplete.";
+      "Only reported usage contributes. A star marks a partial total. Reasoning is part of output. Cache reads and writes are separate from fresh input.";
   } else if (scoreView === "Reliability") {
     head = [
       "Reviews",
@@ -256,14 +261,18 @@ function scoreRows() {
   const rows = other ? other.scorecard : select.value === "all" ? combined : report.scorecard;
   const attempts = rows.reduce((total, r) => total + r.attempts, 0);
   const tokens = rows.reduce((total, r) => total + r.tokens, 0);
+  const unmetered = rows.reduce((total, r) => total + r.unmetered, 0);
   const priced = rows.reduce((total, r) => total + r.priced, 0);
   const cost = rows.reduce((total, r) => total + (r.estimatedUsd || 0), 0);
   set(
     "score-scope",
     fmt(attempts) +
       " attempts · " +
-      fmt(tokens) +
-      " reported tokens" +
+      (attempts && unmetered === attempts && !tokens
+        ? "Usage unmetered"
+        : fmt(tokens) +
+          " reported tokens" +
+          (unmetered ? " · " + fmt(unmetered) + " unmetered" : "")) +
       (priced
         ? " · Est. " +
           money(cost) +
@@ -292,7 +301,7 @@ function snapshotPreview(doc) {
     kv("Revision", doc.revision + " · " + doc.updated),
     table(
       ["Profile", "Attempts", "Claims", "Tokens"],
-      doc.rows.map((m) => [modelName(m), fmt(m.attempts), fmt(m.candidates), fmt(m.tokens)]),
+      doc.rows.map((m) => [modelName(m), fmt(m.attempts), fmt(m.candidates), tokenTotal(m)]),
     ),
     raw,
   );
