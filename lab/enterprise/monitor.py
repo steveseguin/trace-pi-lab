@@ -77,6 +77,7 @@ def pages(db, *, example=False):
             if example:
                 for item in page["items"]:
                     item["decisions"] = {}
+                    item.pop("control", None)
             return page
 
     @bp.get("/excerpt")

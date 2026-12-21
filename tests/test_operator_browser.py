@@ -285,6 +285,11 @@ class OperatorBrowserTest(unittest.TestCase):
         p.click(".peers button")
         expect(p.locator(".verdict")).to_contain_text("second")
         p.click(".verdict .primary")
+        p.locator("#details summary").click()
+        p.select_option(".control-label select", "faulty")
+        p.fill(".control-label textarea", "Independent regression check")
+        p.click(".control-label button")
+        expect(p.locator(".control-label")).to_contain_text("Saved · faulty")
         p.select_option(".decision select", "confirmed")
         p.fill(".decision textarea", "Verified with a fixture")
         p.click(".decision button")
@@ -293,6 +298,18 @@ class OperatorBrowserTest(unittest.TestCase):
         expect(p.locator(".cite")).to_contain_text("confirmed")
         p.click('nav a[href="#models"]')
         p.reload()
+        expect(p.locator("#scores")).to_contain_text("100.0%")
+        p.get_by_role("button", name="Controls", exact=True).click()
+        expect(
+            p.locator("#scores tbody tr").first.locator("td").nth(2)
+        ).to_contain_text("100.0%")
+        expect(p.locator("#scores tbody tr").last.locator("td").nth(2)).to_contain_text(
+            "0.0%"
+        )
+        p.get_by_role("button", name="Cost & speed").click()
+        expect(p.locator("#scores")).to_contain_text("157")
+        p.get_by_role("button", name="Context limits").click()
+        expect(p.locator("#scores")).to_contain_text("0 / 1")
         expect(
             p.locator("#model-compare tbody tr").first.locator("td").nth(4)
         ).to_have_text("1")

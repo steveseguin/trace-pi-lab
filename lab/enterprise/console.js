@@ -202,7 +202,130 @@ function selectResults(generation, kind, plan = "") {
 function modelName(m) {
   return m.model + (m.effort ? " · " + m.effort : "");
 }
+let scoreView = "Claims";
+function money(value) {
+  if (value == null) return "—";
+  return value > 0 && value < 0.000001 ? "< $0.000001" : "$" + value.toFixed(6);
+}
+function fraction(n, d) {
+  return box(
+    "score-value",
+    node("b", percent(n, d)),
+    node("div", fmt(n) + " / " + fmt(d), "subtle"),
+  );
+}
+function scorecard() {
+  const rows = report.scorecard || [];
+  if (!rows.length) {
+    set("scores", empty("Automatic reviews appear here once Pi has run."));
+    return;
+  }
+  const kinds = ["Claims", "Controls", "Cost & speed", "Context limits"];
+  const tabs = box(
+    "flex score-tabs",
+    ...kinds.map((k) => {
+      const b = button(k, () => {
+        scoreView = k;
+        scorecard();
+      });
+      b.setAttribute("aria-pressed", k === scoreView);
+      return b;
+    }),
+  );
+  const names = (m) =>
+    box(
+      "",
+      node("b", modelName(m)),
+      node(
+        "div",
+        m.provider +
+          " · " +
+          fmt(m.inventories) +
+          (m.inventories === 1 ? " inventory" : " inventories"),
+        "subtle",
+      ),
+    );
+  let head, fields, help;
+  if (scoreView === "Claims") {
+    head = ["Answered", "Claims", "Open", "Confirmed", "Dismissed", "Checks"];
+    fields = (m) => [
+      fraction(m.answered, m.reviewAttempts),
+      fmt(m.candidates),
+      fmt(m.open),
+      fraction(m.confirmed, m.decided),
+      fraction(m.dismissed, m.decided),
+      fmt(m.checks),
+    ];
+    help =
+      "Answered covers clean or flagged reviews per attempt, including retries. Confirmation and dismissal rates use decided claims only. An open claim or a model check carries no vote.";
+  } else if (scoreView === "Controls") {
+    head = ["False positives", "Flagged faulty", "Missed faulty", "Uncertain"];
+    fields = (m) => [
+      fraction(m.falsePositives, m.controls),
+      fraction(m.flaggedFaults, m.faults),
+      fmt(m.faults - m.flaggedFaults),
+      fmt(m.abstentions),
+    ];
+    help =
+      "In assignment details, add an independent label to a source packet. False positives are flags on verified clean packets. Flagged faulty counts any flag on a known faulty packet. Check the individual claim to verify the cause. Uncertain answers appear separately and are excluded from both rates.";
+  } else if (scoreView === "Cost & speed") {
+    head = [
+      "Attempts",
+      "Tokens",
+      "Tokens / answer",
+      "Est. USD",
+      "Priced",
+      "Mean time",
+      "Output / s",
+    ];
+    fields = (m) => [
+      fmt(m.attempts),
+      fmt(m.tokens) + (m.unmetered ? " *" : ""),
+      m.tokensPerAnswer == null ? "—" : fmt(Math.round(m.tokensPerAnswer)),
+      money(m.estimatedUsd) + (m.priced && m.priced < m.attempts ? " *" : ""),
+      fmt(m.priced) + " / " + fmt(m.attempts),
+      m.meanSeconds == null ? "—" : fmt(m.meanSeconds) + " s",
+      m.outputTokensPerSecond == null ? "—" : m.outputTokensPerSecond.toFixed(1),
+    ];
+    help =
+      "Includes checks and retries. Time covers the whole worker attempt. Output tokens per second include reasoning and startup time. Estimates use OpenAI standard text rates with 30-minute writes, as recorded or dated " +
+      report.pricingAsOf +
+      " for older usage. A star marks partial totals. Missing prices appear as a dash.";
+  } else {
+    head = [
+      "Measured",
+      "Limit hits",
+      "Compactions",
+      "Short packets",
+      "Failures",
+      "Summary tokens",
+      "Output limits",
+    ];
+    fields = (m) => [
+      fmt(m.contextMeasured) + " / " + fmt(m.attempts),
+      fmt(m.contextLimitHits),
+      fmt(m.compactions),
+      fmt(m.compactPackets),
+      fmt(m.compactionFailures),
+      fmt(m.compactionTokens),
+      fmt(m.outputLimits),
+    ];
+    help =
+      "Limit hits include recovered overflows. Compactions include shortened system instructions and Pi summaries. Preflight shortening can prevent a hit. Measured counts attempts with context telemetry. Older attempts have no context history.";
+  }
+  set(
+    "scores",
+    tabs,
+    table(
+      ["Model", ...head],
+      rows.map((m) => [names(m), ...fields(m)]),
+    ),
+    para(help),
+  );
+}
+
 function stats() {
+  scorecard();
   const { inventory: i, totals: t, queues, history } = report;
   const complete = queues.length === 6 && queues.every((q) => q.prepared);
   set("pin", report.generation?.slice(0, 12) || "No index yet");
@@ -734,7 +857,8 @@ function configView() {
   $("port").value = c.port;
   $("context-window").value = c.contextWindow ?? "";
   $("contracts").checked = c.contracts;
-  for (const name of ["model", "port", "context-window", "contracts"]) $(name).disabled = c.provider !== "local";
+  for (const name of ["model", "port", "context-window", "contracts"])
+    $(name).disabled = c.provider !== "local";
   set(
     "paths",
     kv("Inventory", c.inventory),
@@ -897,11 +1021,37 @@ function inspect(item) {
       parts.push(para("Reviewer check · " + review.verdict + " · " + review.reason));
     if (!report.example) parts.push(decisionEditor(item, i));
   }
+  if (
+    !report.example &&
+    item.scope === "source" &&
+    ["clean", "bug", "uncertain"].includes(item.state)
+  ) {
+    const details = node("details");
+    details.append(
+      node("summary", "Independent packet label · " + (item.control?.status || "unlabeled")),
+      para(
+        "Use a test or independent inspection. This label scores the same prompt and file across models, without changing claims or coverage.",
+      ),
+      decisionEditor(item, null),
+    );
+    parts.push(details);
+  }
   if (item.attempts.length) {
     parts.push(
       node("h3", "Review attempts"),
       table(
-        ["Stage", "Model", "Status", "Verdict", "Tokens", "Output", "Seconds"],
+        [
+          "Stage",
+          "Model",
+          "Status",
+          "Verdict",
+          "Tokens",
+          "Output",
+          "Seconds",
+          "Est. USD",
+          "Limit hits",
+          "Compactions",
+        ],
         [...item.attempts.map((x) => ["Review", x]), ...item.checks.map((x) => ["Check", x])].map(
           ([stage, a]) => [
             stage + " " + a.attempt,
@@ -911,10 +1061,38 @@ function inspect(item) {
             a.metered ? fmt(a.tokens) : "Unmetered",
             fmt(a.outputTokens),
             fmt(a.seconds),
+            money(a.estimatedUsd),
+            fmt(a.contextLimitHits),
+            fmt(a.compactions),
           ],
         ),
       ),
     );
+  }
+  for (const a of [...item.attempts, ...item.checks]) {
+    if (a.contextLimitHits || a.compactions || a.status === "length") {
+      parts.push(
+        para(
+          modelName(a) +
+            " · " +
+            fmt(a.contextWindow) +
+            " token window · peak turn " +
+            fmt(a.peakTurnTokens) +
+            " tokens · " +
+            fmt(a.compactionFailures) +
+            " compaction failures." +
+            (a.compactPacket
+              ? a.rejectedRequests
+                ? " Retried once with shorter system instructions."
+                : " Shortened system instructions before sending."
+              : "") +
+            (a.status === "context_limit"
+              ? " Context exhausted. Try a larger window or smaller assignment."
+              : "") +
+            (a.status === "length" ? " Output truncated. Check the output limit." : ""),
+        ),
+      );
+    }
   }
   parts.push(
     para(

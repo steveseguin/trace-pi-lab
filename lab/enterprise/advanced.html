@@ -79,6 +79,11 @@ function render(report){
  if(report.pendingOrInterrupted!==undefined){
   add(body,'h3',report.finished+' of '+report.requested+' finished · '+report.pendingOrInterrupted+' pending or interrupted')
   add(body,'p',report.workerCap+' worker limit · '+report.reportedTokens+' reported tokens · '+report.reservedTokens+' reserved')
+  if(report.model)add(body,'p',[report.provider,report.model,report.effort,
+    report.meanStageSeconds==null?'':report.meanStageSeconds+' s per stage',
+    report.estimatedUsd==null?'':'Estimated $'+report.estimatedUsd.toFixed(6)+' for '+report.pricedStages+' of '+report.stages+' stages'
+  ].filter(Boolean).join(' · '))
+  if(report.contextMeasured)add(body,'p',report.contextLimitHits+' context hits · '+report.compactions+' compactions · '+report.compactionFailures+' failed · '+report.contextMeasured+' stages measured')
   add(body,'p',(report.sampledCpuSeconds??'Unknown')+' CPU seconds'+
     (report.maxWorkerRssMiB==null?'':' · '+report.maxWorkerRssMiB+' MiB peak worker RSS')+
     (report.maxWorkerPssMiB==null?'':' · '+report.maxWorkerPssMiB+' MiB peak worker PSS'))

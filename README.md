@@ -21,7 +21,7 @@ Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and 
 - **[Source](http://127.0.0.1:8732/#source)** shows the pinned files and their chunks. Choose a pass, select a chunk and click a claim to jump to the highlighted line. The demo starts with pending chunks.
 - **[Coverage](http://127.0.0.1:8732/#inventory)** counts reviewed lines per pass. A split line stays open until every fragment has a clean or flagged answer.
 - **[Results](http://127.0.0.1:8732/#results)** lets you record the evidence for confirming, dismissing or reopening an individual claim. Trace preserves the original answer.
-- **[Models](http://127.0.0.1:8732/#models)** compares token usage, flagged assignments, claims and confirmed locations. See [how to read these numbers](docs/DASHBOARD.md#5-compare-models-fairly).
+- **[Models](http://127.0.0.1:8732/#models)** shows cumulative confirmation and dismissal rates, false positives on labeled controls, estimated cost, speed and context limits. Run `./trace --db private/enterprise/trace.sqlite scores` for JSON. See [how to read these numbers](docs/DASHBOARD.md#5-compare-models-fairly).
 
 ### Review a project
 
@@ -40,7 +40,7 @@ Replace the example path with a Git checkout. To include several projects, pass 
 
 Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
 
-Bring your own local model server. In **Setup & Pi**, enter its exact model ID and loopback port, save and rebuild. The server must accept streaming requests at `/v1/chat/completions` and report token usage. Try one assignment in **Processing** before adding workers. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac workers run under your account with model tools disabled and no filesystem sandbox.
+Bring your own local model server. In **Setup & Pi**, enter its exact model ID, loopback port and optional context window in tokens, then save and rebuild. [Automatic context management](docs/WORKER-POOL.md#context-limits-and-recovery) preserves the complete source packet. The server must accept streaming requests at `/v1/chat/completions` and report token usage. Try one assignment in **Processing** before adding workers. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac workers run under your account with model tools disabled and no filesystem sandbox.
 
 For source approved for external review, the [OpenAI CLI guide](docs/WORKER-POOL.md#optional-openai-reviews-from-the-cli) shows how to run one bounded assignment on macOS or Linux. The dashboard stays local.
 

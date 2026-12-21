@@ -457,12 +457,15 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
                 continue
             if kind == "compaction_end":
                 compacting = False
-                if event.get("reason") == "overflow" and reason != "context_limit":
+                # Pi also calls a recoverable short output an "overflow".
+                # It does not prove an input limit was reached.
+                if event.get("reason") == "overflow" and reason not in ("context_limit", "length"):
                     hits += 1
                 result = event.get("result")
                 if not result or event.get("aborted"):
                     failures += 1
-                    reason = "context_limit" if hits else "compaction_failed"
+                    if reason not in ("context_limit", "length"):
+                        reason = "compaction_failed"
                     break
                 summaries += 1
                 if not (result.get("usage") or {}).get("totalTokens"):
@@ -505,11 +508,19 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
                 calls += 1
                 usage.update({k: v for k, v in msg.get("usage", {}).items() if type(v) == int})
                 stop = msg.get("stopReason")
-                turn_tokens = msg.get("usage", {}).get("totalTokens") or 0
+                meter_data = msg.get("usage", {})
+                turn_tokens = meter_data.get("totalTokens") or 0
                 peak = max(peak, turn_tokens)
+                inputs = sum(meter_data.get(k) or 0 for k in ("input", "cacheRead", "cacheWrite"))
+                if stop == "stop" and inputs > window:
+                    # A provider can silently truncate an oversized request.
+                    # Keep the charge, withhold coverage and never replay it.
+                    hits += 1
+                    reason = "context_limit"
+                    break
                 if stop in ("error", "aborted", "length"):
                     reason = "length" if stop == "length" else category(msg.get("errorMessage", ""))
-                    if stop == "length" and turn_tokens >= window and not msg.get("usage", {}).get("output"):
+                    if stop == "length" and inputs >= window * 0.99 and meter_data.get("output") == 0:
                         reason = "context_limit"
                     if last_status == 429 and reason != "quota":
                         reason = "rate"
@@ -517,7 +528,7 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
                         hits += 1
                     # Pi emits message_end *before* attempting overflow recovery.
                     # Wait for compaction and the next turn, or EOF on terminal errors.
-                    if (not packet_only and stop != "aborted" and reason in ("context_limit", "length")
+                    if (not packet_only and stop != "aborted" and reason in ("context_limit", "length", "provider", "invalid")
                             and calls < budget.turns and usage["totalTokens"] < budget.tokens):
                         continue
                     break
@@ -568,7 +579,7 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
         if reader.ident is not None:
             reader.join()
         control.finish()
-    return {
+    metrics = {
         **({"resources":resources} if resources else {}),
         "status": reason,
         "completedAt": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -602,4 +613,10 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
         "reasoningTokens": usage["reasoning"],
         "budget": asdict(budget),
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
-    }, reply
+    }
+    if luna_effort is not None:
+        from lab.enterprise import pricing
+
+        metrics["pricingAsOf"] = pricing.AS_OF
+        metrics["estimatedNanoUsd"] = pricing.estimate(model, metrics)
+    return metrics, reply

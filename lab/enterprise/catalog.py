@@ -148,6 +148,10 @@ create table if not exists finding_decisions(
  plan text, job integer, attempt integer, claim integer, version integer,
  status text not null, note text not null, reviewed text not null default current_timestamp,
  primary key(plan,job,attempt,claim,version)) without rowid;
+create table if not exists review_controls(
+ prompt text, blob text, path text, version integer, status text not null, note text not null,
+ reviewed text not null default current_timestamp,
+ primary key(prompt,blob,path,version)) without rowid;
 """
 
 

@@ -103,12 +103,14 @@ def app_for(db, config, port):
             )
 
     @app.post("/decision")
+    @app.post("/control")
     def decide():
         data = request.get_json()
         if not isinstance(data, dict):
             abort(400)
         with closing(sqlite3.connect(db, timeout=5)) as conn:
-            return decisions.save(conn, **data)
+            save = decisions.save_control if request.path == "/control" else decisions.save
+            return save(conn, **data)
 
     @app.get("/coverage-files")
     def coverage_files():

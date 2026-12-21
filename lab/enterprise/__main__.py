@@ -159,6 +159,7 @@ def main():
     mode.add_argument("--rule", choices=sorted(RULES))
     mode.add_argument("--cases", dest="examples", type=load)
     sub.add_parser("coverage")
+    sub.add_parser("scores", help="show cumulative model scores and token costs without starting work")
     p = sub.add_parser(
         "notes", help="inspect or retire unverified reviewer observations"
     )
@@ -221,6 +222,13 @@ def main():
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
     args = vars(parser.parse_args())
     db = args.pop("db")
+    if args["op"] == "scores":
+        from . import insights, monitor
+
+        with monitor.reader(db) as conn:
+            data = insights.snapshot(conn)
+        print(json.dumps({k: data[k] for k in ("pricingAsOf", "scorecard")}, indent=2))
+        return
     if args["op"] == "demo":
         from .web import serve
 

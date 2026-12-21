@@ -26,7 +26,7 @@ For a MacBook connected to a Linux host, follow [remote setup](INSTALL.md#viewin
 
 1. In **Setup & Pi**, check the inventory file and repository root. Choose **Inspect approved files** to search the draft file list and check revisions. Edit the JSON file to change approved paths or deployment assumptions. An active repository in a snapshot does not establish which version runs in production.
 2. For automatic reviews, check **Pi runtime**. Trace expects Pi 1.10.0 and Node 22.19 or newer. macOS uses Node on PATH with a native tool-free Pi worker. Linux uses `/usr/bin/node`, Bubblewrap and fd. **Test Pi offline** sends a synthetic example to a temporary local fixture. A pass confirms the Pi path and transport. The real model still needs a pilot.
-3. Under **Local inference**, enter the exact model identifier and loopback port. Port 8000 targets `http://127.0.0.1:8000/v1/chat/completions`. The model server must accept streaming requests and report token usage. Trace supplies a dummy credential. Keep API keys out of the inventory. Leave the model blank for offline preparation.
+3. Under **Local inference**, enter the exact model identifier and loopback port. Port 8000 targets `http://127.0.0.1:8000/v1/chat/completions`. The model server must accept streaming requests and report token usage. Set **Local context window** in tokens to match your server, or leave it blank for the 128,000-token default. Trace supplies a dummy credential. Keep API keys out of the inventory. Leave the model blank for offline preparation.
 4. Select **Use supported Java test examples** if the inventory includes approved tests. Trace can add cited examples to connected and behavioral reviews. It never executes the application. Inspect unsupported examples and contradictory expectations using [the contract commands](WORK-COMPUTER.md#recover-contracts-from-java-tests).
 5. Choose **Save settings**. This edits the inventory file. **Build index & queues** applies the changed settings to the database. A new model, revision or evidence setting can create a new generation, which is a distinct snapshot with its own review history.
 
@@ -98,6 +98,23 @@ Open **Assignment details** by selecting a record. Inspect the pinned revision, 
 
 ## 5. Compare models fairly
 
+The **Model scorecard** updates when the six-queue ledger changes. It groups every saved inventory in this database by provider, model ID and effort. Reopening a decision, changing a control label or publishing a generation updates the totals. Earlier attempts remain in the ledger. Changing the active inventory leaves this history intact. Use distinct model IDs when changing the weights behind an endpoint.
+
+| View | How to read it |
+| --- | --- |
+| Claims | Answered is the share of review attempts that returned a valid clean or flagged result. Retries count. Checks have their own count. Confirmation and dismissal rates use only claims with a final operator decision. See the counts below each rate. |
+| Controls | False-positive rate is flagged clean controls divided by all clean controls answered clean or flagged. Flagged faulty is the share of answered faulty controls that received any flag. A flag can concern another issue, so inspect the claim before crediting a detection. Uncertain answers are listed separately. |
+| Cost & speed | Token totals, elapsed time and estimates include checks and retries. Tokens per answer divides all reported tokens by answered reviews. It stays blank if any meter is missing. Output per second divides reported output tokens by the corresponding total worker time, including startup, network and reasoning. Parallel attempts can overlap. |
+| Context limits | Measured shows the number of attempts that recorded context telemetry. Limit hits include recovered cases. Preflight shortening can prevent hits. Open a record for the exact status, window, peak turn and recovery. See [context limits and recovery](WORKER-POOL.md#context-limits-and-recovery). |
+
+To measure false positives, independently test a representative set of clean and faulty source assignments, including ones where the model reported nothing. In **Results** choose **All assignments**, open the assignment, expand **Independent packet label**, choose **Clean** or **Faulty**, record the evidence and select **Save label**. Use **Unlabeled** to withdraw a label. This reference is shared across matching packet digests, file paths and pinned file content. It does not change the original answer, decision or coverage. A dismissed claim alone cannot establish that its entire assignment was clean. Scoring only flagged work creates selection bias. Repeated passes over one file are correlated.
+
+Use **Export summary** or run the read-only command below. JSON rates range from zero to one. A dash in the UI or a missing value in JSON means the denominator or measurement was unavailable. Manual imports are separate. Targeted runs have their own **Status** and **Report** under **Targeted review**.
+
+```sh
+./trace --db private/enterprise/trace.sqlite scores
+```
+
 **Reviews by model** groups attempts by inventory and separates manual submissions. **Inspect** opens that inventory in Results. The summary includes the current inventory and the ten most recently created inventories in the same database. Separate database files do not appear together. For a matched comparison, keep the file pins fixed, change only the model profile in a private copy, and refresh the same database. Check the new plan before starting any paid work. A saved model profile is part of its inventory identity.
 
 | Column | Meaning |
@@ -109,7 +126,7 @@ Open **Assignment details** by selecting a record. Inspect the pinned revision, 
 | Sites | Distinct confirmed file and line pairs per reviewer and inventory. Repeated claims on one line count once. One underlying cause can affect multiple sites. |
 | Tokens | Pi's reported total across review attempts and checks. An asterisk indicates incomplete accounting. Manual submissions are unmetered. |
 
-**Token breakdown** displays the input, cache read, cache write and output fields Pi returned. Reasoning tokens are a subset of output. Do not add them again. These figures do not calculate a monetary charge. **Export summary** downloads the numbers, including recent inventories, as JSON.
+**Token breakdown** displays the input, cache read, cache write and output fields Pi returned. Reasoning tokens are a subset of output. Do not add them again. The estimate uses the [published OpenAI standard text rates](https://developers.openai.com/api/docs/pricing) captured on December 21, 2026 in [pricing.py](../lab/enterprise/pricing.py). New hosted attempts save the rate date and estimated cost in billionths of a US dollar. Older complete meters are priced on read. The calculation assumes 30-minute writes where priced and applies the long-context multiplier above 272,000 input tokens on the applicable profiles. It omits account credits, custom rates, regional premiums and other service tiers. Verify actual charges with the provider. Unknown prices and incomplete token breakdowns receive no estimate. The **Priced** column shows how many attempts contributed.
 
 **Models** separates current inventory usage, recent generations and a historical benchmark. Attempts include retries and reviewer checks. Candidates measure the volume of claims to inspect. Several claims can come from one assignment. Manual submissions and missing meters can leave token totals incomplete. Mean call duration excludes attempts without timings. Parallel call durations can overlap.
 

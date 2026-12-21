@@ -34,6 +34,7 @@ class WorkerTest(unittest.TestCase):
             i = gate.wait()
             time.sleep(0.02 * (2 - i))
             stats, reply = response("clean")
+            stats.update(seconds=2, contextLimitHits=1, compactions=1)
             stats["resources"] = {
                 "cpuSeconds": 0.125,
                 "peakPssMiB": 100 + i,
@@ -52,6 +53,10 @@ class WorkerTest(unittest.TestCase):
         self.assertEqual(s["maxWorkerPssMiB"], 102)
         self.assertEqual(s["maxWorkerRssMiB"], 152)
         self.assertEqual(s["sampledCpuSeconds"], 0.375)
+        self.assertEqual(
+            (s["contextLimitHits"], s["compactions"], s["meanStageSeconds"]), (3, 3, 2)
+        )
+        self.assertIsNone(s["estimatedUsd"])
         self.assertEqual(s["outcomes"], {"clean": 3})
         self.assertNotIn("excerpts", json.dumps(s))
 

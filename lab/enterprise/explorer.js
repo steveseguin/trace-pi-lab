@@ -11,34 +11,47 @@ function decisionSummary(item) {
 }
 
 function decisionEditor(item, index) {
-  const prior = item.decisions[index];
+  const label = index === null;
+  const prior = label ? item.control : item.decisions[index];
   const status = node("select");
-  status.setAttribute("aria-label", "Decision for claim " + (index + 1));
-  for (const value of ["open", "confirmed", "dismissed"])
+  status.setAttribute(
+    "aria-label",
+    label ? "Independent packet label" : "Decision for claim " + (index + 1),
+  );
+  for (const value of label ? ["unlabeled", "clean", "faulty"] : ["open", "confirmed", "dismissed"])
     status.append(new Option(cap(value), value));
-  status.value = prior?.status || "open";
+  status.value = prior?.status || (label ? "unlabeled" : "open");
   const note = node("textarea");
   note.rows = 2;
   note.maxLength = 2000;
-  note.placeholder = "How did you reproduce or rule out this claim?";
-  note.setAttribute("aria-label", "Evidence for claim " + (index + 1));
+  note.placeholder = label
+    ? "What independent check supports this label?"
+    : "How did you reproduce or rule out this claim?";
+  note.setAttribute(
+    "aria-label",
+    label ? "Evidence for packet label" : "Evidence for claim " + (index + 1),
+  );
   note.value = prior?.note || "";
   const message = node("span", prior ? "Saved " + prior.reviewed + " UTC" : "", "subtle");
   message.setAttribute("role", "status");
-  const save = button("Save decision", async () => {
+  const save = button(label ? "Save label" : "Save decision", async () => {
     save.disabled = status.disabled = note.disabled = true;
     try {
-      const result = await api("decision", {
+      const result = await api(label ? "control" : "decision", {
         generation: item.generation,
         plan: item.plan,
         job: item.job,
         attempt: item.tries,
-        claim: index,
-        version: item.decisions[index]?.version || 0,
+        ...(label ? {} : { claim: index }),
+        version: (label ? item.control : item.decisions[index])?.version || 0,
         status: status.value,
         note: note.value,
       });
-      item.decisions[index] = result;
+      if (label) {
+        item.control = result;
+        save.closest("details").querySelector("summary").textContent =
+          "Independent packet label · " + result.status;
+      } else item.decisions[index] = result;
       message.textContent = "Saved · " + result.status + " · " + result.reviewed + " UTC";
     } catch (e) {
       message.textContent = e.message;
@@ -50,7 +63,12 @@ function decisionEditor(item, index) {
     if (current === "results") await records(false);
     else await loadView();
   });
-  return box("decision", box("flex", node("b", "Operator decision"), status, save), note, message);
+  return box(
+    label ? "control-label" : "decision",
+    box("flex", node("b", label ? "Packet label" : "Operator decision"), status, save),
+    note,
+    message,
+  );
 }
 
 const explorer = (() => {

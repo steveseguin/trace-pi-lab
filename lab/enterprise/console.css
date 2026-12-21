@@ -667,6 +667,7 @@ dialog::backdrop {
 #result-gen {
   margin-bottom: 15px;
 }
+#scores .subtle,
 #model-compare .subtle {
   margin: 2px 0 0;
   font-size: 12px;
@@ -951,12 +952,14 @@ dialog::backdrop {
   font-weight: 450;
   color: var(--muted);
 }
+.control-label,
 .decision {
   padding: 13px;
   border-radius: 9px;
   margin: 14px 0;
   background: #f2f6f8;
 }
+.control-label textarea,
 .decision textarea {
   display: block;
   width: 100%;
@@ -1031,4 +1034,19 @@ dialog::backdrop {
 }
 #result-search {
   min-width: 130px;
+}
+
+.score-tabs {
+  margin: 15px 0 8px;
+}
+.score-tabs button[aria-pressed="true"] {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+#details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brand);
+  margin: 16px 0;
 }

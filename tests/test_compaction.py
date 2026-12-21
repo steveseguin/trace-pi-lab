@@ -71,6 +71,10 @@ class Model(BaseHTTPRequestHandler):
         elif mode in ("tools", "threshold") and not request.get("tools"):
             delta["content"] = "private-marker"
         tokens = 6600 if mode == "threshold" and number == 1 else 110
+        if mode == "silent":
+            tokens = 8200
+        if mode == "truncated":
+            stop = "length"
         for msg in [
             {"choices": [{"index": 0, "delta": delta, "finish_reason": None}]},
             {
@@ -160,6 +164,20 @@ class CompactionTest(unittest.TestCase):
         self.assertEqual(result["verdict"], "incomplete")
         self.assertEqual(result["metrics"]["status"], "context_limit")
         self.assertEqual(result["metrics"]["contextLimitHits"], 2)
+
+    def test_charged_overflow_or_output_limit_cannot_replay_or_earn_coverage(self):
+        for mode, reason, hits in [
+            ("silent", "context_limit", 1),
+            ("truncated", "length", 0),
+        ]:
+            with self.subTest(mode=mode):
+                self.server.requests.clear()
+                result = self.packet(mode)
+                self.assertEqual(len(self.server.requests), 1)
+                self.assertEqual(result["verdict"], "incomplete")
+                self.assertEqual(result["metrics"]["status"], reason)
+                self.assertEqual(result["metrics"]["contextLimitHits"], hits)
+                self.assertTrue(result["metered"])
 
     def test_preflight(self):
         self.profile["contextWindow"] = 2048

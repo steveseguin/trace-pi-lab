@@ -11,6 +11,7 @@ from lab import engine
 from lab.v2.index import digest, require
 from lab.v2.review import LIMIT, review
 
+from . import pricing
 from .catalog import pin, validate_local_model
 from .graph import VERSION as GRAPH_VERSION
 from .graph import cutoff
@@ -171,11 +172,15 @@ def status(conn, run):
     row = conn.execute("select * from runs where run=?", (run,)).fetchone()
     require(row, "unknown run")
     params = json.loads(row["parameters"])
+    profile = pin(conn, row["gen"])[1].get("profile", {})
     outcomes = {}
     total = 0
     cpu = []
     peaks = []
     resident = []
+    costs = []
+    durations = []
+    measured = hits = compacted = failures = calls = 0
     for verdict, tokens, stages in conn.execute(
         """select json_extract(result,'$.verdict'),json_extract(result,'$.tokens'),
            json_extract(result,'$.stages') from attempts where run=?""",
@@ -184,6 +189,17 @@ def status(conn, run):
         outcomes[verdict] = outcomes.get(verdict, 0) + 1
         total += tokens or 0
         for stage in json.loads(stages or "[]"):
+            calls += 1
+            cost = pricing.recorded(profile, stage)
+            if cost is not None:
+                costs.append(cost)
+            if stage.get("seconds") is not None:
+                durations.append(stage["seconds"])
+            if "contextLimitHits" in stage:
+                measured += 1
+                hits += stage["contextLimitHits"]
+                compacted += stage.get("compactions", 0)
+                failures += stage.get("compactionFailures", 0)
             usage = stage.get("resources", {})
             if usage.get("cpuSeconds") is not None:
                 cpu.append(usage["cpuSeconds"])
@@ -201,6 +217,19 @@ def status(conn, run):
         "pendingOrInterrupted": unresolved,
         "outcomes": outcomes,
         "reportedTokens": total,
+        "model": params.get("model"),
+        "provider": profile.get("provider", "local"),
+        "effort": profile.get("effort"),
+        "stages": calls,
+        "pricedStages": len(costs),
+        "estimatedUsd": sum(costs) / 1e9 if costs else None,
+        "meanStageSeconds": (
+            round(sum(durations) / len(durations), 3) if durations else None
+        ),
+        "contextMeasured": measured,
+        "contextLimitHits": hits if measured else None,
+        "compactions": compacted if measured else None,
+        "compactionFailures": failures if measured else None,
         "reservedTokens": LIMIT.tokens * unresolved,
         "tokenLimit": params["tokens"],
         "workerCap": min(params.get("workers", 1), params.get("poolMiB", 2048) // 256),

@@ -1,7 +1,7 @@
 """Read-only, generation-bound projections of the six review queues for operators.
 
 No calls to setup, indexing or inference. A read transaction pins all counts to
-one SQLite snapshot. The ledger has no attempt timestamps, so page by stable job
+one SQLite snapshot. Older rows have no attempt timestamps, so page by stable job
 number and never present those rows as a chronological activity feed.
 """
 
@@ -12,7 +12,7 @@ from contextlib import contextmanager
 
 from lab.v2.index import require
 
-from . import decisions, sweep
+from . import decisions, pricing, sweep
 
 # Small enough for the offline kit. test_insights checks each published number
 # against the lab's full experiment receipt. Never merge with an operator's data.
@@ -127,6 +127,97 @@ def _identity(profile, manual):
     }
 
 
+def _ratio(value, count):
+    return round(value / count, 6) if count else None
+
+
+def _rates(row):
+    decided = row["confirmed"] + row["dismissed"]
+    reviews = row["attempts"] - row["checks"]
+    return {
+        "reviewAttempts": reviews,
+        "answerRate": _ratio(row["answered"], reviews),
+        "decided": decided,
+        "open": row["candidates"] - decided,
+        "decisionRate": _ratio(decided, row["candidates"]),
+        "confirmationRate": _ratio(row["confirmed"], decided),
+        "dismissalRate": _ratio(row["dismissed"], decided),
+        "falsePositiveRate": _ratio(row["falsePositives"], row["controls"]),
+        "faultFlagRate": _ratio(row["flaggedFaults"], row["faults"]),
+        "meanSeconds": (
+            round(row["seconds"] / row["timed"], 3) if row["timed"] else None
+        ),
+        "outputTokensPerSecond": _ratio(row["timedOutput"], row["outputSeconds"]),
+        "estimatedUsd": row["estimatedNanoUsd"] / 1e9 if row["priced"] else None,
+        "tokensPerAnswer": (
+            _ratio(row["tokens"], row["answered"]) if not row["unmetered"] else None
+        ),
+    }
+
+
+def _scorecard(rows):
+    """Weight rates by counts across generations, including those outside history."""
+    groups = {}
+    for row in rows:
+        if row["manual"]:
+            continue
+        key = (row["provider"], row["model"], row["effort"])
+        totals = groups.setdefault(key, Counter())
+        totals["inventories"] += 1
+        for name in (
+            "attempts",
+            "tokens",
+            "inputTokens",
+            "outputTokens",
+            "cached",
+            "cacheWriteTokens",
+            "reasoningTokens",
+            "unmetered",
+            "candidates",
+            "flagged",
+            "answered",
+            "checks",
+            "confirmed",
+            "dismissed",
+            "controls",
+            "falsePositives",
+            "faults",
+            "flaggedFaults",
+            "abstentions",
+            "seconds",
+            "timed",
+            "timedOutput",
+            "outputSeconds",
+            "priced",
+            "estimatedNanoUsd",
+            "contextLimitHits",
+            "compactions",
+            "compactionFailures",
+            "compactionTokens",
+            "contextMeasured",
+            "compactPackets",
+            "rejectedRequests",
+            "outputLimits",
+            "uncertain",
+        ):
+            if row.get(name) is not None:
+                totals[name] += row[name]
+        if row.get("lastCompletedAt"):
+            totals["lastCompletedAt"] = max(
+                totals.get("lastCompletedAt", ""), row["lastCompletedAt"]
+            )
+    return [
+        {
+            "provider": provider,
+            "model": model,
+            "effort": effort,
+            **stats,
+            **_rates(stats),
+        }
+        for (provider, model, effort), stats in groups.items()
+    ]
+
+
 def _usage(conn, plans, tables, profile):
     """One pass over recorded attempts. Separate operator imports from Pi."""
     buckets = {}
@@ -148,6 +239,25 @@ def _usage(conn, plans, tables, profile):
                 sum(json_extract(result,'$.metrics.cached')) as cached,
                 sum(json_extract(result,'$.metrics.cacheWriteTokens')) as cacheWriteTokens,
                 sum(json_extract(result,'$.metrics.reasoningTokens')) as reasoningTokens,
+                max(json_extract(result,'$.metrics.completedAt')) as lastCompletedAt,
+                count(json_extract(result,'$.metrics.contextLimitHits')) as contextMeasured,
+                sum(json_extract(result,'$.metrics.contextLimitHits')) as contextLimitHits,
+                sum(json_extract(result,'$.metrics.compactions')) as compactions,
+                sum(json_extract(result,'$.metrics.compactionFailures')) as compactionFailures,
+                sum(json_extract(result,'$.metrics.compactionTokens')) as compactionTokens,
+                sum(json_extract(result,'$.metrics.compactPacket')) as compactPackets,
+                sum(json_extract(result,'$.metrics.rejectedRequests')) as rejectedRequests,
+                sum(json_extract(result,'$.metrics.status')='length') as outputLimits,
+                sum(json_extract(result,'$.verdict')='uncertain') as uncertain,
+                count(json_extract(result,'$.metrics.estimatedNanoUsd'))
+                    filter(where json_extract(result,'$.metered')=1) as priced,
+                sum(json_extract(result,'$.metrics.estimatedNanoUsd'))
+                    filter(where json_extract(result,'$.metered')=1) as estimatedNanoUsd,
+                sum(json_extract(result,'$.metrics.outputTokens'))
+                    filter(where json_extract(result,'$.metrics.seconds')>0) as timedOutput,
+                sum(json_extract(result,'$.metrics.seconds'))
+                    filter(where json_extract(result,'$.metrics.outputTokens') is not null
+                      and json_extract(result,'$.metrics.seconds')>0) as outputSeconds,
                 sum(json_extract(result,'$.metered') is not 1) as unmetered,
                 coalesce(sum(json_array_length(result,'$.findings')),0) as candidates,
                 sum(json_extract(result,'$.verdict')='bug') as flagged,
@@ -169,10 +279,32 @@ def _usage(conn, plans, tables, profile):
                 flagged=0 if checking else row["flagged"],
                 answered=0 if checking else row["answered"],
                 checks=row["attempts"] if checking else 0,
+                uncertain=0 if checking else row["uncertain"] or 0,
                 seconds=row["seconds"],
                 timed=row["timed"],
+                timedOutput=row["timedOutput"] or 0,
+                outputSeconds=row["outputSeconds"] or 0,
+                contextMeasured=row["contextMeasured"],
+                rejectedRequests=row["rejectedRequests"] or 0,
+                priced=row["priced"],
+                estimatedNanoUsd=row["estimatedNanoUsd"] or 0,
+                controls=0,
+                falsePositives=0,
+                faults=0,
+                flaggedFaults=0,
+                abstentions=0,
             )
+            if row["lastCompletedAt"]:
+                bucket["lastCompletedAt"] = max(
+                    bucket.get("lastCompletedAt", ""), row["lastCompletedAt"]
+                )
             for field in (
+                "contextLimitHits",
+                "compactions",
+                "compactionFailures",
+                "compactionTokens",
+                "compactPackets",
+                "outputLimits",
                 "cpu",
                 "inputTokens",
                 "outputTokens",
@@ -185,6 +317,43 @@ def _usage(conn, plans, tables, profile):
             for metric in ("peakPssMiB", "peakRssMiB"):
                 if row[metric] is not None:
                     bucket[metric] = max(bucket[metric], row[metric])
+        # Historical reviews predate price capture. Only price complete meters.
+        if (
+            profile.get("provider") == "openai"
+            and profile.get("model") in pricing.RATES
+        ):
+            for (encoded,) in conn.execute(
+                f"""select json_extract(result,'$.metrics') from {table} where plan in ({marks})
+                    and json_extract(result,'$.manual') is not 1 and json_extract(result,'$.metered')=1
+                    and json_extract(result,'$.metrics.pricingAsOf') is null""",
+                plans,
+            ):
+                cost = pricing.recorded(profile, json.loads(encoded or "{}"))
+                if cost is not None:
+                    buckets[0]["estimatedNanoUsd"] += cost
+                    buckets[0]["priced"] += 1
+    if (
+        "review_controls" in tables
+        and conn.execute("select 1 from review_controls limit 1").fetchone()
+    ):
+        for manual, label, count, flagged, abstained in conn.execute(
+            f"""select json_extract(r.result,'$.manual') is 1, c.status,
+                sum(j.state in ('clean','bug')), sum(j.state='bug'), sum(j.state='uncertain')
+                from sweep_results r join sweep_jobs j using(plan,job)
+                join sweep_plans p on p.id=j.plan join files f on f.gen=p.gen and f.path=j.path
+                join review_controls c on c.prompt=r.prompt and c.blob=f.blob and c.path=j.path
+                where j.plan in ({marks}) and j.hi>0 and j.tries=r.attempt
+                  and c.status in ('clean','faulty') and c.version=(
+                    select max(v.version) from review_controls v where v.prompt=c.prompt
+                    and v.blob=c.blob and v.path=c.path)
+                group by 1,2""",
+            plans,
+        ):
+            buckets[manual]["abstentions"] += abstained
+            if label == "clean":
+                buckets[manual].update(controls=count, falsePositives=flagged)
+            else:
+                buckets[manual].update(faults=count, flaggedFaults=flagged)
     if "finding_decisions" in tables:
         for manual, status, count, locations in conn.execute(
             f"""select json_extract(r.result,'$.manual') is 1, d.status, count(*),
@@ -205,8 +374,6 @@ def _usage(conn, plans, tables, profile):
                     buckets[manual]["confirmedLocations"] = locations
     rows = []
     for manual, stats in sorted(buckets.items()):
-        timed = stats.pop("timed")
-        seconds = stats.pop("seconds")
         cpu = stats.pop("cpu", None)
         rows.append(
             {
@@ -218,8 +385,8 @@ def _usage(conn, plans, tables, profile):
                 "confirmed": stats["confirmed"],
                 "confirmedLocations": stats["confirmedLocations"],
                 "dismissed": stats["dismissed"],
-                "meanSeconds": round(seconds / timed, 3) if timed else None,
                 **stats,
+                **_rates(stats),
             }
         )
     return rows
@@ -234,6 +401,8 @@ def snapshot(conn, generation=None):
             "inventory": _inventory({"repos": {}}, {"files": 0, "lines": 0}),
             "queues": [],
             "history": [],
+            "scorecard": [],
+            "pricingAsOf": pricing.AS_OF,
             "models": [],
             "reference": REFERENCE,
             "totals": dict.fromkeys(
@@ -254,19 +423,23 @@ def snapshot(conn, generation=None):
         if not gen:
             return result
         builds = conn.execute(
-            """select id,manifest,metrics from builds where id in (?,?)
-            or id in (select id from builds order by rowid desc limit 10)
+            """select id, manifest, metrics, id in (?,?)
+            or id in (select id from builds order by rowid desc limit 10) as recent from builds
             order by rowid desc""",
             (gen, current),
         )
-        for key, manifest, metrics in builds:
+        all_rows = []
+        for key, manifest, metrics, recent in builds:
             config = json.loads(manifest)
-            inventory = _inventory(config, json.loads(metrics))
             profile = config.get("profile", {})
             queues = list(_queues(conn, key, tables))
             models = _usage(
                 conn, [q["plan"] for q in queues if q["prepared"]], tables, profile
             )
+            all_rows.extend(models)
+            if not recent:
+                continue
+            inventory = _inventory(config, json.loads(metrics))
             totals = {
                 k: sum(row[k] for row in models)
                 for k in ("attempts", "tokens", "unmetered", "candidates", "checks")
@@ -314,12 +487,18 @@ def snapshot(conn, generation=None):
                 result["totals"]["assignments"] += total
                 result["totals"]["answered"] += answered
                 result["totals"]["outstanding"] += total - answered
+        result["scorecard"] = _scorecard(all_rows)
         return result
 
 
 def _attempt(number, value, profile):
     metrics = value.get("metrics", {})
     manual = bool(value.get("manual"))
+    cost = (
+        pricing.recorded(profile, metrics)
+        if value.get("metered") and not manual
+        else None
+    )
     return {
         "attempt": number,
         "verdict": value["verdict"],
@@ -327,6 +506,10 @@ def _attempt(number, value, profile):
         **_identity(profile, manual),
         "metered": bool(value.get("metered")),
         "tokens": metrics.get("tokens"),
+        "estimatedUsd": cost / 1e9 if cost is not None else None,
+        "pricingAsOf": (
+            metrics.get("pricingAsOf", pricing.AS_OF) if cost is not None else None
+        ),
         **{
             k: metrics.get(k)
             for k in (
@@ -335,6 +518,19 @@ def _attempt(number, value, profile):
                 "cached",
                 "cacheWriteTokens",
                 "reasoningTokens",
+                "contextWindow",
+                "contextLimitHits",
+                "peakTurnTokens",
+                "compactPacket",
+                "compactions",
+                "compactionFailures",
+                "compactionTokens",
+                "tokensBeforeCompaction",
+                "estimatedTokensAfter",
+                "rejectedRequests",
+                "rejectionStatus",
+                "httpResponses",
+                "completedAt",
             )
         },
         "seconds": metrics.get("seconds"),
@@ -383,6 +579,16 @@ def _record(conn, tables, config, queue, job):
             ).fetchone()[0]
         )
     verdicts = {}
+    control = None
+    if (
+        "review_controls" in tables
+        and queue["scope"] == "source"
+        and row["state"] in (*sweep.DONE, "uncertain")
+    ):
+        gen = conn.execute(
+            "select gen from sweep_plans where id=?", (queue["plan"],)
+        ).fetchone()[0]
+        control = decisions.control(conn, gen, *key, row["tries"])
     if row["state"] == "bug" and "finding_decisions" in tables:
         verdicts = decisions.latest(conn, *key, row["tries"])
     return {
@@ -398,6 +604,7 @@ def _record(conn, tables, config, queue, job):
         "summary": latest.get("summary", ""),
         "findings": latest.get("findings", []),
         "decisions": verdicts,
+        "control": control,
     }
 
 
