@@ -680,6 +680,7 @@ function renderJob() {
   const dirty =
     $("model").value.trim() !== profile.model ||
     Number($("port").value) !== profile.port ||
+    ($("context-window").valueAsNumber || null) !== profile.contextWindow ||
     $("contracts").checked !== profile.contracts;
   if (dirty) document.querySelector('[data-action="refresh"]').disabled = true;
   set(
@@ -731,8 +732,9 @@ function configView() {
     $(k).hidden = false;
   $("model").value = c.model;
   $("port").value = c.port;
+  $("context-window").value = c.contextWindow ?? "";
   $("contracts").checked = c.contracts;
-  for (const name of ["model", "port", "contracts"]) $(name).disabled = c.provider !== "local";
+  for (const name of ["model", "port", "context-window", "contracts"]) $(name).disabled = c.provider !== "local";
   set(
     "paths",
     kv("Inventory", c.inventory),
@@ -1242,6 +1244,7 @@ function init() {
         fingerprint: profile.fingerprint,
         model: $("model").value.trim(),
         port: Number($("port").value),
+        contextWindow: $("context-window").valueAsNumber || null,
         contracts: $("contracts").checked,
       });
       configView();

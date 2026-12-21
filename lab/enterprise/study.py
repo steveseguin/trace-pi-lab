@@ -74,7 +74,7 @@ def run(
     )
     profile = c.get("profile", {})
     require(
-        set(profile) <= {"provider", "port", "model"}
+        set(profile) <= {"provider", "port", "model", "contextWindow"}
         and profile.get("provider", "local") in ("local", "nvidia"),
         "unsupported model profile",
     )
@@ -177,7 +177,8 @@ def run(
                         "v1" if arm == "v1" else "vanilla",
                         variant="on-demand" if arm == "on-demand" else "full",
                         approved=files,
-                        trial=partial(trial, model=pi.DEFAULT, local_port=port),
+                        trial=partial(trial, model=pi.DEFAULT, local_port=port,
+                                      context_window=profile.get("contextWindow")),
                         limit=replace(LIMIT, seconds=min(left, LIMIT.seconds)),
                     )
                     spent += a["tokens"]

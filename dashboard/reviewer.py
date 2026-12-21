@@ -278,14 +278,23 @@ def _invoke(folder, model, env, prompt, stop, notify, coverage=None, *, require_
                         if source.startswith("ts-") and env["NVIDIA_API_KEY"] not in source
                         else label,
                     )
+            elif event.get("type") == "compaction_start":
+                notify("compaction", "Context limit reached" if event.get("reason") == "overflow" else "Summarizing earlier steps")
+            elif event.get("type") == "compaction_end":
+                notify("compaction", "Summary ready" if event.get("result") else "Compaction failed")
             elif event.get("type") == "message_end":
                 msg = event["message"]
                 if msg.get("role") == "assistant":
                     reason = msg.get("stopReason")
+                    if reason == "error" and pi.context_error(msg.get("errorMessage", "")):
+                        reason = "context_limit"
                     reply = "\n".join(
                         b["text"] for b in msg.get("content", []) if b.get("type") == "text"
                     )
-        if proc.wait() or reason != "stop" or not reply.strip():
+        code = proc.wait()
+        if reason == "context_limit":
+            raise ReviewError("Pi reached the context limit. Review incomplete. Try a smaller target.")
+        if code or reason != "stop" or not reply.strip():
             raise ReviewError(
                 "Pi did not finish. Check the NVIDIA connection, quota and model settings."
             )

@@ -28,11 +28,12 @@ def profile(path):
         "contracts": bool(data.get("contractEvidence")),
         "model": config.get("model", ""),
         "port": config.get("port", 8000),
+        "contextWindow": config.get("contextWindow"),
         "provider": config.get("provider", "local"),
     }
 
 
-def save_profile(path, *, fingerprint, model, port, contracts):
+def save_profile(path, *, fingerprint, model, port, contracts, contextWindow=None):
     require(not path.is_symlink() and path.is_file(), "Use a regular inventory file")
     raw = path.read_bytes()
     require(
@@ -53,6 +54,10 @@ def save_profile(path, *, fingerprint, model, port, contracts):
         "Invalid port or contract selection",
     )
     data["profile"] = {**data.get("profile", {}), "provider": "local", "port": port}
+    if contextWindow is None:
+        data["profile"].pop("contextWindow", None)
+    else:
+        data["profile"]["contextWindow"] = contextWindow
     if model:
         data["profile"]["model"] = model
     else:

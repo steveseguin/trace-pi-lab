@@ -321,6 +321,8 @@ def execute(
         if provider == "openai"
         else {"model", "provider", "port"}
     )
+    if provider == "local":
+        allowed.add("contextWindow")
     require(set(profile) <= allowed, "unsupported model configuration")
     remote = provider != "local"
     require(
@@ -332,6 +334,8 @@ def execute(
     if live and not remote:
         validate_local_model(model)
     options = {}
+    if not remote and "contextWindow" in profile:
+        options["context_window"] = profile["contextWindow"]
     if provider == "openai":
         require(
             profile.get("effort") in engine.PACKET_MODELS.get(model, ()),

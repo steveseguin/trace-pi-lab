@@ -573,6 +573,7 @@ def review(
         and observer.metered
         and all(
             m["tokens"] > 0
+            and not m.get("compactionUnmetered")
             and m["turns"] == m["httpResponses"]
             and m["status"] in ("ok", "length", "format")
             for m in metrics

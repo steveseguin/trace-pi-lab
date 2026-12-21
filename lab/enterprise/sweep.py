@@ -509,6 +509,8 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
     model = profile["model"]
     if profile.get("provider", "local") == "local":
         options = {"local_port": profile.get("port", 8000)}
+        if "contextWindow" in profile:
+            options["context_window"] = profile["contextWindow"]
     elif profile["provider"] == "openai":
         options = {"luna_effort": profile["effort"]}
     else:
@@ -525,7 +527,9 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
             packet_only=True,
             **options,
         )
-    billed = metrics["tokens"] > 0 and metrics["httpResponses"] == metrics["turns"] == 1
+    # Only a verified zero-token input rejection may precede the single generation.
+    billed = (metrics["tokens"] > 0 and metrics["httpResponses"] == metrics["turns"]
+              == 1 + metrics.get("rejectedRequests", 0))
     result = (
         validator(reply, job)
         if billed and metrics["status"] == "ok"

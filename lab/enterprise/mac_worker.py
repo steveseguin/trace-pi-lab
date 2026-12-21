@@ -22,7 +22,7 @@ def agent_dir(work):
     return Path(tempfile.mkdtemp(dir=work)).resolve()
 
 
-def launch(control, folder, model, prompt, interval_ms, credential, *, openai_effort=None):
+def launch(control, folder, model, prompt, interval_ms, credential, *, openai_effort=None, system=None):
     node = mac_node(os.environ.get("PATH", ""))
     cli = pi.PI / "dist/bundle/cli.js"
     if not cli.is_file():
@@ -62,6 +62,8 @@ def launch(control, folder, model, prompt, interval_ms, credential, *, openai_ef
         "--mode",
         "json",
     ]
+    if system:
+        cmd.extend(["--system-prompt", system])
     if openai_effort is None:
         env["NVIDIA_API_KEY"] = credential  # Dummy value for the loopback provider.
     else:

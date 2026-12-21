@@ -190,6 +190,8 @@ def validate(config):
     profile = config.get("profile", {})
     require(isinstance(profile, dict), "expected a model profile object")
     if profile.get("provider", "local") == "local":
+        window = profile.get("contextWindow", 128000)
+        require(type(window) is int and 1024 <= window <= 10000000, "invalid local context window")
         port = profile.get("port", 8000)
         require(type(port) is int and 1 <= port <= 65535, "invalid local port")
         if "model" in profile:

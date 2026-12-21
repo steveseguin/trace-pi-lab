@@ -117,6 +117,29 @@ def load_key():
     return validate_key(key)
 
 
+def compaction_settings(window):
+    """Leave room for a tool result and a reply while retaining recent work."""
+    return {
+        "enabled": True,
+        "reserveTokens": min(16384, window // 4),
+        "keepRecentTokens": min(20000, window // 4),
+    }
+
+
+def context_error(message):
+    """Recognize explicit input overflows without retaining the provider body."""
+    if re.search(r"rate limit|too many requests|insufficient.quota", message, re.I):
+        return False
+    return bool(re.search(
+        r"context[_ ](?:length|window)[_ ]exceeded|context window exceeds limit|"
+        r"maximum (?:context|prompt) length|exceeds (?:the )?(?:available )?context (?:size|window)|"
+        r"(?:prompt|input) (?:is )?too long|prompt exceeds max length|"
+        r"input token count.*exceeds the maximum|exceeds the maximum allowed input length|"
+        r"reduce the length of the messages|greater than the context length|exceeded model token limit",
+        message, re.I,
+    ))
+
+
 def prepare(folder, model, *, probe=False):
     provider = json.loads((AGENT / "models.json").read_text())["providers"]["nvidia"]
     if provider["baseUrl"] != API or provider["apiKey"] != "${NVIDIA_API_KEY}":
@@ -146,8 +169,11 @@ def prepare(folder, model, *, probe=False):
         settings = {
             "retry": {"enabled": False, "provider": {"maxRetries": 0}},
             "httpIdleTimeoutMs": PROBE_TIMEOUT * 1000,
+            "compaction": {"enabled": False},
         }
-        (folder / "settings.json").write_text(json.dumps(settings))
+    else:
+        settings = {"compaction": compaction_settings(selected.get("contextWindow", 128000))}
+    (folder / "settings.json").write_text(json.dumps(settings))
     config = {
         "providers": {
             "nvidia": {
