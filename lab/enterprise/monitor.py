@@ -74,9 +74,11 @@ def pages(db, *, example=False):
         path = request.args.get("path", "")
         line = int(request.args.get("line", "1"))
         with reader(db) as conn:
+            archived = not example and request.args.get("archive") == "1"
             source = conn.execute(
-                "select source from files join live using(gen) join blobs using(blob) where gen=? and path=?",
-                (request.args.get("generation"), path),
+                """select source from files join blobs using(blob) where gen=? and path=?
+                   and (? or gen=(select gen from live))""",
+                (request.args.get("generation"), path, archived),
             ).fetchone()
             if not source:
                 raise ValueError(

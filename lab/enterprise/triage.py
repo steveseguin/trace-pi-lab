@@ -7,7 +7,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from . import sweep
+from . import decisions, sweep
 from .catalog import pin
 
 FIELDS = [
@@ -36,6 +36,13 @@ FIELDS = [
     "plan",
     "attempt",
     "challenge_attempt",
+    "model",
+    "provider",
+    "effort",
+    "review_tokens",
+    "operator_status",
+    "operator_note",
+    "reviewed_utc",
 ]
 FORMULA = re.compile(r"^[\s\x00-\x1f\ufeff]*[=+@\-＝＋＠－\r\n\t]")
 
@@ -51,7 +58,8 @@ def _safe(value):
     return value
 
 
-def _rows(db, plans, repos, gen):
+def _rows(db, plans, config, gen):
+    repos = config["repos"]
     # Group only narrow references. Keep claim bodies out of the grouping key
     # and use the original claim position to align each challenge independently.
     values = ",".join("(?,?,?)" for _ in plans)
@@ -81,7 +89,16 @@ def _rows(db, plans, repos, gen):
 
     for row in rows:
         idx = row["idx"]
-        claim = json.loads(row["result"])["findings"][idx]
+        result = json.loads(row["result"])
+        claim = result["findings"][idx]
+        profile = (
+            {"model": "Manual submission", "provider": "manual"}
+            if result.get("manual")
+            else config.get("profile", {})
+        )
+        decision = decisions.latest(db, row["plan"], row["job"], row["tries"]).get(
+            idx, {}
+        )
         check = (
             json.loads(row["challenge"])
             if row["challenge"]
@@ -118,6 +135,13 @@ def _rows(db, plans, repos, gen):
             row["plan"],
             row["tries"],
             row["attempt"],
+            profile.get("model", ""),
+            profile.get("provider", "local"),
+            profile.get("effort", ""),
+            result.get("metrics", {}).get("tokens", ""),
+            decision.get("status", "open"),
+            decision.get("note", ""),
+            decision.get("reviewed", ""),
         )
 
 
@@ -151,7 +175,7 @@ def apply(db, output):
                     if plan in active:
                         plans.append((plan, scope, name))
             if plans:
-                for row in _rows(db, plans, config["repos"], gen):
+                for row in _rows(db, plans, config, gen):
                     writer.writerow(map(_safe, row))
                     count += 1
         tmp.flush()

@@ -46,6 +46,7 @@ create table if not exists sweep_jobs(
  plan text, job integer, path text, lo integer, hi integer, first integer,last integer,
  state text,tries integer default 0, primary key(plan,job)) without rowid;
 create index if not exists sweep_ready on sweep_jobs(plan,state,job);
+create index if not exists sweep_path on sweep_jobs(plan,path,job);
 create table if not exists sweep_results(
  plan text, job integer, attempt integer, prompt text, result text,primary key(plan,job,attempt)) without rowid;
 """
@@ -760,17 +761,7 @@ def dispatch(
 run = coordinator(dispatch)
 
 
-def summary(db, gen, plan):
-    states = dict(
-        db.execute(
-            "select state,count(*) from sweep_jobs where plan=? group by state", (plan,)
-        )
-    )
-    files, empty, lines, failed = db.execute(
-        """select count(*),sum(lines=0),sum(lines),sum(status='parse-error')
-        from files join blobs using(blob) where gen=?""",
-        (gen,),
-    ).fetchone()
+def gaps(db, plan):
     # Union unresolved intervals before counting lines. One long line may span many jobs.
     missing = unresolved_files = 0
     previous = None
@@ -786,6 +777,21 @@ def summary(db, gen, plan):
             end = 0
         missing += last - max(first - 1, end)
         end = last
+    return missing, unresolved_files
+
+
+def summary(db, gen, plan):
+    states = dict(
+        db.execute(
+            "select state,count(*) from sweep_jobs where plan=? group by state", (plan,)
+        )
+    )
+    files, empty, lines, failed = db.execute(
+        """select count(*),sum(lines=0),sum(lines),sum(status='parse-error')
+        from files join blobs using(blob) where gen=?""",
+        (gen,),
+    ).fetchone()
+    missing, unresolved_files = gaps(db, plan)
     calls, usage, unmetered, alerts = db.execute(
         """select count(*),sum(json_extract(result,'$.metrics.tokens')),
         sum(json_extract(result,'$.metered') is not 1),

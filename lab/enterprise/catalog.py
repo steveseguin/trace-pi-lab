@@ -144,6 +144,10 @@ create index if not exists lookup on terms(id);
 create table if not exists memory(key text primary key,gen text,run text,position int,proof text);
 create table if not exists attempts(run text,gen text,position int,result text,primary key(run,position));
 create table if not exists runs(run text primary key,gen text,parameters text,started real,paused int);
+create table if not exists finding_decisions(
+ plan text, job integer, attempt integer, claim integer, version integer,
+ status text not null, note text not null, reviewed text not null default current_timestamp,
+ primary key(plan,job,attempt,claim,version)) without rowid;
 """
 
 

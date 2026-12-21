@@ -10,7 +10,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request
 
-from . import manual_web
+from . import decisions, manual_web, source_map
 from .catalog import connect, pin
 from .monitor import pages, reader
 from .operations import Operations
@@ -83,6 +83,32 @@ def app_for(db, config, port):
     @app.get("/settings")
     def settings():
         return profile(config)
+
+    @app.get("/source-files")
+    def source_files():
+        a = request.args
+        with reader(db) as conn:
+            return source_map.files(
+                conn, a.get("generation"), a.get("pass"), a.get("search", ""),
+                a.get("kind", "all"), a.get("after", ""),
+            )
+
+    @app.get("/source-chunk")
+    def source_chunk():
+        a = request.args
+        with reader(db) as conn:
+            return source_map.chunk(
+                conn, a.get("generation"), a.get("pass"), a.get("path"),
+                int(a.get("job", "0")),
+            )
+
+    @app.post("/decision")
+    def decide():
+        data = request.get_json()
+        if not isinstance(data, dict):
+            abort(400)
+        with closing(sqlite3.connect(db, timeout=5)) as conn:
+            return decisions.save(conn, **data)
 
     @app.get("/coverage-files")
     def coverage_files():

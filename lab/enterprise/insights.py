@@ -12,7 +12,7 @@ from contextlib import contextmanager
 
 from lab.v2.index import require
 
-from . import sweep
+from . import decisions, sweep
 
 # Small enough for the offline kit. test_insights checks each published number
 # against the lab's full experiment receipt. Never merge with an operator's data.
@@ -117,6 +117,16 @@ def _inventory(config, metrics):
     }
 
 
+def _identity(profile, manual):
+    if manual:
+        return {"model": "Manual submission", "provider": "manual", "effort": None}
+    return {
+        "model": profile.get("model") or "Unknown model",
+        "provider": profile.get("provider", "local"),
+        "effort": profile.get("effort"),
+    }
+
+
 def _usage(conn, plans, tables, profile):
     """One pass over recorded attempts. Separate operator imports from Pi."""
     buckets = {}
@@ -133,8 +143,14 @@ def _usage(conn, plans, tables, profile):
             f"""select json_extract(result,'$.manual') is 1 as manual,
                 count(*) as attempts,
                 coalesce(sum(json_extract(result,'$.metrics.tokens')),0) as tokens,
+                sum(json_extract(result,'$.metrics.inputTokens')) as inputTokens,
+                sum(json_extract(result,'$.metrics.outputTokens')) as outputTokens,
+                sum(json_extract(result,'$.metrics.cached')) as cached,
+                sum(json_extract(result,'$.metrics.cacheWriteTokens')) as cacheWriteTokens,
+                sum(json_extract(result,'$.metrics.reasoningTokens')) as reasoningTokens,
                 sum(json_extract(result,'$.metered') is not 1) as unmetered,
                 coalesce(sum(json_array_length(result,'$.findings')),0) as candidates,
+                sum(json_extract(result,'$.verdict')='bug') as flagged,
                 sum(json_extract(result,'$.verdict') in ('clean','bug')) as answered,
                 coalesce(sum(json_extract(result,'$.metrics.seconds')),0) as seconds,
                 count(json_extract(result,'$.metrics.seconds')) as timed,
@@ -150,32 +166,52 @@ def _usage(conn, plans, tables, profile):
                 tokens=row["tokens"],
                 unmetered=row["unmetered"],
                 candidates=0 if checking else row["candidates"],
+                flagged=0 if checking else row["flagged"],
                 answered=0 if checking else row["answered"],
                 checks=row["attempts"] if checking else 0,
                 seconds=row["seconds"],
                 timed=row["timed"],
             )
-            if row["cpu"] is not None:
-                bucket["cpuSeconds"] += row["cpu"]
+            for field in (
+                "cpu",
+                "inputTokens",
+                "outputTokens",
+                "cached",
+                "cacheWriteTokens",
+                "reasoningTokens",
+            ):
+                if row[field] is not None:
+                    bucket[field] += row[field]
             for metric in ("peakPssMiB", "peakRssMiB"):
                 if row[metric] is not None:
                     bucket[metric] = max(bucket[metric], row[metric])
+    if "finding_decisions" in tables:
+        for manual, status, count in conn.execute(
+            f"""select json_extract(r.result,'$.manual') is 1, d.status, count(*)
+                from finding_decisions d join sweep_results r using(plan,job,attempt)
+                where d.plan in ({marks}) and d.version=(
+                    select max(version) from finding_decisions v
+                    where v.plan=d.plan and v.job=d.job and v.attempt=d.attempt
+                      and v.claim=d.claim)
+                group by 1,2""",
+            plans,
+        ):
+            if manual in buckets and status in ("confirmed", "dismissed"):
+                buckets[manual][status] += count
     rows = []
     for manual, stats in sorted(buckets.items()):
         timed = stats.pop("timed")
         seconds = stats.pop("seconds")
-        cpu = stats.pop("cpuSeconds", None)
+        cpu = stats.pop("cpu", None)
         rows.append(
             {
                 "cpuSeconds": round(cpu, 3) if cpu is not None else None,
                 "peakPssMiB": stats.pop("peakPssMiB", None),
                 "peakRssMiB": stats.pop("peakRssMiB", None),
                 "manual": bool(manual),
-                "provider": "manual" if manual else profile.get("provider", "local"),
-                "model": "Manual submission"
-                if manual
-                else profile.get("model", "Unknown model"),
-                "effort": None if manual else profile.get("effort"),
+                **_identity(profile, manual),
+                "confirmed": stats["confirmed"],
+                "dismissed": stats["dismissed"],
                 "meanSeconds": round(seconds / timed, 3) if timed else None,
                 **stats,
             }
@@ -261,21 +297,39 @@ def snapshot(conn, generation=None):
                 total = sum(states.values())
                 answered = sum(states.get(k, 0) for k in sweep.DONE)
                 q.update(states=states, total=total, answered=answered)
+                if q["prepared"] and q["scope"] == "source":
+                    missing = (
+                        sweep.gaps(conn, q["plan"])[0]
+                        if answered
+                        else inventory["lines"]
+                    )
+                    q["linesReviewed"] = inventory["lines"] - missing
                 result["totals"]["assignments"] += total
                 result["totals"]["answered"] += answered
                 result["totals"]["outstanding"] += total - answered
         return result
 
 
-def _attempt(number, value):
+def _attempt(number, value, profile):
     metrics = value.get("metrics", {})
     manual = bool(value.get("manual"))
     return {
         "attempt": number,
         "verdict": value["verdict"],
         "manual": manual,
+        **_identity(profile, manual),
         "metered": bool(value.get("metered")),
         "tokens": metrics.get("tokens"),
+        **{
+            k: metrics.get(k)
+            for k in (
+                "inputTokens",
+                "outputTokens",
+                "cached",
+                "cacheWriteTokens",
+                "reasoningTokens",
+            )
+        },
         "seconds": metrics.get("seconds"),
         "cpuSeconds": metrics.get("resources", {}).get("cpuSeconds"),
         "peakPssMiB": metrics.get("resources", {}).get("peakPssMiB"),
@@ -291,7 +345,9 @@ def _attempt(number, value):
     }
 
 
-def _record(conn, tables, repos, queue, job):
+def _record(conn, tables, config, queue, job):
+    repos = config["repos"]
+    profile = config.get("profile", {})
     row = dict(zip(("job", "path", "first", "last", "state", "tries"), job))
     key = (queue["plan"], row["job"])
     latest = {}
@@ -303,7 +359,7 @@ def _record(conn, tables, repos, queue, job):
             key,
         ):
             latest = json.loads(encoded)
-            attempts.append(_attempt(number, latest))
+            attempts.append(_attempt(number, latest, profile))
     if row["state"] == "bug" and "sweep_checks" in tables:
         for number, encoded in conn.execute(
             "select attempt,result from sweep_checks where plan=? and job=? order by attempt",
@@ -311,7 +367,7 @@ def _record(conn, tables, repos, queue, job):
         ):
             value = json.loads(encoded)
             checks.append(
-                {**_attempt(number, value), "checks": value.get("checks", [])}
+                {**_attempt(number, value, profile), "checks": value.get("checks", [])}
             )
     if queue["scope"] == "links":
         edge = json.loads(
@@ -319,6 +375,9 @@ def _record(conn, tables, repos, queue, job):
                 "select edge from sweep_links where plan=? and job=?", key
             ).fetchone()[0]
         )
+    verdicts = {}
+    if row["state"] == "bug" and "finding_decisions" in tables:
+        verdicts = decisions.latest(conn, *key, row["tries"])
     return {
         **queue,
         **row,
@@ -326,11 +385,12 @@ def _record(conn, tables, repos, queue, job):
         "checks": checks,
         "edge": edge,
         "revision": repos[row["path"].split("/", 1)[0]]["revision"],
-        "partnerRevision": repos[edge[-3].split("/", 1)[0]]["revision"]
-        if edge
-        else None,
+        "partnerRevision": (
+            repos[edge[-3].split("/", 1)[0]]["revision"] if edge else None
+        ),
         "summary": latest.get("summary", ""),
         "findings": latest.get("findings", []),
+        "decisions": verdicts,
     }
 
 
@@ -370,9 +430,9 @@ def records(conn, kind="findings", plan=None, after=0, count=25, generation=None
             manifest = conn.execute(
                 "select manifest from builds where id=?", (gen,)
             ).fetchone()[0]
-            repos = json.loads(manifest)["repos"]
+            config = json.loads(manifest)
             items = [
-                _record(conn, tables, repos, q, j) for _, q, j in candidates[:count]
+                _record(conn, tables, config, q, j) for _, q, j in candidates[:count]
             ]
         return {
             "generation": gen,

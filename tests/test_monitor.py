@@ -71,6 +71,11 @@ class MonitorTest(unittest.TestCase):
             base_url=self.url,
         )
         self.assertEqual(response.status_code, 400)
+        archive = "/excerpt?path=stock/stock.js&line=1&archive=1&generation="
+        self.assertEqual(self.get(archive + current["generation"])["first"], 1)
+        self.assertEqual(
+            self.client.post("/decision", base_url=self.url, json={}).status_code, 403
+        )
         self.assertEqual(self.get("/pulse"), {"job": None})
 
     def test_hosted_is_read_only(self):
@@ -111,6 +116,9 @@ class PublicStudyTest(SyntheticProject):
             self.assertTrue(client.get("/enterprise/summary").json["example"])
             for route in (
                 "coverage-files",
+                "source-files",
+                "source-chunk",
+                "decision",
                 "settings",
                 "pulse",
                 "control/profile",
