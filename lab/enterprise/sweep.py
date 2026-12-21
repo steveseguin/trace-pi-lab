@@ -749,6 +749,10 @@ def dispatch(
                     stop = "budget"
     if admission_error:
         raise admission_error
+    # A completed one-item batch can leave too little capacity for a second
+    # reservation, even though the operator requested exactly one review.
+    if stop in ("batch exhausted", "budget") and finished == count and spent <= tokens:
+        stop = "count"
     return {"stop": stop, "attempted": finished, "tokens": spent}
 
 

@@ -140,6 +140,16 @@ class SweepTests(unittest.TestCase):
             sweep.validate(reply(4, "uncertain"), job)["verdict"], "uncertain"
         )
 
+    def test_count_limit_takes_precedence_over_an_unused_next_reservation(self):
+        gen, plan = self.project()
+        one = self.batch(gen, plan, count=1, tokens=sweep.RESERVE)
+        self.assertEqual(one, {"stop": "count", "attempted": 1, "tokens": 150})
+        limited = self.batch(gen, plan, count=2, tokens=sweep.RESERVE)
+        self.assertEqual(limited, {"stop": "budget", "attempted": 1, "tokens": 150})
+        last = self.batch(gen, plan, count=1)
+        self.assertEqual(last["stop"], "count")
+        self.assertEqual(self.batch(gen, plan)["stop"], "batch exhausted")
+
     def test_transmission_and_meter(self):
         g, p = self.project(hosted=True)
         self.assertRaisesRegex(ValueError, "hosted", self.batch, g, p)
@@ -152,7 +162,7 @@ class SweepTests(unittest.TestCase):
                 "status": "ok",
             }, reply()
 
-        result = self.batch(g, p, workers=1, trial=bad, hosted=True)
+        result = self.batch(g, p, count=1, workers=1, trial=bad, hosted=True)
         self.assertEqual(result["stop"], "incomplete accounting")
         self.assertEqual(result["attempted"], 1)
         self.assertEqual(sweep.summary(self.db, g, p)["linesWithValidReviews"], 0)
