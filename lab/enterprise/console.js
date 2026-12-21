@@ -21,6 +21,7 @@ const screens = {
   overview: ["Review overview", "Full review coverage and activity for the current inventory."],
   activity: ["Processing", "Follow dashboard workers and set limits for your next batch."],
   results: ["Results", "Inspect findings, unanswered work and the evidence behind each review."],
+  guide: ["Application guide", "Follow the code, check stated intent and review Pi’s notes."],
   leads: ["Findings Lab", "Check existing reports, compare independent reviews and record reproducible bugs."],
   source: [
     "Source explorer",
@@ -168,7 +169,7 @@ function fileList(title, description, paths, ...actions) {
 function switchView() {
   const name = location.hash.slice(1);
   current =
-    Object.hasOwn(screens, name) && !(["source", "leads"].includes(name) && report?.example) ? name : "overview";
+    Object.hasOwn(screens, name) && !(["source", "leads", "guide"].includes(name) && report?.example) ? name : "overview";
   document.querySelectorAll("main>section").forEach((s) => (s.hidden = s.id !== current));
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
@@ -179,6 +180,8 @@ function switchView() {
   set("location", title);
   set("subtitle", description);
   document.title = "Trace · " + title;
+  $("export").hidden = current === "guide";
+  $("guide-download").hidden = current !== "guide" || !report?.generation;
   $("manage").hidden = current !== "overview" || !profile;
   if (report) loadView().catch(showError);
   window.scrollTo(0, 0);
@@ -245,6 +248,8 @@ function stats() {
     ),
   );
   const configChanged = profile && profile.generation !== report.generation;
+  $("export").hidden = current === "guide";
+  $("guide-download").hidden = current !== "guide" || !report?.generation;
   $("manage").hidden = current !== "overview" || !profile;
   const configured = profile && complete && !configChanged;
   const [destination, action] = !configured
@@ -367,6 +372,7 @@ function stats() {
   $("result-gen").hidden = report.example || history.length < 2;
   $("source-nav").hidden = report.example;
   $("leads-nav").hidden = report.example;
+  $("guide-nav").hidden = report.example;
   $("source-coverage").hidden = report.example || !report.generation;
   populateQueues();
   set(
@@ -1031,6 +1037,7 @@ function repos() {
   );
 }
 async function loadView() {
+  if (current === "guide") return report.example ? switchView() : appGuide.load();
   if (current === "leads") return report.example ? switchView() : leadLab.load();
   if (current === "source") {
     if (report.example) return switchView();
@@ -1076,6 +1083,8 @@ async function refresh(full = false) {
     $("example").hidden = !report.example;
     if (full && !report.example) configView();
     if (previous !== report.generation) {
+      $("use-docs").checked = false;
+      $("collect-docs").checked = true;
       for (const input of $("limits").querySelectorAll("input")) input.value = input.defaultValue;
       try {
         const saved = JSON.parse(localStorage.getItem("trace-limits-" + report.generation));
@@ -1148,6 +1157,7 @@ async function control(action, body) {
 function init() {
   initScores();
   leadLab.init();
+  appGuide.init();
   document.querySelectorAll("nav a").forEach((a) => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
       path = document.createElementNS(svg.namespaceURI, "path");
@@ -1261,7 +1271,13 @@ function init() {
     const f = limits();
     if (f.recover_output && f.recover_output < f.output_tokens)
       throw Error("Retry output must cover the first output allowance.");
-    const body = { ...f, generation: report.generation, live: true };
+    const body = {
+      ...f,
+      generation: report.generation,
+      live: true,
+      collect_docs: $("collect-docs").checked,
+      use_docs: $("use-docs").checked,
+    };
     modal(
       "Start local review?",
       para(
@@ -1277,6 +1293,13 @@ function init() {
       kv("Starts per minute", f.starts_per_minute || "Unlimited"),
       kv("Output per call", fmt(f.output_tokens)),
       kv("Retry output", f.recover_output || "Off"),
+      kv(
+        "Draft behavior notes",
+        body.collect_docs && Math.max(f.output_tokens, f.recover_output) >= 1024
+          ? "General source reviews with at least 1,024 output tokens"
+          : "Off",
+      ),
+      kv("Send approved notes", body.use_docs ? "Connected source reviews" : "Off"),
       para(
         "Pausing stops further assignments after admitted work. Usage already sent to the model counts.",
       ),

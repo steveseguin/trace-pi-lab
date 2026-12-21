@@ -10,7 +10,17 @@ from pathlib import Path
 
 from flask import Flask, abort, request
 
-from . import decisions, leads, lead_report, manual_web, source_map, score_exchange
+from . import (
+    decisions,
+    doc_index,
+    doc_notes,
+    guide,
+    leads,
+    lead_report,
+    manual_web,
+    source_map,
+    score_exchange,
+)
 from .catalog import connect, pin
 from .monitor import pages, reader
 from .operations import Operations
@@ -66,6 +76,37 @@ def app_for(db, config, port):
     @app.get("/pulse")
     def pulse():
         return ops.snapshot()
+
+    @app.get("/guide")
+    def application_guide():
+        params = request.args
+        gen = params.get("generation")
+        with reader(db) as conn:
+            if "path" in params:
+                if "line" in params:
+                    return guide.excerpt(conn, gen, params["path"], int(params["line"]))
+                return guide.page(conn, gen, params["path"])
+            return guide.summary(
+                conn,
+                gen,
+                params.get("search", ""),
+                params.get("kind", "all"),
+                int(params.get("offset", "0")),
+            )
+
+    @app.post("/guide/<action>")
+    def guide_action(action):
+        data = request.get_json()
+        if not isinstance(data, dict):
+            abort(400)
+        with closing(connect(db)) as conn:
+            if action == "decide":
+                return doc_notes.decide(conn, **data)
+            if action == "build":
+                with ops.idle():
+                    gen, _ = pin(conn, data.get("generation"))
+                    return {"files": doc_index.build(conn, gen)}
+        abort(404)
 
     @app.get("/outline")
     def outline_download():

@@ -106,6 +106,8 @@ def apply(
     recover_output=0,
     trial=None,
     observer=None,
+    collect_docs=True,
+    use_docs=False,
     starts_per_minute=0,
     max_failures=3,
 ):
@@ -162,6 +164,8 @@ def apply(
             schedule=islice(schedule(db, plans, recover), count - finished),
             observer=observer,
             guard=guard,
+            collect_docs=collect_docs,
+            use_docs=use_docs,
             **({"trial": trial} if trial else {}),
         )
         rounds.append(
@@ -204,6 +208,7 @@ def configure(sub):
     )
     p.add_argument("--allow-hosted", dest="hosted", action="store_true")
     sweep.guard_options(p)
+    sweep.doc_options(p)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seconds", type=int, default=900)
     p.add_argument("--tokens", type=int, default=500000)

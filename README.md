@@ -27,7 +27,11 @@ Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and 
 
 Open [Findings Lab](http://127.0.0.1:8732/#leads) and try **Example CSV → Import findings** in the demo. Trace maps reports to the pinned code, reuses exact behavioral reviews and compares blind discovery with informed verification. [The findings guide](docs/FINDINGS.md) covers import formats, low-cost A/B tests, the evidence matrix and bounded worker shifts.
 
-Choose **Source → Download outline** to give another agent a private Markdown map of the selected inventory, including function locations and possible handoffs. It costs no model tokens.
+### Follow what the application does
+
+Open **[Guide](http://127.0.0.1:8732/#guide)** and search for a function. Trace extracts line-linked steps from pinned source during indexing, with zero model calls. Live general reviews can also draft short descriptions within the review’s output budget. Check the citations and record evidence before approving a note.
+
+Choose **Download Markdown** for a private map another agent can read. It includes source steps, possible connections and approved descriptions. [The guide workflow](docs/DASHBOARD.md#review-the-application-guide) covers refreshing old inventories, filling gaps, checking cost and keeping comparisons independent.
 
 ### Share results across machines
 

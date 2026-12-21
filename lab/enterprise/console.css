@@ -1147,3 +1147,160 @@ dialog::backdrop {
   max-width: 155px;
   white-space: normal;
 }
+
+/* Application guide */
+#guide-bar, .guide-tabs {
+  margin-bottom: 16px;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 25%) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.guide-rail {
+  padding: 16px 12px;
+}
+.guide-rail input, .guide-rail select {
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+#guide-files {
+  overflow-y: auto;
+  max-height: 60vh;
+}
+#guide-files .file-pick .flex {
+  margin-top: 5px;
+}
+#guide-page .subtle, .guide-description ol, .guide-description ul {
+  margin: 0;
+}
+.guide-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 2px;
+}
+.guide-tabs button {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 9px;
+  color: var(--muted);
+}
+.guide-tabs [aria-pressed="true"] {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.guide-note + .guide-note, .guide-link {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.guide-description {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.guide-description small {
+  display: block;
+  margin: 12px 0 3px;
+}
+.guide-description .flex small {
+  margin: 0;
+}
+.guide-description .flex {
+  margin: 10px 0 4px;
+}
+.guide-description ol, .guide-description ul {
+  padding-left: 24px;
+}
+.guide-description ol {
+  margin: 10px 0;
+}
+.guide-description li::marker, .guide-step b {
+  color: var(--brand);
+  font-weight: 700;
+}
+.guide-symbol {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.guide-symbol summary, #guide-info summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.guide-symbol summary code {
+  white-space: normal;
+}
+.guide-symbol summary span {
+  padding-left: 10px;
+  white-space: nowrap;
+  display: inline-block;
+  font-weight: 400;
+}
+.guide-symbol[open] summary {
+  margin-bottom: 12px;
+}
+.guide-step {
+  display: flex;
+  align-items: baseline;
+  padding: 3px 0;
+  gap: 4px;
+}
+.guide-step code {
+  white-space: pre-wrap;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+}
+.guide-indent {
+  color: #bfced5;
+  white-space: pre;
+  font: 12px monospace;
+}
+.guide-cite {
+  min-height: 25px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--brand);
+  padding: 4px 7px;
+  border: 0;
+  background: #eef7f5;
+  flex: none;
+}
+.guide-step .guide-cite {
+  width: 54px;
+}
+#details .guide-code {
+  background: #122736;
+  margin: 12px 0;
+  border-radius: 6px;
+  max-height: 34vh;
+}
+#details textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+}
+.doc-settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 880px) {
+  .guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  #guide-files {
+    max-height: 174px;
+  }
+  .guide-tabs button {
+    padding: 7px 4px;
+    font-size: 12px;
+  }
+}
+
+.guide-line {
+  width: 85px;
+}

@@ -116,12 +116,12 @@ const explorer = (() => {
     });
   }
 
-  function open(gen, reviewPass, path = "", job = 0) {
+  function open(gen, reviewPass, path = "", job = 0, line = 0) {
     $("map-gen").value = gen === report.generation ? "" : gen;
     $("map-pass").value = reviewPass;
     $("map-search").value = path;
     $("map-kind").value = "all";
-    pending = { path, job };
+    pending = { path, job, line };
     selection = null;
     pages = [];
     after = "";
@@ -220,10 +220,10 @@ const explorer = (() => {
       }),
     );
     const first = selected || data.files.find((f) => f.flagged) || data.files[0];
-    return show(first.path, selected ? chosen.job : 0);
+    return show(first.path, selected ? chosen.job : 0, selected ? chosen.line : 0);
   }
 
-  async function show(path, job = 0) {
+  async function show(path, job = 0, line = 0) {
     const id = ++requestId;
     const params = { generation: model().generation, pass: pass(), path, job };
     for (const b of $("map-files").children) {
@@ -245,7 +245,7 @@ const explorer = (() => {
     }
     if (id !== requestId || current !== "source") return;
     selection = { ...params, job: data.record.job };
-    render(data);
+    render(data, line);
   }
 
   function strip(chunks, index, path) {
@@ -290,7 +290,7 @@ const explorer = (() => {
     return code;
   }
 
-  function render(data) {
+  function render(data, requestedLine) {
     const { record: item, chunks, generation } = data;
     item.generation = generation;
     const index = chunks.findIndex((c) => c.job === item.job);
@@ -316,6 +316,7 @@ const explorer = (() => {
     const flagged = nextBug < 0 ? chunks.findIndex((v) => v.state === "bug") : nextBug;
     if (flagged >= 0 && flagged !== index)
       nav.append(button("Next flagged", () => jump(flagged), "queue-link"));
+    nav.append(button("Read guide", () => appGuide.open(generation, item.path)));
     const top = node("article", null, "file-head");
     top.append(
       box("spread", node("h2", item.path), node("code", "@" + item.revision.slice(0, 10))),
@@ -439,7 +440,8 @@ const explorer = (() => {
       content.push(peers);
     }
     set("chunk-view", ...content);
-    if (item.findings.length) focusLine(item.findings[0].line);
+    if (lineMap.has(requestedLine)) focusLine(requestedLine);
+    else if (item.findings.length) focusLine(item.findings[0].line);
   }
 
   return { init, open, load };

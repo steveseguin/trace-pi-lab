@@ -443,3 +443,59 @@ class OperatorBrowserTest(unittest.TestCase):
         p.fill("#map-search", "absent")
         expect(p.locator("#chunk-view")).to_contain_text("No matching chunks")
         self.assertFalse(self.errors, self.errors)
+
+    def test_guide_search_review_and_markdown(self):
+        from contextlib import closing
+        from lab.enterprise import catalog, guide, sweep
+        from tests.test_guide import NOTE, PATH, ROOT
+
+        p, expect = self.page, self.expect
+        config = json.loads(self.config.read_text())
+        config["profile"]["model"] = "local-fixture"
+        self.config.write_text(json.dumps(config))
+        observed = "Receiver listens for events. <img src=x>"
+
+        def trial(*args, **kwargs):
+            return dict(tokens=45, turns=1, httpResponses=1, status="ok"), dict(
+                documentation=dict(NOTE, observed=observed)
+            )
+
+        with closing(catalog.connect(self.config.parent / "test.db")) as db:
+            gen = catalog.refresh(db, ROOT, config)["generation"]
+            sweep.setup(db, gen)
+            guide.fill(db, path=PATH, live=True, trial=trial)
+        p.goto(p.url.split("#")[0])
+        p.click("#guide-nav")
+        expect(p.locator("#guide-totals")).to_contain_text("1 draft")
+        p.fill("#guide-search", "receive")
+        expect(p.locator("#guide-files button")).to_have_count(1)
+        expect(p.locator(".guide-step").first).to_contain_text("bus.subscribe")
+        p.locator(".guide-step button").first.click()
+        expect(p.locator("#details .cited")).to_contain_text("subtractKilograms")
+        p.get_by_role("button", name="Open in Source").click()
+        expect(p.locator(".file-head")).to_contain_text(PATH)
+        expect(p.locator(".source-line.focused")).to_contain_text("subtractKilograms")
+        p.get_by_role("button", name="Read guide").click()
+        expect(p.locator(".guide-description")).to_contain_text(observed)
+        expect(p.locator(".guide-description img")).to_have_count(0)
+        p.get_by_role("button", name="Review note").click()
+        p.get_by_role("button", name="Approve note").click()
+        expect(p.locator("#details [role=alert]")).to_contain_text("Record what")
+        reason = p.get_by_label("Evidence for this decision")
+        reason.fill("Compared callback to original")
+        p.locator("#details .guide-cite").last.click()
+        expect(p.locator("#details .cited")).to_contain_text("kilograms")
+        p.get_by_label("Go to line").fill("3")
+        p.get_by_label("Go to line").press("Tab")
+        expect(p.locator("#details .cited")).to_contain_text("subtractKilograms")
+        expect(reason).to_have_value("Compared callback to original")
+        p.get_by_role("button", name="Approve note").click()
+        expect(p.locator("#guide-totals")).to_contain_text("1 approved")
+        with p.expect_download() as download:
+            p.click("#guide-download")
+        self.assertIn(observed, download.value.path().read_text())
+        p.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(
+            p.evaluate("document.documentElement.scrollWidth-innerWidth"), 0
+        )
+        self.assertEqual(self.errors, [])

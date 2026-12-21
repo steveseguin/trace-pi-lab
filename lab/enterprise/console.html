@@ -8,6 +8,7 @@
     <script src="explorer.js" defer></script>
     <script src="scores.js" defer></script>
     <script src="leads.js" defer></script>
+    <script src="guide.js" defer></script>
     <script src="console.js" defer></script>
   </head>
   <body>
@@ -31,6 +32,7 @@
         <a href="#source" hidden id="source-nav" data-icon="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"
           >Source</a
         >
+        <a href="#guide" hidden id="guide-nav" data-icon="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14">Guide</a>
         <a href="#inventory" data-icon="M3 6l9-4 9 4-9 4z M3 11l9 4 9-4 M3 16l9 4 9-4">Coverage</a>
         <a href="#models" data-icon="M4 20v-8M12 20V4M20 20V9">Models</a>
         <a href="#setup" data-icon="M3 7h18 M3 17h18 M8 4v6 M16 14v6">Setup &amp; Pi</a>
@@ -76,6 +78,7 @@
           <p id="subtitle"></p>
         </div>
         <div class="flex">
+          <a class="button primary" id="guide-download" hidden download>Download Markdown ↓</a>
           <button id="export">Export summary</button
           ><a class="button primary" href="#activity" hidden id="manage">Run reviews →</a>
         </div>
@@ -257,6 +260,10 @@
                 limit. Each active call reserves 64,000 tokens. The model server controls actual
                 billing.
               </p>
+              <div class="doc-settings">
+                <label><input id="collect-docs" type="checkbox" checked /> Draft behavior notes during general reviews</label>
+                <label><input id="use-docs" type="checkbox" /> Use approved notes in connected reviews</label>
+              </div>
               <div id="capacity"></div>
               <p id="ready"></p>
               <button class="primary" id="run" disabled>Review launch settings</button>
@@ -314,6 +321,39 @@
             work.
           </p>
           <div id="records"></div>
+        </article>
+      </section>
+      <section id="guide" hidden>
+        <div id="guide-bar" class="spread">
+          <div id="guide-totals" class="flex"></div>
+          <select id="guide-gen" aria-label="Guide inventory"></select>
+        </div>
+        <div id="guide-empty"></div>
+        <div id="guide-work" class="guide-grid" hidden>
+          <article class="guide-rail">
+            <div class="spread"><h2>Files</h2><span class="subtle" id="guide-count"></span></div>
+            <input type="search" id="guide-search" maxlength="300" aria-label="Search files or functions" placeholder="Find file or function" />
+            <select id="guide-filter" aria-label="Filter guide">
+              <option value="all">All files</option>
+              <option value="draft">Drafts to review</option>
+              <option value="approved">Approved notes</option>
+              <option value="missing">Without notes</option>
+              <option value="lines">No parsed functions</option>
+            </select>
+            <div id="guide-files"></div>
+            <div class="spread" hidden id="guide-pages">
+              <button id="guide-prev">Previous</button>
+              <button id="guide-next">Next</button>
+            </div>
+          </article>
+          <article id="guide-page" aria-live="polite"></article>
+        </div>
+        <article id="guide-info">
+          <details><summary>How this guide is built</summary>
+            <p>Trace extracts steps from pinned code during indexing. General reviews can add short Pi drafts within the existing output limit. Only approved notes enter the Markdown guide. You can include them in connected reviews from Processing. Blind comparisons stay independent.</p>
+            <p>For older workspaces, run <code>./trace docs build</code> to update the static index. <code>./trace docs fill</code> previews additional documentation requests without calling a model.</p>
+            <div id="guide-cost"></div>
+          </details>
         </article>
       </section>
       <section id="source" hidden>
@@ -475,7 +515,6 @@
         </article>
       </section>
       <section id="setup" hidden>
-        <div id="guide"></div>
         <div class="layout">
           <div>
             <article id="prepare-box" hidden>

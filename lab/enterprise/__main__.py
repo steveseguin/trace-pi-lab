@@ -36,6 +36,10 @@ def doctor(config):
 
 
 def apply(conn, op, config=None, **values):
+    if op == "docs":
+        from . import guide
+
+        return guide.apply(conn, **values)
     if op == "outline":
         from . import outline
 
@@ -139,9 +143,10 @@ def main():
     )
     demo.add_argument("--port", type=int, default=8732)
     onsite.configure(sub)
-    from . import campaign, contracts, lead_cli, sweep, triage
+    from . import campaign, contracts, guide, lead_cli, sweep, triage
 
     lead_cli.configure(sub)
+    guide.configure(sub)
     outline = sub.add_parser("outline", help="export a private source-linked Markdown outline")
     outline.add_argument("--output", type=Path, required=True)
     outline.add_argument("--repo", help="limit to one repository")

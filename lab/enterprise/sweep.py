@@ -9,7 +9,7 @@ from pathlib import Path
 from lab import engine
 from lab.v2.index import digest, require
 
-from . import challenge
+from . import challenge, doc_notes
 from .catalog import pin
 from .runner import coordinator
 from .runtime import require_worker
@@ -320,8 +320,15 @@ def render(db, gen, job, attempt=None):
         "select version from sweep_format where plan=?", (job["plan"],)
     ).fetchone()
     prompt = link_prompt(db, gen, job) if edge else region_prompt(db, gen, job)
+    # Archived prompts must replay the original documentation request, even
+    # if an operator later retires the note or the prompt template changes.
+    extra = db.execute(
+        "select suffix from doc_prompts where plan=? and job=? and attempt=?",
+        (job["plan"], job["job"], attempt),
+    ).fetchone()
+    suffix = extra[0] if extra else ""
     if not modern and not edge and attempt == 1:
-        return prompt
+        return prompt + suffix
     if not edge:
         prompt = prompt.rsplit("Return one JSON object only. Use verdict", 1)[0]
     if job["plan"] != plan_id(gen, edge, "general"):
@@ -362,7 +369,7 @@ def render(db, gen, job, attempt=None):
             "Use clean only if no supported defect and no unresolved question remains. "
             "Do not invent a finding or pick a verdict just to satisfy this format."
         )
-    return prompt
+    return prompt + suffix
 
 
 def audit_attempts(db, gen, j):
@@ -515,6 +522,8 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
         options = {"luna_effort": profile["effort"]}
     else:
         options = {}
+    if isinstance(job, dict) and job.get("doc_only"):
+        options["observer"] = doc_notes.DraftOutput()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
         (path / "src").mkdir()
@@ -537,6 +546,16 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
     )
     if billed and metrics["status"] == "ok" and result["verdict"] == "incomplete":
         result["validation"] = "invalid or missing fields or out-of-range citation"
+    if (
+        isinstance(job, dict)
+        and job.get("doc_suffix") == doc_notes.ASK
+        and result["verdict"] in (*DONE, "uncertain")
+    ):
+        note = doc_notes.validate(reply.get("documentation"), job)
+        if note:
+            result["documentation"] = note
+        elif "documentation" in reply:
+            result["documentationSkipped"] = "invalid fields or citation"
     return {**result, "metered": billed, "metrics": metrics}
 
 
@@ -573,6 +592,25 @@ def save(db, job, prompt, result, begin=False):
                 (result["verdict"], plan, i, attempt),
             )
         require(updated.rowcount == 1, "job already claimed")
+        if isinstance(job, dict) and job.get("doc_suffix"):
+            if begin:
+                db.execute(
+                    "insert into doc_prompts values(?,?,?,?)",
+                    (plan, i, attempt, job["doc_suffix"]),
+                )
+            elif result.get("documentation"):
+                gen = db.execute(
+                    "select gen from sweep_plans where id=?", (plan,)
+                ).fetchone()[0]
+                doc_notes.record(
+                    db,
+                    gen,
+                    job,
+                    prompt,
+                    result["documentation"],
+                    "review",
+                    pin(db, gen)[1]["profile"],
+                )
         db.execute(
             "insert or replace into sweep_results values(?,?,?,?,?)",
             (plan, i, attempt, digest(prompt), json.dumps(result)),
@@ -609,6 +647,20 @@ class RunGuard:
             return False
         self.failures[model] = self.failures.get(model, 0) + 1
         return self.limit > 0 and self.failures[model] >= self.limit
+
+
+def doc_options(parser):
+    parser.add_argument(
+        "--no-docs",
+        dest="collect_docs",
+        action="store_false",
+        help="skip automatic Pi draft requests on the general pass",
+    )
+    parser.add_argument(
+        "--use-docs",
+        action="store_true",
+        help="include approved descriptions in connected source reviews",
+    )
 
 
 def guard_options(parser):
@@ -664,6 +716,8 @@ def dispatch(
     campaign_deadline=None,
     replay=None,
     guard=None,
+    collect_docs=True,
+    use_docs=False,
 ):
     profile = pin(db, gen)[1].get("profile", {})
     require(live, "configure a model and use --live")
@@ -752,6 +806,19 @@ def dispatch(
                         # Keep the prepared prompt for the next iteration.
                         if any(f.done() for f in pending):
                             break
+                        # Read approval state under the claim lock so a retired note cannot slip into a waiting call.
+                        if not countercheck and not replay:
+                            suffix = doc_notes.supplement(
+                                db,
+                                gen,
+                                scheduled,
+                                collect_docs,
+                                use_docs,
+                                output_tokens,
+                            )
+                            if suffix:
+                                scheduled = dict(scheduled, doc_suffix=suffix)
+                                prepared += suffix
                         store(
                             db,
                             scheduled,
@@ -1196,6 +1263,7 @@ def apply(
 
 def configure(sub):
     p = sub.add_parser("sweep", help="review every region of the approved snapshot")
+    doc_options(p)
     p.add_argument(
         "action",
         choices=(

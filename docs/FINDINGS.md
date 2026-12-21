@@ -95,10 +95,10 @@ The campaign runs the standard six queues, independent of imported reports. Each
 
 ## Give another agent a map
 
-Use **Source → Download outline** for the selected inventory or run the command below. Add `--repo NAME` to narrow the outline. Prepare the review queues first to include proposed handoffs.
+Use **Guide → Download Markdown** or **Source → Download outline** for the selected inventory or run the command below. Add `--repo NAME` to narrow the outline. Prepare the review queues first to include proposed handoffs.
 
 ```sh
 ./trace outline --output private/application-outline.md
 ```
 
-The Markdown identifies revisions, file and function locations, grouped calls, routes, topics and possible handoffs. Files without indexed definitions are listed for direct inspection. The outline omits execution order, conditional behavior, unindexed code and runtime guarantees. Treat it as private source-derived data. Reviewers should check the cited code. Imported reports and model conclusions never enter the outline.
+The Markdown identifies revisions, file and function locations, grouped calls, routes, topics and possible handoffs. It also includes line-linked pseudocode and [operator-approved behavior notes](DASHBOARD.md#review-the-application-guide). The steps summarize selected branches, calls and returns. Check the actual source for precise execution order and side effects. Files without indexed definitions are listed for direct inspection. Imported reports, review verdicts and unapproved drafts stay out of the document. Keep it private.

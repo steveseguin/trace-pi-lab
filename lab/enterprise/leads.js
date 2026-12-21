@@ -460,7 +460,7 @@ const leadLab = (() => {
     );
     const limits = $("limits"),
       settings = Object.fromEntries(
-        [...limits.querySelectorAll("input")].map((e) => [e.name, e.valueAsNumber]),
+        [...limits.querySelectorAll("input[name]")].map((e) => [e.name, e.valueAsNumber]),
       );
     delete settings.recover_output;
     const source = batch,

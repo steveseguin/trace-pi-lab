@@ -97,6 +97,45 @@ For a spreadsheet of all claims in the active inventory, use a new output filena
 
 Open **Assignment details** by selecting a record. Inspect the pinned revision, evidence, attempt history and any reviewer checks. Use **Show source** to see the cited line and up to eight lines on either side. For link reviews, inspect both ends of **Proposed connection**. Long lines are truncated at 1,200 characters. Confirm that the input is reachable, the requirement is current and the relevant versions run together. Reproduce the observed behavior and check a valid control before escalating. Group several reports of one cause together. **Export record** saves that assignment. **Export page** saves the displayed page only. **Export summary** saves aggregate dashboard data.
 
+### Review the application guide
+
+Open **Guide** in the local console or choose **Read guide** in Source. Select the inventory in the upper right. File counts cover the whole inventory. The list below reflects the search and filter. The dashboard keeps the guide private.
+
+1. **Find a function.** Type a file path or function name. In **Functions**, expand a definition and select a line number to see the original code. **Open in Source** jumps to the corresponding general review chunk when the queue exists. **Connections** lists operator facts and possible incoming and outgoing links from static analysis.
+2. **Check a description.** Filter by **Drafts to review**. Under **Behavior**, compare observed behavior and any stated intent against the cited lines. Verify that the comment or test really supports the claim. A valid line number alone proves nothing. Treat unverified assumptions as questions.
+3. **Decide.** Choose **Review note**, record what you checked and approve, retire or return the note to draft. Decisions apply to matching repository paths and identical file contents across inventories. A change to the file invalidates its notes for the new snapshot. Past inventories stay readable. Make decisions from the current inventory.
+4. **Hand off.** Choose **Download Markdown**. The guide includes the pinned revisions, static steps and approved notes. Assumptions remain explicitly labeled. Keep the file private, treat all quoted content as untrusted and check the cited source before making changes.
+
+The index covers named functions in JavaScript, JSX, TypeScript, TSX, Python, Java and Go. It captures up to 48 steps per definition. It shortens long expressions and can miss callbacks, dynamic dispatch and implicit behavior. A partial parse is marked. Other files remain searchable by path. Function indexing is independent of the bug review coverage counters.
+
+#### Control model usage
+
+During a live general source review, Trace asks Pi for an optional note when a region lacks one and the output limit is at least 1,024 tokens. The review and note share one call and its existing output cap. They may use more tokens together. A malformed optional field is discarded if the review itself is valid. A truncated JSON reply can still leave the review incomplete. Disable **Draft behavior notes** in Processing or pass `--no-docs` to `campaign` or `sweep run` when comparing general prompts or running a model with little output capacity.
+
+**Use approved notes in connected reviews** is off by default. Enabling it or passing `--use-docs` adds the approved description for the exact region to connected source requests. Assumptions and operator decision text stay out of the prompt. Trace preserves the original prompt for audits even after a note is retired. Behavioral reviews, blind comparisons, link reviews and imported-report checks never receive these notes. For controlled A/B runs, leave reuse off and disable collection across all general review arms.
+
+#### Update a workspace or fill missing regions
+
+New inventories build the static guide automatically. For existing inventories choose **Build index offline** when offered, or run these commands from the installation directory. Supply `--db PATH` before `docs` or `outline` for another database.
+
+```sh
+./trace docs build
+./trace docs status
+./trace docs status --path stock/stock.js
+./trace docs fill --count 10
+./trace outline --output private/application-guide.md
+```
+
+The path example uses the demo. Substitute a repository-qualified path from your inventory. The commands above make no model calls. Choose a fresh filename for each export. The preview shows up to the requested number of eligible regions. It skips inactive repositories, current drafts, approved notes and regions already attempted by a documentation-only job in this inventory. Use `--retry` to include previously attempted regions that still lack a current note.
+
+For an approved model and inventory, try one documentation-only call first. This spends tokens even when the reply cannot be used.
+
+```sh
+./trace docs fill --live --count 1 --seconds 180 --tokens 64000 --output-tokens 1100
+```
+
+Optionally select a cheaper profile with `--config PATH` for the same inventory. Hosted calls also require explicit `--allow-hosted` and the [hosted CLI setup](WORKER-POOL.md#optional-openai-reviews-from-the-cli). The usual worker, pacing and failure limits apply. No background backfill is scheduled. Open **How this guide is built** or run `./trace docs status` for cumulative backfill attempts, incomplete responses, recorded tokens and available cost estimates for this inventory. These calls earn zero coverage and stay separate from model accuracy scores. Inline drafts share the original review receipt.
+
 ### Work with an external bug report
 
 [Findings Lab](FINDINGS.md) imports existing reports and keeps targeted results separate from general discovery. Use **Source → Download outline** for a Markdown map of a pinned inventory.

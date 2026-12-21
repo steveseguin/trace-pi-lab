@@ -20,6 +20,7 @@ from dashboard.indexer import (
 from lab.v2.index import classify, decode_source, digest, facts, git, require, snapshot
 from review_packet import route
 
+from . import doc_index
 from .calculation import validate_flows
 from .graph_schema import GRAPH_SCHEMA
 from .knowledge import augment, java_types
@@ -170,7 +171,7 @@ def connect(db):
     conn.execute("pragma journal_mode=wal")
     from .leads import SCHEMA as LEAD_SCHEMA
 
-    conn.executescript(SCHEMA + GRAPH_SCHEMA + LEAD_SCHEMA)
+    conn.executescript(SCHEMA + GRAPH_SCHEMA + LEAD_SCHEMA + doc_index.SCHEMA)
     # Copies and restores of an initialized database keep their identity.
     if not conn.execute("select 1 from score_origin").fetchone():
         with conn:
@@ -497,6 +498,7 @@ def refresh(conn, root, config):
                         )
                     metrics["writeSeconds"] += time.monotonic() - then
                     metrics["parsedBlobs"] += 1
+                doc_index.ensure(conn, path, key, body)
                 if status == "parse-error":
                     metrics["failures"].append(path)
                 entries.append((gen, path, name, meta.get("active"), key))

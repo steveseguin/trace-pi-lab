@@ -61,13 +61,21 @@ def settings_for(action, generation, options):
         )
         settings = settings_for("run", generation, options)
         settings.pop("recover_output")
+        settings.pop("collect_docs")
+        settings.pop("use_docs")
         return dict(settings, batch=batch, mode=mode, sample=sample, disputed=disputed)
     if action != "run":
         require(not options, "unexpected processing options")
         return {}
     require(options.pop("live", None) is True, "confirm local inference first")
+    collect_docs = options.pop("collect_docs", True)
+    use_docs = options.pop("use_docs", False)
+    require(
+        type(collect_docs) is bool and type(use_docs) is bool,
+        "Invalid documentation preference.",
+    )
     require(not options.keys() - LIMITS.keys(), "unknown processing option")
-    settings = {}
+    settings = dict(collect_docs=collect_docs, use_docs=use_docs)
     for name, (default, low, high) in LIMITS.items():
         value = options.get(name, default)
         require(type(value) is int and low <= value <= high, f"invalid {name} limit")
