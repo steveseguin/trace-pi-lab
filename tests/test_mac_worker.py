@@ -86,7 +86,7 @@ class MacWorkerTest(unittest.TestCase):
 
         with (
             patch.dict(os.environ, {"DUMMY_HOST_VARIABLE": "do not pass"}),
-            patch.object(mac_worker.shutil, "which", return_value="/example/node"),
+            patch.object(mac_worker, "mac_node", return_value="/example/node"),
             patch.object(pi, "PI", self.work),
             patch.object(engine.ReviewStop, "launch", side_effect=examine),
         ):

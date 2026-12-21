@@ -1,8 +1,10 @@
 """Exercise installer platform selection in a private PATH with no registries."""
 
 import hashlib
+import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,10 +24,12 @@ class InstallerPlatformTest(unittest.TestCase):
         self.stub("git", 'test "$1" = --version')
         self.stub(
             "python3.12",
-            """
-            if [ "$1" = -m ] && [ "$2" = venv ]; then
+            f"""
+            if [ "$1" = -I ]; then
+                exec {shlex.quote(sys.executable)} "$@"
+            elif [ "$1" = -m ] && [ "$2" = venv ]; then
                 mkdir -p .venv/bin
-                ln -sf "$PATH/python3.12" .venv/bin/python
+                ln -sf "$0" .venv/bin/python
             elif [ "$1" = -m ] && [ "$2" = lab.enterprise.selfcheck ]; then
                 test "$PYTHONPATH" = "$PWD"
                 test "$PYTHONSAFEPATH" = 1
@@ -36,6 +40,9 @@ class InstallerPlatformTest(unittest.TestCase):
             fi
             """,
         )
+        helper = Path("lab/enterprise/node_runtime.py")
+        (self.project / helper.parent).mkdir(parents=True)
+        shutil.copy(ROOT / helper, self.project / helper)
         target = Path("packaging/enterprise/install.sh")
         (self.project / target.parent).mkdir(parents=True)
         shutil.copy(ROOT / target, self.project / target)
@@ -47,13 +54,13 @@ class InstallerPlatformTest(unittest.TestCase):
         path.write_text("#!/bin/sh\nset -eu\n" + body + "\n")
         path.chmod(0o700)
 
-    def invoke(self, *args, host="Darwin arm64", ok=True):
+    def invoke(self, *args, host="Darwin arm64", ok=True, path=None):
         result = subprocess.run(
             [self.install, *args],
             check=False,
             cwd=self.project.parent,
             env={
-                "PATH": str(self.tools),
+                "PATH": path or str(self.tools),
                 "HOME": str(self.project.parent),
                 "TMPDIR": str(self.tools),
                 "HOST_PLATFORM": host,
@@ -82,7 +89,12 @@ class InstallerPlatformTest(unittest.TestCase):
         self.assertFalse((self.project / ".venv").exists())
 
     def test_mac_installs_and_reuses_local_pi_without_fd(self):
-        self.stub("node", 'if [ "$1" = -p ]; then test -f "$3"; echo 1.10.0; fi')
+        self.stub("node", "echo v22.14.0")
+        self.assertIn("v22.14.0", self.invoke("--check", ok=False))
+        self.stub(
+            "node",
+            'if [ "$1" = -p ]; then test -f "$3"; echo 1.10.0; else echo v22.19.0; fi',
+        )
         self.assertIn("Install npm", self.invoke("--check", ok=False))
         self.stub("npm", "exit 1")
         self.assertIn("Pi installation failed", self.invoke(ok=False))
@@ -92,13 +104,21 @@ class InstallerPlatformTest(unittest.TestCase):
             """
             test "$3" = --prefix
             test "$8" = @earendil-works/pi-coding-agent@1.10.0
+            test "$npm_config_cache" = "${4%/node}/npm-cache"
+            test "$(node --version)" = v22.19.0
             pi="$4/lib/node_modules/@earendil-works/pi-coding-agent"
             mkdir -p "$pi/dist/bundle"
             echo '{}' > "$pi/package.json"
             : > "$pi/dist/bundle/cli.js"
             """,
         )
-        self.assertIn("Pi passed", self.invoke())
+        old = self.project.parent / "Old version"
+        old.mkdir()
+        (old / "node").write_text("#!/bin/sh\necho v22.14.0\n")
+        (old / "node").chmod(0o700)
+        output = self.invoke(path=f"{old}:{self.tools}")
+        self.assertIn(f"Using {self.tools}/node", output)
+        self.assertIn("Pi passed", output)
         self.assertFalse((self.project / "runtime/fd").exists())
         (self.tools / "npm").unlink()
         self.assertIn("Pi 1.10.0 in runtime/", self.invoke("--check"))
@@ -137,7 +157,7 @@ class InstallerPlatformTest(unittest.TestCase):
     def test_offline_install_ignores_pip_settings_and_uses_bundled_wheels(self):
         (self.tools / "shasum").symlink_to(shutil.which("shasum"))
         self.make_kit("Darwin arm64")
-        self.stub("node", 'if [ "$1" = -p ]; then echo 1.10.0; fi')
+        self.stub("node", 'if [ "$1" = -p ]; then echo 1.10.0; else echo v24.2.0; fi')
         cli = self.project / "runtime/pi/dist/bundle/cli.js"
         cli.parent.mkdir(parents=True)
         cli.touch()

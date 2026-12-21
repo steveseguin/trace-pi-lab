@@ -69,20 +69,20 @@ fi
 bootstrap=no
 if [ "$manual" = no ]; then
     if [ "$mac" = yes ]; then
-        node_bin=node
-        location='on PATH'
+        # A shell version manager can hide a newer Homebrew Node on PATH.
+        node_bin=$(python3.12 -I lab/enterprise/node_runtime.py)
+        echo "     Using $node_bin for Pi."
         runtime='Pi 1.10.0'
         echo '     On macOS Pi runs as your user with model tools disabled and no filesystem sandbox.'
     else
         command -v bwrap >/dev/null ||
             fail 'Install Bubblewrap for isolated Pi, or use --manual.'
         node_bin=/usr/bin/node
-        location='at /usr/bin/node'
         runtime='Pi 1.10.0 and fd'
     fi
-    "$node_bin" -e 'const [m,n]=process.versions.node.split(".").map(Number); process.exit(m>22 || m===22 && n>=19 ? 0 : 1)' 2>/dev/null ||
-        fail "Pi needs Node 22.19+ $location. Use --manual without Node."
     if [ "$mac" = no ]; then
+        "$node_bin" -e 'const [m,n]=process.versions.node.split(".").map(Number); process.exit(m>22 || m===22 && n>=19 ? 0 : 1)' 2>/dev/null ||
+            fail "Pi needs Node 22.19+ at /usr/bin/node. Use --manual without Node."
         # An installed Bubblewrap can still be blocked by the host's namespace policy.
         bwrap --die-with-parent --unshare-pid --new-session --ro-bind /usr /usr \
             --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
@@ -132,9 +132,12 @@ fi
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 if [ "$bootstrap" = yes ]; then
-    npm install --global --prefix "$scratch/node" --ignore-scripts --no-fund --no-audit \
+    # Keep npm writes private, including on machines with an unwritable ~/.npm.
+    # npm's env shebang must use the same Node as the worker.
+    PATH="${node_bin%/*}:$PATH" npm_config_cache="$scratch/npm-cache" \
+        npm install --global --prefix "$scratch/node" --ignore-scripts --no-fund --no-audit \
         @earendil-works/pi-coding-agent@1.10.0 ||
-        fail 'Pi installation failed. Check npm and registry access, or use the offline kit or --manual.'
+        fail 'Pi installation failed. Check free disk space, npm and registry access, or use the offline kit or --manual.'
     package="$scratch/node/lib/node_modules/@earendil-works/pi-coding-agent"
     pi_version "$package" || fail 'npm did not install the expected Pi 1.10.0 package.'
     mkdir "$scratch/runtime"

@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import platform
-import re
 import shutil
 import sqlite3
 import subprocess
@@ -16,6 +15,7 @@ from lab.v2.index import require
 
 from . import onsite
 from .catalog import connect, coverage, refresh, rollback, validate
+from .node_runtime import compatible, find_node
 from .runner import execute, report, status, verify
 from .search import packet
 
@@ -27,10 +27,10 @@ def load(path):
 def doctor(config):
     validate(config)
     mac = sys.platform == "darwin"
-    node = shutil.which("node") if mac else "/usr/bin/node"
+    node, node_version = find_node(os.environ.get("PATH", "") if mac else "/usr/bin")
     checks = {
         "git": shutil.which("git"),
-        "node": node if node and os.access(node, os.X_OK) else None,
+        "node": node,
     }
     if not mac:
         checks.update(
@@ -42,16 +42,6 @@ def doctor(config):
         pi_version = load(pi.PI / "package.json")["version"]
     except (OSError, ValueError, KeyError):
         pi_version = None
-    try:
-        node_version = (
-            subprocess.check_output([node, "--version"], timeout=3, text=True).strip()
-            if checks["node"]
-            else None
-        )
-    except (OSError, subprocess.SubprocessError):
-        node_version = None
-    match = re.match(r"v(\d+)\.(\d+)\.", node_version or "")
-    compatible = bool(match and tuple(map(int, match.groups())) >= (22, 19))
     return {
         "platform": "macOS" if mac else platform.system(),
         "architecture": platform.machine(),
@@ -59,7 +49,7 @@ def doctor(config):
         "piVersion": pi_version,
         "nodeVersion": node_version,
         "available": bool(
-            all(checks.values()) and compatible and pi_version == "1.10.0"
+            all(checks.values()) and compatible(node_version) and pi_version == "1.10.0"
         ),
         "approvedFiles": sum(len(m["paths"]) for m in config["repos"].values()),
         "repositories": len(config["repos"]),

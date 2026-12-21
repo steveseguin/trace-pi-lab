@@ -14,7 +14,17 @@ For an offline kit, run `python3.12 -c 'import platform; print(platform.machine(
 | `Darwin x86_64` | Intel Mac | Node 22.19 or newer on PATH |
 | `Linux x86_64` | Linux workstation or server | Node 22.19 or newer at `/usr/bin/node`, Bubblewrap with user namespaces |
 
-**Mac.** Use a native Terminal session. On Apple silicon, open Terminal without Rosetta and check that `uname -m` prints `arm64`. If Homebrew is already approved, `brew install git python@3.12` provides the basic prerequisites. For automated reviews, install a supported Node version, for example `brew install node@22` followed by `export PATH="$(brew --prefix node@22)/bin:$PATH"` in that terminal. Verify `node --version` and `npm --version`. Your organization can provide equivalent packages. Mac Pi runs locally under your own account with temporary settings, an empty working directory, no model tools and only the bundled timing extension. It does not have a filesystem sandbox. Use a Linux host if you require Bubblewrap.
+**Mac.** Use a native Terminal session. On Apple silicon, open Terminal without Rosetta and check that `uname -m` prints `arm64`. If you use Homebrew, `brew install git python@3.12` provides the basic prerequisites. The demo and manual reviews need only these tools. You can skip Node and Java for both.
+
+For automatic reviews, run `./install.sh --check` from the Trace directory. Trace prints the first compatible Node it finds in the absolute directories on PATH. An older version chosen by a version manager can stay first. If no compatible version appears, the following commands install one with Homebrew and enable it for the current terminal.
+
+```sh
+brew install node@22
+export PATH="$(brew --prefix node@22)/bin:$PATH"
+./install.sh --check
+```
+
+Use the same PATH when starting `./trace serve`. **Setup & Pi → Pi runtime** shows the selected executable and version. Pi runs under your account with temporary settings, an empty working directory, no model tools and only the bundled timing extension. It does not have a filesystem sandbox. Use a Linux host if you require Bubblewrap.
 
 **Linux.** On Ubuntu 24.04 the basic packages include `git`, `python3.12`, `python3.12-venv` and `coreutils`. Automated reviews also need `bubblewrap` and a compatible Node. Check `/usr/bin/node --version`. The Git installation also needs npm and `fd` or `fdfind` from `fd-find` if installing Pi. For a remote server, see the tunnel instructions below. You can use manual mode without Node, Pi, fd or Bubblewrap.
 
@@ -22,7 +32,7 @@ Choose **one** installation route.
 
 ### A. From the private GitHub repository
 
-Use this route when you have approved access to GitHub and the Python package registry. Automatic setup also uses npm to install Pi 1.10.0 when needed. A Mac clone installs Pi inside the project. Linux can reuse the expected Pi and fd in your home directory.
+Use this route when you have approved access to GitHub and the Python package registry. Automatic setup also uses npm to install Pi 1.10.0 when needed. A Mac clone installs Pi inside the project. Linux can reuse the expected Pi and fd in your home directory. Trace uses a temporary npm cache for installation, so you can leave the permissions on an existing `~/.npm` alone. Allow space for the download and unpacked runtime at the same time. Check `df -h . "${TMPDIR:-/tmp}"` if installation reports `ENOSPC`.
 
 ```sh
 umask 077
