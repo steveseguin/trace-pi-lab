@@ -348,6 +348,32 @@ class OperatorBrowserTest(unittest.TestCase):
         self.assertFalse(self.calls)
         self.assertFalse(self.errors)
 
+    def test_guide_comparison_report(self):
+        p, expect = self.page, self.expect
+        p.click('nav a[href="#models"]')
+        with p.expect_popup() as popup:
+            p.get_by_role("link", name="Guide A/B comparison").click()
+        report = popup.value
+        expect(report.locator("#body tr")).to_have_count(8)
+        report.click("#controls")
+        report.select_option("#metric", "falseFlags")
+        expect(report.locator(".value").first).to_have_text("8 / 12")
+        report.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(
+            report.evaluate("document.documentElement.scrollWidth-innerWidth"), 0
+        )
+        with report.expect_download() as download:
+            report.click("#download")
+        data = json.loads(download.value.path().read_text())
+        rows = data["application"] + data["controls"]
+        self.assertEqual(sum(r["attempts"] for r in rows), 336)
+        self.assertEqual(sum(r["tokens"] for r in rows), 547252)
+        for row in rows:
+            for key, value in row.items():
+                if key not in ("model", "effort"):
+                    self.assertIsInstance(value, (int, float))
+        self.assertFalse(self.calls)
+
     def test_source_explorer_same_prompt_and_local_decisions(self):
         from contextlib import closing
         from lab.enterprise import catalog, sweep

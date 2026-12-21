@@ -62,7 +62,7 @@ def app_for(db, config, port):
 
     @app.get("/studies/<name>")
     def study(name):
-        if name not in {"model-study", "swarm", "passes", "expand"}:
+        if name not in {"model-study", "swarm", "passes", "expand", "guide-study"}:
             abort(404)
         report = Path(__file__).resolve().parents[2] / "results" / name / "index.html"
         return (

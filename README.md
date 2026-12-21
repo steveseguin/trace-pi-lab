@@ -87,6 +87,8 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 
 ## Evidence and research
 
+- [Guide A/B comparison across four affordable models](results/guide-study/README.md) · [Interactive report](results/guide-study/index.html) · 336 matched review calls on application code and generated controls.
+
 
 - [Project north star](NORTH-STAR.md) · [Recover Java contracts and verify examples](docs/WORK-COMPUTER.md#recover-contracts-from-java-tests) · [Nemotron comparison and real-code coverage](results/obligations/README.md)
 - [Connected reviews on two Apache exports, executable Java pairs and historical comparisons](results/expand/README.md) · [Offline explorer](results/expand/index.html) · [Run all six queues](docs/WORK-COMPUTER.md#run-all-three-passes)

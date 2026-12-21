@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace · Guide comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162b3e;--muted:#506578;--green:#006b57;--blue:#5476a1;--line:#dde6eb;--mint:#e3f5ef}
+body{background:#f4f7f9;color:var(--ink);margin:0;font:14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#122537;color:white}
+header div,main{width:min(1080px,92%);margin:auto}
+header div,.spread,.buttons,.key,.pair,.track{display:flex;align-items:center;gap:12px}
+header div,.spread{justify-content:space-between;flex-wrap:wrap}
+header div{padding:14px 0;color:#c6d4dd;font-size:13px}
+header strong{font-size:18px;color:white}
+main{padding:28px 0 45px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;line-height:1.2}
+h2{font-size:17px;letter-spacing:-.02em}
+p{color:var(--muted);margin:8px 0}
+button,select{font:inherit;font-weight:600;font-size:13px;border-radius:7px;padding:9px 13px;background:white;border:1px solid #c7d6de;color:var(--ink);cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.buttons,.key{flex-wrap:wrap;gap:7px}
+section,details{background:white;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:16px}
+#finding{background:var(--mint);padding:14px 18px;border-radius:8px;color:#124f44;border-left:4px solid var(--green);margin-top:18px}
+#finding b{display:block;font-size:16px}
+.key{color:var(--muted);font-size:13px;margin:12px 0 16px}
+.key i,.bar{background:var(--blue);border-radius:3px}
+.key i{height:11px;width:11px}.key i:nth-of-type(2){margin-left:14px}
+.key .green,.green{background:var(--green)}
+.pair{margin-top:11px}.name{width:132px;font-weight:650;flex:none}
+.track{height:10px;background:#f0f4f7;border-radius:4px;overflow:hidden}
+.bar{height:100%}.axis{flex:1}.value{width:96px;text-align:right;font-weight:600;font-size:13px}
+.series{display:flex;align-items:center}.series .track{flex:1}.series+.series{margin-top:1px}
+#legend,.foot{font-size:13px;margin-top:15px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px}
+th,td{padding:9px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+tbody tr:nth-child(even){background:#f5fbf8}
+tbody tr:last-child td{border:0}
+summary{cursor:pointer;font-weight:650}
+@media(max-width:650px){section,details{padding:14px}.pair{display:block}.value{width:76px;font-size:12px}.name{width:auto}header div{gap:6px}main{padding-top:19px}.buttons button{padding:9px}.key{font-size:12px}.scroll{margin-right:-10px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><div><strong>Trace &nbsp; / &nbsp; Model studies</strong><span>21 Dec 2026 · 336 metered calls</span></div></header>
+<main>
+<h1>Do guide notes help reviewers find bugs?</h1>
+<p>Four Pi reviewers saw the same code twice per pair. Only one request included the approved description.</p>
+<div class="spread">
+<div class="buttons"><button id="application">Application code</button><button id="controls">Generated controls</button></div>
+<button id="download">Download data ↓</button>
+</div>
+<div id="finding" role="status"></div>
+<section>
+<div class="spread"><h2>Compare models</h2><select aria-label="Compare metric" id="metric"></select></div>
+<div class="key"><i></i>Without notes<i class="green"></i>With notes</div>
+<div id="chart"></div>
+<p id="legend"></p>
+</section>
+<section>
+<h2>Review outcomes</h2>
+<p id="scope"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Review outcomes by model and condition"><table><thead id="columns"></thead><tbody id="body"></tbody></table></div>
+<p class="foot" id="explain"></p>
+</section>
+<details><summary>How to interpret this experiment</summary>
+<p>Each request used a fresh tool-free Pi session and a 1,700-token output cap. Each model started half of its pairs with notes. All 336 prompt hashes matched the planned requests. Time includes startup. Prices use recorded token meters and the repository’s rate table. The application backfill cost an additional estimated $0.00321. Human review time is excluded.</p>
+<p>The application sample covers five pinned files. Its six regions were each reviewed three times per condition. Two of the six original drafts were narrowed to describe operations without overstating outcomes. Claims were graded against code and independent checks with model and condition hidden. Open claims include unresolved contracts and device-specific behavior.</p>
+<p>The generated set covers 12 arithmetic contracts, each with one correct and one faulty implementation. All 1,430 allowed inputs were checked against reference results. Notes summarize the actual expressions and restate the promise in the source. A detection must match the seeded cause. A false flag is any bug verdict on a working implementation.</p>
+<p>These are small development samples. Repeats share inputs, and the generated examples have much clearer contracts. Compare outcomes within each sample. All totals preserve the original validation rules. Later Trace versions reject literal prompt examples.</p>
+</details>
+</main>
+<script id="measurements" type="application/json">{"application": [{"model": "gpt-4o-mini-2024-07-18", "effort": "default", "guide": false, "attempts": 18, "unique": 0, "confirmed": 0, "dismissed": 0, "open": 2, "invalid": 0, "uncertain": 0, "incomplete": 3, "tokens": 33974, "cost": 0.00536835, "medianSeconds": 1.5555, "echo": 2}, {"model": "gpt-4o-mini-2024-07-18", "effort": "default", "guide": true, "attempts": 18, "unique": 0, "confirmed": 0, "dismissed": 4, "open": 0, "invalid": 1, "uncertain": 2, "incomplete": 2, "tokens": 37980, "cost": 0.0060894, "medianSeconds": 1.5485, "echo": 2}, {"model": "gpt-4.1-mini-2025-04-14", "effort": "default", "guide": false, "attempts": 18, "unique": 0, "confirmed": 0, "dismissed": 0, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 0, "tokens": 35461, "cost": 0.0166672, "medianSeconds": 2.581, "echo": 0}, {"model": "gpt-4.1-mini-2025-04-14", "effort": "default", "guide": true, "attempts": 18, "unique": 0, "confirmed": 0, "dismissed": 0, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 0, "tokens": 39225, "cost": 0.0182196, "medianSeconds": 2.7215, "echo": 0}, {"model": "gpt-5.4-nano-2026-03-17", "effort": "low", "guide": false, "attempts": 18, "unique": 1, "confirmed": 1, "dismissed": 2, "open": 2, "invalid": 0, "uncertain": 15, "incomplete": 0, "tokens": 42299, "cost": 0.01781425, "medianSeconds": 4.201, "echo": 0}, {"model": "gpt-5.4-nano-2026-03-17", "effort": "low", "guide": true, "attempts": 18, "unique": 1, "confirmed": 3, "dismissed": 2, "open": 4, "invalid": 0, "uncertain": 12, "incomplete": 0, "tokens": 47393, "cost": 0.0202663, "medianSeconds": 4.4445, "echo": 0}, {"model": "gpt-6-luna", "effort": "low", "guide": false, "attempts": 18, "unique": 2, "confirmed": 4, "dismissed": 0, "open": 1, "invalid": 0, "uncertain": 1, "incomplete": 0, "tokens": 39889, "cost": 0.00740565, "medianSeconds": 3.8895, "echo": 0}, {"model": "gpt-6-luna", "effort": "low", "guide": true, "attempts": 18, "unique": 2, "confirmed": 4, "dismissed": 0, "open": 3, "invalid": 0, "uncertain": 0, "incomplete": 0, "tokens": 42958, "cost": 0.007618025, "medianSeconds": 3.446, "echo": 0}], "controls": [{"model": "gpt-4o-mini-2024-07-18", "effort": "default", "guide": false, "attempts": 24, "unique": 6, "confirmed": 6, "dismissed": 12, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 4, "tokens": 24931, "cost": 0.0046347, "medianSeconds": 2.2565, "echo": 3, "falseFlags": 8, "faultFlags": 9}, {"model": "gpt-4o-mini-2024-07-18", "effort": "default", "guide": true, "attempts": 24, "unique": 7, "confirmed": 7, "dismissed": 15, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 2, "tokens": 27655, "cost": 0.00512925, "medianSeconds": 2.2825, "echo": 4, "falseFlags": 12, "faultFlags": 10}, {"model": "gpt-4.1-mini-2025-04-14", "effort": "default", "guide": false, "attempts": 24, "unique": 9, "confirmed": 9, "dismissed": 5, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 1, "tokens": 26492, "cost": 0.0148148, "medianSeconds": 2.5665, "echo": 0, "falseFlags": 3, "faultFlags": 9}, {"model": "gpt-4.1-mini-2025-04-14", "effort": "default", "guide": true, "attempts": 24, "unique": 10, "confirmed": 10, "dismissed": 6, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 0, "tokens": 29012, "cost": 0.0158072, "medianSeconds": 2.5255, "echo": 0, "falseFlags": 3, "faultFlags": 11}, {"model": "gpt-5.4-nano-2026-03-17", "effort": "low", "guide": false, "attempts": 24, "unique": 10, "confirmed": 11, "dismissed": 1, "open": 0, "invalid": 0, "uncertain": 11, "incomplete": 0, "tokens": 30597, "cost": 0.01411935, "medianSeconds": 2.694, "echo": 0, "falseFlags": 1, "faultFlags": 10}, {"model": "gpt-5.4-nano-2026-03-17", "effort": "low", "guide": true, "attempts": 24, "unique": 9, "confirmed": 9, "dismissed": 1, "open": 0, "invalid": 0, "uncertain": 13, "incomplete": 0, "tokens": 33108, "cost": 0.01461945, "medianSeconds": 2.454, "echo": 0, "falseFlags": 1, "faultFlags": 9}, {"model": "gpt-6-luna", "effort": "low", "guide": false, "attempts": 24, "unique": 9, "confirmed": 9, "dismissed": 0, "open": 0, "invalid": 0, "uncertain": 1, "incomplete": 0, "tokens": 26689, "cost": 0.0042401, "medianSeconds": 1.8355, "echo": 0, "falseFlags": 0, "faultFlags": 9}, {"model": "gpt-6-luna", "effort": "low", "guide": true, "attempts": 24, "unique": 11, "confirmed": 11, "dismissed": 0, "open": 0, "invalid": 0, "uncertain": 0, "incomplete": 0, "tokens": 29589, "cost": 0.0053127, "medianSeconds": 1.7685, "echo": 0, "falseFlags": 0, "faultFlags": 11}]}</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("measurements").textContent);
+const names=["GPT-4o mini","GPT-4.1 mini","GPT-5.4 nano","GPT-6 Luna"];
+const fmt=v=>v.toLocaleString("en-US");
+const usd=v=>"$"+v.toFixed(5);
+const metrics={
+unique:["Distinct confirmed causes",fmt,"Each cause counts once per model and condition, even if it appeared in several reviews."],
+falseFlags:["False flags on working cases",v=>v+" / 12","Each model saw 12 working cases per condition. Uncertain and incomplete reviews are included in the denominator."],
+dismissed:["Dismissed claims",fmt,"These reports contradicted the code or the tested behavior. Unresolved claims remain separate."],
+cost:["Estimated review cost",usd,"USD across all attempts in each group, including invalid answers. Guide preparation is excluded."],
+efficiency:["Confirmed causes per dollar",v=>fmt(Math.round(v)),"Distinct confirmed causes divided by estimated review cost. A small sample can make these rates volatile."],
+tokens:["Tokens used",fmt,"Total provider-reported tokens, including cached input and reasoning."],
+medianSeconds:["Median time per call",v=>v.toFixed(2)+" s","Wall time per call with up to three workers running concurrently."],
+uncertain:["Uncertain reviews",fmt,"The model identified an unresolved question and abstained."],
+incomplete:["Incomplete reviews",fmt,"The answer failed validation or could not be parsed. These calls still cost tokens."]};
+function element(type,text,cls){
+ const el=document.createElement(type);
+ if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;
+ return el;
+}
+let sample;
+function chart(){
+ const key=$("metric").value;
+ const [,format,description]=metrics[key];
+
+ $("legend").textContent=description;
+ const values=data[sample].map(r=>key==="efficiency"?r.unique/r.cost:r[key]);
+ const max=key==="falseFlags"||(key==="unique"&&sample==="controls")?12:Math.max(1e-9,...values);
+ $("chart").replaceChildren();
+ names.forEach((name,i)=>{
+   const row=element("div",null,"pair"),axis=element("div",null,"axis");
+   row.append(element("div",name,"name"),axis);
+   for(let j=0;j<2;j++){
+     const v=values[2*i+j],track=element("div",null,"track"),bar=element("div",null,"bar"+(j?" green":""));
+     bar.style.width=100*v/max+"%";
+     track.append(bar);
+     const series=element("div",null,"series");
+     series.setAttribute("aria-label",(j?"With notes ":"Without notes ")+format(v));
+     series.append(track,element("div",format(v),"value"));axis.append(series);
+   }
+   $("chart").append(row);
+ });
+}
+function show(id){
+ sample=id;
+ const control=id==="controls";
+ for(const k in data) $(k).setAttribute("aria-pressed",k===id);
+ const last=$("metric").value;
+ $("metric").replaceChildren(...Object.keys(metrics).filter(k=>k!=="falseFlags"||control).map(k=>new Option(metrics[k][0],k)));
+ $("metric").value=last&&(control||last!=="falseFlags")?last:"unique";
+ $("finding").replaceChildren(element("b",control?"Luna found 11 of 12 seeded defects with notes, up from 9.":"Notes added 10.4% to review cost and uncovered no additional confirmed causes."),
+  control?"Luna flagged zero working cases in either group. GPT-4o mini flagged 8 of 12 without notes and all 12 with them.":"Luna identified both confirmed causes in each group. Nano found one. Neither Mini identified a confirmed cause.");
+ $("scope").textContent=control?"24 calls per row · 12 faulty and 12 working examples":"18 calls per row · 6 regions × 3 repetitions · 4 known issues";
+ const columns=["Model","Notes","Distinct",...(control?["False flags"]:["Confirmed","Dismissed","Open"]),"Uncertain","Incomplete","Tokens","USD","Median"];
+ const header=element("tr");header.append(...columns.map(k=>element("th",k)));$("columns").replaceChildren(header);
+ $("body").replaceChildren();
+ data[id].forEach((r,i)=>{
+   const row=element("tr");
+   row.append(...[names[Math.floor(i/2)],r.guide?"With":"Without",r.unique,...(control?[r.falseFlags+" / 12"]:[r.confirmed,r.dismissed,r.open]),r.uncertain,r.incomplete,fmt(r.tokens),usd(r.cost),r.medianSeconds.toFixed(2)+" s"].map(x=>element("td",x)));
+   $("body").append(row);
+ });
+ $("explain").textContent=control?"Distinct counts seeded causes supported by evidence. A bug verdict alone earns no credit. False flags count working examples with a bug verdict.":"Confirmed, dismissed and open count individual claims. One copied example from GPT-4o mini with notes is excluded from those three columns. Uncertain and incomplete count reviews.";
+ chart();
+}
+$("application").onclick=()=>show("application");
+$("controls").onclick=()=>show("controls");
+$("metric").onchange=chart;
+$("download").onclick=()=>{
+ const a=element("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.download="trace-guide-comparison.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+show("application");
+</script>
+</body>
+</html>

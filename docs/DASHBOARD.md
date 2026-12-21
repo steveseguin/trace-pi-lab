@@ -108,6 +108,8 @@ Open **Guide** in the local console or choose **Read guide** in Source. Select t
 
 The index covers named functions in JavaScript, JSX, TypeScript, TSX, Python, Java and Go. It captures up to 48 steps per definition. It shortens long expressions and can miss callbacks, dynamic dispatch and implicit behavior. A partial parse is marked. Other files remain searchable by path. Function indexing is independent of the bug review coverage counters.
 
+Open **Models → Explore the studies → Guide A/B comparison** to compare four budget models on recorded application reviews and generated controls. Switch metrics to check cost, time, confirmed causes and false flags. The report works offline and stays separate from your workspace scores.
+
 #### Control model usage
 
 During a live general source review, Trace asks Pi for an optional note when a region lacks one and the output limit is at least 1,024 tokens. The review and note share one call and its existing output cap. They may use more tokens together. A malformed optional field is discarded if the review itself is valid. A truncated JSON reply can still leave the review incomplete. Disable **Draft behavior notes** in Processing or pass `--no-docs` to `campaign` or `sweep run` when comparing general prompts or running a model with little output capacity.
