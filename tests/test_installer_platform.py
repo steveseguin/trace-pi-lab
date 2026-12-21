@@ -25,6 +25,10 @@ class InstallerPlatformTest(unittest.TestCase):
         self.stub(
             "python3.12",
             f"""
+            test -z "${{PYTHONHOME:-}}"
+            if [ "$1" = -m ] && [ "$2" != lab.enterprise.selfcheck ]; then
+                test -z "${{PYTHONPATH:-}}"
+            fi
             if [ "$1" = -I ]; then
                 exec {shlex.quote(sys.executable)} "$@"
             elif [ "$1" = -m ] && [ "$2" = venv ]; then
@@ -64,6 +68,8 @@ class InstallerPlatformTest(unittest.TestCase):
                 "HOME": str(self.project.parent),
                 "TMPDIR": str(self.tools),
                 "HOST_PLATFORM": host,
+                "PYTHONHOME": "/another/python",
+                "PYTHONPATH": "/another/site-packages",
             },
             text=True,
             capture_output=True,
@@ -87,6 +93,33 @@ class InstallerPlatformTest(unittest.TestCase):
             self.invoke("--manual", "--check", host="Linux arm64", ok=False),
         )
         self.assertFalse((self.project / ".venv").exists())
+
+    def test_launcher_uses_only_project_environment(self):
+        launcher = self.project / "trace"
+        shutil.copy(ROOT / "trace", launcher)
+        (self.project / ".venv/bin").mkdir(parents=True)
+        self.stub(
+            "check-launch",
+            f"""
+            test -z "${{PYTHONHOME:-}}"
+            test "$PYTHONPATH" -ef {shlex.quote(str(self.project))}
+            test "$PYTHONSAFEPATH" = 1
+            test "$*" = "-m lab.enterprise --help"
+            """,
+        )
+        (self.project / ".venv/bin/python").symlink_to(self.tools / "check-launch")
+        result = subprocess.run(
+            [launcher, "--help"],
+            cwd=self.project.parent,
+            env={
+                "PATH": str(self.tools),
+                "PYTHONHOME": "/another/python",
+                "PYTHONPATH": "/another/site-packages",
+            },
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_mac_installs_and_reuses_local_pi_without_fd(self):
         self.stub("node", "echo v22.14.0")

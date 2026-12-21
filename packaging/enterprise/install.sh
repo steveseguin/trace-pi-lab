@@ -2,6 +2,8 @@
 # Install the checkout or the offline kit. Neither sends source to a model.
 set -eu
 umask 077
+# pip can count packages on PYTHONPATH as installed even in an isolated venv.
+unset PYTHONHOME PYTHONPATH
 CDPATH= cd "$(dirname "$0")"
 
 fail() { printf '%s\n' "$*" >&2; exit 1; }
@@ -129,6 +131,8 @@ else
 fi
 .venv/bin/python -m pip "$@" ||
     fail 'Python installation failed. Check the approved wheel source and Python version.'
+.venv/bin/python -I -c 'import flask' ||
+    fail 'The dashboard dependencies could not load. Check the Python installation and rerun ./install.sh.'
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 if [ "$bootstrap" = yes ]; then

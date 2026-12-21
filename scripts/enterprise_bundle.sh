@@ -2,6 +2,7 @@
 # Make a native offline kit from a committed checkout and an installed Pi.
 set -euo pipefail
 umask 077
+unset PYTHONHOME PYTHONPATH
 cd "$(git rev-parse --show-toplevel)"
 platform=$(uname -sm)
 case "$platform" in
