@@ -88,7 +88,7 @@ For a comparison, keep source revisions, evidence settings, budgets and complete
 | Symptom | Action |
 |---|---|
 | No controls or an Apache banner | Open your own loopback dashboard. Check the port and working directory. |
-| Missing Pi or a failed self-check | Run `./install.sh --check` and `./install.sh` for automatic mode. If user namespaces are unavailable, follow the [manual chat workflow](INSTALL.md#5-run-one-review-and-check-the-outcome). |
+| Missing Pi or a failed self-check | Check **Setup & Pi → Pi runtime** for missing tools. Run `./install.sh --check`, then `./install.sh` and restart the server. Trace checks the installed worker before reserving live assignments. If Linux user namespaces are unavailable, follow the [manual chat workflow](INSTALL.md#5-run-one-review-and-check-the-outcome). |
 | Inventory changed or live review unavailable | Refresh the page, verify model ID and port, then rebuild the approved inventory. Hosted profiles cannot run from the web console. |
 | No new assignments | Check remaining work, count, rate, time and token reservations. A finished batch can leave much of the campaign pending. |
 | Interrupted or missing usage | Check active workers first. Trace marks a job interrupted while its call is in flight. If it stays interrupted, check server logs and endpoint metering before retrying. An unmetered response stops new admissions in that batch. |

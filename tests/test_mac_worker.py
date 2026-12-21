@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import pi_harness as pi
 from lab import engine
-from lab.enterprise import mac_worker, selfcheck
+from lab.enterprise import campaign, catalog, mac_worker, runner, selfcheck
 
 
 class MacWorkerTest(unittest.TestCase):
@@ -43,6 +43,22 @@ class MacWorkerTest(unittest.TestCase):
         ):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 engine.trial(self.work, "test packet", time.time() + 10, **options)
+
+    def test_unavailable_worker_leaves_reviews_pending(self):
+        root = pi.ROOT / "examples/enterprise"
+        config = json.loads((root / "inventory.json").read_text())
+        db = catalog.connect(":memory:")
+        self.addCleanup(db.close)
+        self.enterContext(patch.object(pi, "PI", self.work / "missing"))
+        for provider, message in [("local", "Pi 1.10.0"), ("nvidia", "local Pi")]:
+            config["profile"]["provider"] = provider
+            catalog.refresh(db, root, config)
+            for run in (campaign.apply, runner.execute):
+                with self.subTest(run=run.__name__, provider=provider):
+                    with self.assertRaisesRegex(ValueError, message):
+                        run(db, live=True, hosted=True, count=1)
+            self.assertEqual(campaign.apply(db)["states"], {"pending": 9})
+            self.assertEqual(db.execute("select count(*) from runs").fetchone()[0], 0)
 
     def test_private_stdin_and_fresh_session(self):
         homes = set()

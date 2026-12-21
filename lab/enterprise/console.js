@@ -558,7 +558,8 @@ function configView() {
     para(
       c.available
         ? "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model."
-        : "Manual review and indexing work without Pi. For automatic review run ./install.sh --check, then ./install.sh and restart this dashboard.",
+        : (c.missing?.length ? "Automatic review needs " + c.missing.join(", ") + ". " : "") +
+          "Run ./install.sh --check, then ./install.sh and restart this dashboard. Manual review and indexing work without Pi.",
     ),
   );
   destination();

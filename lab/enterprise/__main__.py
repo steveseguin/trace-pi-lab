@@ -3,8 +3,6 @@
 import argparse
 import json
 import os
-import platform
-import shutil
 import sqlite3
 import subprocess
 import sys
@@ -15,8 +13,8 @@ from lab.v2.index import require
 
 from . import onsite
 from .catalog import connect, coverage, refresh, rollback, validate
-from .node_runtime import compatible, find_node
 from .runner import execute, report, status, verify
+from .runtime import inspect_runtime
 from .search import packet
 
 
@@ -26,31 +24,8 @@ def load(path):
 
 def doctor(config):
     validate(config)
-    mac = sys.platform == "darwin"
-    node, node_version = find_node(os.environ.get("PATH", "") if mac else "/usr/bin")
-    checks = {
-        "git": shutil.which("git"),
-        "node": node,
-    }
-    if not mac:
-        checks.update(
-            bwrap=shutil.which("bwrap"),
-            fd=str(pi.FD) if os.access(pi.FD, os.X_OK) else None,
-        )
-    checks["pi"] = str(pi.PI) if (pi.PI / "dist/bundle/cli.js").is_file() else None
-    try:
-        pi_version = load(pi.PI / "package.json")["version"]
-    except (OSError, ValueError, KeyError):
-        pi_version = None
     return {
-        "platform": "macOS" if mac else platform.system(),
-        "architecture": platform.machine(),
-        "dependencies": checks,
-        "piVersion": pi_version,
-        "nodeVersion": node_version,
-        "available": bool(
-            all(checks.values()) and compatible(node_version) and pi_version == "1.10.0"
-        ),
+        **inspect_runtime(),
         "approvedFiles": sum(len(m["paths"]) for m in config["repos"].values()),
         "repositories": len(config["repos"]),
         "setupTokens": 0,

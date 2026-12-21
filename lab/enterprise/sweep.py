@@ -12,6 +12,7 @@ from lab.v2.index import digest, require
 from . import challenge
 from .catalog import pin
 from .runner import coordinator
+from .runtime import require_worker
 
 VERSION = 1
 CHARS = 6000
@@ -618,6 +619,7 @@ def dispatch(
         type(output_tokens) is int and 1 <= output_tokens <= 12288,
         "invalid output token limit",
     )
+    require_worker(provider, trial)
     deadline = time.time() + seconds
     if campaign_deadline is not None:
         deadline = min(deadline, campaign_deadline)

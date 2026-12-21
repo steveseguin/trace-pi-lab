@@ -14,6 +14,7 @@ from lab.v2.review import LIMIT, review
 from .catalog import pin, validate_local_model
 from .graph import VERSION as GRAPH_VERSION
 from .graph import cutoff
+from .runtime import require_worker
 from .search import packet, starts
 from .shared import remember
 
@@ -402,6 +403,8 @@ def execute(
         params.update(
             workers=workers, startsPerMinute=starts_per_minute, poolMiB=pool_mib
         )
+    if live:
+        require_worker(provider, trial)
     run = digest([gen, params])
     with conn:
         conn.execute(
