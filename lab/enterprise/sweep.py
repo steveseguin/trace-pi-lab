@@ -579,6 +579,70 @@ def save(db, job, prompt, result, begin=False):
         )
 
 
+class RunGuard:
+    """Pace a whole campaign and stop a failing model before starting more calls."""
+
+    def __init__(self, starts_per_minute=0, max_failures=0):
+        require(
+            type(starts_per_minute) is int
+            and 0 <= starts_per_minute <= 60000
+            and type(max_failures) is int
+            and 0 <= max_failures <= 1000,
+            "Invalid pacing or consecutive failure limit.",
+        )
+        self.interval = 60 / starts_per_minute if starts_per_minute else 0
+        self.next_start = 0
+        self.limit = max_failures
+        self.failures = {}
+
+    def delay(self, deadline):
+        return min(
+            max(0, self.next_start - time.monotonic()), max(0, deadline - time.time())
+        )
+
+    def admitted(self):
+        self.next_start = time.monotonic() + self.interval
+
+    def tripped(self, model, result):
+        if result["verdict"] not in ("incomplete", "interrupted"):
+            self.failures[model] = 0
+            return False
+        self.failures[model] = self.failures.get(model, 0) + 1
+        return self.limit > 0 and self.failures[model] >= self.limit
+
+
+def guard_options(parser):
+    parser.add_argument(
+        "--starts-per-minute",
+        type=int,
+        default=0,
+        help="pace calls across workers and recovery, 0 for unlimited",
+    )
+    parser.add_argument(
+        "--max-failures",
+        type=int,
+        default=3,
+        help="stop after this many consecutive invalid or incomplete replies per model, 0 disables",
+    )
+
+
+def validate_profile(profile, hosted):
+    provider = profile.get("provider", "local")
+    require(
+        profile.get("model") and provider in ("local", "openai", "nvidia"),
+        "configure a model and use --live",
+    )
+    require(provider == "local" or hosted, "hosted inference requires --allow-hosted")
+    if provider == "local":
+        port = profile.get("port", 8000)
+        require(type(port) is int and 0 < port < 65536, "invalid local port")
+    if provider == "openai":
+        require(
+            profile.get("effort") in engine.PACKET_MODELS.get(profile["model"], ()),
+            "invalid model or effort",
+        )
+
+
 def dispatch(
     db,
     *,
@@ -598,22 +662,15 @@ def dispatch(
     schedule=None,
     observer=None,
     campaign_deadline=None,
+    replay=None,
+    guard=None,
 ):
     profile = pin(db, gen)[1].get("profile", {})
-    provider = profile.get("provider", "local")
-    require(
-        live and profile.get("model") and provider in ("local", "openai", "nvidia"),
-        "configure a model and use --live",
-    )
-    require(provider == "local" or hosted, "hosted inference requires --allow-hosted")
-    if provider == "local":
-        port = profile.get("port", 8000)
-        require(type(port) is int and 0 < port < 65536, "invalid local port")
-    if provider == "openai":
-        require(
-            profile.get("effort") in engine.PACKET_MODELS.get(profile["model"], ()),
-            "invalid model or effort",
-        )
+    require(live, "configure a model and use --live")
+    guard = guard or RunGuard()
+    profiles = replay.profiles if replay else [profile]
+    for candidate in profiles:
+        validate_profile(candidate, hosted)
     require(
         1 <= workers <= 32
         and 1 <= seconds <= 86400
@@ -624,7 +681,8 @@ def dispatch(
         type(output_tokens) is int and 1 <= output_tokens <= 12288,
         "invalid output token limit",
     )
-    require_worker(provider, trial)
+    for provider in {p.get("provider", "local") for p in profiles}:
+        require_worker(provider, trial)
     deadline = time.time() + seconds
     if campaign_deadline is not None:
         deadline = min(deadline, campaign_deadline)
@@ -633,6 +691,9 @@ def dispatch(
         if countercheck
         else (render, tasks, save, validate)
     )
+    if replay:
+        require(schedule is not None, "replay requires an explicit schedule")
+        make_prompt, store, review = replay.render, replay.save, replay.validate
     if schedule is not None:
         require(context is None and not countercheck and not retry, "invalid schedule")
         queue = iter(schedule)
@@ -664,15 +725,13 @@ def dispatch(
                     if scheduled is None:
                         stop = "batch exhausted"
                         break
-                if observer:
-                    if observer.pause_requested.is_set():
-                        stop = "paused"
-                        break
-                    # Pace admissions without delaying writes for completed workers.
-                    delay = observer.delay(deadline)
-                    if delay:
-                        break
-                    delay = None
+                if observer and observer.pause_requested.is_set():
+                    stop = "paused"
+                    break
+                # Pace admissions without delaying writes for completed workers.
+                delay = guard.delay(deadline) or None
+                if delay:
+                    break
                 try:
                     if prepared is None:
                         prepared = make_prompt(db, gen, scheduled)
@@ -708,13 +767,14 @@ def dispatch(
                     break
                 job, prompt = scheduled, prepared
                 scheduled = prepared = None
+                guard.admitted()
                 if observer:
                     observer.admitted(job)
                 pending[
                     pool.submit(
                         call,
                         trial,
-                        profile,
+                        profiles[job["arm"]] if replay else profile,
                         prompt,
                         job,
                         deadline,
@@ -727,7 +787,10 @@ def dispatch(
                 )
             if not pending:
                 if delay:
-                    observer.pause_requested.wait(delay)
+                    if observer:
+                        observer.pause_requested.wait(delay)
+                    else:
+                        time.sleep(delay)
                     continue
                 stop = stop or "budget"
                 break
@@ -750,7 +813,15 @@ def dispatch(
                 finished += 1
                 if not result["metered"]:
                     stop = "incomplete accounting"
-                elif spent > tokens and stop != "incomplete accounting":
+                elif (
+                    guard.tripped(job["arm"] if replay else 0, result)
+                    and stop != "incomplete accounting"
+                ):
+                    stop = "failure limit"
+                elif spent > tokens and stop not in (
+                    "incomplete accounting",
+                    "failure limit",
+                ):
                     stop = "budget"
     if admission_error:
         raise admission_error

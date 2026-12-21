@@ -23,6 +23,12 @@ Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and 
 - **[Results](http://127.0.0.1:8732/#results)** lets you record the evidence for confirming, dismissing or reopening an individual claim. Trace preserves the original answer.
 - **[Models](http://127.0.0.1:8732/#models)** shows cumulative confirmation and dismissal rates, false positives on labeled controls, estimated cost, speed and context limits. Run `./trace --db private/enterprise/trace.sqlite scores` for JSON. See [how to read these numbers](docs/DASHBOARD.md#5-compare-models-fairly).
 
+### Check reports from another scanner
+
+Open [Findings Lab](http://127.0.0.1:8732/#leads) and try **Example CSV → Import findings** in the demo. Trace maps reports to the pinned code, reuses exact behavioral reviews and compares blind discovery with informed verification. [The findings guide](docs/FINDINGS.md) covers import formats, low-cost A/B tests, the evidence matrix and bounded worker shifts.
+
+Choose **Source → Download outline** to give another agent a private Markdown map of the selected inventory, including function locations and possible handoffs. It costs no model tokens.
+
 ### Share results across machines
 
 Open **Models → Share scores** to preview a compact file of model measurements. Choose **Save to checkout** and commit the reviewed file under [results/scorecards](results/scorecards/README.md). After a pull, **Models → All sources** includes each workspace once. Use `./trace scores --all` to read the combined totals without starting inference. Earlier GLM, Nemotron, Qwen and Luna experiments are listed separately under **Historical studies**.

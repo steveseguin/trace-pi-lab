@@ -58,6 +58,7 @@ In **Processing**, leave the initial limits at one assignment, one worker, 180 s
 
 - **Assignments** caps attempts in this batch, including recovery. Time and token budgets apply across all six queues.
 - **Workers** caps simultaneous calls. Each needs a 64,000-token reservation. Two concurrent starts require at least 128,000 tokens available. Reported usage replaces each reservation when the call finishes.
+- **Consecutive failures** stops launches after repeated invalid or incomplete responses from one model. The default is three. Missing usage always stops admissions.
 - **Starts / min** spaces starts across the pool. Zero removes pacing. The endpoint controls hard quotas and actual charges.
 - **Output / call** includes reasoning. **Retry output limit** of zero disables recovery. A nonzero value must be at least the initial limit. If time, count and budget remain after pending work, eligible metered incomplete first attempts can receive one retry.
 
@@ -95,6 +96,10 @@ For a spreadsheet of all claims in the active inventory, use a new output filena
 ```
 
 Open **Assignment details** by selecting a record. Inspect the pinned revision, evidence, attempt history and any reviewer checks. Use **Show source** to see the cited line and up to eight lines on either side. For link reviews, inspect both ends of **Proposed connection**. Long lines are truncated at 1,200 characters. Confirm that the input is reachable, the requirement is current and the relevant versions run together. Reproduce the observed behavior and check a valid control before escalating. Group several reports of one cause together. **Export record** saves that assignment. **Export page** saves the displayed page only. **Export summary** saves aggregate dashboard data.
+
+### Work with an external bug report
+
+[Findings Lab](FINDINGS.md) imports existing reports and keeps targeted results separate from general discovery. Use **Source → Download outline** for a Markdown map of a pinned inventory.
 
 ## 5. Compare models fairly
 

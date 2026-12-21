@@ -168,7 +168,9 @@ def connect(db):
     conn = sqlite3.connect(db, timeout=30, factory=Catalog)
     conn.row_factory = sqlite3.Row
     conn.execute("pragma journal_mode=wal")
-    conn.executescript(SCHEMA + GRAPH_SCHEMA)
+    from .leads import SCHEMA as LEAD_SCHEMA
+
+    conn.executescript(SCHEMA + GRAPH_SCHEMA + LEAD_SCHEMA)
     # Copies and restores of an initialized database keep their identity.
     if not conn.execute("select 1 from score_origin").fetchone():
         with conn:

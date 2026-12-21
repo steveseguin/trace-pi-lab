@@ -138,6 +138,8 @@ const explorer = (() => {
   }
 
   async function load() {
+    $("outline").hidden = !model();
+    if (model()) $("outline").href = "outline?generation=" + model().generation;
     clearTimeout(timer);
     const id = ++requestId;
     const h = model();

@@ -106,6 +106,8 @@ def apply(
     recover_output=0,
     trial=None,
     observer=None,
+    starts_per_minute=0,
+    max_failures=3,
 ):
     require(
         1 <= count <= 2_000_000
@@ -119,6 +121,7 @@ def apply(
         and (recover_output == 0 or output_tokens <= recover_output <= 12288),
         "invalid worker or output limit",
     )
+    guard = sweep.RunGuard(starts_per_minute, max_failures)
     deadline = time.time() + seconds
     gen, _ = pin(db)
     if observer:
@@ -158,6 +161,7 @@ def apply(
             retry=False,
             schedule=islice(schedule(db, plans, recover), count - finished),
             observer=observer,
+            guard=guard,
             **({"trial": trial} if trial else {}),
         )
         rounds.append(
@@ -199,6 +203,7 @@ def configure(sub):
         help="without this flag only prepare and count work",
     )
     p.add_argument("--allow-hosted", dest="hosted", action="store_true")
+    sweep.guard_options(p)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seconds", type=int, default=900)
     p.add_argument("--tokens", type=int, default=500000)

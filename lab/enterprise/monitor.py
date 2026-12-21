@@ -47,6 +47,10 @@ def pages(db, *, example=False):
     def scores():
         return send_from_directory(ROOT, "scores.js")
 
+    @bp.get("/leads.js")
+    def leads():
+        return send_from_directory(ROOT, "leads.js")
+
     @bp.get("/summary")
     def summary():
         # Cache unchanged results, including across polls from multiple tabs.

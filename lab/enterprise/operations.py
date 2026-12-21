@@ -25,6 +25,7 @@ LIMITS = {
     "count": (1, 1, 2_000_000),
     "seconds": (180, 1, 86400),
     "tokens": (sweep.RESERVE, sweep.RESERVE, 2_000_000_000),
+    "max_failures": (3, 0, 1000),
     "starts_per_minute": (0, 0, 60000),
     "output_tokens": (4096, 1, 12288),
     "recover_output": (0, 0, 12288),
@@ -32,12 +33,35 @@ LIMITS = {
 
 
 def settings_for(action, generation, options):
-    require(action in ("refresh", "prepare", "audit", "run"), "unknown job action")
+    require(
+        action in ("refresh", "prepare", "audit", "run", "leads"), "unknown job action"
+    )
     if action != "refresh":
         require(
             isinstance(generation, str) and 0 < len(generation) <= 64,
             "select the active generation",
         )
+    if action == "leads":
+        batch = options.pop("batch", None)
+        mode = options.pop("mode", None)
+        sample = options.pop("sample", 0)
+        disputed = options.pop("disputed", False)
+        require(
+            isinstance(batch, str)
+            and len(batch) == 64
+            and mode in ("blind", "verify", "challenge"),
+            "Choose a report and review mode.",
+        )
+        require(
+            type(sample) is int
+            and 0 <= sample <= 20000
+            and type(disputed) is bool
+            and (not disputed or mode == "challenge"),
+            "Invalid review selection.",
+        )
+        settings = settings_for("run", generation, options)
+        settings.pop("recover_output")
+        return dict(settings, batch=batch, mode=mode, sample=sample, disputed=disputed)
     if action != "run":
         require(not options, "unexpected processing options")
         return {}
@@ -128,7 +152,6 @@ class Operations:
             require(not self._busy, "another operation is in progress")
             self._busy = True
             self.pause_requested.clear()
-            self._next_start = 0
             self._job = {
                 "id": uuid4().hex,
                 "action": action,
@@ -167,7 +190,7 @@ class Operations:
             require(
                 job
                 and job["id"] == id
-                and job["action"] == "run"
+                and job["action"] in ("run", "leads")
                 and job["state"] in ("running", "pausing"),
                 "no matching active review",
             )
@@ -180,23 +203,37 @@ class Operations:
         error = None
         try:
             with closing(connect(self.db)) as conn:
-                if action == "run":
+                if action in ("run", "leads"):
                     limits = dict(settings)
-                    pace = limits.pop("starts_per_minute")
-                    self._interval = 60 / pace if pace else 0
-                    result = campaign.apply(
-                        conn, live=True, observer=self, trial=self.trial, **limits
-                    )
-                    stop = result["batch"]["stop"]
+                    if action == "leads":
+                        from .replay import run
+
+                        result = run(
+                            conn, live=True, observer=self, trial=self.trial, **limits
+                        )
+                        stop = result["batchResult"]["stop"]
+                        self.update(
+                            reused=result["reused"], remaining=result["remaining"]
+                        )
+                    else:
+                        result = campaign.apply(
+                            conn, live=True, observer=self, trial=self.trial, **limits
+                        )
+                        stop = result["batch"]["stop"]
                     if stop == "incomplete accounting":
                         error = "A call returned without confirmed token usage. Check the endpoint and usage before continuing."
+                    elif stop == "failure limit":
+                        error = "Consecutive failure limit reached. Inspect recent calls and model settings before continuing."
                     elif stop == "generation changed":
                         error = (
                             "The active generation changed. Reload before reviewing."
                         )
                 else:
                     preprocess(conn, live=True, operator=self, action=action)
-        except (Exception, SystemExit) as exc:  # noqa: BLE001 - always release the console and report failures
+        except (
+            Exception,
+            SystemExit,
+        ) as exc:  # noqa: BLE001 - always release the console and report failures
             # Do not return provider responses, arbitrary subprocess arguments
             # or raw exception traces in an operator snapshot.
             error = str(exc)[:300] if isinstance(exc, ValueError) else ""
@@ -223,7 +260,7 @@ class Operations:
             gen == self._job["generation"],
             "the active generation changed, reload the dashboard",
         )
-        if self._job["action"] != "run":
+        if self._job["action"] not in ("run", "leads"):
             return
         manifest = pin(conn, gen)[1]
         config = json.loads(self.config.read_text())
@@ -251,13 +288,7 @@ class Operations:
             stage="Retrying incomplete replies" if recover else "Reviewing pending work"
         )
 
-    def delay(self, deadline):
-        return min(
-            max(0, self._next_start - time.monotonic()), max(0, deadline - time.time())
-        )
-
     def admitted(self, row):
-        self._next_start = time.monotonic() + self._interval
         with self._lock:
             self._job["active"].append(
                 {

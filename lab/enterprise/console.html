@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="console.css" />
     <script src="explorer.js" defer></script>
     <script src="scores.js" defer></script>
+    <script src="leads.js" defer></script>
     <script src="console.js" defer></script>
   </head>
   <body>
@@ -26,6 +27,7 @@
         <a href="#results" data-icon="M5 3h14v18H5z M9 8h6M9 12h6M9 16h3"
           >Results <b id="badge"></b
         ></a>
+        <a href="#leads" hidden id="leads-nav" data-icon="M4 5h16v15H4z M8 2v6m8-6v6M8 12h8m-8 4h5">Findings Lab</a>
         <a href="#source" hidden id="source-nav" data-icon="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"
           >Source</a
         >
@@ -119,6 +121,55 @@
           <div id="sample"></div>
         </article>
       </section>
+      <section id="leads" hidden>
+        <article>
+          <div class="spread">
+            <h2>Imported reports</h2>
+            <div class="flex">
+              <button id="lead-example">Example CSV</button>
+              <button id="lead-import" class="primary">Import findings</button>
+              <input id="lead-file" type="file" hidden accept=".csv,.tsv,.md,.markdown,.json,.jsonl,.ndjson,.sarif" />
+            </div>
+          </div>
+          <div id="lead-help"></div>
+          <div id="lead-options" hidden>
+            <div class="flex lead-options">
+              <label>Report<select id="lead-batch"></select></label>
+              <label>Sample size<input type="number" id="lead-sample" value="0" min="0" max="20000" /></label>
+              <button id="lead-plan">Plan a review</button>
+              <button id="lead-export">Export cases</button>
+            </div>
+            <p>Use 0 for the full report or enter a sample size for a repeatable set of mapped cases. Each model receives the same selection.</p>
+            <div id="lead-overview"></div>
+          </div>
+        </article>
+        <article id="lead-cases" hidden>
+          <div class="spread">
+            <h2>Cases</h2>
+            <div class="flex">
+              <input id="lead-search" type="search" placeholder="Find a path, ID or claim" aria-label="Search cases" />
+              <select id="lead-filter" aria-label="Filter cases">
+                <option value="all">All cases</option>
+                <option value="unreviewed">Awaiting review</option>
+                <option value="disputed">Disagreements</option>
+                <option value="match">Needs cause match</option>
+                <option value="unmapped">Check location</option>
+                <option value="ready">Mapped</option>
+                <option value="open">Open</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="rejected">Rejected</option>
+                <option value="uncertain">Uncertain</option>
+              </select>
+            </div>
+          </div>
+          <div id="lead-table"></div>
+          <div class="spread">
+            <p id="lead-range"></p>
+            <div class="flex"><button id="lead-prev">Previous</button><button id="lead-next">Next</button></div>
+          </div>
+        </article>
+        <article id="lead-metrics" hidden></article>
+      </section>
       <section id="activity" hidden>
         <div id="live"></div>
         <div id="handoff"></div>
@@ -189,6 +240,9 @@
                     max="12288"
                 /></label>
               </div>
+              <label>Stop after consecutive failures per model
+                <input name="max_failures" type="number" value="3" min="0" max="1000" required />
+              </label>
               <label
                 >Retry output limit<input
                   type="number"
@@ -199,7 +253,7 @@
                   max="12288"
               /></label>
               <p>
-                Zero disables rate limiting or retries. Retries need at least the original output
+                Zero disables the corresponding limit or retry. Missing usage always stops new calls. Retries need at least the original output
                 limit. Each active call reserves 64,000 tokens. The model server controls actual
                 billing.
               </p>
@@ -265,6 +319,7 @@
       <section id="source" hidden>
         <div class="spread" id="map-tools">
           <div class="flex">
+            <a class="button" id="outline" download>Download outline</a>
             <select id="map-gen" aria-label="Source inventory"></select>
             <select id="map-pass" aria-label="Source pass">
               <option value="general">General</option>
@@ -308,7 +363,8 @@
         <article id="source-coverage" hidden>
           <div class="spread">
             <h2>Source lines reviewed</h2>
-            <a href="#source">Explore source →</a>
+            <a href="#leads" hidden id="leads-nav" data-icon="M4 5h16v15H4z M8 2v6m8-6v6M8 12h8m-8 4h5">Findings Lab</a>
+        <a href="#source">Explore source →</a>
           </div>
           <div id="line-coverage"></div>
           <p>

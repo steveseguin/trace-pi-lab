@@ -21,6 +21,7 @@ const screens = {
   overview: ["Review overview", "Full review coverage and activity for the current inventory."],
   activity: ["Processing", "Follow dashboard workers and set limits for your next batch."],
   results: ["Results", "Inspect findings, unanswered work and the evidence behind each review."],
+  leads: ["Findings Lab", "Check existing reports, compare independent reviews and record reproducible bugs."],
   source: [
     "Source explorer",
     "Inspect the reviewed code, jump to cited lines and compare answers to the same prompt.",
@@ -79,7 +80,11 @@ function table(head, rows) {
   const t = node("table"),
     header = t.createTHead().insertRow(),
     body = t.createTBody();
-  head.forEach((k) => header.append(node("th", k)));
+  head.forEach((k) => {
+    const th = node("th");
+    th.append(k);
+    header.append(th);
+  });
   for (const fields of rows) {
     const row = body.insertRow();
     for (const item of fields) row.insertCell().append(item ?? "—");
@@ -163,7 +168,7 @@ function fileList(title, description, paths, ...actions) {
 function switchView() {
   const name = location.hash.slice(1);
   current =
-    Object.hasOwn(screens, name) && !(name === "source" && report?.example) ? name : "overview";
+    Object.hasOwn(screens, name) && !(["source", "leads"].includes(name) && report?.example) ? name : "overview";
   document.querySelectorAll("main>section").forEach((s) => (s.hidden = s.id !== current));
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
@@ -361,6 +366,7 @@ function stats() {
   }
   $("result-gen").hidden = report.example || history.length < 2;
   $("source-nav").hidden = report.example;
+  $("leads-nav").hidden = report.example;
   $("source-coverage").hidden = report.example || !report.generation;
   populateQueues();
   set(
@@ -563,6 +569,8 @@ function renderJob() {
               ? button("Review launch settings ↓", () => $("schedule").scrollIntoView())
               : link("Start a manual review ↗", "manual"),
           ]
+        : j.action === "leads"
+          ? [link("Inspect imported cases →", "#leads"), fmt(j.reused || 0) + " reused · " + fmt(j.remaining) + " calls remaining"]
         : j.action === "run"
           ? [link("Inspect attempts →", "#results")]
           : [link("Next, audit coverage →", "#inventory")];
@@ -649,7 +657,7 @@ function renderJob() {
         ]
       : []),
   );
-  $("pause").hidden = j?.action !== "run" || status !== "running";
+  $("pause").hidden = !["run", "leads"].includes(j?.action) || status !== "running";
   if (!profile) return;
   for (const b of document.querySelectorAll("[data-action]")) {
     b.hidden =
@@ -1023,6 +1031,7 @@ function repos() {
   );
 }
 async function loadView() {
+  if (current === "leads") return report.example ? switchView() : leadLab.load();
   if (current === "source") {
     if (report.example) return switchView();
     return explorer.load();
@@ -1082,6 +1091,7 @@ async function refresh(full = false) {
     if (
       full ||
       previous !== report.generation ||
+      (current === "leads" && job?.action === "leads") ||
       (current !== "results" &&
         ["attempts", "tokens", "unmetered", "answered", "candidates"].some(
           (field) => old?.[field] !== report.totals[field],
@@ -1137,6 +1147,7 @@ async function control(action, body) {
 }
 function init() {
   initScores();
+  leadLab.init();
   document.querySelectorAll("nav a").forEach((a) => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
       path = document.createElementNS(svg.namespaceURI, "path");
@@ -1262,6 +1273,7 @@ function init() {
       kv("Workers", fmt(f.workers)),
       kv("Token budget", fmt(f.tokens)),
       kv("Time limit", fmt(f.seconds) + " s"),
+      kv("Consecutive failures", f.max_failures || "Off"),
       kv("Starts per minute", f.starts_per_minute || "Unlimited"),
       kv("Output per call", fmt(f.output_tokens)),
       kv("Retry output", f.recover_output || "Off"),

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request
 
-from . import decisions, manual_web, source_map, score_exchange
+from . import decisions, leads, lead_report, manual_web, source_map, score_exchange
 from .catalog import connect, pin
 from .monitor import pages, reader
 from .operations import Operations
@@ -66,6 +66,59 @@ def app_for(db, config, port):
     @app.get("/pulse")
     def pulse():
         return ops.snapshot()
+
+    @app.get("/outline")
+    def outline_download():
+        from flask import Response
+        from . import outline
+
+        gen = request.args.get("generation")
+        with reader(db) as conn:
+            pin(conn,gen)
+
+        def stream():
+            with reader(db) as conn:
+                for line in outline.lines(conn,gen):
+                    yield line+"\n"
+
+        return Response(stream(), mimetype="text/markdown",
+                        headers={"Content-Disposition": "attachment; filename=trace-outline.md"})
+
+    @app.get("/leads")
+    def findings():
+        a = request.args
+        with reader(db) as conn:
+            if a.get("issue"):
+                return lead_report.detail(conn, a.get("batch"), a["issue"])
+            return lead_report.report(
+                conn,
+                batch=a.get("batch"),
+                sample=int(a.get("sample", "0")),
+                offset=int(a.get("offset", "0")),
+                search=a.get("search", ""),
+                kind=a.get("kind", "all"),
+                full=a.get("export") == "1",
+            )
+
+    @app.post("/leads/<action>")
+    def update_findings(action):
+        data = request.get_json()
+        if not isinstance(data, dict):
+            abort(400)
+        with ops.idle(), closing(connect(db)) as conn:
+            if action == "grade":
+                return lead_report.grade(conn, **data)
+            if action in ("preview", "import"):
+                if (
+                    not data.get("generation")
+                    or action == "import"
+                    and not data.get("expected")
+                ):
+                    raise ValueError(
+                        "Preview this report against the indexed snapshot first."
+                    )
+                return leads.ingest(conn, preview=action == "preview", **data)
+        abort(404)
 
     @app.post("/scores/<action>")
     def share(action):
@@ -192,7 +245,7 @@ def app_for(db, config, port):
                 }
         if action == "pause":
             return ops.pause(data.get("id"))
-        if action not in {"run", "audit", "prepare", "refresh"}:
+        if action not in {"run", "leads", "audit", "prepare", "refresh"}:
             abort(404)
         return ops.start(action, **data)
 

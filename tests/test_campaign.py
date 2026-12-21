@@ -108,3 +108,22 @@ class CampaignTests(unittest.TestCase):
             ("--tokens", "63000"),
         ]:
             self.assertRaises(ValueError, self.run_batch, "--live", key, val)
+
+    def test_stop_unusable_replies_and_preserve_queue(self):
+        result = self.run_batch(
+            "--live",
+            "--max-failures",
+            "2",
+            "--workers",
+            "1",
+            "--recover-output",
+            "8192",
+            failures=(1, 3, 4),
+        )
+        self.assertEqual(result["batch"]["stop"], "failure limit")
+        self.assertEqual(result["batch"]["attempted"], 4)
+        self.assertEqual(result["states"]["pending"], 11)
+        self.assertEqual(result["totalTokens"], 500)
+        self.assertEqual(len(result["batch"]["rounds"]), 1)
+        with self.assertRaises(ValueError):
+            self.run_batch("--starts-per-minute", "-1")

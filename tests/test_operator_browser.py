@@ -89,6 +89,53 @@ class OperatorBrowserTest(unittest.TestCase):
             ],
         }
 
+    def test_imported_finding_to_blind_review_and_grade(self):
+        p, expect = self.page, self.expect
+        p.click('nav a[href="#setup"]')
+        p.fill("#model", "review-fixture")
+        p.click("#save")
+        expect(p.locator("#saved")).to_contain_text("Settings saved")
+        p.click('[data-action="refresh"]')
+        expect(p.locator("#run")).to_be_enabled(timeout=9000)
+        p.click("#leads-nav")
+        p.set_input_files(
+            "#lead-file",
+            {
+                "name": "reports.csv",
+                "mimeType": "text/csv",
+                "buffer": b"id,file,line,title\n1,stock.js,3,A private claim\n2,old.js,7,A missing file\n",
+            },
+        )
+        expect(p.locator("#details")).to_contain_text("1 mapped")
+        p.get_by_role("button", name="Save report").click()
+        expect(p.locator("#lead-table tbody tr")).to_have_count(2)
+        self.assertFalse(self.calls)
+        p.click("#lead-plan")
+        self.release.set()
+        p.get_by_role("button", name="Run local review").click()
+        expect(p.locator("#handoff")).to_contain_text(
+            "Inspect imported cases", timeout=10000
+        )
+        p.click("#handoff a")
+        expect(p.locator("#lead-table th").last).to_contain_text("review-fixture")
+        expect(p.locator("#lead-overview")).to_contain_text("1 unmapped")
+        p.get_by_role("button", name="A private claim").click()
+        expect(p.locator("#details mark")).to_contain_text("subtractKilograms")
+        p.get_by_label("Did any flag identify this cause?").select_option("same")
+        p.locator("#details select").nth(1).select_option("confirmed")
+        p.locator("#details textarea").fill("Synthetic reproduction")
+        p.get_by_role("button", name="Save decision").click()
+        expect(p.locator("#lead-metrics")).to_contain_text("1 / 1")
+        expect(p.locator("#lead-overview")).to_contain_text("1 confirmed")
+        p.select_option("#lead-filter", "unmapped")
+        expect(p.locator("#lead-table tbody tr")).to_have_count(1)
+        p.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(
+            p.evaluate("document.documentElement.scrollWidth-innerWidth"), 0
+        )
+        self.assertEqual(len(self.calls), 1)
+        self.assertFalse(self.errors)
+
     def test_setup_confirm_poll_inspect_and_export(self):
         p, expect = self.page, self.expect
         expect(p.locator("#next")).to_contain_text("No inventory")

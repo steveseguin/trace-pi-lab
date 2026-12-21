@@ -1,0 +1,104 @@
+# Check a backlog and compare models
+
+Keep the regular six queues running for discovery. Use Findings Lab to revisit leads from another scanner or occasionally compare reviewers on the same cases. A backlog selected by one model tells you how others handle that model's reports. To measure bugs the first scanner missed, also audit independently selected code and clean controls. See the [backlog sampling guide](P3-AUDIT.md).
+
+## Try the import with no inference
+
+1. Start `./setup.sh --demo` or open an indexed workspace with `./trace serve`. Select [Findings Lab](http://127.0.0.1:8732/#leads).
+2. Choose **Example CSV**, then **Import findings** and select the saved file. The example targets the demo's stock subscriber. For your projects, use a report from the revision you indexed.
+3. Inspect the preview. Confirm the locations and select **Save report**. Click a case to inspect the original rows, highlighted code and available answers. **Open source** jumps to the behavioral chunk once its queue exists.
+4. Choose **Sample size** to limit work to a repeatable set of mapped cases. Select 0 for the entire report. Sample sizes apply before search and display filters. **Export cases** downloads the selected set with original report rows, decisions and comparison data. Keep this file private.
+5. To make a local call, configure the local endpoint and model in **Setup & Pi**, rebuild the matching index, set **Processing** limits and choose **Plan a review**. Verify mode, destination and limits, then select **Run local review**. Pause from **Processing**. The CLI also supports multiple configurations and explicitly authorized hosted runs.
+
+## Report formats
+
+Exports can use CSV, TSV, a single Markdown table with outer pipes, JSON, JSONL or SARIF. SARIF uses the first physical location per result. For JSON, use an array or an object containing a `findings` or `issues` array. Each entry represents a report occurrence. For example,
+
+```json
+[
+  {
+    "id": "shipment-1",
+    "repo": "stock",
+    "file": "stock.js",
+    "startLine": 3,
+    "endLine": 3,
+    "priority": "P3",
+    "description": "Shipping weight in grams is subtracted as kilograms.",
+    "model": "original-scanner"
+  }
+]
+```
+
+- Provide a description or title. Optional fields include `trigger`, `expected`, `actual` and `impact`. Trace retains the original row. The informed prompt includes the normalized claim and line span. Remove sensitive material before importing, especially before any hosted run.
+- Supply `repo` plus a relative filename, or a repo-qualified path. A path without the repository must resolve uniquely. Use 1-based inclusive `line` or `startLine` and optional `endLine`. A line suffix such as `stock/stock.js:3` also works. Repeated external IDs stay distinct by row.
+- Include `revision` with at least seven commit characters, or an exact `snippet` of complete source lines. Trace reads indexed blobs only. The **pinned** state means the revision or snippet matched. **Relocated** means the complete snippet matched at a unique position after trimming line edges. **Location** relies on a line number alone. Verify these weaker anchors carefully.
+- Missing files, mismatched revisions without matching code, ambiguous snippets, inactive sources and ranges crossing chunk boundaries stay outside the model queue. Use **Check location** to investigate. Correct the file, anchor or range and reimport. The old report remains available.
+- The CLI accepts up to 20,000 rows and 24 MB UTF-8. Use the CLI for larger browser uploads. An unchanged import reopens the existing report. Identical normalized claims at the same mapped span share one case. Similar descriptions remain separate. Assign a common cause ID after verification to connect related cases.
+
+## Run a controlled comparison
+
+These examples use the default database. If you use another one, put `--db path/to/review.sqlite` before `leads` in every command. The CLI defaults to the last saved batch for the indexed snapshot. Pin a specific report with `--batch` and the ID printed on import.
+
+```sh
+./trace leads import private/findings.csv --preview
+./trace leads import private/findings.csv
+./trace leads run --mode blind --sample 100 --reuse-only
+./trace leads status --sample 100
+```
+
+**Blind** uses the standard behavioral packet with surrounding code and available static links. The claim, scanner, reviewer notes, reported priority and target line stay hidden. One answer can cover multiple claims in the same region. Trace can reuse an automated behavioral answer with the same snapshot, model profile and exact prompt hash. Reuse costs zero new calls. Compare the reported cause with each flagged answer before marking it **Same failure** or **Different issue**. A nearby defect alone earns no credit.
+
+**Verify** shows the allegation. **Challenge** uses wider context to try to refute it. Each request has a fresh Pi session and disabled tools. An informed check never receives another model's conclusion. For a quick triage job, start with verification. For a discovery comparison, collect blind answers first.
+
+For A/B testing, copy the indexed inventory twice and change only the model profile. Use separate model IDs or ports for different local servers. Each configuration must match the same snapshot and evidence settings. Replace the example filenames with your approved profiles. The first command previews the remaining calls. The second explicitly starts bounded inference.
+
+```sh
+./trace leads run --mode blind --sample 100 --config private/a.json --config private/b.json
+./trace leads run --mode blind --sample 100 --config private/a.json --config private/b.json \
+  --live --count 200 --workers 2 --seconds 1800 --tokens 500000 --starts-per-minute 10
+```
+
+Profiles alternate per task under one shared budget. The count caps new requests across all profiles. Run again with the same selection to continue pending work. Keep the default seed `pilot` to see the same sample in the browser. For a separate evaluation, use a held-out report or repository. Changing the seed alone can overlap an earlier draw.
+
+For a lower-cost second stage, verify the same sample and send only conflicting or uncertain verifications to a wider check. Choose the challenger based on independently graded results.
+
+```sh
+./trace leads run --mode verify --sample 100 --config private/a.json --config private/b.json \
+  --live --count 200 --workers 2 --seconds 1800 --tokens 500000
+./trace leads run --mode challenge --disputed --sample 100 --config private/b.json \
+  --live --count 25 --seconds 600 --tokens 160000
+./trace leads status --sample 100 --export private/comparison.json
+```
+
+Hosted calls also require `--allow-hosted`. See [approved OpenAI use](WORKER-POOL.md#optional-openai-reviews-from-the-cli). Confirm that both the code and the imported claims can go to that provider. Give the endpoint a hard spending limit. A missing meter stops further launches. Previously interrupted or invalid calls require `--retry` to be eligible again. This can repeat a billable request. Use `./trace leads show CASE_ID` to inspect the prior receipts first.
+
+## Interpret the evidence
+
+Record a reproduction, counterexample or missing fact under **Independent decision**. The decision and cause matches have a version history. A majority vote never closes a case. Use the original revision, supported inputs and production contract. A P3 can be real. Assign the actual severity separately.
+
+- **Hits on confirmed** counts matched discoveries or supported claims over every independently confirmed case attempted. Uncertain answers and unresolved cause matches receive no hit.
+- **Flags on rejected** uses decisive answers on rejected reports. This measures agreement with a known false claim. It cannot estimate the false-positive rate on arbitrary clean code.
+- **Matched cases** compares profiles on identical prompts within the same mode. If either answer is unresolved, that pair is listed separately. Remaining unattempted cases have no score.
+- **Reused**, **new calls**, time, tokens and estimated cost describe the selected workload. A shared packet is counted once. Do not sum overlapping selections. Imported reports and targeted replays stay separate from whole-project coverage and the shared Models scorecard.
+
+## Run the discovery workers
+
+For a long local campaign, first test one request against the approved endpoint. Inspect the first result and metering. Then set a bounded shift suited to the server. This example allows up to 24 hours. It stops earlier if the inventory changes, the queue empties, a limit is reached or usage is missing.
+
+```sh
+./trace campaign --live --count 1 --workers 1 --tokens 64000 --seconds 180
+./trace campaign --live --workers 2 --count 5000 --seconds 86400 \
+  --tokens 2000000 --starts-per-minute 8 --max-failures 3 --output-tokens 1600
+```
+
+The campaign runs the standard six queues, independent of imported reports. Each active request reserves 64,000 tokens. Three consecutive incomplete or invalid answers from one profile stop new launches by default. Already running calls drain. A valid uncertain response resets the failure count. Zero disables the consecutive failure limit. Use one coordinator per database. Inspect errors and usage before starting another shift. Each invocation gets a fresh budget. Trace never starts a new paid shift or follows new Git commits automatically.
+
+## Give another agent a map
+
+Use **Source → Download outline** for the selected inventory or run the command below. Add `--repo NAME` to narrow the outline. Prepare the review queues first to include proposed handoffs.
+
+```sh
+./trace outline --output private/application-outline.md
+```
+
+The Markdown identifies revisions, file and function locations, grouped calls, routes, topics and possible handoffs. Files without indexed definitions are listed for direct inspection. The outline omits execution order, conditional behavior, unindexed code and runtime guarantees. Treat it as private source-derived data. Reviewers should check the cited code. Imported reports and model conclusions never enter the outline.

@@ -1080,3 +1080,70 @@ dialog::backdrop {
 .share-preview details {
   margin: 12px 0;
 }
+
+.lead-options {
+  align-items: end;
+  margin-top: 12px;
+}
+#lead-batch {
+  width: min(325px, 65vw);
+}
+#lead-sample {
+  width: 100px;
+}
+#lead-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+#lead-table td:first-child {
+  min-width: 225px;
+  max-width: 380px;
+}
+#lead-table .queue-link {
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#lead-table td:not(:first-child) {
+  min-width: 95px;
+}
+#lead-table .subtle, #lead-metrics td:first-child, #details .lead-claim {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#lead-table th .subtle {
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.lead-row {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.lead-row label {
+  margin-top: 8px;
+}
+.lead-row textarea {
+  width: 100%;
+  min-height: 78px;
+  font: inherit;
+  border: 1px solid #cdd9e0;
+  border-radius: 7px;
+  padding: 10px;
+}
+
+.lead-options label {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+#lead-search {
+  width: 200px;
+}
+#lead-table th .subtle {
+  max-width: 155px;
+  white-space: normal;
+}
