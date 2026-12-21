@@ -12,7 +12,7 @@ Choose a kit matching your host. Trace supports native installation paths for ma
 | Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
 | No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
 
-Both modes need Git and Python 3.12 with venv. Check the [platform prerequisites](INSTALL.md) for Node and worker setup. Mac workers run as your account with tools disabled. Linux workers use Bubblewrap. Process memory and CPU sampling use Linux /proc and are unavailable on macOS.
+Both modes need Git and Python 3.12 with venv. Check the [platform prerequisites](INSTALL.md) for Node and worker setup. Mac workers run under your account with tools disabled. Linux workers use Bubblewrap. Both report sampled CPU time and resident memory. Linux also reports proportional memory when available.
 
 ## First run
 

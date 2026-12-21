@@ -184,11 +184,17 @@ class OperatorLoopbackTest(unittest.TestCase):
         self.assertEqual(self.read("/summary")["totals"]["answered"], 2)
         self.start("run", **settings)
         self.assertEqual(self.wait_job()["attempted"], 7)
-        totals = self.read("/summary")["totals"]
+        summary = self.read("/summary")
+        totals = summary["totals"]
         self.assertEqual(totals["answered"], 9)
         self.assertEqual(totals["attempts"], 9)
         self.assertEqual(totals["tokens"], 9 * 130)
         self.assertEqual(totals["outstanding"], 0)
+        if sys.platform == "darwin":
+            worker = summary["models"][0]
+            self.assertGreater(worker["cpuSeconds"], 0)
+            self.assertGreater(worker["peakRssMiB"], 0)
+            self.assertIsNone(worker["peakPssMiB"])
         self.start("audit", generation=generation)
         checks = self.wait_job()["audit"]
         self.assertEqual(len(checks), 6)

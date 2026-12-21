@@ -77,7 +77,7 @@ Open **Assignment details** by selecting a record. Inspect the pinned revision, 
 
 **Models** separates current inventory usage, recent generations and a historical benchmark. Attempts include retries and reviewer checks. Candidates measure the volume of claims to inspect. Several claims can come from one assignment. Manual submissions and missing meters can leave token totals incomplete. Mean call duration excludes attempts without timings. Parallel call durations can overlap.
 
-**CPU (s)** adds sampled worker CPU time. **Peak MiB** is the largest sampled proportional memory size of an individual worker. Shared pages count proportionally. Short peaks can be missed, and missing samples appear as a dash. Measure the model server and overall machine separately when sizing a pool.
+**CPU (s)** adds sampled worker CPU time. **Peak RSS (MiB)** shows the largest resident memory sample for a single worker on macOS or Linux. RSS counts shared pages in full. **Peak PSS (MiB)** is available on Linux and divides shared pages across processes. Short peaks can be missed, and missing samples appear as a dash. Measure the model server and overall machine separately when sizing a pool.
 
 The local **Explore the studies** links open offline snapshots of model settings, worker capacity, repeated passes and connected reviews. The usage shown in these snapshots is historical.
 

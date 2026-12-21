@@ -174,6 +174,7 @@ def status(conn, run):
     total = 0
     cpu = []
     peaks = []
+    resident = []
     for verdict, tokens, stages in conn.execute(
         """select json_extract(result,'$.verdict'),json_extract(result,'$.tokens'),
            json_extract(result,'$.stages') from attempts where run=?""",
@@ -187,6 +188,8 @@ def status(conn, run):
                 cpu.append(usage["cpuSeconds"])
             if usage.get("peakPssMiB"):
                 peaks.append(usage["peakPssMiB"])
+            if usage.get("peakRssMiB"):
+                resident.append(usage["peakRssMiB"])
     unresolved = outcomes.get("interrupted", 0)
     return {
         "run": run,
@@ -203,6 +206,7 @@ def status(conn, run):
         "startsPerMinute": params.get("startsPerMinute", 0),
         "sampledCpuSeconds": round(sum(cpu), 3) if cpu else None,
         "maxWorkerPssMiB": max(peaks, default=None),
+        "maxWorkerRssMiB": max(resident, default=None),
     }
 
 

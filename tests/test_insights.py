@@ -59,7 +59,7 @@ class InsightsTests(unittest.TestCase):
                 "tokens": 115,
                 "seconds": 1.25,
                 "status": "ok",
-                "resources": {"cpuSeconds": 0.5, "peakPssMiB": 74.2},
+                "resources": {"cpuSeconds": 0.5, "peakPssMiB": 74.2, "peakRssMiB": 91},
             },
         }
         sweep.save(db, a, "discarded prompt", first, begin=True)
@@ -101,7 +101,7 @@ class InsightsTests(unittest.TestCase):
                 "metrics": {
                     "tokens": 85,
                     "seconds": 2.75,
-                    "resources": {"cpuSeconds": 1.2, "peakPssMiB": 65},
+                    "resources": {"cpuSeconds": 1.2, "peakPssMiB": 65, "peakRssMiB": 99},
                 },
             },
             begin=True,
@@ -131,6 +131,8 @@ class InsightsTests(unittest.TestCase):
         )
         model, operator = result["models"]
         self.assertEqual((model["cpuSeconds"], model["peakPssMiB"]), (1.7, 74.2))
+        self.assertEqual(model["peakRssMiB"], 99)
+        self.assertIsNone(operator["peakRssMiB"])
         self.assertIsNone(operator["cpuSeconds"])
         self.assertEqual(result["history"][0]["models"], result["models"])
         self.assertEqual(result["history"][0]["answered"], 1)
@@ -154,6 +156,7 @@ class InsightsTests(unittest.TestCase):
         self.assertEqual(row["checks"][0]["checks"], checks)
         self.assertTrue(row["attempts"][1]["manual"])
         self.assertEqual(row["attempts"][0]["status"], "invalid fields")
+        self.assertEqual(row["attempts"][0]["peakRssMiB"], 91)
 
     def test_pagination_consistent_with_campaign_and_published_generation(self):
         db = self.db

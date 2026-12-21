@@ -292,7 +292,8 @@ function stats() {
             "Tokens",
             "Mean time",
             "CPU (s)",
-            "Peak MiB",
+            "Peak RSS (MiB)",
+            "Peak PSS (MiB)",
           ],
           models.map((m) => [
             m.model,
@@ -303,12 +304,13 @@ function stats() {
             fmt(m.tokens),
             m.meanSeconds == null ? "—" : fmt(m.meanSeconds) + " s",
             fmt(m.cpuSeconds),
+            fmt(m.peakRssMiB),
             fmt(m.peakPssMiB),
           ]),
         )
       : empty("No six-queue attempts are recorded for this inventory."),
     para(
-      "CPU is cumulative sampled worker time. Peak memory is the largest sampled worker PSS. Model server resources are separate.",
+      "CPU adds worker time. Peak RSS counts resident memory for one worker. Linux also reports PSS, which divides shared memory among processes. Samples exclude the model server.",
     ),
   );
   set(
@@ -550,7 +552,7 @@ function configView() {
     ...Object.entries(c.dependencies).map(([key, path]) => kv(key, path || "Missing")),
     para(
       c.platform === "macOS"
-        ? "On Mac, Pi runs under your user account in temporary folders with model tools disabled. Linux process sampling and Bubblewrap are unavailable."
+        ? "On Mac, Pi runs under your account in temporary folders with model tools disabled and no filesystem sandbox. Trace samples CPU and resident memory for each Pi process."
         : "On Linux, Pi runs under Bubblewrap. Check user namespace support if the self-test fails.",
     ),
     para(

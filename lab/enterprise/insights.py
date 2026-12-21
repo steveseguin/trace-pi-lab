@@ -139,7 +139,8 @@ def _usage(conn, plans, tables, profile):
                 coalesce(sum(json_extract(result,'$.metrics.seconds')),0) as seconds,
                 count(json_extract(result,'$.metrics.seconds')) as timed,
                 sum(json_extract(result,'$.metrics.resources.cpuSeconds')) as cpu,
-                max(json_extract(result,'$.metrics.resources.peakPssMiB')) as peak
+                max(json_extract(result,'$.metrics.resources.peakPssMiB')) as peakPssMiB,
+                max(json_extract(result,'$.metrics.resources.peakRssMiB')) as peakRssMiB
                 from {table} where plan in ({marks}) group by 1""",
             plans,
         ):
@@ -156,8 +157,9 @@ def _usage(conn, plans, tables, profile):
             )
             if row["cpu"] is not None:
                 bucket["cpuSeconds"] += row["cpu"]
-            if row["peak"] is not None:
-                bucket["peakPssMiB"] = max(bucket["peakPssMiB"], row["peak"])
+            for metric in ("peakPssMiB", "peakRssMiB"):
+                if row[metric] is not None:
+                    bucket[metric] = max(bucket[metric], row[metric])
     rows = []
     for manual, stats in sorted(buckets.items()):
         timed = stats.pop("timed")
@@ -167,6 +169,7 @@ def _usage(conn, plans, tables, profile):
             {
                 "cpuSeconds": round(cpu, 3) if cpu is not None else None,
                 "peakPssMiB": stats.pop("peakPssMiB", None),
+                "peakRssMiB": stats.pop("peakRssMiB", None),
                 "manual": bool(manual),
                 "provider": "manual" if manual else profile.get("provider", "unknown"),
                 "model": "Manual submission"
@@ -276,6 +279,7 @@ def _attempt(number, value):
         "seconds": metrics.get("seconds"),
         "cpuSeconds": metrics.get("resources", {}).get("cpuSeconds"),
         "peakPssMiB": metrics.get("resources", {}).get("peakPssMiB"),
+        "peakRssMiB": metrics.get("resources", {}).get("peakRssMiB"),
         "status": (
             "manual"
             if manual

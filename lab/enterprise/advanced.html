@@ -79,7 +79,9 @@ function render(report){
  if(report.pendingOrInterrupted!==undefined){
   add(body,'h3',report.finished+' of '+report.requested+' finished · '+report.pendingOrInterrupted+' pending or interrupted')
   add(body,'p',report.workerCap+' worker limit · '+report.reportedTokens+' reported tokens · '+report.reservedTokens+' reserved')
-  add(body,'p',(report.sampledCpuSeconds??'Unknown')+' CPU seconds · '+(report.maxWorkerPssMiB??'unknown')+' MiB maximum per worker')
+  add(body,'p',(report.sampledCpuSeconds??'Unknown')+' CPU seconds'+
+    (report.maxWorkerRssMiB==null?'':' · '+report.maxWorkerRssMiB+' MiB peak worker RSS')+
+    (report.maxWorkerPssMiB==null?'':' · '+report.maxWorkerPssMiB+' MiB peak worker PSS'))
   for(const [verdict,n] of Object.entries(report.outcomes))add(body,'p',n+' '+verdict)
  }else if(report.attempts){
   if(!report.current)add(body,'p','Archived generation. Re-run against the current inventory before relying on this evidence.','warning')
@@ -96,7 +98,9 @@ function render(report){
    add(label,'span',item.verdict,'badge')
    for(const stage of item.stages||[]){
     const r=stage.resources
-    if(r)add(block,'small',stage.stage+' · '+r.seconds+' s wall · '+(r.cpuSeconds??'unknown')+' s CPU · '+(r.peakPssMiB??'unknown')+' MiB peak PSS')
+    if(r)add(block,'small',stage.stage+' · '+r.seconds+' s wall · '+(r.cpuSeconds??'unknown')+' s CPU'+
+      (r.peakRssMiB==null?'':' · '+r.peakRssMiB+' MiB peak RSS')+
+      (r.peakPssMiB==null?'':' · '+r.peakPssMiB+' MiB peak PSS'))
    }
    if(item.memory)add(block,'small','Previous run '+item.memory.run+' · '+item.memory.originalTokens+' prior tokens')
    if(item.index?.investigator)add(block,'p',item.index.investigator+' · '+item.index.check,'meta')

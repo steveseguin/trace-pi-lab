@@ -36,19 +36,19 @@ Check progress from another terminal. Coverage lists run IDs, including the most
 ./trace --db private/site.sqlite resume RUN_ID
 ```
 
-Status reports completed and unresolved positions, reserved and reported tokens, outcomes, sampled CPU and maximum individual worker proportional memory. For these examples, launch `./trace --db private/site.sqlite serve --config private/site.json` and open [Targeted review](http://127.0.0.1:8732/advanced) for the worker, rate and memory settings. Select **Coverage**, choose a run under **Run history**, then choose **Status**. The full report contains source excerpts and stays private.
+Status reports completed and unresolved positions, reserved and reported tokens, outcomes, sampled CPU and peak worker memory. Look for `sampledCpuSeconds` and `maxWorkerRssMiB` on either platform. Linux also reports `maxWorkerPssMiB` when available. For these examples, launch `./trace --db private/site.sqlite serve --config private/site.json` and open [Targeted review](http://127.0.0.1:8732/advanced) for the worker, rate and memory settings. Select **Coverage**, choose a run under **Run history**, then choose **Status**. The full report contains source excerpts and stays private.
 
 Pause stops new assignments and lets existing workers finish. Resume clears the pause. Repeat the identical command if the coordinator exited. The original wall deadline still applies. An outstanding reservation can mean a running process or an interrupted assignment. A crash, provider rejection or missing usage meter stops new admissions once detected. Other outstanding jobs drain and are recorded. Preserve the ledger and reconcile usage before starting a separate study. There is no automatic retry. Refreshing the inventory archives the old generation. Old packets cannot verify against the new generation. An exact memory hit references the previous result without another call.
 
 ## Capacity and model choice
 
-The default is one worker. The runner accepts 1–32 workers. The estimate of 256 MiB per worker limits concurrency to floor(pool MiB / 256) and defaults to a 2,048 MiB pool. It limits admissions using an estimate. Use a cgroup or service limit for enforcement. Leave headroom for the coordinator, source index, file cache, operating system, and any local model. Linux samples the process tree every 75 ms. Peak proportional set size (PSS) divides shared memory across processes. Short peaks and CPU spent after the last sample may be missed. On systems without readable process metrics, values may be partial or missing.
+The default is one worker. The runner accepts 1–32 workers. The estimate of 256 MiB per worker limits concurrency to floor(pool MiB / 256) and defaults to a 2,048 MiB pool. It limits admissions using an estimate. Use a cgroup or service limit for enforcement. Leave headroom for the coordinator, source index, file cache, operating system, and any local model. Trace samples about every 75 ms. macOS measures the native Node process. Linux measures the Bubblewrap process tree. Resident set size (RSS) counts shared pages in full, so adding worker peaks can overstate the memory needed. Linux proportional set size (PSS) divides shared memory across processes. Short peaks and CPU spent after the last sample may be missed. On systems without readable process metrics, values may be partial or missing.
 
 On the development machine, four hosted GPT-6 Luna workers gave the highest rate for short numeric prompts. Two runs of eight starts per level cannot establish sustained production capacity. The separate four-worker enterprise smoke test used 20,350 tokens across four larger prompts. Its individual calls took about 16–30 seconds. Use representative packets from the deployment to measure the local distribution before extrapolating.
 
 For a new site, run matched short batches with 1, 2, 4 and 8 workers. Repeat in reverse order. Use fresh ledgers for matched comparisons. Record timeouts and idle limits, peak memory, usage, exact counterexamples, control alarms and duplicate causes. Stop increasing concurrency once completed quality-adjusted work plateaus or the provider starts refusing work. Reassess after model, configuration or architecture changes.
 
-For approved OpenAI inference the pinned profile can contain the following object.
+Mac workers support local models only. On Linux, for approved OpenAI inference the pinned profile can contain the following object.
 
 ```json
 {"provider":"openai","model":"gpt-6-luna","effort":"high"}

@@ -34,7 +34,11 @@ class WorkerTest(unittest.TestCase):
             i = gate.wait()
             time.sleep(0.02 * (2 - i))
             stats, reply = response("clean")
-            stats["resources"] = {"cpuSeconds": 0.125, "peakPssMiB": 100 + i}
+            stats["resources"] = {
+                "cpuSeconds": 0.125,
+                "peakPssMiB": 100 + i,
+                "peakRssMiB": 150 + i,
+            }
             return stats, reply
 
         r = execute(self.db, workers=3, count=3, tokens=192000, live=True, trial=trial)
@@ -46,6 +50,7 @@ class WorkerTest(unittest.TestCase):
         )
         s = apply(self.db, "status", run=r["run"])
         self.assertEqual(s["maxWorkerPssMiB"], 102)
+        self.assertEqual(s["maxWorkerRssMiB"], 152)
         self.assertEqual(s["sampledCpuSeconds"], 0.375)
         self.assertEqual(s["outcomes"], {"clean": 3})
         self.assertNotIn("excerpts", json.dumps(s))
