@@ -22,11 +22,11 @@ def agent_dir(work):
     return Path(tempfile.mkdtemp(dir=work)).resolve()
 
 
-def launch(control, folder, model, prompt, interval_ms, credential):
+def launch(control, folder, model, prompt, interval_ms, credential, *, openai_effort=None):
     node = mac_node(os.environ.get("PATH", ""))
     cli = pi.PI / "dist/bundle/cli.js"
     if not cli.is_file():
-        raise ValueError("Run ./install.sh to install Pi for local macOS reviews")
+        raise ValueError("Run ./install.sh to install Pi for macOS reviews")
     validate_local_model(model)
 
     cwd = folder / "review"
@@ -40,7 +40,6 @@ def launch(control, folder, model, prompt, interval_ms, credential):
         "PATH": "/usr/bin:/bin",
         "LANG": "en_US.UTF-8",
         "PI_CODING_AGENT_DIR": str(folder),
-        "NVIDIA_API_KEY": credential,  # Dummy value for the loopback-only provider.
     }
     cmd = [
         str(Path(node).resolve()),
@@ -56,13 +55,18 @@ def launch(control, folder, model, prompt, interval_ms, credential):
         "--no-themes",
         "--no-tools",
         "--provider",
-        PROVIDER,
+        PROVIDER if openai_effort is None else "trace-luna",
         "--model",
         model,
         "--print",
         "--mode",
         "json",
     ]
+    if openai_effort is None:
+        env["NVIDIA_API_KEY"] = credential  # Dummy value for the loopback provider.
+    else:
+        env["OPENAI_API_KEY"] = credential
+        cmd.extend(["--thinking", "off" if openai_effort == "default" else openai_effort])
     if interval_ms:
         env["TRACE_REQUEST_INTERVAL_MS"] = str(interval_ms)
         cmd.extend(["--extension", str(pi.ROOT / "pi/extensions/pace.ts")])

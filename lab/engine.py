@@ -5,11 +5,13 @@ import json
 import os
 import queue
 import re
+import stat
 import sys
 import threading
 import time
 from collections import Counter, defaultdict, deque
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import pi_harness as pi
 from dashboard.reviewer import ReviewStop, terminate
@@ -41,6 +43,33 @@ PACKET_MODELS = {
     "gpt-6-luna": ("low","medium","high"),
     "gpt-6.1-terra": ("low","medium","high"),
 }
+
+
+def openai_key():
+    """Read one project key without sourcing shell code or loading other settings."""
+    path = Path(os.environ.get("TRACE_OPENAI_KEY_FILE", pi.ROOT / ".secret"))
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                    or info.st_mode & 0o077 or info.st_size > 65536):
+                raise ValueError("Use an owner-only OpenAI key file (mode 600).")
+            text = stream.read(65537).decode().strip()
+    except (OSError, UnicodeError):
+        raise ValueError(
+            "Set TRACE_OPENAI_KEY_FILE to an owner-only key file or create .secret."
+        ) from None
+    if re.fullmatch(r"sk-proj-[A-Za-z0-9_-]+", text):
+        return text
+    keys = re.findall(
+        r"(?m)^[ \t]*(?:export[ \t]+)?(?:OPENAI_API_KEY|OPEN_API_KEY)[ \t]*=(.*)$", text
+    )
+    if len(keys) == 1:
+        match = re.fullmatch(r"""(['"]?)(sk-proj-[A-Za-z0-9_-]+)\1""", keys[0].strip())
+        if match:
+            return match[2]
+    raise ValueError("Expected one OpenAI project key in the selected key file.")
 
 
 class Progress:
@@ -206,8 +235,8 @@ def trial(
     if start >= deadline:
         raise TimeoutError
     if DARWIN:
-        if not packet_only or local_port is None or mount_skill or luna_effort is not None:
-            raise ValueError("macOS supports local, tool-free packet reviews only")
+        if not packet_only or mount_skill or (local_port is None and luna_effort is None):
+            raise ValueError("macOS requires a tool-free local or OpenAI packet review")
         from lab.enterprise import mac_worker
 
         folder = mac_worker.agent_dir(work)
@@ -282,8 +311,11 @@ def trial(
     from lab.enterprise.resources import WorkerMeter
 
     if DARWIN:
-        credential = "trace-local-no-credential"
-        proc = mac_worker.launch(control, folder, model, prompt, budget.interval_ms, credential)
+        credential = openai_key() if luna_effort is not None else "trace-local-no-credential"
+        proc = mac_worker.launch(
+            control, folder, model, prompt, budget.interval_ms, credential,
+            openai_effort=luna_effort,
+        )
     else:
         cmd = pi.command(folder, model, "review", sources=work / "src")
         if luna_effort is not None:
@@ -308,13 +340,7 @@ def trial(
             "LANG": "C.UTF-8",
         }
         if luna_effort is not None:
-            secret = pi.ROOT / ".secret"
-            if secret.is_symlink() or secret.stat().st_mode & 0o077:
-                raise ValueError("Expected a private Luna key file")
-            credential = secret.read_text().strip()
-            if not re.fullmatch(r"sk-proj-[A-Za-z0-9_-]+", credential):
-                raise ValueError("Unexpected Luna key format")
-            env["OPENAI_API_KEY"] = credential
+            credential = env["OPENAI_API_KEY"] = openai_key()
         else:
             credential = pi.load_key() if local_port is None else "trace-local-no-credential"
             env["NVIDIA_API_KEY"] = credential

@@ -142,6 +142,8 @@ Optional local checks include `./trace sweep exclusions`, `./trace map --limit 2
 
 **Automatic mode.** Verify that the endpoint at `http://127.0.0.1:8000/v1/chat/completions` (or your configured port) accepts OpenAI-compatible streaming requests, reports token usage and keeps data in the approved environment. Trace supplies a dummy credential. A local proxy can still forward data elsewhere, so confirm its routing before sending any source. If upgrading from manual mode, run `./install.sh` to install and test Pi. In **Setup & Pi**, enter the exact **Model ID** and **Loopback port**. Choose **Save settings** and **Build index & queues** after changing configuration.
 
+For approved hosted inference, follow the [OpenAI CLI guide](WORKER-POOL.md#optional-openai-reviews-from-the-cli). The dashboard accepts local settings only. Keep API keys out of the inventory.
+
 On **Processing**, keep the one-assignment defaults, choose **Review launch settings** and confirm with **Start local review**. Alternatively, run the command below from the second terminal. Choose only one coordinator per database. **This sends indexed excerpts to the configured model.**
 
 ```sh

@@ -35,6 +35,8 @@ Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compat
 
 Bring your own local model server. In **Setup & Pi**, enter its exact model ID and loopback port, save and rebuild. The server must accept streaming requests at `/v1/chat/completions` and report token usage. Try one assignment in **Processing** before adding workers. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac workers run under your account with model tools disabled and no filesystem sandbox.
 
+For source approved for external review, the [OpenAI CLI guide](docs/WORKER-POOL.md#optional-openai-reviews-from-the-cli) shows how to run one bounded assignment on macOS or Linux. The dashboard stays local.
+
 ![Trace dashboard showing historical Apache results](docs/trace-dashboard.png)
 
 The example shows a measured Apache study. A new installation starts empty. A candidate needs independent reproduction. The percentage measures answered assignments across six queues. It cannot tell you how many bugs remain. **Independent enterprise qualification is still inconclusive.**

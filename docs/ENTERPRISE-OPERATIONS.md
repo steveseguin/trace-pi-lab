@@ -26,7 +26,7 @@ An offline run works without a model endpoint. For inference configure profile w
 ./trace --db private/site.sqlite verify --bundle private/run.json
 ```
 
-For review, change JSON contains target (repo/path), line and diff. Explore accepts none of these. The default is a packet preview with zero calls. Only the CLI can enable hosted inference. This requires a pinned nvidia or openai provider and `--live --allow-hosted`. See the [parallel worker guide](WORKER-POOL.md) for OpenAI and worker controls. Use the lab’s preconfigured Pi NVIDIA profile and credential file only for approved data. The model receives the diff, deployment description, applicable operator statements, revision identifiers and selected excerpts. Never include secrets. No Luna credential is required. The private site can keep all work on loopback.
+For review, change JSON contains target (repo/path), line and diff. Explore accepts none of these. The default is a packet preview with zero calls. Only the CLI can enable hosted inference. Pin a provider and pass both `--live` and `--allow-hosted`. See the [OpenAI CLI guide](WORKER-POOL.md#optional-openai-reviews-from-the-cli) for macOS and Linux. The preconfigured Pi NVIDIA profile requires Linux and a separate credential file. The model receives the diff, deployment description, applicable operator statements, revision identifiers and selected excerpts. Never include secrets. The private site can keep all work on loopback.
 
 ## Inspect and maintain
 

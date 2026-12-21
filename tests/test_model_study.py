@@ -126,6 +126,7 @@ class ModelChecks(unittest.TestCase):
             (root / "src").mkdir()
             with (
                 patch.object(engine.pi, "ROOT", root),
+                patch.dict(engine.os.environ, TRACE_OPENAI_KEY_FILE=str(root / ".secret")),
                 patch.object(engine.pi, "load_key", side_effect=AssertionError),
             ):
                 with self.assertRaises(ValueError):

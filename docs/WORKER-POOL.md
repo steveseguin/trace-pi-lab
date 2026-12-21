@@ -48,12 +48,34 @@ On the development machine, four hosted GPT-6 Luna workers gave the highest rate
 
 For a new site, run matched short batches with 1, 2, 4 and 8 workers. Repeat in reverse order. Use fresh ledgers for matched comparisons. Record timeouts and idle limits, peak memory, usage, exact counterexamples, control alarms and duplicate causes. Stop increasing concurrency once completed quality-adjusted work plateaus or the provider starts refusing work. Reassess after model, configuration or architecture changes.
 
-Mac workers support local models only. On Linux, for approved OpenAI inference the pinned profile can contain the following object.
+## Optional OpenAI reviews from the CLI
+
+On macOS and Linux, the CLI can send a tool-free packet to the OpenAI Responses endpoint with `store` set to `false`. This uses your account quota and transmits source excerpts, paths, revision IDs and deployment context. Use only approved data. The dashboard cannot enable hosted inference. The separate NVIDIA integration requires Linux.
+
+Install Pi with `./install.sh`. Copy a reviewed inventory to `private/approved-openai.json` and replace its `profile` value with the following object. Keep the original inventory and use a separate database for the hosted run.
 
 ```json
-{"provider":"openai","model":"gpt-6-luna","effort":"high"}
+{"provider":"openai","model":"gpt-4.1-mini-2025-04-14","effort":"default"}
 ```
 
-The CLI requires both `--live` and `--allow-hosted` for any hosted transmission. The web console cannot enable hosted inference. For OpenAI the runner reads one project key from the kit root's .secret file with owner-only permissions and uses the official Responses endpoint. Keep that file private and out of archives. This is optional. Local and NVIDIA configurations do not need an OpenAI credential.
+Point `TRACE_OPENAI_KEY_FILE` at a regular file that you own, with owner-only permissions. The example uses an existing `$HOME/.secrets` file. Trace accepts a single raw project key or one `OPENAI_API_KEY=` or `OPEN_API_KEY=` assignment. Quotes around the value are optional. Trace does not execute the file. If the variable is unset, Trace looks for `.secret` in the kit root. Keep credentials out of Git, inventories and archives.
+
+First pin the inventory and check the plan offline.
+
+```sh
+./trace --db private/hosted.sqlite init --config private/approved-openai.json
+./trace --db private/hosted.sqlite sweep plan --pass behavior
+```
+
+The next command starts **one paid review**. Both `--live` and `--allow-hosted` are required. The output limit includes reasoning tokens. Use the same database and pass to inspect the result.
+
+```sh
+chmod 600 "$HOME/.secrets"
+TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/hosted.sqlite sweep run \
+  --pass behavior --live --allow-hosted --workers 1 --count 1 \
+  --seconds 90 --tokens 64000 --output-tokens 1200
+./trace --db private/hosted.sqlite sweep ledger --pass behavior --count 1
+./trace --db private/hosted.sqlite sweep audit --pass behavior
+```
 
 The checked model list is in lab/engine.py under PACKET_MODELS. Pinned GPT-4o mini and GPT-4.1 mini use default effort. GPT-5.4 nano, GPT-5.6 Luna, GPT-6 Luna and GPT-6.1 Terra allow low, medium and high effort. Recheck access at the site. The benchmark used separate concise numeric tasks. Its profile scores do not establish how a model will perform under full enterprise prompts. Retain independent validation and keep candidate findings internal.
