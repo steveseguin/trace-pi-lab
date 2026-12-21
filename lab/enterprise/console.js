@@ -21,9 +21,22 @@ const screens = {
   overview: ["Review overview", "Full review coverage and activity for the current inventory."],
   activity: ["Processing", "Follow dashboard workers and set limits for your next batch."],
   results: ["Results", "Inspect findings, unanswered work and the evidence behind each review."],
-  inventory: ["Coverage", "Review the scope of each pass and the revisions included in this index."],
-  models: ["Model performance", "Compare recorded workload and explore controlled benchmark results."],
-  setup: ["Setup & Pi", "Configure local inference and prepare an inventory without starting a review."],
+  source: [
+    "Source explorer",
+    "Inspect the reviewed code, jump to cited lines and compare answers to the same prompt.",
+  ],
+  inventory: [
+    "Coverage",
+    "Review the scope of each pass and the revisions included in this index.",
+  ],
+  models: [
+    "Model performance",
+    "Compare recorded workload and explore controlled benchmark results.",
+  ],
+  setup: [
+    "Setup & Pi",
+    "Configure local inference and prepare an inventory without starting a review.",
+  ],
 };
 function node(tag, text, cls) {
   const item = document.createElement(tag);
@@ -104,13 +117,19 @@ async function api(path, body) {
   if (!res.ok || !parsed)
     throw Error(
       parsed?.error ||
-        "Could not load " + path.split("?")[0] + " (HTTP " + res.status + "). Check the console server.",
+        "Could not load " +
+          path.split("?")[0] +
+          " (HTTP " +
+          res.status +
+          "). Check the console server.",
     );
   return parsed;
 }
 function download(value, name) {
   const a = node("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }),
+  );
   a.download = "trace-" + name + ".json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -131,7 +150,9 @@ function fileList(title, description, paths, ...actions) {
     const term = field.value.toLowerCase(),
       found = paths.filter(([p]) => p.toLowerCase().includes(term));
     output.replaceChildren(
-      para(fmt(found.length) + " matching files" + (found.length > 100 ? " · first 100 shown" : "")),
+      para(
+        fmt(found.length) + " matching files" + (found.length > 100 ? " · first 100 shown" : ""),
+      ),
       ...found.slice(0, 100).map(([path, label]) => kv(path, label)),
     );
   }
@@ -141,7 +162,8 @@ function fileList(title, description, paths, ...actions) {
 }
 function switchView() {
   const name = location.hash.slice(1);
-  current = Object.hasOwn(screens, name) ? name : "overview";
+  current =
+    Object.hasOwn(screens, name) && !(name === "source" && report?.example) ? name : "overview";
   document.querySelectorAll("main>section").forEach((s) => (s.hidden = s.id !== current));
   document.querySelectorAll("nav a").forEach((a) => {
     if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
@@ -156,6 +178,30 @@ function switchView() {
   if (report) loadView().catch(showError);
   window.scrollTo(0, 0);
 }
+function selectedInventory(id) {
+  return report.history.find((h) => h.generation === ($(id).value || report.generation));
+}
+function populateQueues() {
+  const queues = selectedInventory("result-gen")?.queues || [];
+  const old = $("queue").value;
+  set(
+    "queue",
+    new Option("All queues", ""),
+    ...queues.map((q) => new Option(queueName(q), q.plan)),
+  );
+  if (queues.some((q) => q.plan === old)) $("queue").value = old;
+}
+function selectResults(generation, kind, plan = "") {
+  $("result-gen").value = generation === report.generation ? "" : generation;
+  populateQueues();
+  $("kind").value = kind;
+  $("queue").value = plan;
+  $("result-search").value = "";
+  $("result-by").value = "";
+}
+function modelName(m) {
+  return m.model + (m.effort ? " · " + m.effort : "");
+}
 function stats() {
   const { inventory: i, totals: t, queues, history } = report;
   const complete = queues.length === 6 && queues.every((q) => q.prepared);
@@ -167,8 +213,19 @@ function stats() {
       percent(t.answered, t.assignments),
       fmt(t.answered) + " / " + fmt(t.assignments) + " assignments",
     ],
-    ["Outstanding", fmt(t.outstanding), complete ? "Across all six queues" : "Prepared queues only"],
-    ["Candidates", fmt(t.candidates), fmt(t.checks) + " reviewer checks"],
+    [
+      "Outstanding",
+      fmt(t.outstanding),
+      complete ? "Across all six queues" : "Prepared queues only",
+    ],
+    [
+      "Candidates",
+      fmt(t.candidates),
+      fmt(report.models.reduce((n, m) => n + m.confirmed, 0)) +
+        " confirmed · " +
+        fmt(t.checks) +
+        " checks",
+    ],
     [
       "Reported tokens",
       fmt(t.tokens),
@@ -184,12 +241,15 @@ function stats() {
   const configChanged = profile && profile.generation !== report.generation;
   $("manage").hidden = current !== "overview" || !profile;
   const configured = profile && complete && !configChanged;
-  $("manage").href = !configured ? "#setup" : profile.model ? "#activity" : "manual";
-  $("manage").textContent = !configured
-    ? "Open setup →"
-    : profile.model
-      ? "Run reviews →"
-      : "Manual review ↗";
+  const [destination, action] = !configured
+    ? ["#setup", "Open setup →"]
+    : profile.provider !== "local"
+      ? ["#results", "View results →"]
+      : profile.model
+        ? ["#activity", "Run reviews →"]
+        : ["manual", "Manual review ↗"];
+  $("manage").href = destination;
+  $("manage").textContent = action;
   $("manual").hidden = !configured || profile.provider !== "local";
   const next = $("next");
   next.replaceChildren();
@@ -205,7 +265,10 @@ function stats() {
       box(
         "notice spread",
         message,
-        link(configured ? "Check coverage →" : "Setup & Pi →", configured ? "#inventory" : "#setup"),
+        link(
+          configured ? "Check coverage →" : "Setup & Pi →",
+          configured ? "#inventory" : "#setup",
+        ),
       ),
     );
   }
@@ -220,8 +283,7 @@ function stats() {
     button(
       queueName(q),
       () => {
-        $("kind").value = "ledger";
-        $("queue").value = q.plan;
+        selectResults(report.generation, "ledger", q.plan);
         location.hash = "results";
       },
       "queue-link",
@@ -275,10 +337,133 @@ function stats() {
     kv("Index time", fmt(i.seconds) + " s"),
     kv("Java examples", i.contracts ? "Enabled" : "Off"),
   );
-  const old = $("queue").value;
-  set("queue", new Option("All queues", ""), ...queues.map((q) => new Option(queueName(q), q.plan)));
-  if (queues.some((q) => q.plan === old)) $("queue").value = old;
+  for (const id of ["map-gen", "result-gen"]) {
+    const old = $(id).value;
+    set(
+      id,
+      ...history
+        .slice()
+        .sort((a, b) => Number(b.current) - Number(a.current))
+        .map(
+          (h) =>
+            new Option(
+              (h.current ? "Current" : "Saved") +
+                " · " +
+                modelName(h) +
+                " · " +
+                h.generation.slice(0, 8),
+              h.current ? "" : h.generation,
+            ),
+        ),
+    );
+    if (history.some((h) => h.generation === old && !h.current)) $(id).value = old;
+  }
+  $("result-gen").hidden = report.example || history.length < 2;
+  $("source-nav").hidden = report.example;
+  $("source-coverage").hidden = report.example || !report.generation;
+  populateQueues();
+  set(
+    "line-coverage",
+    ...queues
+      .filter((q) => q.scope === "source")
+      .map((q) => {
+        const bar = node("progress");
+        bar.max = i.lines || 1;
+        bar.value = q.linesReviewed || 0;
+        bar.setAttribute("aria-label", cap(q.pass) + " line coverage");
+        return box(
+          "coverage-row",
+          button(cap(q.pass), () => explorer.open(report.generation, q.pass), "queue-link"),
+          bar,
+          node(
+            "span",
+            q.prepared
+              ? fmt(q.linesReviewed) +
+                  " / " +
+                  fmt(i.lines) +
+                  " · " +
+                  percent(q.linesReviewed, i.lines)
+              : "Not built",
+          ),
+        );
+      }),
+  );
+  const comparisons = history.flatMap((h) =>
+    h.models.map((m) => [
+      box(
+        "",
+        node("b", modelName(m)),
+        node(
+          "div",
+          m.provider + " · " + h.generation.slice(0, 8) + (h.current ? " · current" : ""),
+          "subtle",
+        ),
+      ),
+      fmt(m.answered) + " / " + fmt(m.attempts - m.checks),
+      fmt(m.flagged),
+      fmt(m.candidates),
+      fmt(m.confirmed),
+      fmt(m.confirmedLocations),
+      fmt(m.dismissed),
+      m.manual ? "Unmetered" : fmt(m.tokens) + (m.unmetered ? " *" : ""),
+      report.example
+        ? ""
+        : button(
+            "Inspect →",
+            () => {
+              selectResults(h.generation, m.candidates ? "findings" : "activity");
+              $("result-by").value = m.manual ? "manual" : "model";
+              location.hash = "results";
+            },
+            "queue-link",
+          ),
+    ]),
+  );
+  set(
+    "model-compare",
+    comparisons.length
+      ? table(
+          [
+            "Model / inventory",
+            "Answered / tries",
+            "Flagged",
+            "Claims",
+            "Confirmed",
+            "Sites",
+            "Dismissed",
+            "Tokens",
+            "",
+          ],
+          comparisons,
+        )
+      : empty("Run a review or save a manual answer to compare models."),
+  );
   const models = report.models;
+  set(
+    "model-tokens",
+    ...(!models.length
+      ? []
+      : [
+          node("h3", "Token breakdown"),
+          table(
+            ["Model", "Input", "Cache read", "Cache write", "Output", "Reasoning", "Unmetered"],
+            models.map((m) => [
+              m.model,
+              ...[
+                m.inputTokens,
+                m.cached,
+                m.cacheWriteTokens,
+                m.outputTokens,
+                m.reasoningTokens,
+                m.unmetered,
+              ].map(fmt),
+            ]),
+          ),
+          para(
+            "Pi reports cache reads and writes separately from input. Reasoning is part of output. An asterisk marks partial totals. Missing values appear as a dash.",
+          ),
+        ]),
+  );
   set(
     "model-usage",
     models.length
@@ -301,7 +486,7 @@ function stats() {
             fmt(m.attempts),
             fmt(m.checks),
             fmt(m.candidates),
-            fmt(m.tokens),
+            m.manual ? "Unmetered" : fmt(m.tokens),
             m.meanSeconds == null ? "—" : fmt(m.meanSeconds) + " s",
             fmt(m.cpuSeconds),
             fmt(m.peakRssMiB),
@@ -319,7 +504,10 @@ function stats() {
       ? table(
           ["Inventory", "Profile", "Files", "Attempts", "Manual", "Candidates", "Tokens"],
           history.map((h) => [
-            chip(h.generation.slice(0, 9) + (h.current ? " · current" : ""), h.current ? "good" : ""),
+            chip(
+              h.generation.slice(0, 9) + (h.current ? " · current" : ""),
+              h.current ? "good" : "",
+            ),
             h.model + (h.effort ? " · " + h.effort : ""),
             fmt(h.files),
             fmt(h.attempts),
@@ -440,7 +628,13 @@ function renderJob() {
     ...(j?.recent.length
       ? j.recent.map((r) =>
           kv(
-            queueName(r) + " · " + r.path + " L" + r.first + " · " + (r.error || r.status || r.verdict),
+            queueName(r) +
+              " · " +
+              r.path +
+              " L" +
+              r.first +
+              " · " +
+              (r.error || r.status || r.verdict),
             r.verdict + " · " + fmt(r.tokens) + " tokens · " + fmt(r.seconds) + " s",
           ),
         )
@@ -509,12 +703,17 @@ function renderJob() {
               ? "Prepare all six queues."
               : null;
   $("run").disabled = running || saving || dirty || !!reason;
-  if (dirty) set("ready", "Save or revert your changes before starting. ", link("Go to setup →", "#setup"));
+  if (dirty)
+    set("ready", "Save or revert your changes before starting. ", link("Go to setup →", "#setup"));
   else if (reason) set("ready", reason + " ", link("Go to setup →", "#setup"));
   else
-    set("ready", "Pi will send selected source to " + profile.model + " on port " + profile.port + ".");
+    set(
+      "ready",
+      "Pi will send selected source to " + profile.model + " on port " + profile.port + ".",
+    );
   if (!running)
-    $("run").textContent = status === "paused" ? "Review resume settings" : "Review launch settings";
+    $("run").textContent =
+      status === "paused" ? "Review resume settings" : "Review launch settings";
   else $("run").textContent = "Processing…";
 }
 function configView() {
@@ -528,7 +727,8 @@ function configView() {
   }
   $("demo").hidden = !c.demo;
   $("prepare-box").hidden = false;
-  for (const k of ["schedule", "profile-box", "advanced", "selfcheck", "studies"]) $(k).hidden = false;
+  for (const k of ["schedule", "profile-box", "advanced", "selfcheck", "studies"])
+    $(k).hidden = false;
   $("model").value = c.model;
   $("port").value = c.port;
   $("contracts").checked = c.contracts;
@@ -559,7 +759,7 @@ function configView() {
       c.available
         ? "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model."
         : (c.missing?.length ? "Automatic review needs " + c.missing.join(", ") + ". " : "") +
-          "Run ./install.sh --check, then ./install.sh and restart this dashboard. Manual review and indexing work without Pi.",
+            "Run ./install.sh --check, then ./install.sh and restart this dashboard. Manual review and indexing work without Pi.",
     ),
   );
   destination();
@@ -605,12 +805,14 @@ function row(item, generation) {
         "span",
         queueName(item) +
           " · " +
-          item.path.split("/").pop() +
+          item.path +
           " · L" +
           item.first +
           "–" +
           item.last +
-          (item.findings.length > 1 ? " · " + item.findings.length + " claims" : ""),
+          (item.findings.length > 1 ? " · " + item.findings.length + " claims" : "") +
+          (item.attempts.length ? " · " + modelName(item.attempts.at(-1)) : "") +
+          decisionSummary(item),
         "subtle",
       ),
     ),
@@ -632,7 +834,15 @@ function source(path, line, gen, label = "Region start") {
     b.disabled = true;
     let data;
     try {
-      data = await api("excerpt?" + new URLSearchParams({ generation: gen, path, line }));
+      data = await api(
+        "excerpt?" +
+          new URLSearchParams({
+            generation: gen,
+            path,
+            line,
+            ...(gen !== report.generation ? { archive: "1" } : {}),
+          }),
+      );
     } catch (error) {
       const warning = box("notice warn", error.message);
       warning.setAttribute("role", "alert");
@@ -660,6 +870,13 @@ function inspect(item) {
     para(item.summary || "No summary returned."),
     source(item.path, item.first, gen),
   ];
+  if (!report.example && item.scope === "source")
+    parts.push(
+      button("Open source explorer →", () => {
+        $("dialog").close();
+        explorer.open(gen, item.pass, item.path, item.job);
+      }),
+    );
   if (item.edge) {
     const [path, line] = item.edge.slice(-3);
     parts.push(
@@ -676,18 +893,21 @@ function inspect(item) {
     const reviews = item.checks.map((x) => x.checks[i]).filter(Boolean);
     for (const review of reviews)
       parts.push(para("Reviewer check · " + review.verdict + " · " + review.reason));
+    if (!report.example) parts.push(decisionEditor(item, i));
   }
   if (item.attempts.length) {
     parts.push(
       node("h3", "Review attempts"),
       table(
-        ["Stage", "Status", "Verdict", "Tokens", "Seconds"],
+        ["Stage", "Model", "Status", "Verdict", "Tokens", "Output", "Seconds"],
         [...item.attempts.map((x) => ["Review", x]), ...item.checks.map((x) => ["Check", x])].map(
           ([stage, a]) => [
             stage + " " + a.attempt,
+            modelName(a),
             a.status,
             a.verdict,
             a.metered ? fmt(a.tokens) : "Unmetered",
+            fmt(a.outputTokens),
             fmt(a.seconds),
           ],
         ),
@@ -695,7 +915,9 @@ function inspect(item) {
     );
   }
   parts.push(
-    para("Source is limited to eight surrounding lines on each side and 1,200 characters per line."),
+    para(
+      "Source is limited to eight surrounding lines on each side and 1,200 characters per line.",
+    ),
     button("Export record", () => download(item, "assignment-" + item.job)),
   );
   modal("Assignment details", ...parts);
@@ -711,7 +933,9 @@ async function records(reset = true) {
     kind: $("kind").value,
     plan: $("queue").value,
     after: offset,
-    generation: report.generation || "",
+    search: $("result-search").value,
+    by: $("result-by").value,
+    generation: $("result-gen").value || report.generation || "",
   };
   // Never display or export rows from a previous filter while a new request
   // is pending. Ignore late failures as well as late successes.
@@ -758,6 +982,10 @@ function repos() {
   );
 }
 async function loadView() {
+  if (current === "source") {
+    if (report.example) return switchView();
+    return explorer.load();
+  }
   if (current === "results") return records();
   if (current === "inventory") {
     inventory = (await api("inventory")).items;
@@ -784,7 +1012,7 @@ async function refresh(full = false) {
   loading = true;
   try {
     const previous = report?.generation,
-      old = report?.totals.attempts;
+      old = report?.totals;
     // Publish the initial state together. A transient failure on any of these
     // routes must retry the complete bootstrap before enabling controls.
     const next = await api("summary");
@@ -813,7 +1041,10 @@ async function refresh(full = false) {
     if (
       full ||
       previous !== report.generation ||
-      (current !== "results" && old !== report.totals.attempts)
+      (current !== "results" &&
+        ["attempts", "tokens", "unmetered", "answered", "candidates"].some(
+          (field) => old?.[field] !== report.totals[field],
+        ))
     )
       await loadView();
   } finally {
@@ -894,14 +1125,30 @@ function init() {
   $("page-export").onclick = () => {
     if (latestPage) download(latestPage, "records");
   };
-  $("queue").onchange = $("kind").onchange = wrap(() => records());
+  $("queue").onchange = $("kind").onchange = $("result-by").onchange = wrap(() => records());
+  let searchTimer;
+  $("result-search").oninput = () => {
+    clearTimeout(searchTimer);
+    pageId++;
+    $("page-export").disabled = true;
+    searchTimer = setTimeout(
+      wrap(() => records()),
+      180,
+    );
+  };
+  $("manage").onclick = () => {
+    if ($("manage").hash === "#results") selectResults(report.generation, "findings");
+  };
+  $("result-gen").onchange = wrap(() => {
+    populateQueues();
+    return records();
+  });
+  explorer.init();
   $("show-findings").onclick = () => {
-    $("kind").value = "findings";
-    $("queue").value = "";
+    selectResults(report.generation, "findings");
   };
   $("ledger").onclick = () => {
-    $("kind").value = "activity";
-    $("queue").value = "";
+    selectResults(report.generation, "activity");
   };
   $("previous").onclick = wrap(() => {
     offset = pageStack.pop() || 0;
@@ -929,11 +1176,14 @@ function init() {
     );
   });
   $("coverage-files").onclick = wrap(async () => {
-    const data = await api("coverage-files?" + new URLSearchParams({ generation: report.generation }));
+    const data = await api(
+      "coverage-files?" + new URLSearchParams({ generation: report.generation }),
+    );
     if (data.generation !== report.generation) throw Error("Inventory changed. Refresh coverage.");
     fileList(
       "Excluded files and parse failures",
-      "Inventory " + data.generation.slice(0, 12) +
+      "Inventory " +
+        data.generation.slice(0, 12) +
         ". Excluded paths have no assignments. Files with parse failures can still have source reviews, but structural links may be missing.",
       [
         ...data.parseFailures.map((path) => [path, "Parse failure"]),

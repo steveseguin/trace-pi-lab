@@ -98,6 +98,9 @@ def check(kit):
         with server(root, "./setup.sh", "--demo") as url:
             page.goto(url)
             expect(page.locator("#stats")).to_contain_text("0 / 9")
+            page.click('nav a[href="#source"]')
+            expect(page.locator(".code-bar")).to_contain_text("Pending")
+            expect(page.locator(".code-window")).to_contain_text("Dispatch")
             page.click('nav a[href="#setup"]')
             expect(page.locator("#model")).to_have_value("")
             assert not (root / "private/site.json").exists()
@@ -163,6 +166,7 @@ def check(kit):
                 "activity",
                 "overview",
                 "results",
+                "source",
                 "inventory",
                 "models",
             ):

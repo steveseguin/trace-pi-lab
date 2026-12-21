@@ -186,10 +186,13 @@ def _usage(conn, plans, tables, profile):
                 if row[metric] is not None:
                     bucket[metric] = max(bucket[metric], row[metric])
     if "finding_decisions" in tables:
-        for manual, status, count in conn.execute(
-            f"""select json_extract(r.result,'$.manual') is 1, d.status, count(*)
+        for manual, status, count, locations in conn.execute(
+            f"""select json_extract(r.result,'$.manual') is 1, d.status, count(*),
+                count(distinct json_array(j.path,
+                  json_extract(r.result,'$.findings[' || d.claim || '].line')))
                 from finding_decisions d join sweep_results r using(plan,job,attempt)
-                where d.plan in ({marks}) and d.version=(
+                join sweep_jobs j using(plan,job)
+                where d.plan in ({marks}) and j.tries=d.attempt and d.version=(
                     select max(version) from finding_decisions v
                     where v.plan=d.plan and v.job=d.job and v.attempt=d.attempt
                       and v.claim=d.claim)
@@ -198,6 +201,8 @@ def _usage(conn, plans, tables, profile):
         ):
             if manual in buckets and status in ("confirmed", "dismissed"):
                 buckets[manual][status] += count
+                if status == "confirmed":
+                    buckets[manual]["confirmedLocations"] = locations
     rows = []
     for manual, stats in sorted(buckets.items()):
         timed = stats.pop("timed")
@@ -211,6 +216,7 @@ def _usage(conn, plans, tables, profile):
                 "manual": bool(manual),
                 **_identity(profile, manual),
                 "confirmed": stats["confirmed"],
+                "confirmedLocations": stats["confirmedLocations"],
                 "dismissed": stats["dismissed"],
                 "meanSeconds": round(seconds / timed, 3) if timed else None,
                 **stats,
@@ -273,6 +279,7 @@ def snapshot(conn, generation=None):
                     **inventory,
                     **totals,
                     "models": models,
+                    "queues": queues,
                     "answered": sum(row["answered"] for row in models),
                     "model": profile.get("model") or "Unconfigured",
                     "provider": profile.get("provider", "local"),
@@ -394,7 +401,16 @@ def _record(conn, tables, config, queue, job):
     }
 
 
-def records(conn, kind="findings", plan=None, after=0, count=25, generation=None):
+def records(
+    conn,
+    kind="findings",
+    plan=None,
+    after=0,
+    count=25,
+    generation=None,
+    search="",
+    by="",
+):
     """Bounded keyset page. Pass next back as after with the same filters."""
     filters = {
         "findings": "state='bug'",
@@ -402,13 +418,39 @@ def records(conn, kind="findings", plan=None, after=0, count=25, generation=None
         "ledger": "1",
         "activity": "state!='pending'",
     }
-    require(isinstance(kind, str) and kind in filters, "unknown ledger filter")
+    decision = kind in ("open", "confirmed", "dismissed")
+    require(
+        isinstance(kind, str) and (decision or kind in filters), "unknown ledger filter"
+    )
+    require(isinstance(search, str) and len(search) <= 512, "Invalid path search.")
+    require(by in ("", "manual", "model"), "Invalid reviewer.")
     require(type(count) is int and 1 <= count <= 100, "page size must be 1 to 100")
     require(type(after) is int and 0 <= after < 2**53, "invalid cursor")
     with _reading(conn):
         gen, _, tables = _context(conn, generation)
         queues = list(_queues(conn, gen, tables)) if gen else []
         require(plan is None or any(plan == q["plan"] for q in queues), "unknown queue")
+        conditions = [filters["findings" if decision else kind]]
+        params = []
+        if search:
+            conditions.append("instr(lower(j.path),lower(?))>0")
+            params.append(search)
+        if by:
+            conditions.append("""exists(select 1 from sweep_results r
+                where r.plan=j.plan and r.job=j.job and r.attempt=j.tries
+                and (json_extract(r.result,'$.manual') is 1)=?)""")
+            params.append(by == "manual")
+        if decision and "finding_decisions" in tables:
+            # Keep the full assignment, including claims with other decisions.
+            conditions.append("""exists(select 1 from sweep_results r,
+                json_each(r.result,'$.findings') f
+                where r.plan=j.plan and r.job=j.job and r.attempt=j.tries
+                and coalesce((select d.status from finding_decisions d
+                    where d.plan=j.plan and d.job=j.job and d.attempt=j.tries and d.claim=f.key
+                    order by d.version desc limit 1),'open')=?)""")
+            params.append(kind)
+        elif decision and kind != "open":
+            conditions.append("0")
         candidates = []
         # Interleave the same job across passes and scopes. Even with a single
         # queue selected, keep the cursor independent of prepared queue count.
@@ -418,9 +460,9 @@ def records(conn, kind="findings", plan=None, after=0, count=25, generation=None
                 continue
             start = 2 + (after - offset) // width
             for job in conn.execute(
-                f"""select job,path,first,last,state,tries from sweep_jobs
-                    where plan=? and job>=? and {filters[kind]} order by job limit ?""",
-                (queue["plan"], start, count + 1),
+                f"""select job,path,first,last,state,tries from sweep_jobs j
+                    where plan=? and job>=? and {' and '.join(conditions)} order by job limit ?""",
+                (queue["plan"], start, *params, count + 1),
             ):
                 cursor = (job[0] - 1) * width + offset
                 candidates.append((cursor, queue, job))

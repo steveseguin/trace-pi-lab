@@ -38,6 +38,8 @@ In **Coverage**, filter **Pinned repositories** by name and check revisions, exc
 
 Run **Audit coverage** to check the partitions and recorded evidence. Open **Processing** to see the **Coverage audit** totals per queue, including checked prompt hashes and reviewer checks. The scheduler creates two queues per pass, one for source regions and one for proposed cross-repository links.
 
+**Source lines reviewed** gives a separate denominator for each pass. A line is reviewed once every chunk covering it has a clean or flagged answer. A single long line can span several chunks. Uncertain, incomplete, interrupted and pending chunks leave a gap. The percentage measures static review coverage. It does not measure runtime execution, demonstrate correctness or combine credit across passes.
+
 | Pass | Question |
 |---|---|
 | Connected | How do callers, producers and consumers interact? |
@@ -67,13 +69,47 @@ The browser remembers the last launched limits for each generation. Review the c
 
 ## 4. Decide what to investigate
 
+### Inspect a chunk in Source
+
+1. Choose **Source** or open **Results → Assignment details → Open source explorer**. Select an inventory and a pass. The explorer starts with a prepared pass with the most answered source chunks. Choosing a saved inventory leaves the active generation and launch settings unchanged.
+2. Search by repository or file path. Use **With review gaps** or **With flagged chunks** to narrow the list. Each file shows its answered and total chunks. Empty files have no chunks. Link assignments have their own evidence in Results.
+3. Select a colored segment or use the previous and next chunk buttons. For a large file, the strip follows the selected chunk and a number field lets you jump directly. **Wrap lines** changes the layout without changing line numbers. Long-line fragments show the character range in the file.
+4. Choose a claim to center its cited line. **Evidence & decisions** opens the full report with attempts, model, usage and counterchecks. If other recent inventories have the same prompt, pass, file contents and chunk boundaries, use their buttons below the code to switch between answers.
+
+Source comes from SQLite at the pinned revision. Editing the working tree cannot change that evidence. The explorer is available on the local review computer. The optional TrainTicket site has a separate function map and data.
+
+### Review and record decisions
+
 Start in **Overview**. Answered assignments include clean responses and flagged responses. Outstanding work includes pending, interrupted, uncertain and incomplete assignments. One region can appear in multiple passes. Even 100% answered cannot guarantee that every defect was found.
 
 In **Results**, select a queue and a record type. **Candidate findings** shows flagged assignments. **Unanswered assignments** exposes gaps. **Attempted assignments** includes unfinished attempts. **All assignments** also includes work waiting to start. Pages remain stable while you read them. Use **Refresh** for new records. Select a queue name in **Overview** or **Coverage** to open its full assignment list.
 
+Filter by inventory, reviewer, file path or decision. The **Open claims**, **Confirmed claims** and **Dismissed claims** filters show assignments containing at least one matching claim. An assignment with several claims can appear in several filters. Its details always include every claim.
+
+For each claim, test the stated trigger and a normal control. Record the evidence under **Operator decision**, select **Confirmed** or **Dismissed** and choose **Save decision**. Both decisions require a note. Select **Open** to reopen a claim or record a question. The local database keeps previous decisions, the original model report and reviewer checks separately. If another tab saves first, refresh and reopen the record before making a new decision. Changing a decision never schedules inference or changes coverage.
+
+For a spreadsheet of all claims in the active inventory, use a new output filename. Each row includes the model, effort, operator disposition, note and UTC timestamp. Review tokens repeat for claims from the same attempt. Use **Models** for totals.
+
+```sh
+./trace --db private/enterprise/trace.sqlite triage --csv private/review-findings.csv
+```
+
 Open **Assignment details** by selecting a record. Inspect the pinned revision, evidence, attempt history and any reviewer checks. Use **Show source** to see the cited line and up to eight lines on either side. For link reviews, inspect both ends of **Proposed connection**. Long lines are truncated at 1,200 characters. Confirm that the input is reachable, the requirement is current and the relevant versions run together. Reproduce the observed behavior and check a valid control before escalating. Group several reports of one cause together. **Export record** saves that assignment. **Export page** saves the displayed page only. **Export summary** saves aggregate dashboard data.
 
 ## 5. Compare models fairly
+
+**Reviews by model** groups attempts by inventory and separates manual submissions. **Inspect** opens that inventory in Results. The summary includes the current inventory and the ten most recently created inventories in the same database. Separate database files do not appear together. For a matched comparison, keep the file pins fixed, change only the model profile in a private copy, and refresh the same database. Check the new plan before starting any paid work. A saved model profile is part of its inventory identity.
+
+| Column | Meaning |
+|---|---|
+| Answered / tries | Clean or flagged answers divided by initial and follow-up review attempts. Checks are separate. |
+| Flagged | Reviews with one or more candidate claims |
+| Claims | Individual findings, including those later dismissed |
+| Confirmed and dismissed | Latest operator decisions per claim. A model countercheck cannot confirm a bug for you. |
+| Sites | Distinct confirmed file and line pairs per reviewer and inventory. Repeated claims on one line count once. One underlying cause can affect multiple sites. |
+| Tokens | Pi's reported total across review attempts and checks. An asterisk indicates incomplete accounting. Manual submissions are unmetered. |
+
+**Token breakdown** displays the input, cache read, cache write and output fields Pi returned. Reasoning tokens are a subset of output. Do not add them again. These figures do not calculate a monetary charge. **Export summary** downloads the numbers, including recent inventories, as JSON.
 
 **Models** separates current inventory usage, recent generations and a historical benchmark. Attempts include retries and reviewer checks. Candidates measure the volume of claims to inspect. Several claims can come from one assignment. Manual submissions and missing meters can leave token totals incomplete. Mean call duration excludes attempts without timings. Parallel call durations can overlap.
 

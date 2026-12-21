@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab.enterprise import challenge, sweep, triage
+from lab.enterprise import challenge, decisions, insights, sweep, triage
 from lab.enterprise.catalog import connect, pin, refresh, rollback
 from scripts.transfer_cases import export
 from tests.test_probes import services
@@ -128,6 +128,38 @@ class TriageTests(unittest.TestCase):
         self.assertEqual(self.out.read_bytes(), before)
         report, rows = self.report(self.root / "other.csv")
         self.assertEqual((report["plans"], len(rows)), (1, 1))
+
+    def test_decision_filters_and_confirmed_lines(self):
+        job = self.seed(lines=(5, 5, 6))
+        for index in (0, 1):
+            decisions.save(
+                self.db,
+                generation=self.gen,
+                plan=job["plan"],
+                job=job["job"],
+                attempt=2,
+                claim=index,
+                version=0,
+                status="confirmed",
+                note="=control",
+            )
+        model = insights.snapshot(self.db)["models"][0]
+        self.assertEqual((model["confirmed"], model["confirmedLocations"]), (2, 1))
+        for status in ("open", "confirmed"):
+            rows = insights.records(self.db, status, search="bridge/", by="model")[
+                "items"
+            ]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(len(rows[0]["findings"]), 3)
+        self.assertEqual(
+            insights.records(self.db, "confirmed", by="manual")["items"], []
+        )
+        self.assertEqual(insights.records(self.db, "dismissed")["items"], [])
+        _, rows = self.report()
+        self.assertEqual(rows[0]["operator_note"], "'=control")
+        self.assertEqual(rows[1]["operator_status"], "confirmed")
+        self.assertEqual(rows[2]["operator_status"], "open")
+        self.assertEqual(rows[0]["model"], "unused")
 
     def test_unplanned_and_incomplete(self):
         result, rows = self.report()

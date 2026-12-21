@@ -39,6 +39,10 @@ def pages(db, *, example=False):
             abort(404)
         return send_from_directory(ROOT, "console." + ext)
 
+    @bp.get("/explorer.js")
+    def explorer():
+        return send_from_directory(ROOT, "explorer.js")
+
     @bp.get("/summary")
     def summary():
         # Cache unchanged results, including across polls from multiple tabs.
@@ -60,14 +64,20 @@ def pages(db, *, example=False):
     @bp.get("/records")
     def records():
         with reader(db) as conn:
-            return insights.records(
+            page = insights.records(
                 conn,
                 kind=request.args.get("kind", "findings"),
                 plan=request.args.get("plan") or None,
                 count=25,
                 after=int(request.args.get("after", "0")),
                 generation=request.args.get("generation") or None,
+                search=request.args.get("search", ""),
+                by=request.args.get("by", ""),
             )
+            if example:
+                for item in page["items"]:
+                    item["decisions"] = {}
+            return page
 
     @bp.get("/excerpt")
     def excerpt():

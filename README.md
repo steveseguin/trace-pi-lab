@@ -16,6 +16,13 @@ cd trace-pi-lab
 
 Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and nine planned assignments. Choose **Coverage → Audit coverage**, then open **Manual review** to see a source prompt. Stop the demo with Ctrl+C.
 
+### Follow a review from code to evidence
+
+- **[Source](http://127.0.0.1:8732/#source)** shows the pinned files and their chunks. Choose a pass, select a chunk and click a claim to jump to the highlighted line. The demo starts with pending chunks.
+- **[Coverage](http://127.0.0.1:8732/#inventory)** counts reviewed lines per pass. A split line stays open until every fragment has a clean or flagged answer.
+- **[Results](http://127.0.0.1:8732/#results)** lets you record the evidence for confirming, dismissing or reopening an individual claim. Trace preserves the original answer.
+- **[Models](http://127.0.0.1:8732/#models)** compares token usage, flagged assignments, claims and confirmed locations. See [how to read these numbers](docs/DASHBOARD.md#5-compare-models-fairly).
+
 ### Review a project
 
 Replace the example path with a Git checkout. To include several projects, pass their parent directory and add `--repo name` for each one. Trace reads the committed snapshot at HEAD. Uncommitted edits stay out of the review.

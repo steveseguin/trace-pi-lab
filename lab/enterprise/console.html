@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Trace · Review workspace</title>
     <link rel="stylesheet" href="console.css" />
+    <script src="explorer.js" defer></script>
     <script src="console.js" defer></script>
   </head>
   <body>
@@ -21,7 +22,12 @@
           >Overview</a
         >
         <a href="#activity" data-icon="M2 13h5l3-9 4 16 3-7h5">Processing</a>
-        <a href="#results" data-icon="M5 3h14v18H5z M9 8h6M9 12h6M9 16h3">Results <b id="badge"></b></a>
+        <a href="#results" data-icon="M5 3h14v18H5z M9 8h6M9 12h6M9 16h3"
+          >Results <b id="badge"></b
+        ></a>
+        <a href="#source" hidden id="source-nav" data-icon="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"
+          >Source</a
+        >
         <a href="#inventory" data-icon="M3 6l9-4 9 4-9 4z M3 11l9 4 9-4 M3 16l9 4 9-4">Coverage</a>
         <a href="#models" data-icon="M4 20v-8M12 20V4M20 20V9">Models</a>
         <a href="#setup" data-icon="M3 7h18 M3 17h18 M8 4v6 M16 14v6">Setup &amp; Pi</a>
@@ -50,14 +56,15 @@
       <noscript>Enable JavaScript in this browser to use the local dashboard.</noscript>
       <div id="error" role="alert" hidden></div>
       <div class="notice" id="example" hidden>
-        Read-only Apache study · This is a snapshot of two public projects. For your own workspace, run
+        Read-only Apache study · This is a snapshot of two public projects. For your own workspace,
+        run
         <code>./trace serve --config private/site.json</code> and open
         <a href="http://127.0.0.1:8732/">127.0.0.1:8732</a> on that computer.
         <a href="/">TrainTicket map ↗</a>
       </div>
       <div id="demo" class="notice" hidden>
-        Practice workspace · two example repositories. To review your own files, stop the server with
-        Ctrl+C and run setup with your checkout path. Your real inventory stays separate.
+        Practice workspace · two example repositories. To review your own files, stop the server
+        with Ctrl+C and run setup with your checkout path. Your real inventory stays separate.
       </div>
       <div id="session" hidden></div>
       <div class="headline">
@@ -81,8 +88,8 @@
             </div>
             <div id="queues"></div>
             <p>
-              Each pass checks source regions and proposed links separately. Clean and flagged answers
-              count toward coverage. Uncertain or interrupted work stays open.
+              Each pass checks source regions and proposed links separately. Clean and flagged
+              answers count toward coverage. Uncertain or interrupted work stays open.
             </p>
           </article>
           <div>
@@ -127,11 +134,19 @@
           </article>
           <article id="schedule" hidden>
             <h2>Batch limits</h2>
-            <p>Start with one assignment. Later runs continue where the current inventory left off.</p>
+            <p>
+              Start with one assignment. Later runs continue where the current inventory left off.
+            </p>
             <form id="limits">
               <div class="fields">
                 <label
-                  >Assignments<input name="count" type="number" required value="1" min="1" max="2000000"
+                  >Assignments<input
+                    name="count"
+                    type="number"
+                    required
+                    value="1"
+                    min="1"
+                    max="2000000"
                 /></label>
                 <label
                   >Workers<input name="workers" type="number" required value="1" min="1" max="32"
@@ -183,8 +198,9 @@
                   max="12288"
               /></label>
               <p>
-                Zero disables rate limiting or retries. Retries need at least the original output limit.
-                Each active call reserves 64,000 tokens. The model server controls actual billing.
+                Zero disables rate limiting or retries. Retries need at least the original output
+                limit. Each active call reserves 64,000 tokens. The model server controls actual
+                billing.
               </p>
               <div id="capacity"></div>
               <p id="ready"></p>
@@ -203,10 +219,14 @@
       </section>
       <section id="results" hidden>
         <article>
+          <select id="result-gen" hidden aria-label="Results inventory"></select>
           <div class="spread">
             <div class="flex">
               <select id="kind" aria-label="Record type">
                 <option value="findings">Candidate findings</option>
+                <option value="open">Open claims</option>
+                <option value="confirmed">Confirmed claims</option>
+                <option value="dismissed">Dismissed claims</option>
                 <option value="gaps">Unanswered assignments</option>
                 <option value="activity">Attempted assignments</option>
                 <option value="ledger">All assignments</option>
@@ -214,6 +234,18 @@
               <select id="queue" aria-label="Queue">
                 <option value="">All queues</option>
               </select>
+              <select id="result-by" aria-label="Reviewer">
+                <option value="">All reviewers</option>
+                <option value="model">Model</option>
+                <option value="manual">Manual</option>
+              </select>
+              <input
+                type="search"
+                id="result-search"
+                maxlength="512"
+                placeholder="Filter by file path"
+                aria-label="Filter by file path"
+              />
             </div>
             <div class="flex">
               <button id="page-export" disabled>Export page</button>
@@ -222,13 +254,67 @@
             </div>
           </div>
           <p>
-            Open a record for evidence, costs and reviewer checks. Confirm reachability and reproduce the
-            behavior before acting. Pages stay still while you read. Refresh for new work.
+            Open a record for evidence, costs and reviewer checks. Confirm reachability and
+            reproduce the behavior before acting. Pages stay still while you read. Refresh for new
+            work.
           </p>
           <div id="records"></div>
         </article>
       </section>
+      <section id="source" hidden>
+        <div class="spread" id="map-tools">
+          <div class="flex">
+            <select id="map-gen" aria-label="Source inventory"></select>
+            <select id="map-pass" aria-label="Source pass">
+              <option value="general">General</option>
+              <option value="connected">Connected</option>
+              <option value="behavior">Behavioral</option>
+            </select>
+          </div>
+          <div class="flex legend">
+            <span class="clean">Clean</span>
+            <span class="bug">Flagged</span>
+            <span class="uncertain">Unresolved</span>
+            <span class="pending">Pending</span>
+          </div>
+        </div>
+        <div class="explorer">
+          <article class="picker">
+            <h2>Source files</h2>
+            <input
+              id="map-search"
+              type="search"
+              aria-label="Search files"
+              placeholder="Find a file or repository"
+              maxlength="512"
+            />
+            <select id="map-kind" aria-label="File status">
+              <option value="all">All files with chunks</option>
+              <option value="flagged">With flagged chunks</option>
+              <option value="gaps">With review gaps</option>
+              <option value="done">Fully reviewed</option>
+            </select>
+            <div id="map-files"></div>
+            <div class="spread" id="map-pages" hidden>
+              <button id="map-prev">Previous</button>
+              <button id="map-more">Next</button>
+            </div>
+          </article>
+          <div id="chunk-view"></div>
+        </div>
+      </section>
       <section id="inventory" hidden>
+        <article id="source-coverage" hidden>
+          <div class="spread">
+            <h2>Source lines reviewed</h2>
+            <a href="#source">Explore source →</a>
+          </div>
+          <div id="line-coverage"></div>
+          <p>
+            A line counts once all its chunks have a clean or flagged review in that pass. Links are
+            tracked separately. This measures static review coverage.
+          </p>
+        </article>
         <article>
           <div class="spread">
             <h2>Review passes</h2>
@@ -258,20 +344,30 @@
       </section>
       <section id="models" hidden>
         <article>
-          <h2>Current inventory</h2>
+          <h2>Reviews by model</h2>
+          <div id="model-compare"></div>
+          <p>
+            Each row covers one model in one recent inventory. Flagged assignments can contain
+            several claims. Operators confirm or dismiss claims. Sites count distinct confirmed file
+            and line pairs, so repeated passes at one line count once.
+          </p>
+        </article>
+        <article>
+          <h2>Current inventory usage</h2>
           <p class="narrow">Scroll tables sideways to see more measurements.</p>
           <div id="model-usage"></div>
+          <div id="model-tokens"></div>
           <p>
-            Attempts include reviewer checks. Token figures cover reported usage only. Candidate count
-            measures review workload. Accuracy needs independently labeled outcomes.
+            Attempts include reviewer checks. Token figures cover reported usage only. Candidate
+            count measures review workload. Accuracy needs independently labeled outcomes.
           </p>
         </article>
         <article>
           <h2>Inventory history</h2>
           <div id="history"></div>
           <p>
-            Compare workload only when source pins, budgets and number of completed passes match. Each
-            row represents a separate inventory.
+            Compare workload only when source pins, budgets and number of completed passes match.
+            Each row represents a separate inventory.
           </p>
         </article>
         <article>
@@ -282,15 +378,19 @@
         <article hidden id="studies">
           <h2>Explore the studies</h2>
           <p>
-            Open a recorded comparison in a separate tab. These examples run offline and never submit a
-            review.
+            Open a recorded comparison in a separate tab. These examples run offline and never
+            submit a review.
           </p>
           <div class="flex">
             <a class="button" target="_blank" rel="noopener" href="studies/model-study"
               >Model settings ↗</a
             >
-            <a class="button" target="_blank" rel="noopener" href="studies/swarm">Worker capacity ↗</a>
-            <a class="button" target="_blank" rel="noopener" href="studies/passes">Repeated passes ↗</a>
+            <a class="button" target="_blank" rel="noopener" href="studies/swarm"
+              >Worker capacity ↗</a
+            >
+            <a class="button" target="_blank" rel="noopener" href="studies/passes"
+              >Repeated passes ↗</a
+            >
             <a class="button" target="_blank" rel="noopener" href="studies/expand"
               >Connected reviews ↗</a
             >
@@ -304,9 +404,9 @@
             <article id="prepare-box" hidden>
               <h2>1. Review your inventory</h2>
               <p>
-                Check the selected repositories, file paths and revisions. A source snapshot alone cannot
-                establish what is deployed. Edit the inventory JSON to remove unapproved files, then
-                refresh the dashboard.
+                Check the selected repositories, file paths and revisions. A source snapshot alone
+                cannot establish what is deployed. Edit the inventory JSON to remove unapproved
+                files, then refresh the dashboard.
               </p>
               <div id="paths"></div>
               <button type="button" id="scope-list">Inspect approved files</button>
@@ -333,8 +433,8 @@
                 >
                 <p id="destination"></p>
                 <p>
-                  Save updates the designated inventory. Build the index again to activate changes. Old
-                  results stay in their original inventory.
+                  Save updates the designated inventory. Build the index again to activate changes.
+                  Old results stay in their original inventory.
                 </p>
                 <button class="primary" id="save">Save settings</button>
               </form>
@@ -345,8 +445,8 @@
             <article>
               <h2>3. Build the index and queues</h2>
               <p>
-                Trace reads committed files, links operations and prepares six review queues. This uses
-                local CPU, memory and disk. It sends no model requests.
+                Trace reads committed files, links operations and prepares six review queues. This
+                uses local CPU, memory and disk. It sends no model requests.
               </p>
               <button data-action="refresh" class="primary" hidden>Build index &amp; queues</button>
               <button data-action="prepare" hidden>Prepare queues</button>
@@ -355,8 +455,8 @@
             <article>
               <h2>4. Check coverage</h2>
               <p>
-                After the build, choose <b>Audit coverage</b>. Check all six queues before your first
-                review.
+                After the build, choose <b>Audit coverage</b>. Check all six queues before your
+                first review.
               </p>
               <a href="#inventory">Inspect coverage →</a>
             </article>
@@ -369,12 +469,12 @@
             <article>
               <h2>Where the data goes</h2>
               <p>
-                Your SQLite database retains source, claims and model receipts. Protect the database and
-                exports like source code. Loading this page never starts inference.
+                Your SQLite database retains source, claims and model receipts. Protect the database
+                and exports like source code. Loading this page never starts inference.
               </p>
               <p>
-                For live batches Pi sends prompts to the configured local server. Confirm its routing
-                with your administrator. There is no automatic hosted fallback.
+                For live batches Pi sends prompts to the configured local server. Confirm its
+                routing with your administrator. There is no automatic hosted fallback.
               </p>
             </article>
           </div>

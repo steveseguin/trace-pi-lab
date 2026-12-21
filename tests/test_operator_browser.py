@@ -234,3 +234,82 @@ class OperatorBrowserTest(unittest.TestCase):
         expect(p.locator("#run")).to_be_enabled()
         self.assertFalse(self.errors, self.errors)
         self.assertFalse(self.calls)
+
+    def test_source_explorer_same_prompt_and_local_decisions(self):
+        from contextlib import closing
+        from lab.enterprise import catalog, sweep
+        from scripts.transfer_cases import export
+
+        p, expect = self.page, self.expect
+        root = self.config.parent
+        src = {"sample/main.ts": "const s = '<img src=x>';\n" * 241}
+        with closing(catalog.connect(root / "test.db")) as db:
+            for model in ("first", "second"):
+                cfg = export(root, src, model)
+                cfg.update(
+                    root=str(root), profile={"provider": "local", "model": model}
+                )
+                self.config.write_text(json.dumps(cfg))
+                gen = catalog.refresh(db, root, cfg)["generation"]
+                plan = sweep.setup(db, gen, review_pass="behavior")
+                jobs = sweep.tasks(db, plan, 2, False)
+                self.release.set()
+                prompt = sweep.render(db, gen, jobs[1])
+                metrics, answer = self.trial(None, prompt, None, None)
+                if model == "first":
+                    answer.update(verdict="clean", findings=[])
+                result = sweep.validate(answer, jobs[1])
+                sweep.save(
+                    db,
+                    jobs[1],
+                    prompt,
+                    dict(result, metered=True, metrics=metrics),
+                    begin=True,
+                )
+        p.goto(p.url.split("#")[0] + "#source")
+        p.reload()
+        expect(p.locator(".file-head")).to_contain_text("120 / 241 lines reviewed")
+        expect(p.locator(".chunk-strip .slice")).to_have_count(3)
+        expect(p.locator(".focused .line-number")).to_have_text("121")
+        expect(p.locator(".code-window img")).to_have_count(0)
+        expect(p.locator(".code-window")).to_contain_text("<img src=x>")
+        p.click(".wrap-lines")
+        expect(p.locator(".wrap-lines")).to_have_attribute("aria-pressed", "false")
+        p.get_by_role("button", name="Previous chunk").click()
+        expect(p.locator(".code-bar")).to_contain_text("Pending")
+        p.get_by_role("button", name="Next flagged").click()
+        expect(p.locator(".peers")).to_contain_text("first")
+        p.click(".peers button")
+        expect(p.locator(".verdict")).to_contain_text("first")
+        expect(p.locator(".code-bar")).to_contain_text("Clean")
+        p.click(".peers button")
+        expect(p.locator(".verdict")).to_contain_text("second")
+        p.click(".verdict .primary")
+        p.select_option(".decision select", "confirmed")
+        p.fill(".decision textarea", "Verified with a fixture")
+        p.click(".decision button")
+        expect(p.locator(".decision")).to_contain_text("Saved · confirmed")
+        p.keyboard.press("Escape")
+        expect(p.locator(".cite")).to_contain_text("confirmed")
+        p.click('nav a[href="#models"]')
+        p.reload()
+        expect(
+            p.locator("#model-compare tbody tr").first.locator("td").nth(4)
+        ).to_have_text("1")
+        p.locator("#model-compare button").first.click()
+        p.select_option("#kind", "confirmed")
+        expect(p.locator("#records")).to_contain_text("1 confirmed")
+        p.fill("#result-search", "missing.ts")
+        expect(p.locator("#records")).to_contain_text("No matching")
+        p.fill("#result-search", "MAIN.ts")
+        p.click("#records .record")
+        expect(p.locator(".decision textarea")).to_have_value("Verified with a fixture")
+        p.get_by_role("button", name="Open source explorer").click()
+        expect(p.locator(".focused .line-number")).to_have_text("121")
+        p.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(
+            p.evaluate("document.documentElement.scrollWidth - innerWidth"), 0
+        )
+        p.fill("#map-search", "absent")
+        expect(p.locator("#chunk-view")).to_contain_text("No matching chunks")
+        self.assertFalse(self.errors, self.errors)
