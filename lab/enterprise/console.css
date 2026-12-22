@@ -1149,6 +1149,23 @@ dialog::backdrop {
 #lead-table td:not(:first-child) {
   min-width: 95px;
 }
+#lead-metrics td:first-child, #lead-yield td:first-child {
+  min-width: 154px;
+}
+.lead-reliability {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.lead-reliability .lead-row {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.lead-reliability .flex {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
 #lead-table .subtle, #lead-metrics td:first-child, #details .lead-claim {
   overflow-wrap: anywhere;
   white-space: pre-wrap;

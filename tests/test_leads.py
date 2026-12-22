@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab.enterprise import catalog, leads, lead_report, replay, sweep, web, insights
+from lab.enterprise import catalog, insights, lead_report, leads, replay, sweep, web
 from lab.v2.index import digest
 
 ROOT = Path(__file__).resolve().parents[1] / "examples" / "enterprise"
@@ -78,7 +78,9 @@ class LeadsTest(unittest.TestCase):
         }, answer
 
     def test_large_repeated_report_and_sample(self):
-        rows = [dict(ROW, id=str(n), description=f"Case {n%2000}") for n in range(3000)]
+        rows = [
+            dict(ROW, id=str(n), description=f"Case {n % 2000}") for n in range(3000)
+        ]
         preview = self.add(*rows, preview=True)
         self.assertEqual(leads.load(self.db)["items"], [])
         with self.assertRaises(ValueError):
@@ -239,6 +241,9 @@ class LeadsTest(unittest.TestCase):
         result = replay.run(self.db, trial=broken, **args)
         self.assertEqual(result["batchResult"]["stop"], "incomplete accounting")
         self.assertEqual(result["batchResult"]["attempted"], 1)
+        pending = lead_report.report(self.db, kind="incomplete")
+        self.assertEqual(pending["total"], 1)
+        self.assertEqual(pending["scores"][0]["failures"], {"Idle timeout": 1})
         self.assertEqual(
             replay.run(self.db, trial=self.trial, **args)["batchResult"]["attempted"], 1
         )
@@ -249,6 +254,8 @@ class LeadsTest(unittest.TestCase):
             1,
         )
         score = lead_report.report(self.db)["scores"][0]
+        self.assertEqual(lead_report.report(self.db, kind="incomplete")["total"], 0)
+        self.assertEqual(score["failedAttempts"], 1)
         self.assertEqual(
             (score["seen"], score["attempts"], score["unmetered"], score["tokens"]),
             (2, 3, 1, 202),
@@ -384,3 +391,7 @@ class LeadsTest(unittest.TestCase):
             {"attempted": 3, "stop": "failure limit", "tokens": 303},
         )
         self.assertEqual(result["remaining"], 9)
+        report = lead_report.report(self.db, kind="incomplete")
+        self.assertEqual(report["total"], 2)
+        counts = {s["profile"]["model"]: s["failures"] for s in report["scores"]}
+        self.assertEqual(counts, {"small": {"Output cap": 2}, "large": {}})

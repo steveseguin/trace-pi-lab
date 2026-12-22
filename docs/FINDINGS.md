@@ -35,6 +35,12 @@ Exports can use CSV, TSV, a single Markdown table with outer pipes, JSON, JSONL 
 - Missing files, mismatched revisions without matching code, ambiguous snippets, inactive sources and ranges crossing chunk boundaries stay outside the model queue. Use **Check location** to investigate. Correct the file, anchor or range and reimport. The old report remains available.
 - The CLI accepts up to 20,000 rows and 24 MB UTF-8. Use the CLI for larger browser uploads. An unchanged import reopens the existing report. Identical normalized claims at the same mapped span share one case. Similar descriptions remain separate. Assign a common cause ID after verification to connect related cases.
 
+## Investigate incomplete reviews
+
+Select **Incomplete calls** in the case filter or click the count above the table. Open a case to check the reviewer, failure reason, output budget and elapsed time. **Model comparison → Call reliability** groups failed attempts by reason. A valid uncertain answer counts as an abstention. A successful retry clears the case from this filter when no other reviewer or mode has a pending failure. Both attempts remain in the cost and reliability totals. A single blind call may cover several cases.
+
+An **Output cap** means the model ran out of generation space. Try a higher `--output-tokens` on a small, separate comparison and check whether the extra cost recovers more confirmed issues. A **Context limit** concerns the combined request and reply window. Check the context and compaction counts separately. **Usage missing or inconsistent** means the worker could not establish a complete meter. The batch pauses and the answer earns no credit. Inspect the provider and budget before resuming. Use the same selection without `--retry` to continue untouched cases. Add `--retry` only when you intend to pay for another attempt on unfinished work.
+
 ## Run a controlled comparison
 
 These examples use the default database. If you use another one, put `--db path/to/review.sqlite` before `leads` in every command. The CLI defaults to the last saved batch for the indexed snapshot. Pin a specific report with `--batch` and the ID printed on import.

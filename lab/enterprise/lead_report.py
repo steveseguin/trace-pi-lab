@@ -84,6 +84,25 @@ def outcomes(call, decision):
     return None
 
 
+def failure_reason(call):
+    """One primary reason per failed attempt. Abstaining is a valid response."""
+    if call["verdict"] == "interrupted":
+        return "Interrupted or in flight"
+    if call["verdict"] != "incomplete":
+        return None
+    status = call.get("metrics", {}).get("status")
+    if status == "ok" and not call.get("metered"):
+        return "Usage missing or inconsistent"
+    return {
+        "length": "Output cap",
+        "context_limit": "Context limit",
+        "ok": "Invalid answer",
+        "format": "Invalid format",
+        "idle": "Idle timeout",
+        "timeout": "Timeout",
+    }.get(status, "Other failure")
+
+
 def detail(db, batch, issue):
     cohort = leads.load(db, batch)
     item = next((i for i in cohort["items"] if i["id"] == issue), None)
@@ -122,7 +141,9 @@ def detail(db, batch, issue):
                 call = dict(r)
                 call.update(json.loads(call.pop("result")))
                 call.update(
-                    profile=json.loads(call["profile"]), label=label(call, grade)
+                    profile=json.loads(call["profile"]),
+                    label=label(call, grade),
+                    failure=failure_reason(call),
                 )
                 reviews.append(call)
     return {
@@ -157,6 +178,7 @@ def report(
     }
     tasks = {leads.task(i, m) for i in items if "blind" in i for m in leads.MODES}
     totals = defaultdict(Counter)
+    failures = defaultdict(Counter)
     latest = defaultdict(dict)
     for r in db.execute(
         "select * from lead_calls where scope=? order by id", (data["scope"],)
@@ -172,6 +194,11 @@ def report(
             counters["reused"] += 1
             continue
         counters["attempts"] += 1
+        reason = failure_reason(result)
+        if reason:
+            failures[key][reason] += 1
+        if result["verdict"] == "uncertain":
+            counters["abstentions"] += 1
         metrics = result.get("metrics", {})
         counters["tokens"] += metrics.get("tokens", 0)
         counters["unmetered"] += int(not result.get("metered"))
@@ -204,6 +231,7 @@ def report(
             "unmapped",
             "disputed",
             "match",
+            "incomplete",
             "unreviewed",
             "open",
             "confirmed",
@@ -279,6 +307,8 @@ def report(
             flags.add("disputed")
         if "check match" in labels:
             flags.add("match")
+        if "incomplete" in labels or "interrupted" in labels:
+            flags.add("incomplete")
         if mapped and not calls:
             flags.add("unreviewed")
         occurrences = i["occurrences"]
@@ -325,6 +355,9 @@ def report(
             dict(
                 mode=key[0],
                 profile=profile,
+                failures=dict(failures[key]),
+                failedAttempts=failures[key].total(),
+                abstentions=c["abstentions"],
                 confirmedCauses=len(attempted_causes[key]),
                 matchedCauses=found,
                 causesPerMillionTokens=(

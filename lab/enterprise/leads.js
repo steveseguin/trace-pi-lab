@@ -169,6 +169,10 @@ const leadLab = (() => {
       chip(fmt(c.unmapped || 0) + " unmapped", c.unmapped ? "attention" : ""),
       chip(fmt(c.confirmed || 0) + " confirmed", "good"),
       chip(fmt(c.rejected || 0) + " rejected"),
+      ...(c.incomplete ? [button("Incomplete calls · " + fmt(c.incomplete), () => {
+        $("lead-filter").value = "incomplete";
+        $("lead-filter").dispatchEvent(new Event("change"));
+      }, "queue-link")] : []),
       ...(r.factEvidence ? [chip("Operator context enabled", "attention")] : []),
       chip(
         fmt(c.disputed || 0) + (c.disputed === 1 ? " disagreement" : " disagreements"),
@@ -235,6 +239,24 @@ const leadLab = (() => {
     $("lead-next").disabled = offset + r.items.length >= r.total;
     metrics(r);
   }
+  function reliability(s) {
+    const valid = s.attempts - s.failedAttempts;
+    const context = s.measured
+      ? fmt(s.limitHits) + " context hits · " + fmt(s.compactions) + " compactions" +
+        (s.measured < s.attempts ? " *" : "")
+      : "Context usage unknown";
+    return box(
+      "lead-row",
+      box("spread", node("b", who(s.profile)), chip(cap(s.mode))),
+      box(
+        "flex",
+        chip(fmt(valid) + " / " + fmt(s.attempts) + " valid replies", s.failedAttempts ? "" : "good"),
+        chip(fmt(s.abstentions) + " uncertain"),
+        ...Object.entries(s.failures).map(([k, n]) => chip(fmt(n) + " × " + k, "attention")),
+      ),
+      node("div", context, "subtle"),
+    );
+  }
   function metrics(r) {
     const rate = (a, b) => fraction(a || 0, (a || 0) + (b || 0));
     if (!$("lead-yield").hidden) {
@@ -287,6 +309,15 @@ const leadLab = (() => {
         "Unresolved includes abstentions, interruptions and flags awaiting a cause match. One region can cover several reports. Usage counts each new request once in this selection. A star marks a partial total.",
       ),
     ];
+    if (r.scores.some((s) => s.failedAttempts || s.abstentions || s.limitHits)) {
+      parts.push(
+        node("h3", "Call reliability"),
+        box("lead-reliability", ...r.scores.filter((s) => s.attempts).map(reliability)),
+        para(
+          "Valid replies include uncertain answers. Counts include new attempts and retries. The Incomplete calls filter shows cases whose latest attempt for a reviewer and mode still needs attention.",
+        ),
+      );
+    }
     if (r.pairs.length) {
       parts.push(
         node("h3", "Matched cases"),
@@ -354,12 +385,14 @@ const leadLab = (() => {
         "lead-row",
         box("spread", node("b", who(c.profile) + " · " + cap(c.mode)), chip(cap(c.label))),
         evidence(
-          c.summary || c.checks?.[0]?.reason || c.validation || c.metrics?.status || "No answer",
+          c.summary || c.checks?.[0]?.reason || c.validation || c.failure || c.metrics?.status || "No answer",
         ),
         node(
           "div",
           (c.reused ? "Reused · " : "") +
             (c.metered ? fmt(c.metrics.tokens) + " tokens" : "Unmetered") +
+            (c.metrics?.budget?.output ? " · output cap " + fmt(c.metrics.budget.output) : "") +
+            (c.metrics?.seconds != null ? " · " + fmt(c.metrics.seconds) + " s" : "") +
             " · attempt " +
             c.attempt,
           "subtle",
