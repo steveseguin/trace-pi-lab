@@ -103,3 +103,18 @@ For a harder discovery test, prepare a separate database with `--regions`. This 
 Omit `--facts` to test source alone. Add `--holdout` in another directory for the four later pairs. The optional `--prior` import applies to the original excerpt comparison only. These steps are offline. Check the wider source and local policy before authorizing a hosted run.
 
 The preparer also writes an `inkling.json` profile for Pi. Omit `--direct` for Pi comparisons. Add `--usage` when exporting CSV to include provider, worker, status, metering and the reported token components. An unmetered failure counts as incomplete and has blank usage. Unknown prices stay blank. For totals, count each call ID only once within each file.
+
+### Check unrelated flags independently
+
+The follow-up Inkling and Luna comparison found other symptoms on these revisions. These checks were selected after reading the answers. Exclude them from the original scores and from any estimate of model precision.
+
+- **Reproduced a second dial bug.** Luna flagged the 200 ms suppression window on the revision that already fixed the accidental playback toggle. A held turn adds 60 seconds. Unpressed ticks at 1, 100 and 199 ms should be suppressed, and one at 201 ms should add 10 seconds. Both the tested revision and the parent of the later correction added 90 seconds in total. The [subsequent Stream Deck fix](https://github.com/steveseguin/ssn-streamdeck/commit/c3080d6c4d70898a1e59de0f9d2db44ff6376b8b) added a regression test and restored the expected 70. This was a real, separate historical bug, already fixed upstream.
+- **Rejected two disabled-column claims.** The leaderboard review assumed `showRank` and `showScore` could turn off. Both are literal `true` constants at lines 1803–1804 in both pinned revisions. The declarations sit more than a thousand lines outside the reviewed partition.
+- **Rejected an absolute selector claim in Chrome.** The reviewer said a missing closing bracket always makes the Facebook fallback selector fail. Chrome 159 resolved the exact historical selector and retrieved the intended text from a minimal matching DOM on both revisions. The live page structure, other browsers and failures caused by missing elements remain untested.
+
+With Node 24 and the same local checkouts, rerun the selected ranges and the mock clock locally. The optional browser check uses Python Playwright and a local Chrome installation. It runs a minimal DOM fixture offline. No model calls or modifications to the Ninja repositories are involved.
+
+```sh
+.venv/bin/python -m scripts.ninja_followups "$HOME/Code"
+.venv/bin/python -m scripts.ninja_followups "$HOME/Code" --browser
+```

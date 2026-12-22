@@ -70,7 +70,51 @@ async function pair(repo, fix, path, before, after, probes) {
   }
 }
 
-if (process.argv[3] !== "--holdout") {
+// Additional flags were selected after scoring. Keep these probes out of
+// both benchmark panels and never count them as extra target hits.
+if (process.argv[3] === "--followups") {
+  const leaderboardFix = "b7fbad4e1527b90f1f432a36cbf490294aa7dec1";
+  for (const revision of [leaderboardFix + "^", leaderboardFix]) {
+    const lines = git(social, "show", revision + ":leaderboard.html").split(/\r?\n/);
+    assert.match(lines[1802], /const showRank = true;/);
+    assert.match(lines[1803], /const showScore = true;/);
+    records.push({ revision, case: "disabled columns", reachable: false });
+  }
+
+  const original = "3781cab0fb0009f2eb7bd106ff3d5269895c05ee";
+  const correction = "c3080d6c4d70898a1e59de0f9d2db44ff6376b8b";
+  const path = "plugin/src/actions/timer-dial.ts";
+  const test = git(deck, "show", correction + ":" + path.replace(".ts", ".test.ts"));
+  assert.match(test, /suppresses all trailing rotation events for the existing 200 ms window/);
+  for (const [revision, ms, fields, start, end] of [
+    [original, 28, 35, 54, 85],
+    [correction + "^", 30, 38, 64, 94],
+    [correction, 20, 30, 65, 95],
+  ]) {
+    const lines = git(deck, "show", revision + ":" + path).split(/\r?\n/);
+    let now = 1000;
+    const Dial = typescript(
+      [lines[ms - 1], "class Dial extends Object {", ...lines.slice(fields - 1, fields + 1),
+        ...lines.slice(start - 1, end), "}", "Dial"].join("\n"),
+      { Date: { now: () => now }, normalizeTimerDialSettings: (x) => x },
+    );
+    const calls = [];
+    const instance = Object.assign(new Dial(), { run: (_, cmd, seconds) => calls.push([cmd, seconds]) });
+    const event = { action: { id: "dial" }, payload: { settings: { stepSeconds: 10 }, pressed: true, ticks: 1 } };
+    await instance.onDialDown(event);
+    await instance.onDialRotate(event);
+    await instance.onDialUp(event);
+    event.payload.pressed = false;
+    for (const elapsed of [1, 100, 199, 201]) {
+      now = 1000 + elapsed;
+      await instance.onDialRotate(event);
+    }
+    assert.deepEqual(calls, revision === correction
+      ? [["timeradd", 60], ["timeradd", 10]]
+      : [["timeradd", 60], ["timeradd", 10], ["timeradd", 10], ["timeradd", 10]]);
+    records.push({ revision, case: "trailing rotation", seconds: calls.reduce((n, [, v]) => n + v, 0) });
+  }
+} else if (process.argv[3] !== "--holdout") {
   await pair(
     social,
     "441639264c04498e7cf6dcad1dd144da764d9f1b",
