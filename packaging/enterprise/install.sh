@@ -10,7 +10,7 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 help() {
     cat <<'EOF'
 Usage: ./install.sh [--manual] [--check]
-  --manual   Skip Pi and Node. Index, inspect and export prompts offline.
+  --manual   Skip Pi and Node. Use manual review or a direct local model.
   --check    Check prerequisites only. No installation or downloads.
 
 Supports Linux x86-64 and macOS on Apple silicon or Intel.
@@ -153,7 +153,7 @@ echo '3/3  Checking a synthetic example (no real model calls)'
 if [ "$manual" = yes ]; then
     ./trace --db "$scratch/test.sqlite" onsite --config examples/enterprise/inventory.json --folder "$scratch/preview" --count 1
     test -s "$scratch/preview/00001.txt"
-    echo 'Ready for indexing and manual review. Pi was skipped.'
+    echo 'Ready for indexing, manual review and direct local models. Pi was skipped.'
 else
     if ! PYTHONPATH="$PWD" PYTHONSAFEPATH=1 .venv/bin/python -m lab.enterprise.selfcheck; then
         if [ "$mac" = yes ]; then

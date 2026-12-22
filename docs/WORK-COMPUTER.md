@@ -13,11 +13,11 @@ Choose a kit matching your host. Trace supports native installation paths for ma
 | Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
 | No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
 
-Both modes need Git and Python 3.12 with venv. Check the [platform prerequisites](INSTALL.md) for Node and worker setup. Mac workers run under your account with tools disabled. Linux workers use Bubblewrap. Both report sampled CPU time and resident memory. Linux also reports proportional memory when available.
+All modes need Git and Python 3.12 with venv. Check the [platform prerequisites](INSTALL.md) for Node and worker setup. Mac Pi workers run under your account with tools disabled. Linux Pi workers use Bubblewrap. Both report sampled CPU time and resident memory. Linux also reports proportional memory when available.
 
 ## First run
 
-Follow [Install Trace](INSTALL.md) to choose the correct archive or clone, verify it and try `./setup.sh --demo`. For your own projects, run `./setup.sh --manual /path/to/approved-checkouts --all-source --contracts`. For automated reviews omit `--manual` and supply `--model MODEL_ID --port 8000` or configure these in the dashboard.
+Follow [Install Trace](INSTALL.md) to choose the correct archive or clone, verify it and try `./setup.sh --demo`. For your own project, run `./setup.sh --direct "/path/to/approved-checkout"`. Leave the model blank to work offline. Resume with `./trace serve --direct`. For a draft only, use `--manual` in place of `--direct`. For streaming Pi, omit both flags and configure the model in the dashboard.
 
 Inspect the generated `private/site.json` once before indexing. To include only specific checkouts supply repeated `--repo billing --repo ledger` options to prepare. The command only drafts an inventory. A previous configuration is never overwritten.
 

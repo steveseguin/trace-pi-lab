@@ -8,7 +8,7 @@ Use this build for local evaluation of functional regressions. Lab qualification
 
 Check the [Mac or Linux prerequisites](INSTALL.md) and choose a kit matching the computer. After extraction, run `./setup.sh --demo`. Open the address printed in the terminal to see the shipping example with two files and six queues. The demo inventory stays under `private/trace-demo`. No inference starts. Stop the demo with Ctrl+C.
 
-For live local reviews install Pi with `./install.sh`. Trace tests the runtime with a temporary loopback fixture and synthetic token usage. The optional `explore` CLI and **Targeted review** at /advanced keep separate coverage from full campaigns. The CLI and console share `private/enterprise/trace.sqlite` by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before the command name.
+For a direct local worker, run `./setup.sh --direct "/path/to/approved-checkout"` and open the printed dashboard address. Leave the model blank if offline. For streaming reviews install Pi with `./install.sh`. Trace tests the Pi runtime with a temporary loopback fixture and synthetic token usage. The optional `explore` CLI and **Targeted review** at /advanced keep separate coverage from full campaigns. The CLI and console share `private/enterprise/trace.sqlite` by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before the command name.
 
 ## Prepare an approved inventory
 
@@ -16,7 +16,7 @@ Use `./trace prepare /path/to/approved-checkouts --all-source --contracts` or ad
 
 Optional repository version and reason fields record operator context. Optional history must contain cutoff equal to the pinned revision and changes mapping every approved path to its nonnegative pre-cutoff change count. The history bucket samples the top quartile with positive counts and falls back to uniform if unavailable. No Git log is inspected. Top-level facts use kind (journey, terminology or deployment), minutes, statement, path including the repository name, and a 1-based line. Assertions are bounded to 20 entries and 120 minutes per inventory. They are operator input, never verified business rules.
 
-An offline run works without a model endpoint. For inference configure profile with provider local, the port of a trusted loopback OpenAI-compatible streaming endpoint and an exact model identifier. The default port is 8000. The endpoint must report total usage. A local endpoint must itself be configured to keep data on site. Verify its routing independently. The local client uses a dummy credential.
+An offline run works without a model endpoint. For inference configure profile with provider local, the port of a trusted loopback OpenAI-compatible Chat Completions endpoint and an exact model identifier. The default port is 8000. The endpoint must report total usage. A local endpoint must itself be configured to keep data on site. Verify its routing independently. Direct uses non-streaming requests without credentials. Pi uses streaming requests with a dummy credential.
 
 ```sh
 ./trace --db private/site.sqlite doctor --config private/site.json

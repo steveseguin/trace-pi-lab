@@ -137,10 +137,11 @@ def check(kit):
             root, "./setup.sh", "--manual", repo, ok=False
         )
         assert cfg.read_bytes() == contents
-        with server(root, "./trace", "serve") as url:
+        with server(root, "./trace", "serve", "--direct") as url:
             page.goto(url)
             expect(page.locator("#next")).to_contain_text("No inventory")
             page.click('nav a[href="#setup"]')
+            expect(page.locator("#local-worker")).to_have_value("direct")
             page.click('[data-action="refresh"]')
             expect(page.locator("#live")).to_contain_text("Done", timeout=12000)
             page.click('nav a[href="#inventory"]')

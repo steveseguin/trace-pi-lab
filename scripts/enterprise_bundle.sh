@@ -38,7 +38,7 @@ else
     pi=${PI_DIR:-$HOME/.local/lib/node_modules/@earendil-works/pi-coding-agent}
     fd=${FD_BIN:-$HOME/.local/bin/fd}
 fi
-node_bin=/usr/bin/node
+node_bin=node
 copy_flags=-a
 if [[ $target == macos-* ]]; then
     node_bin=$(.venv/bin/python -I lab/enterprise/node_runtime.py)

@@ -27,7 +27,7 @@ from .operations import Operations
 from .settings import profile, save_profile
 
 
-def app_for(db, config, port):
+def app_for(db, config, port, *, direct=False):
     from .__main__ import apply
 
     app = Flask(__name__)
@@ -198,7 +198,7 @@ def app_for(db, config, port):
 
     @app.get("/settings")
     def settings():
-        return profile(config)
+        return {**profile(config), "preferDirect": direct}
 
     @app.get("/source-files")
     def source_files():
@@ -374,13 +374,15 @@ def app_for(db, config, port):
     return app
 
 
-def serve(db, config, port):
+def serve(db, config, port, *, direct=False):
     from waitress import create_server
 
     if not 1 <= port <= 65535:
         raise ValueError("Choose a dashboard port between 1 and 65535.")
     try:
-        server = create_server(app_for(db, config, port), host="127.0.0.1", port=port)
+        server = create_server(
+            app_for(db, config, port, direct=direct), host="127.0.0.1", port=port
+        )
     except OSError as error:
         if error.errno == errno.EADDRINUSE:
             other = 8733 if port == 8732 else 8732
@@ -389,7 +391,7 @@ def serve(db, config, port):
             ) from error
         raise
     print(
-        f"Open http://127.0.0.1:{port}/ on this computer. Leave this terminal open. Press Ctrl+C to stop.",
+        f"Open http://127.0.0.1:{port}/{'#setup' if direct else ''} on this computer. Leave this terminal open. Press Ctrl+C to stop.",
         flush=True,
     )
     try:

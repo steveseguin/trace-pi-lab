@@ -2,6 +2,8 @@
 
 Trace reviews committed source across one or more Git repositories. You can try it without Codex, an API key, a model server or access to your work code. **Start with the demo** to check the installation. Use Terminal on macOS or a shell on Linux. Run commands on the machine that holds the code.
 
+**Fast path for a work computer.** Get the matching kit below. In the extracted folder, run `./setup.sh --direct "/path/to/approved-checkout"`. Open [Setup & Pi](http://127.0.0.1:8732/#setup) on that computer. You can inspect files, build the index, read the application guide and audit coverage before the model server is available. Only Git and native Python 3.12 with venv are required for this route.
+
 ## 1. Pick a machine and get Trace
 
 Run `uname -sm`, `git --version` and `python3.12 --version`. Use Python 3.12 with venv. Trace creates its own virtual environment. You do not need to activate it. Keep the installation in a private directory outside the projects you will review.
@@ -14,9 +16,9 @@ For an offline kit, run `python3.12 -c 'import platform; print(platform.machine(
 | `Darwin x86_64` | Intel Mac | Node 22.19 or newer on PATH |
 | `Linux x86_64` | Linux workstation or server | Node 22.19 or newer at `/usr/bin/node`, Bubblewrap with user namespaces |
 
-**Mac.** Use a native Terminal session. On Apple silicon, open Terminal without Rosetta and check that `uname -m` prints `arm64`. If you use Homebrew, `brew install git python@3.12` provides the basic prerequisites. The demo and manual reviews need only these tools. You can skip Node and Java for both.
+**Mac.** Use a native Terminal session. On Apple silicon, open Terminal without Rosetta and check that `uname -m` prints `arm64`. If you use Homebrew, `brew install git python@3.12` provides the basic prerequisites. The demo, direct worker and manual reviews need only these tools.
 
-For automatic reviews, run `./install.sh --check` from the Trace directory. Trace prints the first compatible Node it finds in the absolute directories on PATH. An older version chosen by a version manager can stay first. If no compatible version appears, the following commands install one with Homebrew and enable it for the current terminal.
+For optional Pi reviews, run `./install.sh --check` from the Trace directory. Trace prints the first compatible Node it finds in the absolute directories on PATH. An older version chosen by a version manager can stay first. If no compatible version appears, the following commands install one with Homebrew and enable it for the current terminal.
 
 ```sh
 brew install node@22
@@ -26,13 +28,13 @@ export PATH="$(brew --prefix node@22)/bin:$PATH"
 
 Use the same PATH when starting `./trace serve`. **Setup & Pi → Pi runtime** shows the selected executable and version. Pi runs under your account with temporary settings, an empty working directory, no model tools and only the bundled timing extension. It does not have a filesystem sandbox. Use a Linux host if you require Bubblewrap.
 
-**Linux.** On Ubuntu 24.04 the basic packages include `git`, `python3.12`, `python3.12-venv` and `coreutils`. Automated reviews also need `bubblewrap` and a compatible Node. Check `/usr/bin/node --version`. The Git installation also needs npm and `fd` or `fdfind` from `fd-find` if installing Pi. For a remote server, see the tunnel instructions below. You can use manual mode without Node, Pi, fd or Bubblewrap.
+**Linux.** On Ubuntu 24.04 the basic packages include `git`, `python3.12`, `python3.12-venv` and `coreutils`. Pi reviews also need `bubblewrap` and a compatible Node. Check `/usr/bin/node --version`. The Git installation also needs npm and `fd` or `fdfind` from `fd-find` if installing Pi. For a remote server, see the tunnel instructions below. You can use direct or manual mode without Node, Pi, fd or Bubblewrap.
 
 Choose **one** installation route.
 
 ### A. From the private GitHub repository
 
-Use this route when you have approved access to GitHub and the Python package registry. Automatic setup also uses npm to install Pi 1.10.0 when needed. A Mac clone installs Pi inside the project. Linux can reuse the expected Pi and fd in your home directory. Trace uses a temporary npm cache for installation, so you can leave the permissions on an existing `~/.npm` alone. Allow space for the download and unpacked runtime at the same time. Check `df -h . "${TMPDIR:-/tmp}"` if installation reports `ENOSPC`.
+Use this route when you have approved access to GitHub and the Python package registry. Pi setup also uses npm to install Pi 1.10.0 when needed. A Mac clone installs Pi inside the project. Linux can reuse the expected Pi and fd in your home directory. Trace uses a temporary npm cache for installation, so you can leave the permissions on an existing `~/.npm` alone. Allow space for the download and unpacked runtime at the same time. Check `df -h . "${TMPDIR:-/tmp}"` if installation reports `ENOSPC`.
 
 ```sh
 umask 077
@@ -90,15 +92,23 @@ Open [Trace on the Mac](http://127.0.0.1:8732/). Leave both sessions open. If th
 
 Pass a single Git checkout or the **parent** of several approved Git repositories. For example, if the checkouts are `/work/apps/orders` and `/work/apps/payments`, pass `/work/apps`. Run one of the following from the installation directory.
 
-Quote paths that contain spaces, for example `"/work/My projects/orders"`. The checkout name itself must start with a letter or digit and can contain letters, digits, periods, underscores and hyphens. Each checkout needs at least one commit. To check prerequisites for automated reviews before installing, use `./install.sh --check`. On Linux this also tries starting Node inside Bubblewrap.
+Quote paths that contain spaces, for example `"/work/My projects/orders"`. The checkout name itself must start with a letter or digit and can contain letters, digits, periods, underscores and hyphens. Each checkout needs at least one commit. To check prerequisites for Pi reviews before installing, use `./install.sh --check`. On Linux this also tries starting Node inside Bubblewrap.
 
-**No model yet or chat only**
+**Direct local review or offline preparation** (recommended for the first checkout)
+
+```sh
+./setup.sh --direct "/work/apps/orders"
+```
+
+This runs the basic installer, drafts the inventory and starts the dashboard with **Direct** selected. Leave the model blank until the endpoint is available. To specify its loopback port, append `--port 18001` (default 8000). This is separate from the dashboard on 8732. Keep the terminal open. After Ctrl+C, resume with `./trace serve --direct`. Use `./trace serve --direct --port 8733` if the dashboard port is busy.
+
+**Draft only, without starting a dashboard**
 
 ```sh
 ./setup.sh --manual /work/apps --all-source --contracts
 ```
 
-**Local model** — replace MODEL_ID and 8000 with the identifier and port served by your approved endpoint.
+**Optional streaming Pi worker** — replace MODEL_ID and 8000 with the identifier and port served by your approved endpoint.
 
 ```sh
 ./setup.sh /work/apps --all-source --contracts --model MODEL_ID --port 8000
@@ -112,7 +122,7 @@ Review deployment assumptions. Active means included in this source snapshot. It
 
 ## 4. Prepare the data and open the dashboard
 
-**Use the dashboard.** After approving the inventory run `./trace serve --config private/site.json`. Open [Trace](http://127.0.0.1:8732/), select **Setup & Pi** and choose **Build index & queues**. Watch **Processing** until the build finishes. Open **Coverage**, then choose **Audit coverage**. See [dashboard controls](DASHBOARD.md) for the live workflow.
+**Use the dashboard.** Direct setup already started it. For a draft-only or Pi setup, run `./trace serve --config private/site.json` after approving the inventory. Open [Trace](http://127.0.0.1:8732/), select **Setup & Pi** and choose **Build index & queues**. Watch **Processing** until the build finishes. Open **Coverage**, then choose **Audit coverage**. See [dashboard controls](DASHBOARD.md) for the live workflow.
 
 **Or use the terminal.** The following alternative prepares all six queues and checks each partition without inference.
 
@@ -158,7 +168,7 @@ Inspect the queue, assigned target, verdict, elapsed time and metering. A failed
 
 ## 6. Resume, update and troubleshoot
 
-- **Next session.** From the same directory run `./trace serve --config private/site.json`. The dashboard reopens existing data. Repeat the campaign command to admit more pending work. Never copy site data or reports to the development repository.
+- **Next session.** From the same directory run `./trace serve --direct` for Direct or `./trace serve` for Pi. The dashboard reopens existing data. Repeat the campaign command to admit more pending work. Never copy site data or reports to the development repository.
 - **New code.** Stop active work. Use `./trace prepare /work/apps --all-source --contracts --config private/site-next.json` with the same repository and model options as before. Restore any approved exclusions, deployment facts and profile changes. Review the new file. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence.
 - **New Trace build.** Stop workers and the server. Retain the original installation and its complete private directory for replay. Install in a fresh directory. Review the inventory and reindex into a fresh database, especially after an analyzer change. Keep databases, prompts, exports and logs within the approved environment.
 - **Adding the application guide to an existing checkout.** Rerun `./install.sh` or `./install.sh --manual` to install the TypeScript parser, then restart Trace. For an existing compatible database, open **Guide → Build index offline** or run `./trace docs build`. This reads the stored snapshot and makes no provider calls. [Check the guide and export Markdown](DASHBOARD.md#review-the-application-guide).

@@ -180,6 +180,10 @@ def main():
         )
         if op == "serve":
             p.add_argument("--port", type=int, default=8732)
+            p.add_argument(
+                "--direct", action="store_true",
+                help="open with the direct local worker selected, without starting inference",
+            )
     from .probes import RULES
 
     p = sub.add_parser(
@@ -357,7 +361,7 @@ def main():
     if args["op"] == "serve":
         from .web import serve
 
-        return serve(db, args["config"], args["port"])
+        return serve(db, args["config"], args["port"], direct=args["direct"])
     conn = connect(db)
     try:
         print(json.dumps(apply(conn, **args), indent=2))

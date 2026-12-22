@@ -5,9 +5,10 @@ umask 077
 usage() {
     cat <<'EOF'
 Usage: ./setup.sh --demo [--port DASHBOARD_PORT]
-       ./setup.sh [--manual] CHECKOUT_OR_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]
+       ./setup.sh [--manual|--direct] CHECKOUT_OR_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]
   --demo       Set up two bundled example files and open a local server. No model.
-  --manual     No Pi required. Use a chat interface or inspect without a model.
+  --direct     Install without Pi, draft the inventory and serve the local dashboard.
+  --manual     Install without Pi and draft only. Direct reviews are also available.
   --all-source Include supported tests, scripts and configurations.
   --contracts  Include recovered Java examples in assisted reviews.
   --repo NAME  Limit to a direct child Git checkout. Repeat for more.
@@ -20,13 +21,15 @@ See docs/INSTALL.md for a demo, prerequisites, scope and update instructions.
 EOF
 }
 manual=no
-if [ "${1:-}" = "--manual" ]; then
-    manual=yes
-    shift
-fi
+direct=no
+case "${1:-}" in
+    --manual) manual=yes; shift ;;
+    --direct) manual=yes; direct=yes; shift ;;
+esac
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
     --demo)
+        [ "$direct" = no ] || { usage >&2; exit 2; }
         shift
         if [ "$#" -gt 0 ]; then
             [ "$#" -eq 2 ] && [ "$1" = --port ] || { usage >&2; exit 2; }
@@ -63,6 +66,11 @@ else
 fi
 echo 'Preparing local inventory from committed Git snapshots. No indexing or model inference yet.'
 ./trace prepare "$root" "$@"
+if [ "$direct" = yes ]; then
+    echo 'Inspect the draft in Setup & Pi before building. No inference starts automatically.'
+    echo 'To resume later, run ./trace serve --direct'
+    exec ./trace serve --direct
+fi
 cat <<'EOF'
 Check the generated inventory, especially file lists, active versions and model settings.
 For the default inventory run these from the installation directory after approval:

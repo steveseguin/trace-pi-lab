@@ -53,6 +53,23 @@ class EnterpriseInstallTest(unittest.TestCase):
                 self.assertNotIn("Incomplete kit", result)
         self.assertFalse((self.kit / "other.json").exists())
 
+    def test_direct_setup_serves_only_after_successful_draft(self):
+        (self.kit / "install.sh").write_text('#!/bin/sh\n[ "$1" = "--manual" ]\n')
+        (self.kit / "requirements.txt").touch()
+        (self.kit / "trace").write_text(
+            '#!/bin/sh\necho "$*" >>commands\n'
+            'if [ "$1" = prepare ]; then [ -d "$2" ] && mkdir private && touch private/site.json; fi\n'
+        )
+        project = self.folder / "work project"
+        project.mkdir()
+        args = [self.kit / "setup.sh", "--direct", project, "--port", "18001"]
+        self.assertIn("Inspect the draft", self.command(*args))
+        self.assertIn("already exists", self.command(*args, ok=False))
+        self.assertEqual(
+            (self.kit / "commands").read_text().splitlines(),
+            [f"prepare {project.resolve()} --port 18001", "serve --direct"],
+        )
+
     def test_setup_scopes_draft_without_indexing_or_overwriting(self):
         # Reuse the active test interpreter. Test real prepare against local Git
         # and isolate the installer from pip, npm and network access.

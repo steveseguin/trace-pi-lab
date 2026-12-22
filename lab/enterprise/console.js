@@ -767,6 +767,7 @@ function configView() {
       const saved = sessionStorage.getItem("trace-local-worker");
       if (["pi", "direct"].includes(saved)) $("local-worker").value = saved;
     } catch {}
+    if (c.preferDirect) $("local-worker").value = "direct";
   }
   for (const name of ["model", "port", "context-window", "contracts", "local-worker", "list-models"])
     $(name).disabled = c.provider !== "local";

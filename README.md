@@ -1,6 +1,6 @@
 # Trace Pi Lab
 
-Review a collection of Git repositories for functional bugs with [Pi](https://github.com/earendil-works/pi). Trace indexes pinned source, follows possible connections between projects and schedules separate general, connected and behavioral reviews. The dashboard shows unfinished work, model usage and the evidence behind each candidate.
+Review a collection of Git repositories for functional bugs with a local model or [Pi](https://github.com/earendil-works/pi). Trace indexes pinned source, follows possible connections between projects and schedules separate general, connected and behavioral reviews. The dashboard shows unfinished work, model usage and the evidence behind each candidate.
 
 **[Install in six steps](docs/INSTALL.md) · [Use the dashboard](docs/DASHBOARD.md) · [Download the latest kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Project goals](NORTH-STAR.md)**
 
@@ -15,6 +15,8 @@ cd trace-pi-lab
 ```
 
 Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and nine planned assignments. Choose **Coverage → Audit coverage**, then open **Manual review** to see a source prompt. Stop the demo with Ctrl+C.
+
+**Ready for a real project?** From a fresh kit or the clone, run `./setup.sh --direct "/path/to/approved-checkout"`. Open [Setup & Pi](http://127.0.0.1:8732/#setup) and leave the model blank while offline. Inspect the scope, build the index and audit coverage. No Pi installation or inference is required. Resume with `./trace serve --direct`.
 
 ### Follow a review from code to evidence
 
@@ -42,19 +44,18 @@ Open **Models → Share scores** to preview a compact file of model measurements
 Replace the example path with a Git checkout. To include several projects, pass their parent directory and add `--repo name` for each one. Trace reads the committed snapshot at HEAD. Uncommitted edits stay out of the review.
 
 ```sh
-./setup.sh --manual "$HOME/Code/my-project" --all-source --contracts
-./trace serve
+./setup.sh --direct "$HOME/Code/my-project" --all-source --contracts
 ```
 
 1. In **Setup & Pi**, inspect the draft file list and revisions. The broad `--all-source` option includes supported tests, scripts and configuration files. Remove anything outside your approved scope from `private/site.json`.
 2. Choose **Build index & queues**, then **Coverage → Audit coverage**. Both steps run locally without inference. Use **Manual review** to copy one prompt to an approved chat and save its JSON reply.
-3. Reopen the workspace with `./trace serve` or the practice example with `./trace demo`. Each has a separate database. For a new commit, [prepare a new inventory](docs/INSTALL.md#6-resume-update-and-troubleshoot).
+3. Reopen the workspace with `./trace serve --direct` or the practice example with `./trace demo`. Each has a separate database. For a new commit, [prepare a new inventory](docs/INSTALL.md#6-resume-update-and-troubleshoot).
 
-### Automate reviews on a Mac
-
-Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
+### Run local models on Mac or Linux
 
 **Local open models need no hosted account.** In **Setup & Pi**, enter the server or SSH tunnel port, choose **List models** and select the exact ID. Set the active context window in tokens. Choose **Direct** for non-streaming Chat Completions or **Pi** for streaming. Both require token usage. Direct works with `./install.sh --manual` and needs no Node installation. Use [the B70 and local model guide](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) to compare models on eight generated cases before sharing any project code.
+
+**Optional Pi on Mac.** Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
 
 Try one assignment in **Processing** before adding workers. [Automatic context management](docs/WORKER-POOL.md#context-limits-and-recovery) preserves the complete source packet. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac Pi workers run under your account with model tools disabled and no filesystem sandbox.
 
