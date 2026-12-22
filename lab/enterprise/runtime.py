@@ -50,6 +50,8 @@ def require_worker(provider, trial):
     from . import direct
 
     if trial is direct.trial:
+        if provider == "local":
+            return
         if provider == "nvidia":
             from . import nvidia
 
@@ -57,7 +59,7 @@ def require_worker(provider, trial):
             return
         require(
             provider == "openai",
-            "Direct packets require an approved OpenAI or NVIDIA profile.",
+            "Unknown direct review provider.",
         )
         engine.openai_key()
         return

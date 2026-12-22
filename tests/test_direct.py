@@ -151,7 +151,10 @@ class DirectTests(unittest.TestCase):
         db = catalog.connect(":memory:")
         self.addCleanup(db.close)
         cfg = json.loads((ROOT / "inventory.json").read_text())
-        for profile, hosted in [(cfg["profile"], True), (PROFILE, False)]:
+        for profile, hosted in [
+            ({"provider": "unknown", "model": MODEL}, True),
+            (PROFILE, False),
+        ]:
             cfg["profile"] = profile
             catalog.refresh(db, ROOT, cfg)
             with (

@@ -147,7 +147,16 @@ def main():
     )
     demo.add_argument("--port", type=int, default=8732)
     onsite.configure(sub)
-    from . import campaign, contracts, guide, lead_cli, spot, sweep, triage
+    from . import (
+        campaign,
+        contracts,
+        guide,
+        lead_cli,
+        local_screen,
+        spot,
+        sweep,
+        triage,
+    )
 
     lead_cli.configure(sub)
     guide.configure(sub)
@@ -158,6 +167,7 @@ def main():
     triage.configure(sub)
     campaign.configure(sub)
     spot.configure(sub)
+    local_screen.configure(sub)
     sub.add_parser("nvidia-models", help="list the public NVIDIA catalog without inference")
     sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
@@ -279,6 +289,10 @@ def main():
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
     args = vars(parser.parse_args())
     db = args.pop("db")
+    if args["op"] == "local-screen":
+        args.pop("op")
+        print(json.dumps(local_screen.screen(**args), indent=2))
+        return
     if args["op"] == "nvidia-models":
         from . import nvidia
 

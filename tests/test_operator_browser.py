@@ -141,6 +141,43 @@ class OperatorBrowserTest(unittest.TestCase):
         expect(p.locator("#details")).to_contain_text(mini)
         self.assertFalse(self.errors)
 
+    def test_select_served_model_and_run_direct_without_pi(self):
+        from tests.test_local_direct import local_endpoint
+        from tests.test_spot import MODEL
+
+        server = self.enterContext(local_endpoint())
+        p, expect = self.page, self.expect
+        p.set_viewport_size({"width": 390, "height": 844})
+        p.click('nav a[href="#setup"]')
+        p.fill("#port", str(server.server_port))
+        p.click("#list-models")
+        expect(p.locator("#local-models")).to_contain_text(MODEL)
+        p.fill("#port", "9000")
+        expect(p.locator("#local-models")).to_be_empty()
+        p.fill("#port", str(server.server_port))
+        p.click("#list-models")
+        p.locator("#local-models button").click()
+        expect(p.locator("#model")).to_have_value(MODEL)
+        p.select_option("#local-worker", "direct")
+        expect(p.locator("#destination")).to_contain_text("Non-streaming")
+        self.assertEqual(p.evaluate("document.documentElement.scrollWidth-innerWidth"), 0)
+        p.click("#save")
+        expect(p.locator("#saved")).to_contain_text("Settings saved")
+        p.reload()
+        expect(p.locator("#local-worker")).to_have_value("direct")
+        p.click('[data-action="refresh"]')
+        expect(p.locator("#run")).to_be_enabled(timeout=9000)
+        expect(p.locator("#ready")).to_contain_text("Direct API")
+        p.click("#run")
+        expect(p.locator("#details")).to_contain_text("Direct API")
+        self.assertEqual([path for path, _, _ in server.calls], ["/v1/models"] * 2)
+        p.get_by_role("button", name="Start local review", exact=True).click()
+        expect(p.locator("#recent")).to_contain_text("130 tokens", timeout=9000)
+        self.assertEqual(server.calls[-1][0], "/v1/chat/completions")
+        self.assertEqual(len(server.calls), 3)
+        self.assertFalse(self.calls)
+        self.assertFalse(self.errors)
+
     def test_imported_finding_to_blind_review_and_grade(self):
         p, expect = self.page, self.expect
         p.click('nav a[href="#setup"]')

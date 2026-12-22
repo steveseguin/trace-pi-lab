@@ -158,8 +158,9 @@ class NvidiaDirectTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 nvidia.request_body(MODEL, "test", 1000, params)
         runtime.require_worker("nvidia", direct.trial)
+        runtime.require_worker("local", direct.trial)
         with self.assertRaises(ValueError):
-            runtime.require_worker("local", direct.trial)
+            runtime.require_worker("unknown", direct.trial)
         db = catalog.connect(":memory:")
         self.addCleanup(db.close)
         config = json.loads((ROOT / "inventory.json").read_text())

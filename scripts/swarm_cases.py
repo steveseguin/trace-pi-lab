@@ -102,6 +102,18 @@ function read(x){let after=0,sum=0;
     ),
 }
 
+# Fixed paired order for local and hosted eight-call screens.
+SCREEN = (
+    ("override", True),
+    ("cursor", False),
+    ("cursor", True),
+    ("override", False),
+    ("versions", False),
+    ("rebalance", True),
+    ("rebalance", False),
+    ("versions", True),
+)
+
 CASES = COMPARE + [(name, b) for name in EXTRA for b in (True, False)]
 random.Random(9443).shuffle(CASES)
 

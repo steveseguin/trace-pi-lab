@@ -56,6 +56,42 @@ On the development machine, four hosted GPT-6 Luna workers gave the highest rate
 
 For a new site, run matched short batches with 1, 2, 4 and 8 workers. Repeat in reverse order. Use fresh ledgers for matched comparisons. Record timeouts and idle limits, peak memory, usage, exact counterexamples, control alarms and duplicate causes. Stop increasing concurrency once completed quality-adjusted work plateaus or the provider starts refusing work. Reassess after model, configuration or architecture changes.
 
+## Local open models and the B70 lab
+
+Trace can run the discovery queues, Findings Lab comparisons and spot checks entirely on local servers. No hosted credentials or automatic provider fallback are involved. Use the exact ID returned by the server. A model family name cannot identify its quantization, serving settings or revision.
+
+The [B70 lab API examples](https://github.com/steveseguin/b70-optimization-lab#try-the-apis) use port 8001. For a server on the same computer, use 8001 directly. For a remote server, forward its approved port. For example, replace `user@model-host` with your SSH destination and leave this process running.
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18001:127.0.0.1:8001 user@model-host
+```
+
+### Check a model without project data
+
+Run these commands from a checkout or offline kit. The first reads only `GET /v1/models`. If the server lists a model you want to test, substitute its exact ID in the second command.
+
+```sh
+./trace local-screen --port 18001
+MODEL='replace-with-the-exact-served-id'
+./trace local-screen --port 18001 --model "$MODEL" --live
+```
+
+The live screen runs up to eight generated JavaScript cases sequentially. It uses four known defects and four working controls from the [NVIDIA comparison](../results/nvidia-study/README.md). A hit requires a legal failing input and exact expected and actual outputs. Inspect `exactWitnesses`, `falseAlarms`, `correctClean`, abstentions, incomplete calls, reported tokens and median seconds. A partial run has fewer opportunities to fail. Compare complete results with matching `screen` hashes and output caps. The output is JSON. Save it privately alongside the serving revision, quality mode, quantization and context limit. These measurements stay separate from production scores.
+
+Direct is the default **for the screen**. Add `--pi` to compare the streaming worker. The default screen cap is 4,096 output tokens per call with a 480-second overall deadline. Adjust `--output-tokens`, `--seconds` or `--context-window` to match the deployment. A missing meter, a detected model mismatch or two incomplete replies stop the screen. The worker's per-call deadline still applies. An unavailable endpoint provides no evidence about model quality.
+
+### Start a small local review
+
+1. In **Setup & Pi**, enter the forwarded port and choose **List models**. Choose the same model you tested. Set the active context limit and select the worker. Save and rebuild the index for the approved source.
+2. **Direct** uses one non-streaming Chat Completions request with a short system message and no tools, credentials, redirects or retries. It requires the same model ID in the response and consistent token counts. An explicit context rejection leaves the assignment incomplete. A model mismatch stops further admissions. Already running calls drain. **Pi** uses streaming. Keep the server on the selected model during either run.
+3. Start one assignment in **Processing** or use the command below with a local inventory. Pi is the default for CLI production reviews. The `--direct` flag also works with `sweep run`, `sweep challenge` and `leads run`. Direct allows a non-streaming local reply to use the full 180-second assignment deadline, bounded by the remaining batch time.
+
+```sh
+./trace campaign --direct --pass behavior --live --count 1 --workers 1 --seconds 180 --tokens 64000
+```
+
+For Qwen, DeepSeek Flash, GLM or Gemma, use the same held-out cases, fixed controls and approved context before choosing a worker. Test one model at a time if the host swaps weights. Compare named confirmed causes per million tokens, false flags on independently rejected claims, unresolved cases and wall time. Local dollar cost remains unknown. A small generated screen cannot measure production recall. Use [Findings Lab](FINDINGS.md) for matched comparisons and [local spot checks](#local-spot-checks) for rare follow-up on a larger endpoint.
+
 ## NVIDIA Build on macOS and Linux
 
 Trace supports the [NVIDIA Build catalog](https://build.nvidia.com/models) through Pi and an optional direct worker. For Pi the enterprise CLI generates an isolated configuration for the exact vendor/model ID. No global Pi model file is needed for these packet reviews. The legacy Linux harness still uses its own configuration. The dashboard and local spot checks stay on loopback.

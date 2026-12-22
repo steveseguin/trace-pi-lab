@@ -122,8 +122,8 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "allow-hosted"):
             replay.run(self.db, direct_worker=True, mode="verify", live=True)
         cfg = dict(self.config, profile={"provider": "local", "model": "fixture"})
-        with self.assertRaisesRegex(ValueError, "OpenAI"):
-            replay.run(self.db, configs=[cfg], direct_worker=True)
+        local = replay.run(self.db, configs=[cfg], direct_worker=True)
+        self.assertEqual((local["worker"], local["remaining"]), ("direct", 1))
 
     def test_export_keeps_worker_provider_and_unknown_cost(self):
         def trial(*args, **kwargs):

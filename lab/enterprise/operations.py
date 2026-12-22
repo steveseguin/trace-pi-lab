@@ -68,6 +68,8 @@ def settings_for(action, generation, options):
         require(not options, "unexpected processing options")
         return {}
     require(options.pop("live", None) is True, "confirm local inference first")
+    direct_worker = options.pop("direct_worker", False)
+    require(type(direct_worker) is bool, "Invalid local worker selection.")
     collect_docs = options.pop("collect_docs", True)
     use_docs = options.pop("use_docs", False)
     require(
@@ -75,7 +77,9 @@ def settings_for(action, generation, options):
         "Invalid documentation preference.",
     )
     require(not options.keys() - LIMITS.keys(), "unknown processing option")
-    settings = dict(collect_docs=collect_docs, use_docs=use_docs)
+    settings = dict(
+        collect_docs=collect_docs, use_docs=use_docs, direct_worker=direct_worker
+    )
     for name, (default, low, high) in LIMITS.items():
         value = options.get(name, default)
         require(type(value) is int and low <= value <= high, f"invalid {name} limit")
@@ -230,6 +234,8 @@ class Operations:
                         stop = result["batch"]["stop"]
                     if stop == "incomplete accounting":
                         error = "A call returned without confirmed token usage. Check the endpoint and usage before continuing."
+                    elif stop == "model mismatch":
+                        error = "The server returned another model ID. List models again in Setup & Pi."
                     elif stop == "failure limit":
                         error = "Consecutive failure limit reached. Inspect recent calls and model settings before continuing."
                     elif stop == "generation changed":

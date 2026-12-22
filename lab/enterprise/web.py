@@ -272,6 +272,12 @@ def app_for(db, config, port):
         if action == "profile":
             with ops.idle():
                 return save_profile(config, **data)
+        if action == "local-models":
+            from . import local_chat
+
+            if set(data) != {"port"}:
+                abort(400)
+            return local_chat.models(data["port"])
         if action == "selfcheck":
             with ops.idle():
                 run = subprocess.run(

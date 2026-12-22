@@ -18,6 +18,7 @@ from lab.enterprise.runtime import require_worker
 from lab.v2.index import digest, require
 from scripts.model_cases import grade
 from scripts.model_study import OFF
+from scripts.swarm_cases import SCREEN as CASES
 from scripts.swarm_cases import case_data
 from scripts.swarm_models import request
 
@@ -37,16 +38,6 @@ MODELS = (
     "nvidia/nemotron-3-ultra-550b-a55b",
     "moonshotai/kimi-k3.1-pro",
     "stepfun-ai/step-5-preview",
-)
-CASES = (
-    ("override", True),
-    ("cursor", False),
-    ("cursor", True),
-    ("override", False),
-    ("versions", False),
-    ("rebalance", True),
-    ("rebalance", False),
-    ("versions", True),
 )
 THINKING_TOGGLE = (
     "qwen/qwen4-35b-a3b",

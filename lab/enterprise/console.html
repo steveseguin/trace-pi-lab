@@ -553,22 +553,29 @@
             <article id="profile-box" hidden>
               <h2>2. Choose how to review</h2>
               <p>
-                For manual chat or exploration, leave the model ID empty and continue to step 3. For
-                automated reviews, install Pi with <code>./install.sh</code> and enter your approved
-                local endpoint details.
+                Enter the port of a local server or SSH tunnel. List models to read the server’s
+                exact IDs without sending any code. Leave the model blank for manual review.
               </p>
               <form id="profile">
+                <div class="flex">
+                  <label>Loopback port<input id="port" type="number" required min="1" max="65535" /></label>
+                  <button type="button" id="list-models">List models</button>
+                </div>
+                <div id="local-models" role="status"></div>
                 <label
                   >Model ID<input
                     id="model"
                     autocomplete="off"
                     placeholder="Leave blank for offline use"
                 /></label>
-                <label
-                  >Loopback port<input id="port" type="number" required min="1" max="65535"
-                /></label>
                 <label>Local context window (tokens)
-                  <input id="context-window" type="number" min="1024" max="10000000" placeholder="Pi default · 128000" />
+                  <input id="context-window" type="number" min="1024" max="10000000" placeholder="Use the server’s active window" />
+                </label>
+                <label>Review worker for this tab
+                  <select id="local-worker">
+                    <option value="pi">Pi · streaming</option>
+                    <option value="direct">Direct · non-streaming</option>
+                  </select>
                 </label>
                 <label class="flex"
                   ><input id="contracts" type="checkbox" />Use supported Java test examples</label
@@ -615,7 +622,7 @@
                 and exports like source code. Loading this page never starts inference.
               </p>
               <p>
-                For live batches Pi sends prompts to the configured local server. Confirm its
+                For live batches the selected worker sends prompts to the configured local server. Confirm its
                 routing with your administrator. There is no automatic hosted fallback.
               </p>
             </article>

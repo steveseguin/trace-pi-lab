@@ -561,6 +561,13 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
         options = nvidia.options(model, profile.get("effort"))
     if isinstance(job, dict) and job.get("doc_only"):
         options["observer"] = doc_notes.DraftOutput()
+    # A non-streaming local server may be busy generating until the final byte.
+    # Use the whole assignment deadline instead of a shorter streaming idle limit.
+    idle = (
+        engine.Budget.seconds
+        if trial is direct.trial and "local_port" in options
+        else engine.Budget.idle
+    )
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
         (path / "src").mkdir()
@@ -568,7 +575,7 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
             path,
             prompt,
             deadline,
-            engine.Budget(tools=0, turns=1, interval_ms=1, output=output_tokens),
+            engine.Budget(tools=0, turns=1, interval_ms=1, output=output_tokens, idle=idle),
             model=model,
             packet_only=True,
             **options,
@@ -965,13 +972,17 @@ def dispatch(
                 finished += 1
                 if not result["metered"]:
                     stop = "incomplete accounting"
+                elif result.get("metrics", {}).get("status") == "model_mismatch":
+                    if stop != "incomplete accounting":
+                        stop = "model mismatch"
                 elif (
                     guard.tripped(job["arm"] if replay else 0, result)
-                    and stop != "incomplete accounting"
+                    and stop not in ("incomplete accounting", "model mismatch")
                 ):
                     stop = "failure limit"
                 elif spent > tokens and stop not in (
                     "incomplete accounting",
+                    "model mismatch",
                     "failure limit",
                 ):
                     stop = "budget"
@@ -1407,7 +1418,7 @@ def configure(sub):
         "--direct",
         action="store_true",
         dest="direct_worker",
-        help="use direct tool-free OpenAI or NVIDIA requests for this run or challenge",
+        help="use direct tool-free local, OpenAI or NVIDIA requests for this run or challenge",
     )
     p.add_argument("--live", action="store_true")
     p.add_argument("--allow-hosted", dest="hosted", action="store_true")

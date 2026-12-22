@@ -6,6 +6,8 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const queueName = (q) => cap(q.pass) + " · " + q.scope;
 const elapsed = (t, end) => Math.max(0, Math.round((end || Date.now() / 1000) - t)) + " s";
 const active = () => ["running", "pausing"].includes(job?.state);
+const directWorker = () => $("local-worker").value === "direct";
+const workerName = () => directWorker() ? "Direct API" : "Pi";
 let report,
   profile,
   job,
@@ -719,8 +721,8 @@ function renderJob() {
       ? "Hosted profiles are read only here."
       : !profile.model
         ? "Set the local model ID."
-        : !profile.available
-          ? "Check the Pi dependencies."
+        : !profile.available && !directWorker()
+          ? "Install Pi or select the direct worker."
           : report.generation !== profile.generation
             ? "Build the index for your current settings."
             : !report.queues.every((q) => q.prepared)
@@ -733,7 +735,7 @@ function renderJob() {
   else
     set(
       "ready",
-      "Pi will send selected source to " + profile.model + " on port " + profile.port + ".",
+      workerName() + " will send selected source to " + profile.model + " on port " + profile.port + ".",
     );
   if (!running)
     $("run").textContent =
@@ -754,10 +756,19 @@ function configView() {
   for (const k of ["schedule", "profile-box", "advanced", "selfcheck", "studies"])
     $(k).hidden = false;
   $("model").value = c.model;
+  if ($("port").valueAsNumber !== c.port) set("local-models");
   $("port").value = c.port;
   $("context-window").value = c.contextWindow ?? "";
   $("contracts").checked = c.contracts;
-  for (const name of ["model", "port", "context-window", "contracts"])
+  if (!$("local-worker").dataset.initialized) {
+    $("local-worker").dataset.initialized = "1";
+    if (!c.available) $("local-worker").value = "direct";
+    try {
+      const saved = sessionStorage.getItem("trace-local-worker");
+      if (["pi", "direct"].includes(saved)) $("local-worker").value = saved;
+    } catch {}
+  }
+  for (const name of ["model", "port", "context-window", "contracts", "local-worker", "list-models"])
     $(name).disabled = c.provider !== "local";
   set(
     "paths",
@@ -784,8 +795,8 @@ function configView() {
     para(
       c.available
         ? "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model."
-        : (c.missing?.length ? "Automatic review needs " + c.missing.join(", ") + ". " : "") +
-            "Run ./install.sh --check, then ./install.sh and restart this dashboard. Manual review and indexing work without Pi.",
+        : (c.missing?.length ? "Pi needs " + c.missing.join(", ") + ". " : "") +
+            "Use Direct for a non-streaming local server. To install Pi, run ./install.sh --check, then ./install.sh and restart this dashboard.",
     ),
   );
   destination();
@@ -794,13 +805,39 @@ function destination() {
   set(
     "destination",
     profile.provider === "local"
-      ? "OpenAI-compatible streaming endpoint at http://127.0.0.1:" +
+      ? (directWorker() ? "Non-streaming requests without Pi or API keys" : "Streaming requests via Pi") +
+          " to http://127.0.0.1:" +
           $("port").value +
-          "/v1/chat/completions. Leave the model ID blank for manual processing."
+          "/v1/chat/completions. The server must report token usage."
       : "This " +
           profile.provider +
           " inventory is read only. Prepare a new local inventory to switch providers.",
   );
+}
+async function listLocalModels() {
+  if (!$("port").reportValidity()) return;
+  const port = $("port").valueAsNumber;
+  const currentPort = () => port === $("port").valueAsNumber && profile.provider === "local";
+  $("list-models").disabled = true;
+  set("local-models", "Checking port " + port + "…");
+  try {
+    const { models } = await api("control/local-models", { port });
+    if (!currentPort()) return;
+    set(
+      "local-models",
+      models.length ? "Select a served model ID" : "No models loaded on port " + port + ".",
+      ...models.map((id) => button(id, () => {
+        if (!currentPort()) return;
+        $("model").value = id;
+        $("model").dispatchEvent(new Event("input", { bubbles: true }));
+        set("local-models", "Selected from port " + port + ". Check the context window before saving.");
+      }, "queue-link")),
+    );
+  } catch (e) {
+    if (currentPort()) set("local-models", e.message);
+  } finally {
+    $("list-models").disabled = profile.provider !== "local";
+  }
 }
 function limits() {
   return Object.fromEntries([...new FormData($("limits"))].map(([k, v]) => [k, Number(v)]));
@@ -1252,7 +1289,14 @@ function init() {
     return records(false);
   });
   $("filter").oninput = repos;
-  $("profile").oninput = () => {
+  $("list-models").onclick = wrap(listLocalModels);
+  $("profile").oninput = (event) => {
+    if (event.target === $("port")) set("local-models");
+    if (event.target === $("local-worker")) {
+      try {
+        sessionStorage.setItem("trace-local-worker", $("local-worker").value);
+      } catch {}
+    }
     destination();
     renderJob();
     set("saved", "");
@@ -1301,14 +1345,16 @@ function init() {
       ...f,
       generation: report.generation,
       live: true,
+      direct_worker: directWorker(),
       collect_docs: $("collect-docs").checked,
       use_docs: $("use-docs").checked,
     };
     modal(
       "Start local review?",
       para(
-        "Pi will send selected source and context to your configured loopback endpoint. Check its routing before continuing.",
+        "Trace will send selected source and context to your configured loopback endpoint. Check its routing before continuing.",
       ),
+      kv("Worker", workerName()),
       kv("Model", profile.model),
       kv("Endpoint", "127.0.0.1:" + profile.port),
       kv("Assignments", fmt(f.count)),

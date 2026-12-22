@@ -168,13 +168,13 @@ def apply(
             "effort": check_effort or "default",
         }
         sweep.validate_profile(check_profile, True)
-    provider = manifest.get("profile", {}).get("provider")
+    provider = manifest.get("profile", {}).get("provider", "local")
     if check_profile:
         require(provider == "openai", "An OpenAI check model requires an OpenAI inventory")
     if direct_worker or check_worker == "direct":
         require(
-            provider in ("openai", "nvidia"),
-            "Direct campaigns require OpenAI or NVIDIA",
+            provider in ("local", "openai", "nvidia"),
+            "Unknown direct campaign provider",
         )
     worker = direct.trial if direct_worker else (trial or engine.trial)
     checker = {"direct": direct.trial, "pi": engine.trial, None: worker}[check_worker]
@@ -304,7 +304,7 @@ def configure(sub):
         "--direct",
         dest="direct_worker",
         action="store_true",
-        help="use direct OpenAI or NVIDIA packets for this campaign",
+        help="use direct local, OpenAI or NVIDIA packets for this campaign",
     )
     p.add_argument(
         "--check-count",

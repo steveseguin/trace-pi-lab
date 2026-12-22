@@ -578,6 +578,7 @@ const leadLab = (() => {
         [...limits.querySelectorAll("input[name]")].map((e) => [e.name, e.valueAsNumber]),
       );
     delete settings.recover_output;
+    settings.direct_worker = directWorker();
     const source = batch,
       n = sample(),
       gen = generation;
@@ -599,6 +600,7 @@ const leadLab = (() => {
       field("Mode", mode),
       label,
       kv("Local model", profile.model + " · port " + profile.port),
+      kv("Worker", workerName()),
       kv("Max calls", fmt(settings.count)),
       kv("Workers", fmt(settings.workers)),
       kv("Time limit", fmt(settings.seconds) + " s"),

@@ -200,10 +200,6 @@ def run(
         observer.check(db, gen)
     profiles = profiles_for(manifest, configs)
     if direct_worker:
-        require(
-            all(p.get("provider") in ("openai", "nvidia") for p in profiles),
-            "Direct replay requires OpenAI or NVIDIA profiles.",
-        )
         require(trial is None, "Choose one replay worker.")
         trial = direct.trial
     worker = "direct" if direct_worker else "pi"

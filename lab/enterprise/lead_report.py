@@ -109,6 +109,7 @@ def failure_reason(call):
         "auth": "Authentication error",
         "denied": "Access denied",
         "model": "Model unavailable",
+        "model_mismatch": "Server returned another model ID",
         "invalid": "Rejected request",
         "idle": "Idle timeout",
         "timeout": "Timeout",

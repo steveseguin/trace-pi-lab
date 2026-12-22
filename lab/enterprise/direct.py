@@ -1,4 +1,4 @@
-"""One tool-free hosted request. No agent, redirects or implicit retries."""
+"""One tool-free local or hosted request. No redirects or implicit retries."""
 
 import hashlib
 import http.client
@@ -11,10 +11,11 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 
 from lab import engine
-from lab.output import parse
+from lab.output import parse, unique_items
 from lab.v2.index import require
 
-from . import nvidia, pricing
+from . import chat_packet, nvidia, pricing
+from .catalog import validate_local_model
 
 
 def request_body(model, effort, prompt, limit):
@@ -120,24 +121,36 @@ def bounded_connection(conn, deadline):
             timer.cancel()
 
 
-def exchange(body, key, deadline, idle, metrics, *, chat=False):
+def exchange(body, key, deadline, idle, metrics, *, chat=False, local_port=None):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TimeoutError
-    host = "integrate.api.nvidia.com" if chat else "api.openai.com"
-    with bounded_connection(
-        http.client.HTTPSConnection(host, timeout=min(remaining, idle)),
-        deadline,
-    ) as conn:
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json" if chat else "text/event-stream",
+    }
+    timeout = min(remaining, idle)
+    if local_port is not None:
+        require(
+            chat
+            and key is None
+            and type(local_port) is int
+            and 1 <= local_port <= 65535,
+            "Invalid local transport",
+        )
+        connection = http.client.HTTPConnection(
+            "127.0.0.1", local_port, timeout=timeout
+        )
+    else:
+        host = "integrate.api.nvidia.com" if chat else "api.openai.com"
+        headers["Authorization"] = "Bearer " + key
+        connection = http.client.HTTPSConnection(host, timeout=timeout)
+    with bounded_connection(connection, deadline) as conn:
         conn.request(
             "POST",
             "/v1/chat/completions" if chat else "/v1/responses",
             body,
-            {
-                "Authorization": "Bearer " + key,
-                "Content-Type": "application/json",
-                "Accept": "application/json" if chat else "text/event-stream",
-            },
+            headers,
         )
         with conn.getresponse() as response:
             metrics.update(httpResponses=1, turns=1, lastStatus=response.status)
@@ -152,8 +165,11 @@ def exchange(body, key, deadline, idle, metrics, *, chat=False):
                 }
             if chat:
                 raw = response.read(8 * 1024 * 1024 + 1)
-                require(len(raw) <= 8 * 1024 * 1024, "Oversized NVIDIA response")
-                return nvidia.completion(json.loads(raw), json.loads(body)["model"])
+                require(len(raw) <= 8 * 1024 * 1024, "Oversized chat response")
+                return chat_packet.completion(
+                    json.loads(raw, object_pairs_hook=unique_items),
+                    json.loads(body)["model"],
+                )
             return terminal(response, deadline)
 
 
@@ -166,6 +182,8 @@ def trial(
     model,
     packet_only=False,
     luna_effort=None,
+    local_port=None,
+    context_window=None,
     nvidia_packet=False,
     sampling=None,
     observer=None,
@@ -176,7 +194,27 @@ def trial(
     )
     start = time.monotonic()
     deadline = start + min(budget.seconds, until - time.time())
-    if nvidia_packet:
+    local = local_port is not None
+    if local:
+        require(
+            type(local_port) is int
+            and 1 <= local_port <= 65535
+            and not nvidia_packet
+            and luna_effort is None
+            and sampling is None,
+            "Use a local port without hosted settings",
+        )
+        validate_local_model(model)
+        require(
+            context_window is None
+            or type(context_window) is int
+            and 1024 <= context_window <= 10000000,
+            "Invalid local context window",
+        )
+        window = context_window
+        key = None
+        body = chat_packet.encode(model, prompt, budget.output, {})
+    elif nvidia_packet:
         require(luna_effort is None, "Choose one provider")
         body = nvidia.request_body(model, prompt, budget.output, sampling)
         key = nvidia.key()
@@ -219,20 +257,34 @@ def trial(
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
         "requestHash": hashlib.sha256(body).hexdigest(),
     }
-    if not nvidia_packet:
+    if not nvidia_packet and not local:
         metrics["pricingAsOf"] = pricing.AS_OF
     reply = None
     try:
-        options = {"chat": True} if nvidia_packet else {}
+        options = {"chat": True} if nvidia_packet or local else {}
+        if local:
+            options["local_port"] = local_port
         response = exchange(body, key, deadline, budget.idle, metrics, **options)
         if response.get("usage"):
             metrics.update(meter(response["usage"]))
-        if response["status"] == "failed":
+        if response["status"] == "model_mismatch":
+            status = "model_mismatch"
+        elif response["status"] == "failed":
             status = engine.category(str(response.get("error")))
         elif not metrics["tokens"]:
             status = "unmetered"
-        elif window and metrics["tokens"] - metrics["outputTokens"] > window:
+        elif (
+            window
+            and (
+                metrics["tokens"]
+                if local
+                else metrics["tokens"] - metrics["outputTokens"]
+            )
+            > window
+        ):
             status = "context_limit"
+        elif metrics["outputTokens"] > budget.output:
+            status = "length"
         elif response["status"] == "incomplete":
             status = (
                 "length"
@@ -256,7 +308,7 @@ def trial(
                 all(p["type"] == "output_text" for p in parts), "Unexpected response"
             )
             text = "".join(p["text"] for p in parts)
-            require(key not in text, "Unexpected response")
+            require(key is None or key not in text, "Unexpected response")
             metrics["format"], reply = (observer.parse if observer else parse)(text)
             metrics["answerCharacters"] = len(text)
             status = "ok" if reply else "format"
@@ -273,6 +325,8 @@ def trial(
         contextLimitHits=int(status == "context_limit"),
         completedAt=datetime.now(UTC).isoformat(timespec="seconds"),
         seconds=round(time.monotonic() - start, 3),
-        estimatedNanoUsd=pricing.estimate(model, metrics),
+        estimatedNanoUsd=None
+        if local or nvidia_packet
+        else pricing.estimate(model, metrics),
     )
     return metrics, reply

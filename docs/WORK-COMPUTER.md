@@ -8,7 +8,8 @@ Choose a kit matching your host. Trace supports native installation paths for ma
 
 | Basic model access | Installation | What runs automatically |
 |---|---|---|
-| Approved local OpenAI-compatible streaming service | `./install.sh` | Inventory, indexing, selection, prompts, parallel Pi calls, checks and reports |
+| Approved local streaming Chat Completions service | `./install.sh` | Inventory, indexing, selection, prompts, parallel Pi calls, checks and reports |
+| Approved local non-streaming Chat Completions service | `./install.sh --manual` | [Direct local campaigns, reports and comparisons](WORKER-POOL.md#local-open-models-and-the-b70-lab) without Pi |
 | Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
 | No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
 

@@ -135,6 +135,7 @@ def context_error(message):
         return False
     return bool(re.search(
         r"context[_ ](?:length|window)[_ ]exceeded|context window exceeds limit|"
+        r"encoded prompt has \d+ tokens, leaving no generation room|"
         r"maximum (?:context|prompt) length|exceeds (?:the )?(?:available )?context (?:size|window)|"
         r"(?:prompt|input) (?:is )?too long|prompt exceeds max length|"
         r"input token count.*exceeds the maximum|exceeds the maximum allowed input length|"

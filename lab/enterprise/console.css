@@ -476,6 +476,34 @@ progress::-moz-progress-bar {
   background: transparent;
   color: var(--brand);
 }
+#list-models {
+  align-self: end;
+  margin-bottom: 10px;
+}
+#local-worker {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  font-weight: 400;
+}
+#local-models:not(:empty) {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  background: #f2f6f8;
+  max-height: 220px;
+  overflow: auto;
+}
+#local-models button {
+  justify-content: start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-height: 30px;
+}
 .empty {
   padding: 24px 10px;
   background: #f6f9fa;
