@@ -276,7 +276,7 @@ const leadLab = (() => {
     const parts = [
       node("h2", "Model comparison"),
       para(
-        "Blind reviews see the source and enabled context. Match each flag to the reported cause before scoring. Verify and challenge reviews also see the claim. Hits include all confirmed cases attempted, even abstentions. False flags use decisive answers on independently rejected cases.",
+        "Blind reviews see the source and enabled context. Match each flag to the reported cause before scoring. Verify and challenge reviews also see the claim. Hit rates count every attempted confirmed case in the denominator, including abstentions and failures. False flag rates use decisive answers on independently rejected cases.",
       ),
       table(
         [
@@ -347,6 +347,34 @@ const leadLab = (() => {
     }
     set("lead-metrics", ...parts);
   }
+  function sourceCard(item, restore) {
+    const range = "L" + item.first + (item.last === item.first ? "" : "–" + item.last);
+    const card = box(
+      "source-finding",
+      node("small", "Findings Lab · " + range),
+      node("h2", item.claim.split("\n")[0].slice(0, 125)),
+      chip(cap(item.grade.status)),
+    );
+    // Detail returns newest first per mode. Retries aren't independent votes.
+    const seen = new Set();
+    for (const c of item.reviews) {
+      const key = JSON.stringify([c.profile, c.mode]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      card.append(
+        box(
+          "finding-vote",
+          node("b", cap(c.mode) + " · " + cap(c.label)),
+          node("div", who(c.profile), "subtle"),
+        ),
+      );
+    }
+    card.append(
+      button("Return to finding", restore, "queue-link"),
+      para("Targeted checks do not count toward sweep coverage."),
+    );
+    return card;
+  }
   async function inspect(issue) {
     const source = batch;
     const item = await api("leads?" + new URLSearchParams({ batch: source, issue }));
@@ -370,7 +398,12 @@ const leadLab = (() => {
         parts.push(
           button("Open source →", () => {
             $("dialog").close();
-            explorer.open(item.generation, "behavior", item.path, item.job);
+            const card = sourceCard(item, () => {
+              location.hash = "leads";
+              // Reuse the original form, including drafts and its grade version.
+              modal("Inspect finding", ...parts);
+            });
+            explorer.open(item.generation, "behavior", item.path, item.job, item.first, card);
           }),
         );
     } else

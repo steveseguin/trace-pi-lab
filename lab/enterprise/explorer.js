@@ -116,17 +116,24 @@ const explorer = (() => {
     });
   }
 
-  function open(gen, reviewPass, path = "", job = 0, line = 0) {
+  function open(gen, reviewPass, path = "", job = 0, line = 0, card = null) {
     $("map-gen").value = gen === report.generation ? "" : gen;
     $("map-pass").value = reviewPass;
     $("map-search").value = path;
     $("map-kind").value = "all";
-    pending = { path, job, line };
+    pending = { generation: gen, pass: reviewPass, path, job, line, card };
     selection = null;
     pages = [];
     after = "";
     if (current === "source") return load();
     location.hash = "source";
+  }
+
+  function leave() {
+    requestId++;
+    clearTimeout(timer);
+    pending = null;
+    if (selection) selection.card = null;
   }
 
   function reset() {
@@ -220,10 +227,11 @@ const explorer = (() => {
       }),
     );
     const first = selected || data.files.find((f) => f.flagged) || data.files[0];
-    return show(first.path, selected ? chosen.job : 0, selected ? chosen.line : 0);
+    const target = selected && chosen.generation === h.generation && chosen.pass === pass();
+    return target ? show(first.path, chosen.job, chosen.line, chosen.card) : show(first.path);
   }
 
-  async function show(path, job = 0, line = 0) {
+  async function show(path, job = 0, line = 0, card = null) {
     const id = ++requestId;
     const params = { generation: model().generation, pass: pass(), path, job };
     for (const b of $("map-files").children) {
@@ -244,8 +252,8 @@ const explorer = (() => {
       throw e;
     }
     if (id !== requestId || current !== "source") return;
-    selection = { ...params, job: data.record.job };
-    render(data, line);
+    selection = { ...params, job: data.record.job, line, card };
+    render(data, line, card);
   }
 
   function strip(chunks, index, path) {
@@ -290,7 +298,7 @@ const explorer = (() => {
     return code;
   }
 
-  function render(data, requestedLine) {
+  function render(data, requestedLine, card) {
     const { record: item, chunks, generation } = data;
     item.generation = generation;
     const index = chunks.findIndex((c) => c.job === item.job);
@@ -324,7 +332,8 @@ const explorer = (() => {
         "spread",
         node(
           "span",
-          fmt(data.reviewed) +
+          (card ? "Sweep · " : "") +
+            fmt(data.reviewed) +
             " / " +
             fmt(data.lines) +
             " lines reviewed · " +
@@ -385,7 +394,7 @@ const explorer = (() => {
     );
     const verdict = box(
       "verdict",
-      node("small", "Review · " + item.pass),
+      node("small", "Sweep review · " + item.pass),
       node("h2", receipt ? modelName(receipt) : "Awaiting review"),
       node(
         "div",
@@ -396,6 +405,7 @@ const explorer = (() => {
         "subtle",
       ),
     );
+    if (card) verdict.prepend(card);
     for (const [i, f] of item.findings.entries()) {
       const b = button(
         "",
@@ -444,5 +454,5 @@ const explorer = (() => {
     else if (item.findings.length) focusLine(item.findings[0].line);
   }
 
-  return { init, open, load };
+  return { init, open, load, leave };
 })();

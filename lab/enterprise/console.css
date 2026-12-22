@@ -924,6 +924,19 @@ dialog::backdrop {
 .verdict button {
   margin-top: 10px;
 }
+.source-finding {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.source-finding p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.finding-vote {
+  margin-top: 10px;
+  font-size: 13px;
+}
 .cite {
   display: block;
   text-align: left;

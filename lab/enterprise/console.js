@@ -168,6 +168,7 @@ function fileList(title, description, paths, ...actions) {
 }
 function switchView() {
   const name = location.hash.slice(1);
+  if (current === "source" && name !== "source") explorer.leave();
   current =
     Object.hasOwn(screens, name) && !(["source", "leads", "guide"].includes(name) && report?.example) ? name : "overview";
   document.querySelectorAll("main>section").forEach((s) => (s.hidden = s.id !== current));
