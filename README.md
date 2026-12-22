@@ -56,6 +56,8 @@ Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compat
 
 Bring your own local model server. In **Setup & Pi**, enter its exact model ID, loopback port and optional context window in tokens, then save and rebuild. [Automatic context management](docs/WORKER-POOL.md#context-limits-and-recovery) preserves the complete source packet. The server must accept streaming requests at `/v1/chat/completions` and report token usage. Try one assignment in **Processing** before adding workers. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac workers run under your account with model tools disabled and no filesystem sandbox.
 
+For occasional second opinions from a larger model on a local server, see [Local spot checks](docs/WORKER-POOL.md#local-spot-checks). Run `./trace spot-check` to inspect the allowance offline. One slot opens per 100 distinct regions reviewed, with a maximum of two spot checks per database per UTC day. Each request carries one claim and up to 15 lines of code.
+
 For source approved for external review, the [OpenAI CLI guide](docs/WORKER-POOL.md#optional-openai-reviews-from-the-cli) shows how to run one bounded assignment on macOS or Linux. The dashboard stays local.
 
 ![Trace dashboard showing historical Apache results](docs/trace-dashboard.png)

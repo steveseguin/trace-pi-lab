@@ -104,8 +104,11 @@ def _rows(db, plans, config, gen):
             if row["challenge"]
             else {"verdict": "unchecked"}
         )
-        if "checks" in check:
-            check = check["checks"][idx]
+        focus = check.get("focus")
+        if focus and focus["claim"] != idx:
+            check = {"verdict": "unchecked"}
+        elif "checks" in check:
+            check = check["checks"][0 if focus else idx]
         path, first, last = (
             json.loads(row["edge"])[-3:] if row["edge"] else ("", "", "")
         )
@@ -134,7 +137,7 @@ def _rows(db, plans, config, gen):
             gen,
             row["plan"],
             row["tries"],
-            row["attempt"],
+            row["attempt"] if check["verdict"] != "unchecked" else None,
             profile.get("model", ""),
             profile.get("provider", "local"),
             profile.get("effort", ""),

@@ -6,7 +6,7 @@ import json
 import socket
 import threading
 import time
-from contextlib import closing, suppress
+from contextlib import closing, contextmanager, suppress
 from dataclasses import asdict
 from datetime import UTC, datetime
 
@@ -97,13 +97,10 @@ def terminal(stream, deadline):
     raise ValueError("No complete provider event")
 
 
-def exchange(body, key, deadline, idle, metrics):
-    remaining = deadline - time.monotonic()
-    if remaining <= 0:
-        raise TimeoutError
-    with closing(
-        http.client.HTTPSConnection("api.openai.com", timeout=min(remaining, idle))
-    ) as conn:
+@contextmanager
+def bounded_connection(conn, deadline):
+    """Apply a wall-clock limit even when the peer keeps sending small chunks."""
+    with closing(conn):
         conn.connect()
         if time.monotonic() >= deadline:
             raise TimeoutError
@@ -118,30 +115,41 @@ def exchange(body, key, deadline, idle, metrics):
         timer.daemon = True
         timer.start()
         try:
-            conn.request(
-                "POST",
-                "/v1/responses",
-                body,
-                {
-                    "Authorization": "Bearer " + key,
-                    "Content-Type": "application/json",
-                    "Accept": "text/event-stream",
-                },
-            )
-            with conn.getresponse() as response:
-                metrics.update(httpResponses=1, turns=1, lastStatus=response.status)
-                if response.status != 200:
-                    retry = response.getheader("Retry-After", "")
-                    if retry.isdecimal() and len(retry) <= 9:
-                        metrics["retryAfter"] = int(retry)
-                    detail = response.read(65536).decode(errors="replace")
-                    return {
-                        "status": "failed",
-                        "error": str(response.status) + " " + detail,
-                    }
-                return terminal(response, deadline)
+            yield conn
         finally:
             timer.cancel()
+
+
+def exchange(body, key, deadline, idle, metrics):
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError
+    with bounded_connection(
+        http.client.HTTPSConnection("api.openai.com", timeout=min(remaining, idle)),
+        deadline,
+    ) as conn:
+        conn.request(
+            "POST",
+            "/v1/responses",
+            body,
+            {
+                "Authorization": "Bearer " + key,
+                "Content-Type": "application/json",
+                "Accept": "text/event-stream",
+            },
+        )
+        with conn.getresponse() as response:
+            metrics.update(httpResponses=1, turns=1, lastStatus=response.status)
+            if response.status != 200:
+                retry = response.getheader("Retry-After", "")
+                if retry.isdecimal() and len(retry) <= 9:
+                    metrics["retryAfter"] = int(retry)
+                detail = response.read(65536).decode(errors="replace")
+                return {
+                    "status": "failed",
+                    "error": str(response.status) + " " + detail,
+                }
+            return terminal(response, deadline)
 
 
 def trial(

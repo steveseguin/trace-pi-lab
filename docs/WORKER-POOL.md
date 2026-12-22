@@ -153,3 +153,49 @@ TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/direct.sqlite campai
 - The coordinator checks eligible backlog first, then runs discovery, optional `--recover-output` retries and any remaining checks. All stages share the start rate, token reservations, count, failure limit and deadline. If discovery fills the batch, the next invocation picks up unchecked flags first. Keep the check cap below the total count to leave room for discovery.
 - Inspect `batch.rounds`, `batch.checks`, `batch.stop` and `unchecked` before resuming. Each invocation gets a new budget. A missing meter stops new admissions. Resolve accounting gaps before spending more. No background schedule is installed.
 - In **Models → Second reviews**, compare the checker with later operator decisions. In **Results**, filter by the latest vote and open the evidence. Checks cannot close findings or increase coverage. The [campaign pilot](../results/harness-study/README.md#follow-up-campaign-pilot) shows why automatically hiding uncertain claims can lose real defects.
+
+## Local spot checks
+
+Use this queue when a larger model runs on a second machine and should see very little code. Keep discovery on the inexpensive worker. Run the spot checker **after** a campaign batch against the same database. Omit `--check-count` in that campaign. Full checks have separate limits and send much more context. No scheduler or hosted fallback is enabled.
+
+### Connect a server
+
+On macOS or Linux, use the port of a trusted local OpenAI-compatible server. If it runs on another computer, forward its port over SSH. This example maps port 8000 on the model host to port 18000 on the Trace machine. Replace `user@model-host` with your SSH destination. Keep the tunnel open while checking.
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18000:127.0.0.1:8000 user@model-host
+```
+
+In another terminal, list available IDs. This sends a GET to `/v1/models` with no source. If your server omits this route, copy the ID from its configuration. Each server can name its DeepSeek or GLM deployment differently.
+
+```sh
+./trace spot-check --port 18000 --list-models
+```
+
+The checker sends one non-streaming `POST /v1/chat/completions` to `127.0.0.1` with no credentials, tools, redirects or retries. Use an endpoint that runs on site and accepts requests over this connection. Check its routing and retention. Trace expects the response to echo the requested model ID, return one assistant message with `finish_reason=stop`, and supply consistent `prompt_tokens`, `completion_tokens` and `total_tokens` in `usage`. A mismatched model or incomplete answer earns no vote. A model that spends the response on hidden reasoning may need a server profile with thinking disabled.
+
+### Preview and run
+
+Set `DB` to the campaign database. The first two commands read local data only. The preview can show a candidate before a slot is available. It contains source and must stay private. The live command rechecks eligibility and sends at most one request.
+
+```sh
+DB=private/enterprise/trace.sqlite
+MODEL='replace-with-exact-server-id'
+./trace --db "$DB" spot-check
+./trace --db "$DB" spot-check --model "$MODEL" --preview
+./trace --db "$DB" spot-check --model "$MODEL" --port 18000 --live
+```
+
+| Limit | What counts |
+| --- | --- |
+| 1 per 100 reviewed regions | Each distinct source chunk in the current inventory counts once across all passes. Only metered automatic clean or flagged answers count. Prior full source checks also use this allowance. |
+| 2 per UTC day | Spot checks share a daily limit across all inventories and checker models in this database. Separate databases have separate budgets. |
+| 1 claim per request | Open P1 claims come first. A P2 needs another open P1 or P2 on the same line in a different pass. Agreement on a line helps prioritize investigation and does not prove a bug. Link reviews, manual submissions, imported reports and closed claims are excluded. |
+| 15 lines and 3,072 UTF-8 bytes | The entire serialized JSON body, including model ID and instructions, must fit. Trace trims surrounding lines inside the assigned chunk, then skips claims that still cannot fit intact with the cited line. No additional file names, neighboring files, sibling claims, operator notes or grades are attached. |
+| 512 output tokens and 90 seconds | The checker requests a short verdict and reason. The server controls its own chat template, tokenization and enforcement of the output limit. |
+
+A refused connection uses no slot. Trace records the reservation before sending source. An interruption spends the slot and the same path, file content and region will be skipped on later spot checks, even after a model change. Missing usage pauses this queue for the rest of the UTC day. Failures never trigger a wider retry. Check `stop`, `available`, `attempted` and the returned metrics before the next shift. A budgeted slot can stay unused when there are no qualifying claims.
+
+Open **Models → Second reviews** for usage and operator agreement. In **Results**, inspect the cited claim, reason, bytes and line count. The first reviewer keeps discovery credit. Only the operator can confirm or dismiss a claim. Spot checks add no coverage. Use `./trace --db "$DB" sweep audit --pass connected` for connected checks and substitute the original pass for other checks. The audit rebuilds the limited packet from pinned source.
+
+**Size comparison.** In a local replay of 47 previously flagged source assignments across six pilot databases, wide checks used 173,480 bytes and single-claim checks used 61,531 bytes (64.5% less). Both used the same Chat Completions envelope and placeholder model ID. The comparison selected the first highest-priority P1/P2 per assignment before quota and eligibility filters. It measures request size only. Test actual usage and accuracy on the deployed model with independent operator decisions.

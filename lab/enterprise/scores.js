@@ -29,7 +29,7 @@ function scorecard() {
   }
   const kinds = ["Claims", "Controls", "Cost & speed", "Tokens", "Reliability", "Context limits"];
   const local = !report.sharing || ["workspace", "workers"].includes($("score-source").value);
-  if (local && report.workerScorecard?.some(m => m.checks)) kinds.push("Second reviews");
+  if (local && (report.spotCheck || report.workerScorecard?.some(m => m.checks))) kinds.push("Second reviews");
   if (!kinds.includes(scoreView)) scoreView = "Claims";
   const tabs = box(
     "flex score-tabs",
@@ -177,7 +177,25 @@ function scorecard() {
   );
   for (const cell of results.querySelectorAll("td:not(:first-child)"))
     cell.dataset.label = head[cell.cellIndex - 1];
-  set("scores", tabs, results, para(help));
+  const parts = [tabs];
+  if (scoreView === "Second reviews" && report.spotCheck) {
+    const q = report.spotCheck;
+    parts.push(box(
+      q.unmeteredToday ? "notice warn" : "notice",
+      node("b", "Local spot checks · " + (q.unmeteredToday ? "Paused until midnight UTC due to missing usage" :
+        q.today >= q.dailyLimit ? "Daily limit reached" :
+        q.available ? fmt(q.available) + (q.available === 1 ? " slot available" : " slots available") :
+        fmt((q.sourceChecks + 1) * q.regionsPerCheck - q.reviewedRegions) + " more regions needed")),
+      para("Regions reviewed on this inventory · " + fmt(q.reviewedRegions) +
+        "  /  Source checks · " + fmt(q.sourceChecks) + "  /  Spot checks today (UTC) · " + fmt(q.today) + " of " + q.dailyLimit),
+      para("One slot per " + q.regionsPerCheck + " distinct regions. Only open P1 claims or P2 claims flagged on the same line by multiple passes qualify. Preview the queue before sending a single claim (up to " +
+        fmt(q.maxRequestBytes) + " bytes)."),
+      node("code", "./trace spot-check"),
+    ));
+  }
+  if (rows.length) parts.push(results, para(help));
+  else parts.push(para("No second reviews recorded in this workspace yet."));
+  set("scores", ...parts);
 }
 
 function renderArchive() {

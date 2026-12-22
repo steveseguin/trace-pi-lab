@@ -56,6 +56,10 @@ def apply(conn, op, config=None, **values):
         from . import triage
 
         return triage.apply(conn, **values)
+    if op == "spot-check":
+        from . import spot
+
+        return spot.apply(conn, **values)
     if op == "campaign":
         from . import campaign
 
@@ -143,7 +147,7 @@ def main():
     )
     demo.add_argument("--port", type=int, default=8732)
     onsite.configure(sub)
-    from . import campaign, contracts, guide, lead_cli, sweep, triage
+    from . import campaign, contracts, guide, lead_cli, spot, sweep, triage
 
     lead_cli.configure(sub)
     guide.configure(sub)
@@ -153,6 +157,7 @@ def main():
     contracts.configure(sub)
     triage.configure(sub)
     campaign.configure(sub)
+    spot.configure(sub)
     sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):

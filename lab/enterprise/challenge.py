@@ -18,7 +18,8 @@ def tasks(db, plan, count, retry):
           left join sweep_checks c on c.plan=j.plan and c.job=j.job and c.attempt=(
               select max(attempt) from sweep_checks where plan=j.plan and job=j.job)
           where j.plan=? and j.state='bug' and (c.job is null or
-              (? and json_extract(c.result,'$.verdict') in ('incomplete','interrupted')))
+              (? and json_type(c.result,'$.focus') is null
+                and json_extract(c.result,'$.verdict') in ('incomplete','interrupted')))
           order by checks,j.job limit ?""",
         (plan, retry, count),
     ).fetchall()
@@ -124,11 +125,14 @@ def render(db, gen, job):
 
 
 def validate(reply, job):
+    return validate_votes(reply, len(json.loads(job["claims"])["findings"]))
+
+
+def validate_votes(reply, count):
     invalid = {"verdict": "incomplete"}
     if not isinstance(reply, dict) or not isinstance(reply.get("checks"), list):
         return invalid
-    claims = json.loads(job["claims"])["findings"]
-    if len(reply["checks"]) != len(claims):
+    if not count or len(reply["checks"]) != count:
         return invalid
     checks = []
     for check in reply["checks"]:
@@ -177,8 +181,14 @@ def audit(db, gen, plan):
          join sweep_results r on r.plan=j.plan and r.job=j.job and r.attempt=j.tries where j.plan=?""",
         (plan,),
     ):
-        require(j["prompt"] == digest(render(db, gen, j)), "challenge prompt mismatch")
         result = json.loads(j["audit_result"])
+        if "focus" in result:
+            from . import spot
+
+            spot.audit(db, gen, j, result)
+            count += 1
+            continue
+        require(j["prompt"] == digest(render(db, gen, j)), "challenge prompt mismatch")
         if result["verdict"] in ("bug", "uncertain", "clean"):
             require(
                 result.get("metered")

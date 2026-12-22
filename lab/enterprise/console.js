@@ -918,7 +918,11 @@ function inspect(item) {
     for (const attempt of item.checks) {
       const review = attempt.checks[i];
       if (review)
-        parts.push(para("Reviewer check · " + modelName(attempt) + " · " + review.verdict + " · " + review.reason));
+        parts.push(para(
+          (attempt.focus
+            ? "Local spot check · " + fmt(attempt.focus.bytes) + " bytes · " + fmt(attempt.focus.lines) + " lines · "
+            : "Reviewer check · ") + modelName(attempt) + " · " + review.verdict + " · " + review.reason,
+        ));
     }
     if (!report.example) parts.push(decisionEditor(item, i));
   }
@@ -938,37 +942,28 @@ function inspect(item) {
     parts.push(details);
   }
   if (item.attempts.length) {
-    parts.push(
-      node("h3", "Review attempts"),
-      table(
-        [
-          "Stage",
-          "Model",
-          "Status",
-          "Verdict",
-          "Tokens",
-          "Output",
-          "Seconds",
-          "Est. USD",
-          "Limit hits",
-          "Compactions",
-        ],
-        [...item.attempts.map((x) => ["Review", x]), ...item.checks.map((x) => ["Check", x])].map(
-          ([stage, a]) => [
-            stage + " " + a.attempt,
-            modelName(a),
-            a.status,
-            a.verdict,
-            a.metered ? fmt(a.tokens) : "Unmetered",
-            fmt(a.outputTokens),
-            fmt(a.seconds),
-            money(a.estimatedUsd),
-            fmt(a.contextLimitHits),
-            fmt(a.compactions),
-          ],
-        ),
-      ),
+    const headings = ["Attempt", "Verdict", "Tokens", "Seconds", "Est. USD", "Context"];
+    const rows = [
+      ...item.attempts.map((x) => ["Review", x]),
+      ...item.checks.map((x) => [x.focus ? "Spot check" : "Check", x]),
+    ];
+    const pair = (label, sub) => box("", node("div", label), node("div", sub, "subtle"));
+    const attempts = table(
+      headings,
+      rows.map(([stage, a]) => [
+        pair(stage + " " + a.attempt, modelName(a)),
+        a.status === a.verdict ? a.verdict : pair(a.verdict, a.status),
+        a.outputTokens == null ? (a.metered ? fmt(a.tokens) : "Unmetered") : pair(fmt(a.tokens), fmt(a.outputTokens) + " output"),
+        fmt(a.seconds),
+        money(a.estimatedUsd),
+        a.contextLimitHits == null && a.compactions == null ? "—" :
+          pair(fmt(a.contextLimitHits) + " limit hits", fmt(a.compactions) + " compactions"),
+      ]),
     );
+    attempts.classList.add("attempts");
+    for (const cell of attempts.querySelectorAll("td:not(:first-child)"))
+      cell.dataset.label = headings[cell.cellIndex];
+    parts.push(node("h3", "Review attempts"), attempts);
   }
   for (const a of [...item.attempts, ...item.checks]) {
     if (a.contextLimitHits || a.compactions || a.status === "length") {

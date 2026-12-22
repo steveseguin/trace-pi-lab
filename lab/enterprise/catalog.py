@@ -181,7 +181,9 @@ def connect(db):
 
 def validate_local_model(model):
     require(
-        isinstance(model, str) and re.fullmatch(r"[\w./][\w./:@+-]{0,199}", model),
+        isinstance(model, str)
+        and "://" not in model
+        and re.fullmatch(r"[\w./][\w./:@+-]{0,199}", model),
         "Set the exact local model ID in Setup & Pi or with --model before live review.",
     )
 

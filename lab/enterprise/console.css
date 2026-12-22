@@ -1051,11 +1051,20 @@ dialog::backdrop {
   margin: 16px 0;
 }
 
+.attempts td:first-child, .attempts td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.attempts .subtle {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+}
 @media (max-width: 650px) {
-  #scores table, #scores tbody, #scores tr {
+  :is(#scores, .attempts) table, :is(#scores, .attempts) tbody, :is(#scores, .attempts) tr {
     display: block;
   }
-  #scores thead {
+  :is(#scores, .attempts) thead {
     width: 1px;
     left: 0;
     position: absolute;
@@ -1063,21 +1072,21 @@ dialog::backdrop {
     height: 1px;
     overflow: hidden;
   }
-  #scores td {
+  :is(#scores, .attempts) td {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     padding: 7px 0;
     text-align: right;
   }
-  #scores td:first-child {
+  :is(#scores, .attempts) td:first-child {
     text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
     padding-top: 16px;
     border-bottom: 1px solid var(--line);
   }
-  #scores td[data-label]::before {
+  :is(#scores, .attempts) td[data-label]::before {
     content: attr(data-label);
     color: var(--muted);
   }

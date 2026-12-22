@@ -4,6 +4,7 @@ import json
 import sqlite3
 import threading
 from contextlib import closing, contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 from flask import Blueprint, abort, request, send_from_directory
@@ -60,7 +61,7 @@ def pages(db, *, example=False):
         # Cache unchanged results, including across polls from multiple tabs.
         # A WAL write, checkpoint or database replacement invalidates the entry.
         with lock:
-            stamps = []
+            stamps = [datetime.now(UTC).date()]
             shared = [] if example else score_exchange.files()
             for file in (Path(db), Path(str(db) + "-wal"), *shared):
                 try:

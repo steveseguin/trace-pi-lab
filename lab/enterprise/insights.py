@@ -410,7 +410,8 @@ def _usage(conn, plans, tables, profile):
             # disposition. No check can label its own claim or change coverage.
             disposition = (
                 """(select d.status from finding_decisions d
-                where d.plan=r.plan and d.job=r.job and d.attempt=j.tries and d.claim=c.key
+                where d.plan=r.plan and d.job=r.job and d.attempt=j.tries
+                  and d.claim=coalesce(json_extract(r.result,'$.focus.claim'),c.key)
                 order by d.version desc limit 1)"""
                 if "finding_decisions" in tables
                 else "null"
@@ -550,6 +551,10 @@ def snapshot(conn, generation=None):
         }
         if not gen:
             return result
+        if {"sweep_checks", "sweep_jobs", "sweep_results"} <= tables:
+            from . import spot
+
+            result["spotCheck"] = spot.quota(conn, gen)
         builds = conn.execute(
             """select id, manifest, metrics, id in (?,?)
             or id in (select id from builds order by rowid desc limit 10) as recent from builds
@@ -703,10 +708,18 @@ def _record(conn, tables, config, queue, job):
             key,
         ):
             value = json.loads(encoded)
+            votes = value.get("checks", [])
+            focus = value.get("focus")
+            if focus and votes:
+                votes = [
+                    votes[0] if i == focus["claim"] else None
+                    for i in range(len(latest["findings"]))
+                ]
             checks.append(
                 {
                     **_attempt(number, value, value.get("checker", profile)),
-                    "checks": value.get("checks", []),
+                    "checks": votes,
+                    "focus": focus,
                 }
             )
     if queue["scope"] == "links":
@@ -802,7 +815,10 @@ def records(
             params.append(search)
         if kind == "unchecked" and "sweep_checks" in tables:
             conditions.append(
-                "not exists(select 1 from sweep_checks c where c.plan=j.plan and c.job=j.job)"
+                """not exists(select 1 from sweep_checks c where c.plan=j.plan and c.job=j.job
+                   and (json_type(c.result,'$.focus') is null or
+                     (select json_array_length(r.result,'$.findings') from sweep_results r
+                       where r.plan=j.plan and r.job=j.job and r.attempt=j.tries)=1))"""
             )
         signal = signals.get(kind)
         if signal or by.endswith("-check"):
@@ -831,7 +847,8 @@ def records(
                         (gen,),
                     ).fetchone()
                     match.append("""coalesce(json_extract(r.result,'$.checker.model'),?)=?
-                        and coalesce(json_extract(r.result,'$.checker.effort'),?,'')=?""")
+                        and coalesce(case when json_type(r.result,'$.checker') is null then ?
+                        else json_extract(r.result,'$.checker.effort') end,'')=?""")
                     params.extend((base[0], checker, base[1], effort))
                 conditions.append(
                     f"""exists(select 1 from sweep_checks r {votes} where {" and ".join(match)})"""
