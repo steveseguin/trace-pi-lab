@@ -176,12 +176,13 @@ def report(
     batch=None,
     sample=0,
     seed="pilot",
+    legacy_sample=False,
     kind="all",
     search="",
     offset=0,
     full=False,
 ):
-    data = leads.load(db, batch, sample, seed)
+    data = leads.load(db, batch, sample, seed, legacy_sample=legacy_sample)
     items = data.pop("items")
     grades = {
         k: json.loads(v)

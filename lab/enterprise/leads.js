@@ -197,6 +197,7 @@ const leadLab = (() => {
       "lead-overview",
       chip(fmt(c.rows || 0) + " rows"),
       chip(fmt(r.unique) + " cases"),
+      ...(r.selection ? [chip("Sample v" + r.selection.version + " · " + r.selection.id.slice(0, 12))] : []),
       chip(fmt(c.ready || 0) + " mapped", "good"),
       chip(fmt(c.unmapped || 0) + " unmapped", c.unmapped ? "attention" : ""),
       chip(fmt(c.confirmed || 0) + " confirmed", "good"),

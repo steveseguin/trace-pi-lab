@@ -193,13 +193,31 @@ Inspect the queue, assigned target, verdict, elapsed time and metering. A failed
 
 ## 6. Resume, update and troubleshoot
 
-- **Next session.** From the same directory run `./trace serve --direct` for Direct or `./trace serve` for Pi. The dashboard reopens existing data. Repeat the campaign command to admit more pending work. Never copy site data or reports to the development repository.
-- **New code.** Stop active work. Use `./trace prepare /work/apps --all-source --contracts --config private/site-next.json` with the same repository and model options as before. Restore any approved exclusions, deployment facts and profile changes. Review the new file. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence.
+- **Next session.** From the same directory run `./trace serve --direct` for Direct or `./trace serve` for Pi. Both load `private/site.json`. If you used a different inventory, supply its path on every restart, for example `./trace serve --direct --config private/site-next.json`. Check the revisions in Setup before rebuilding. The dashboard reopens existing data. Repeat the campaign command to admit more pending work. Never copy site data or reports to the development repository.
+- **New code.** Stop active work. Use `./trace prepare /work/apps --all-source --contracts --config private/site-next.json` with the same repository and model options as before. Restore any approved exclusions, deployment facts and profile changes. Review the new file. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence. For the Linux user service, follow the restart procedure below.
 - **New Trace build.** Stop workers and the server. Retain the original installation and its complete private directory for replay. Install in a fresh directory. Review the inventory and reindex into a fresh database, especially after an analyzer change. Keep databases, prompts, exports and logs within the approved environment.
 - **Adding the application guide to an existing checkout.** Rerun `./install.sh` or `./install.sh --manual` to install the TypeScript parser, then restart Trace. For an existing compatible database, open **Guide → Build index offline** or run `./trace docs build`. This reads the stored snapshot and makes no provider calls. [Check the guide and export Markdown](DASHBOARD.md#review-the-application-guide).
 - **Dashboard reports a missing Python module.** Rerun `./install.sh` (or `./install.sh --manual` for manual review). Earlier installers could count a dependency from another Python environment as installed. Setup now ignores inherited `PYTHONHOME` and `PYTHONPATH` and checks that Flask loads from the virtual environment. This repair keeps your private database.
 - **Setup finds no checkouts.** Check the parent directory, child names, committed files, selected repositories and Git availability. A non-Git source export needs explicit hashes in the inventory.
 - **Pi loopback test fails.** Check Node and loopback access. On Linux also check `/usr/bin/node --version`, Bubblewrap availability and user namespace policy. Use manual mode if isolation is unavailable. An administrator can help with machine policy.
 - **No results.** Check the selected database, current generation and whether you started a live batch. Planning, a manual pilot, the demo and the legacy TrainTicket queue are separate activities.
+
+### Restart the service on a new snapshot
+
+The user service always opens `private/site.json`. After a review finishes, stop the service, prepare and inspect `private/site-next.json` as above, then run the following from the installation directory. Keep a distinct backup of the previous inventory. The commands replace the default inventory only after the new snapshot indexes successfully.
+
+```sh
+(
+  set -eu
+  systemctl --user stop trace-dashboard.service
+  cp -p private/site.json "private/site-$(date -u +%Y%m%dT%H%M%SZ).json"
+  ./trace refresh --config private/site-next.json
+  mv private/site-next.json private/site.json
+  ./trace campaign
+  systemctl --user start trace-dashboard.service
+)
+```
+
+Verify the displayed revisions and run **Audit coverage**. If a step fails, leave the service stopped until the inventory and active generation agree. A restart with an older default inventory can lead to rebuilding the previous revision.
 
 See [dashboard controls](DASHBOARD.md), [workflows and CLI reference](WORK-COMPUTER.md), [worker limits and cost controls](WORKER-POOL.md) and the [enterprise transfer criteria](ENTERPRISE-TRANSFER.md). Independent enterprise qualification remains inconclusive.

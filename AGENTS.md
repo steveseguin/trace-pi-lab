@@ -82,13 +82,13 @@ BATCH="PASTE_PREVIEW_BATCH_ID"
 ./trace leads status --batch "$BATCH" --export private/cases.json
 ```
 
-Use `./trace leads show CASE_ID --batch "$BATCH"` with an `items[].id` from status. For a 3,000-row backlog, begin with a stable sample. Use the same sample and seed in each arm. With an exact configured local model, preview the remaining calls without inference.
+Use `./trace leads show CASE_ID --batch "$BATCH"` with an `items[].id` from status. For a 3,000-row backlog, begin with a stable sample. Use the same sample size and seed in each arm. Check that the full `selection.id` matches across arms and explicitly match the output cap. Use `--legacy-sample` on both status and run only to reproduce v1 selections. With an exact configured local model, preview the remaining calls without inference.
 
 ```sh
 ./trace leads run --batch "$BATCH" --direct --mode blind --sample 25 --seed pilot
 ```
 
-Blind discovery hides the report. Verify shows the allegation. Challenge tries to refute it. Only a bounded live run sends source for review. Confirm the exact destination and budget with the operator's instructions. Use [the comparison procedure](docs/FINDINGS.md#run-a-controlled-comparison) for two profiles and [local model setup](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) for the eight generated controls. Record independent evidence and a shared cause ID for duplicates. Compare confirmed causes, false alarms, unknowns, tokens, failed calls and elapsed time separately.
+Blind discovery hides the report. Verify shows the allegation. Challenge tries to refute it. Only a bounded live run sends source for review. A failed call stays incomplete. Only actual disagreement or an uncertain verification qualifies for `--mode challenge --disputed`. Confirm the exact destination and budget with the operator's instructions. Use [the comparison procedure](docs/FINDINGS.md#run-a-controlled-comparison) for two profiles and [local model setup](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) for the eight generated controls. Record independent evidence and a shared cause ID for duplicates. Compare confirmed causes, false alarms, unknowns, tokens, failed calls and elapsed time separately.
 
 ## Integration boundary
 

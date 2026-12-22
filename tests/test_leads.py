@@ -102,6 +102,86 @@ class LeadsTest(unittest.TestCase):
         self.assertFalse(run("--expect-batch", batch)["existing"])
         self.assertTrue(run("--expect-batch", batch)["existing"])
 
+    def test_same_seed_pairs_the_same_report_across_evidence_settings(self):
+        rows = [dict(ROW, id=str(n), description=f"Claim {n}") for n in range(100)]
+        self.add(*rows)
+        before = leads.load(self.db, sample=25)
+        context = dict(
+            self.cfg,
+            facts=[
+                {
+                    "kind": "terminology",
+                    "path": "stock/stock.js",
+                    "line": 1,
+                    "minutes": 1,
+                    "statement": "Stock uses kilograms.",
+                }
+            ],
+            factEvidence=1,
+        )
+        catalog.refresh(self.db, ROOT, context)
+        self.add(*reversed(rows))
+        after = leads.load(self.db, sample=25)
+        self.assertNotEqual(before["scope"], after["scope"])
+        self.assertNotEqual(before["batch"], after["batch"])
+        self.assertEqual(
+            [i["claim"] for i in before["items"]], [i["claim"] for i in after["items"]]
+        )
+        self.assertFalse(
+            {i["id"] for i in before["items"]} & {i["id"] for i in after["items"]}
+        )
+        self.assertEqual(before["selection"], after["selection"])
+        self.assertEqual(
+            before["selection"], replay.run(self.db, sample=25)["selection"]
+        )
+        all_cases = leads.load(self.db)["items"]
+        historic = sorted(all_cases, key=lambda i: digest(["pilot", i["id"]]))[:25]
+        old = lead_report.report(self.db, sample=25, legacy_sample=True)
+        self.assertEqual([i["id"] for i in historic], [i["id"] for i in old["items"]])
+        self.assertEqual(
+            old["selection"],
+            replay.run(self.db, sample=25, legacy_sample=True)["selection"],
+        )
+
+    def test_failed_verification_does_not_trigger_paid_dispute(self):
+        self.add()
+
+        def capped(*args, **kwargs):
+            return {
+                "tokens": 100,
+                "httpResponses": 1,
+                "turns": 1,
+                "status": "length",
+            }, None
+
+        options = {"mode": "verify", "live": True}
+        replay.run(self.db, configs=self.arms[1:], trial=self.trial, **options)
+        replay.run(self.db, configs=self.arms[:1], trial=capped, **options)
+        counts = lead_report.report(self.db)["counts"]
+        self.assertEqual(counts.get("disputed", 0), 0)
+        self.assertEqual(counts["incomplete"], 1)
+        self.assertEqual(
+            replay.run(self.db, mode="challenge", disputed=True)["targets"], 0
+        )
+        replay.run(
+            self.db, configs=self.arms[:1], trial=self.trial, retry=True, **options
+        )
+        self.assertEqual(
+            replay.run(self.db, mode="challenge", disputed=True)["targets"], 1
+        )
+
+    def test_valid_uncertainty_still_qualifies_for_challenge(self):
+        self.add()
+
+        def unresolved(*args, **kwargs):
+            return {"tokens": 100, "httpResponses": 1, "turns": 1, "status": "ok"}, {
+                "verdict": "uncertain",
+                "checks": [{"verdict": "uncertain", "reason": "Unknown deployment"}],
+            }
+
+        replay.run(self.db, mode="verify", live=True, trial=unresolved)
+        self.assertEqual(replay.run(self.db, mode="challenge", disputed=True)["targets"], 1)
+
     def test_large_repeated_report_and_sample(self):
         rows = [
             dict(ROW, id=str(n), description=f"Case {n % 2000}") for n in range(3000)
@@ -183,6 +263,7 @@ class LeadsTest(unittest.TestCase):
                 "a.md",
                 "| File | Line | Title |\n|---|---|---|\n| stock.js | 3 | units |",
             ),
+            ("blank.tsv", "file\tline\tdescription\tmodel\nstock.js\t3\tunits\t\n"),
             ("a.tsv", "file\tline\tdescription\nstock.js\t3\tunits"),
             ("a.csv", 'path,title\n"stock/stock.js:3","units, grams"'),
             ("a.sarif", json.dumps(sarif)),

@@ -80,6 +80,18 @@ jobs:
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8732/settings | python -c 'import json,sys; p=json.load(sys.stdin); assert p["preferDirect"] and not p["model"]'
           test "$(ss -ltnH 'sport = :8732' | awk '{print $4}')" = 127.0.0.1:8732
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.invalid' http://127.0.0.1:8732/)" = 403
+          # Exercise the documented snapshot change, including the next restart.
+          systemctl --user stop trace-dashboard.service
+          echo '// revision two' >> "$RUNNER_TEMP/shipping/Dispatch.java"
+          git -C "$RUNNER_TEMP/shipping" -c user.name=Trace -c user.email=fixture@example.invalid commit -qam update
+          ./trace prepare "$RUNNER_TEMP/shipping" --config private/site-next.json
+          cp -p private/site.json "private/site-$(date -u +%Y%m%dT%H%M%SZ).json"
+          ./trace refresh --config private/site-next.json > "$RUNNER_TEMP/refresh.json"
+          mv private/site-next.json private/site.json
+          ./trace campaign
+          systemctl --user start trace-dashboard.service
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8732/settings > "$RUNNER_TEMP/current.json"
+          python -c 'import json,sys; a,b=[json.load(open(p)) for p in sys.argv[1:]]; assert a["generation"] == b["generation"]' "$RUNNER_TEMP/refresh.json" "$RUNNER_TEMP/current.json"
       - uses: actions/upload-artifact@v4
         with:
           name: trace-kit-${{ matrix.runner }}

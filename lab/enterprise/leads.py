@@ -60,8 +60,9 @@ def parse(name, text):
         isinstance(text, str) and 0 < len(text.encode("utf-8")) <= LIMIT,
         "Use a nonempty UTF-8 report up to 24 MB.",
     )
-    text = text.lstrip("\ufeff").strip()
     ext = name.lower().split(".")[-1]
+    # Trailing tabs in a TSV are fields, even when the last value is empty.
+    text = text.lstrip("\ufeff").strip("\r\n" if ext == "tsv" else None)
     try:
         if ext in ("jsonl", "ndjson"):
             rows = [json.loads(line) for line in text.splitlines() if line.strip()]
@@ -324,7 +325,13 @@ def task(item, mode):
     return digest([mode, item["id"], 1])
 
 
-def load(db, batch=None, sample=0, seed="pilot"):
+def sample_key(item):
+    # Keep evidence settings out of paired draws. Storage and review receipts
+    # still use the full scoped case ID so labels never cross inventories.
+    return [item["path"], item["first"], item["last"], item["claim"]]
+
+
+def load(db, batch=None, sample=0, seed="pilot", *, legacy_sample=False):
     require(
         type(sample) is int
         and 0 <= sample <= 20000
@@ -342,7 +349,14 @@ def load(db, batch=None, sample=0, seed="pilot"):
         )
     ]
     if not batches and not batch:
-        return dict(batches=[], items=[], scope=scope, generation=gen, batch=None)
+        return {
+            "batches": [],
+            "items": [],
+            "scope": scope,
+            "generation": gen,
+            "batch": None,
+            "selection": None,
+        }
     batch = batch or batches[0]["id"]
     row = db.execute(
         "select items from lead_batches where id=? and scope=?", (batch, scope)
@@ -356,8 +370,35 @@ def load(db, batch=None, sample=0, seed="pilot"):
             item["blind"] = digest(
                 [scope, item["path"], item["region"], sweep.PASS_VERSION, "blind"]
             )
+    selection = None
     if sample:
-        items = sorted(
-            (i for i in items if "blind" in i), key=lambda i: digest([seed, i["id"]])
-        )[:sample]
-    return dict(batches=batches, items=items, scope=scope, generation=gen, batch=batch)
+
+        def rank(item):
+            key = item["id"] if legacy_sample else sample_key(item)
+            return digest([seed, key])
+
+        items = sorted((i for i in items if "blind" in i), key=rank)[:sample]
+        # Compare like-for-like even when the two inputs have different rows
+        # or a stale line drops a member of one arm from the eligible pool.
+        selection = {
+            "version": 1 if legacy_sample else 2,
+            "requested": sample,
+            "seed": seed,
+            "id": digest(
+                [
+                    [
+                        manifest["repos"][i["path"].split("/", 1)[0]]["revision"],
+                        sample_key(i),
+                    ]
+                    for i in items
+                ]
+            ),
+        }
+    return {
+        "batches": batches,
+        "items": items,
+        "scope": scope,
+        "generation": gen,
+        "batch": batch,
+        "selection": selection,
+    }

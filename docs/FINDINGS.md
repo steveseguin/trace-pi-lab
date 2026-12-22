@@ -66,6 +66,10 @@ For A/B testing, copy the indexed inventory twice and change only the model prof
   --live --count 200 --workers 2 --seconds 1800 --tokens 500000 --starts-per-minute 10
 ```
 
+**Pair samples across project context.** Sample v2 orders mapped cases by seed, repository path, lines and normalized allegation. Adding operator context or switching model profiles leaves the draw unchanged when the same cases still map. Each context retains its own labels and results. Compare `selection.id` in `leads status` or the run preview across databases before spending tokens. The dashboard shows its first 12 characters for a sample. The full ID covers the ordered cases and their pinned revisions. If it differs, reconcile the report, pins and unmapped cases. Use the same worker and explicit output cap for both arms.
+
+Version 2 changes which cases a previous seed selects. To replay a v1 run, add `--legacy-sample` to both `leads status` and `leads run` with the original sample size, seed and inventory. The browser uses v2. Full reports are unaffected.
+
 Profiles alternate per task under one shared budget. The count caps new requests across all profiles. Run again with the same selection to continue pending work. Keep the default seed `pilot` to see the same sample in the browser. For a separate evaluation, use a held-out report or repository. Changing the seed alone can overlap an earlier draw.
 
 For a lower-cost second stage, verify the same sample and send only conflicting or uncertain verifications to a wider check. Choose the challenger based on independently graded results.

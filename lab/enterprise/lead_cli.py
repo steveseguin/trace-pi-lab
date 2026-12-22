@@ -89,6 +89,11 @@ def configure(sub):
             help="stable sample of mapped unique cases, 0 for all",
         )
         p.add_argument("--seed", default="pilot")
+        p.add_argument(
+            "--legacy-sample",
+            action="store_true",
+            help="reproduce a v1 sample from before context-independent sampling",
+        )
 
 
 def apply(db, action, **kwargs):

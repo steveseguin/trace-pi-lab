@@ -762,12 +762,11 @@ function configView() {
   $("contracts").checked = c.contracts;
   if (!$("local-worker").dataset.initialized) {
     $("local-worker").dataset.initialized = "1";
-    if (!c.available) $("local-worker").value = "direct";
+    if (c.preferDirect || !c.available) $("local-worker").value = "direct";
     try {
-      const saved = sessionStorage.getItem("trace-local-worker");
+      const saved = sessionStorage.getItem("trace-local-worker:" + c.inventory);
       if (["pi", "direct"].includes(saved)) $("local-worker").value = saved;
     } catch {}
-    if (c.preferDirect) $("local-worker").value = "direct";
   }
   for (const name of ["model", "port", "context-window", "contracts", "local-worker", "list-models"])
     $(name).disabled = c.provider !== "local";
@@ -1295,7 +1294,7 @@ function init() {
     if (event.target === $("port")) set("local-models");
     if (event.target === $("local-worker")) {
       try {
-        sessionStorage.setItem("trace-local-worker", $("local-worker").value);
+        sessionStorage.setItem("trace-local-worker:" + profile.inventory, $("local-worker").value);
       } catch {}
     }
     destination();

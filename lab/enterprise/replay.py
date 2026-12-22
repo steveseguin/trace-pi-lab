@@ -129,7 +129,8 @@ def escalations(db, scope):
             """with latest as (
        select task,profile,max(attempt),json_extract(result,'$.verdict') v
        from lead_calls where scope=? and mode='verify' group by task,profile)
-       select task from latest group by task having count(distinct v)>1 or max(v='uncertain')""",
+       select task from latest where v in ('clean','bug','uncertain')
+       group by task having count(distinct v)>1 or max(v='uncertain')""",
             (scope,),
         )
     }
@@ -168,6 +169,7 @@ def run(
     mode="blind",
     sample=0,
     seed="pilot",
+    legacy_sample=False,
     configs=None,
     live=False,
     hosted=False,
@@ -203,7 +205,7 @@ def run(
         require(trial is None, "Choose one replay worker.")
         trial = direct.trial
     worker = "direct" if direct_worker else "pi"
-    cohort = leads.load(db, batch, sample, seed)
+    cohort = leads.load(db, batch, sample, seed, legacy_sample=legacy_sample)
     scope = cohort["scope"]
     require(cohort["batch"], "Import a report first.")
     pipeline = Replay(scope, profiles, mode)
@@ -243,6 +245,7 @@ def run(
             queue.append(job)
     details = {
         "batch": cohort["batch"],
+        "selection": cohort["selection"],
         "mode": mode,
         "profiles": profiles,
         "worker": worker,
