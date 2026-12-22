@@ -66,6 +66,9 @@ def check_guides(kit):
 
 def check(kit):
     check_guides(kit)
+    license_file = Path(__file__).resolve().parents[1] / "LICENSE"
+    if (kit / "LICENSE").read_bytes() != license_file.read_bytes():
+        raise ValueError("The kit license differs from the source checkout.")
     if not BROWSER and not CHROME:
         raise RuntimeError(
             "Install Chrome or use TRACE_TEST_BROWSER=chromium with Playwright."

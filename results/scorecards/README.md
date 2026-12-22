@@ -4,6 +4,8 @@ Each JSON file here represents one Trace workspace. Trace reads these files when
 
 ## Contribute a result
 
+This directory is public. For a private comparison use **Download scores** and **Import scores** over an approved transfer channel. Do not commit internal model IDs or measurements without permission to publish them.
+
 1. Pull the latest code and use the original review database. Run `./trace --db path/to/review.sqlite scores` to inspect its automatic six-queue reviews, checks and operator decisions. Anonymous manual answers and targeted investigations have separate ledgers.
 2. Choose **Models → Share scores → Inspect shared JSON**. Check the model IDs and aggregate measurements for anything private. **Save to checkout** creates or updates one file in this directory. The equivalent CLI command is `./trace --db path/to/review.sqlite scores --publish`.
 3. Run `./trace scores --check`. Review the file path printed in step 2. Commit and push just that JSON file when authorized. There is no background Git write or network upload.

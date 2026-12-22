@@ -6,7 +6,7 @@ Trace reviews committed source across one or more Git repositories. You can try 
 
 ## 1. Pick a machine and get Trace
 
-Run `uname -sm`, `git --version` and `python3.12 --version`. Use Python 3.12 with venv. Trace creates its own virtual environment. You do not need to activate it. Keep the installation in a private directory outside the projects you will review.
+Run `uname -sm`, `git --version` and `python3.12 --version`. Use Python 3.12 with venv. Trace creates its own virtual environment. You do not need to activate it. Keep the installation in a private directory outside the projects you will review. The Trace repository is public. Keep inventories, review databases, credentials and exports out of Git. For a source checkout, use a real Git clone so the installer links are preserved.
 
 For an offline kit, run `python3.12 -c 'import platform; print(platform.machine())'`. This should match the architecture in `uname -sm`. An Apple silicon Mac can have an Intel Python installed alongside a native one. Put the native Python first on PATH before continuing.
 
@@ -32,7 +32,7 @@ Use the same PATH when starting `./trace serve`. **Setup & Pi → Pi runtime** s
 
 Choose **one** installation route.
 
-### A. From the private GitHub repository
+### A. From GitHub
 
 Use this route when you have approved access to GitHub and the Python package registry. Pi setup also uses npm to install Pi 1.10.0 when needed. A Mac clone installs Pi inside the project. Linux can reuse the expected Pi and fd in your home directory. Trace uses a temporary npm cache for installation, so you can leave the permissions on an existing `~/.npm` alone. Allow space for the download and unpacked runtime at the same time. Check `df -h . "${TMPDIR:-/tmp}"` if installation reports `ENOSPC`.
 
@@ -44,7 +44,7 @@ cd trace-pi-lab
 
 ### B. From an offline kit
 
-Already inside an extracted kit? Skip to step 2. Otherwise, get the uploaded `.tar.gz` and matching `.tar.gz.sha256` for your system from the [private releases page](https://github.com/steveseguin/trace-pi-lab/releases/latest). Look for `macos-arm64`, `macos-x86_64` or `linux-x86_64`. If your platform is absent, use route A. GitHub's automatically generated source archives lack the runtime. Keep exactly one pair in an empty directory. Compare the checksum against the approved transfer record.
+Already inside an extracted kit? Skip to step 2. Otherwise, get the uploaded `.tar.gz` and matching `.tar.gz.sha256` for your system from the [releases page](https://github.com/steveseguin/trace-pi-lab/releases/latest). Look for `macos-arm64`, `macos-x86_64` or `linux-x86_64`. If your platform is absent, use route A. GitHub's automatically generated source archives lack the runtime. Keep exactly one pair in an empty directory. Compare the checksum against the approved transfer record.
 
 ```sh
 umask 077

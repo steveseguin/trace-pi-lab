@@ -19,8 +19,16 @@ train-ticket-with-test-suites/
 artifacts/
 
 # Private provider configuration
-/.secret
-/.secrets
+.secret
+.secrets
+.secrets.*
+.env.*
+*.p12
+*.pfx
+.npmrc
+.netrc
+!*.env.example
+!.secrets.example
 /agent.md
 
 # Local Pi and fd runtime installed by the source bootstrap

@@ -396,7 +396,7 @@ async function shareScores() {
     ),
     snapshotPreview(doc),
     para(
-      "Download a file for another installation or save it in this checkout for Git. Saving here sends nothing over the network.",
+      "Use Download scores for a private transfer. Save to checkout writes a local file. Pushing that file to the public repository shares model IDs and measurements with everyone.",
     ),
     box(
       "flex",
@@ -407,7 +407,7 @@ async function shareScores() {
           "Saved to checkout",
           node("code", "results/scorecards/" + doc.source + ".json"),
           para(
-            "Review and commit this file in Git to share it. Other checkouts will read the new revision after they pull.",
+            "This file is local. Only commit it if the model IDs and measurements are approved for publication.",
           ),
         );
         await refresh();

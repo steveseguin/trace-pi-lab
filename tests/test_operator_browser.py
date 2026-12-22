@@ -471,6 +471,7 @@ class OperatorBrowserTest(unittest.TestCase):
         expect(p.locator("#scores")).to_contain_text("trace-model")
         p.click("#share-scores")
         expect(p.locator("#details")).not_to_contain_text("private.ts")
+        expect(p.locator("#details")).to_contain_text("public repository")
         with p.expect_download() as download:
             p.get_by_role("button", name="Download scores").click()
         doc = score_exchange.read(download.value.path())

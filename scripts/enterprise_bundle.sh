@@ -23,7 +23,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 kit="$work/$name"
 mkdir -p "$kit/runtime" "$kit/wheels"
-git archive "$rev" AGENTS.md NORTH-STAR.md requirements.txt pi_harness.py review_packet.py dashboard/{__init__,reviewer,indexer}.py \
+git archive "$rev" AGENTS.md LICENSE NORTH-STAR.md requirements.txt pi_harness.py review_packet.py dashboard/{__init__,reviewer,indexer}.py \
     lab/{__init__,engine,skill,output}.py lab/v2/{__init__,index,review,score}.py lab/enterprise \
     scripts/{model_cases,model_study,swarm_cases,swarm_models,transfer_cases}.py \
     pi/extensions/pace.ts examples/enterprise docs/{INSTALL,DASHBOARD,FINDINGS,WORK-COMPUTER,P3-AUDIT,WORKER-POOL,ENTERPRISE-TRANSFER,ENTERPRISE-OPERATIONS,TRANSFER-STUDY,ENTERPRISE-IMPROVEMENTS,V2-GOAL,V2-PLAN}.md \

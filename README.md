@@ -1,26 +1,75 @@
 # Trace Pi Lab
 
-Review a collection of Git repositories for functional bugs with a local model or [Pi](https://github.com/earendil-works/pi). Trace indexes pinned source, follows possible connections between projects and schedules separate general, connected and behavioral reviews. The dashboard shows unfinished work, model usage and the evidence behind each candidate.
+Trace reviews committed code for functional bugs. Use a local model to review one Git project or follow calls and data across several repositories. The dashboard links each finding to its source lines, shows which chunks still need review and compares models on confirmed bugs, false alarms, tokens, cost and time.
 
-**[Install in six steps](docs/INSTALL.md) · [Use the dashboard](docs/DASHBOARD.md) · [Download the latest kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Project goals](NORTH-STAR.md)**
-
-**Working with a coding agent?** Share [the agent guide](AGENTS.md) for CLI setup, approved project context, guarded report imports and private handoffs.
+**[Download a kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Install and troubleshoot](docs/INSTALL.md) · [Dashboard](docs/DASHBOARD.md) · [Coding agents](AGENTS.md) · [MIT license](LICENSE)**
 
 ## Start on a work computer
 
-**On macOS or Linux**, start with Git and Python 3.12 with venv. On a Mac with Homebrew you can install both with `brew install git python@3.12`. The demo needs no model, credentials, Node, Java or Codex. See the [platform checklist](docs/INSTALL.md) for offline kits and remote access.
+You need **Git and native Python 3.12 with venv**. On macOS with Homebrew, run `brew install git python@3.12`. On Ubuntu 24.04, use `sudo apt install git python3.12 python3.12-venv`. The demo and direct worker run without Node, [Pi](https://github.com/earendil-works/pi) or a hosted API key.
+
+Keep Trace in its own directory outside the projects you review. Choose **one** installation route.
+
+### From GitHub
+
+Use this route if you can reach GitHub and the Python package registry. Run the commands in Terminal or a Linux shell.
 
 ```sh
 git clone https://github.com/steveseguin/trace-pi-lab.git
 cd trace-pi-lab
-./setup.sh --demo
+./install.sh --manual --check
 ```
 
-Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and nine planned assignments. Choose **Coverage → Audit coverage**, then open **Manual review** to see a source prompt. Stop the demo with Ctrl+C.
+### From an offline kit
 
-**Ready for a real project?** From a fresh kit or the clone, run `./setup.sh --direct "/path/to/approved-checkout"`. Open [Setup & Pi](http://127.0.0.1:8732/#setup) and leave the model blank while offline. Inspect the scope, build the index and audit coverage. No Pi installation or inference is required. Resume with `./trace serve --direct`.
+Download the archive and matching `.tar.gz.sha256` from [Releases](https://github.com/steveseguin/trace-pi-lab/releases/latest). The named kits contain Python wheels, the optional Pi runtime and guides. GitHub's automatic source archives omit the dependencies. You can also download `Trace-Operator-Guide.html` to read offline.
 
-For a dedicated Linux host, the [optional systemd service](docs/INSTALL.md#optional-linux-dashboard-service) keeps the dashboard on loopback. Connect from the Mac over SSH. Reviews still require an explicit launch.
+| Output of `uname -sm` | Choose the archive ending in | Verify in an empty folder containing one pair |
+| --- | --- | --- |
+| `Darwin arm64` | `macos-arm64.tar.gz` | `shasum -a 256 -c *.tar.gz.sha256` |
+| `Darwin x86_64` | `macos-x86_64.tar.gz` | `shasum -a 256 -c *.tar.gz.sha256` |
+| `Linux x86_64` | `linux-x86_64.tar.gz` | `sha256sum -c *.tar.gz.sha256` |
+
+Use a native terminal on Apple silicon. After the checksum prints **OK**, extract the archive and check prerequisites.
+
+```sh
+umask 077
+tar -xzf trace-enterprise-*.tar.gz
+cd trace-enterprise-*/
+./install.sh --manual --check
+```
+
+### Try the demo
+
+From either installation directory, run `./setup.sh --demo`. It installs the dependencies and starts a local server. Open [http://127.0.0.1:8732/](http://127.0.0.1:8732/) and keep the terminal open.
+
+1. Look for the practice banner, two repositories, nine pending assignments and zero model attempts.
+2. Choose **Coverage → Audit coverage**. Check all six queues in **Processing**. This verifies the review plan. Open **Source** to inspect a pending chunk.
+3. Stop the demo with Ctrl+C. Resume with `./trace demo`. The demo has a separate database under `private/trace-demo/`.
+
+### Review a project
+
+Start with one approved Git checkout that has at least one commit. Replace the example path. Trace reads the commit at HEAD and leaves uncommitted changes out of the snapshot.
+
+```sh
+./setup.sh --direct "/path/to/approved-checkout"
+```
+
+1. Open [Setup & Pi](http://127.0.0.1:8732/#setup) and choose **Inspect approved files**. Check revisions and paths. Remove anything outside your scope from `private/site.json` and reload the page.
+2. Leave **Model ID** blank to work offline. Select **Build index & queues**, then **Coverage → Audit coverage**. Review exclusions and parse failures. **Guide** shows a source-linked application outline even before inference.
+3. To launch a model review, follow [local model setup](#run-local-models-on-mac-or-linux). For an approved chat-only workflow, choose **Manual review** to copy one prompt and save the JSON response.
+
+**Resume** with `./trace serve --direct` in the same directory. Use `./trace serve --direct --port 8733` if the dashboard port is busy. Setup preserves an existing inventory. [Follow the update procedure](docs/INSTALL.md#6-resume-update-and-troubleshoot) to review a new commit, switch inventory files or upgrade Trace.
+
+For several repositories, pass their parent directory and repeat `--repo name` for the projects you want. Add `--all-source` for broader coverage including tests, scripts and configuration, or `--contracts` for supported Java test examples. Inspect the expanded scope before indexing.
+
+For a dedicated Linux host, the [optional systemd service](docs/INSTALL.md#optional-linux-dashboard-service) keeps the dashboard on loopback. Connect from a Mac over SSH. Reviews still require an explicit launch.
+
+### Keep work data private
+
+The default inventory and review database live in `private/site.json` and `private/enterprise/trace.sqlite`. The database contains source text. Keep inventories, reports, exports, provider replies and keys out of commits, issues, screenshots and support requests. Use a trusted machine. Local users on the same host can reach the dashboard.
+
+A local proxy can forward requests off-site. Confirm routing before sending code. Store optional [provider credentials](docs/WORKER-POOL.md) outside the repository. The public project does not need your credentials or private workspace.
 
 ### Follow a review from code to evidence
 
@@ -33,6 +82,15 @@ For a dedicated Linux host, the [optional systemd service](docs/INSTALL.md#optio
 
 Open [Findings Lab](http://127.0.0.1:8732/#leads) and try **Example CSV → Import findings** in the demo. Trace maps reports to the pinned code, reuses exact behavioral reviews and compares blind discovery with informed verification. [The findings guide](docs/FINDINGS.md) covers import formats, low-cost A/B tests, the evidence matrix and bounded worker shifts.
 
+For a project, first match the indexed revision. Preview a UTF-8 CSV, TSV, JSON, JSONL, Markdown table or SARIF report. Inspect the mapping and use the returned batch ID to guard the save. These commands make no model requests.
+
+```sh
+./trace leads import private/findings.csv --preview
+./trace leads import private/findings.csv --expect-batch "PREVIEW_BATCH_ID"
+```
+
+For a comparison, match the sample size, seed and **Sample v2** ID across runs. Blind reviews hide the report. Verification shows the allegation. See [the agent guide](AGENTS.md) for input examples, project knowledge, earlier sample versions and handoffs.
+
 ### Follow what the application does
 
 Open **[Guide](http://127.0.0.1:8732/#guide)** and search for a function. Trace extracts line-linked steps from pinned source during indexing, with zero model calls. Live general reviews can also draft short descriptions within the review’s output budget. Check the citations and record evidence before approving a note.
@@ -41,19 +99,7 @@ Choose **Download Markdown** for a private map another agent can read. It includ
 
 ### Share results across machines
 
-Open **Models → Share scores** to preview a compact file of model measurements. Choose **Save to checkout** and commit the reviewed file under [results/scorecards](results/scorecards/README.md). After a pull, **Models → All sources** includes each workspace once. Use `./trace scores --all` to read the combined totals without starting inference. Earlier GLM, Nemotron, Qwen and Luna experiments are listed separately under **Historical studies**.
-
-### Review a project
-
-Replace the example path with a Git checkout. To include several projects, pass their parent directory and add `--repo name` for each one. Trace reads the committed snapshot at HEAD. Uncommitted edits stay out of the review.
-
-```sh
-./setup.sh --direct "$HOME/Code/my-project" --all-source --contracts
-```
-
-1. In **Setup & Pi**, inspect the draft file list and revisions. The broad `--all-source` option includes supported tests, scripts and configuration files. Remove anything outside your approved scope from `private/site.json`.
-2. Choose **Build index & queues**, then **Coverage → Audit coverage**. Both steps run locally without inference. Use **Manual review** to copy one prompt to an approved chat and save its JSON reply.
-3. Reopen the workspace with `./trace serve --direct` or the practice example with `./trace demo`. Each has a separate database. For a new commit, [prepare a new inventory](docs/INSTALL.md#6-resume-update-and-troubleshoot).
+Use **Models → Share scores → Download scores** and transfer the reviewed file privately. On the other machine, choose **Import scores**. **Save to checkout** writes a local file under [results/scorecards](results/scorecards/README.md). Only commit model names and measurements approved for publication. **Models → All sources** includes each workspace once. Use `./trace scores --all` to read the combined totals without starting inference. Earlier GLM, Nemotron, Qwen and Luna experiments are listed separately under **Historical studies**.
 
 ### Run local models on Mac or Linux
 
@@ -61,7 +107,16 @@ Replace the example path with a Git checkout. To include several projects, pass 
 
 **Optional Pi on Mac.** Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
 
-Try one assignment in **Processing** before adding workers. [Automatic context management](docs/WORKER-POOL.md#context-limits-and-recovery) preserves the complete source packet. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac Pi workers run under your account with model tools disabled and no filesystem sandbox.
+To check an approved local server on port 8000, open a second terminal in the same directory. The first command lists served model IDs. The optional second command sends up to eight generated examples, with no project source. Replace the placeholder with the exact served ID.
+
+```sh
+./trace local-screen --port 8000
+./trace local-screen --port 8000 --model "EXACT_MODEL_ID" --live
+```
+
+In **Setup & Pi**, choose **Save settings**, then **Build index & queues** and repeat the audit. In **Processing**, keep one assignment and one worker. Choose **Review launch settings**, check the destination and confirm **Start local review**. This sends source excerpts to the model. Inspect the receipt and reported tokens before adding workers.
+
+[Automatic context management](docs/WORKER-POOL.md#context-limits-and-recovery) preserves the complete source packet. The [operator guide](docs/DASHBOARD.md) covers budgets, pause and results. Mac Pi workers run under your account with model tools disabled and no filesystem sandbox.
 
 For occasional second opinions from a larger model on a local server, see [Local spot checks](docs/WORKER-POOL.md#local-spot-checks). Run `./trace spot-check` to inspect the allowance offline. One slot opens per 100 distinct regions reviewed, with a maximum of two spot checks per database per UTC day. Each request carries one claim and up to 15 lines of code.
 
@@ -163,7 +218,7 @@ python3 -m venv .venv
 
 The tests use synthetic code and a local scripted endpoint. The full suite runs with `.venv/bin/python -m unittest discover -s tests -v`. Install Playwright and Chrome for the browser cases. This host used Playwright 1.66.0. The lab does not need the TrainTicket checkout. Only the legacy TrainTicket dashboard expects its own separate checkout. Credentials, the downloaded benchmark, private scoring material, runtime databases and raw model answers stay outside Git.
 
-For offline reproduction after installing the Python packages and JDK, use the [replay command](results/README.md#overall-workload). A fresh private clone of [38904d5](https://github.com/steveseguin/trace-pi-lab/tree/38904d5) passed 73 tests and replayed all 75 published behavior differences using this host’s installed dependencies. The working tree stayed clean.
+For offline reproduction after installing the Python packages and JDK, use the [replay command](results/README.md#overall-workload). A fresh clone of [38904d5](https://github.com/steveseguin/trace-pi-lab/tree/38904d5) passed 73 tests and replayed all 75 published behavior differences using this host’s installed dependencies. The working tree stayed clean.
 
 ### Optional hosted research runs
 
@@ -199,3 +254,7 @@ The runner takes a local lock. For account throttling, add `--spacing 90` to spa
 [lab/cases.py](lab/cases.py) defines the public contracts, implementations and hidden reference functions. [lab/engine.py](lab/engine.py) contains the exact prompt components, class-reference map, bounded Pi execution and loop checks. [lab/run.py](lab/run.py) owns matched task order, lifecycle and scoring. Private trial artifacts are in `private/lab/<run>/`. No part of this repo is a production training dataset.
 
 - [Follow-up study plans](docs/FOLLOWUPS.md) include an exhaustive Java checkout benchmark and a controlled comparison of skill delivery.
+
+## License
+
+Trace Pi Lab is available under the [MIT License](LICENSE). Bundled dependencies and third-party assets retain their own licenses. See the [Pi notice](packaging/enterprise/PI-LICENSE), [dashboard notices](dashboard/static/vendor/) and the license files in the packaged runtimes and Python wheels.
