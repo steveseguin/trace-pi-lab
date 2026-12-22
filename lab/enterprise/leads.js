@@ -391,6 +391,7 @@ const leadLab = (() => {
           "div",
           (c.reused ? "Reused · " : "") +
             (c.metered ? fmt(c.metrics.tokens) + " tokens" : "Unmetered") +
+            (c.failure && c.metrics?.lastStatus ? " · HTTP " + c.metrics.lastStatus : "") +
             (c.metrics?.budget?.output ? " · output cap " + fmt(c.metrics.budget.output) : "") +
             (c.metrics?.seconds != null ? " · " + fmt(c.metrics.seconds) + " s" : "") +
             " · attempt " +

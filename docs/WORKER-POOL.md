@@ -58,7 +58,7 @@ For a new site, run matched short batches with 1, 2, 4 and 8 workers. Repeat in 
 
 ## NVIDIA Build on macOS and Linux
 
-Trace supports the [NVIDIA Build catalog](https://build.nvidia.com/models) through Pi. The enterprise CLI generates an isolated configuration for the exact vendor/model ID. No global Pi model file is needed for these packet reviews. The legacy Linux harness still uses its own configuration. The dashboard and local spot checks stay on loopback.
+Trace supports the [NVIDIA Build catalog](https://build.nvidia.com/models) through Pi and an optional direct worker. For Pi the enterprise CLI generates an isolated configuration for the exact vendor/model ID. No global Pi model file is needed for these packet reviews. The legacy Linux harness still uses its own configuration. The dashboard and local spot checks stay on loopback.
 
 1. Install Pi with `./install.sh`. Run `./trace nvidia-models` to query the public catalog without an API key, source or inference. Some IDs belong to specialized services and some chat deployments may be unavailable.
 2. Save one `NVIDIA_API_KEY` entry in `~/.secrets` with a private editor. Run `chmod 600 "$HOME/.secrets"`. Trace reads only that entry without executing shell commands. An explicit `TRACE_NVIDIA_KEY_FILE` takes precedence, followed by `~/.config/nvidia/agent.env` when present, then `~/.secrets`. Use a regular file owned by your user. Keep keys out of inventories, commands and Git.
@@ -90,7 +90,16 @@ Inkling accepts low, medium or high effort here. Trace defaults to low for Inkli
 ./trace --db private/nvidia.sqlite scores
 ```
 
-Use the Pi worker. The OpenAI-only `--direct` option does not apply here. Check incomplete replies, the provider status and token usage before increasing the count. Review findings independently before relying on them.
+Pi is the default. To test the direct worker, add `--direct` to `campaign`, `sweep run`, `sweep challenge` or `leads run`. Use a fresh database for a campaign comparison. Findings Lab keeps Pi and direct calls separate on the same imported cases. For example, this **offline preview** assumes you have already imported a report in this database.
+
+```sh
+./trace --db private/nvidia.sqlite leads run --direct --mode blind \
+  --sample 10 --count 1 --workers 1 --seconds 120 --tokens 64000 --output-tokens 4096
+```
+
+A live request requires both `--live` and `--allow-hosted`. The direct NVIDIA worker makes one non-streaming chat request with a short system message and the configured sampling settings. It has no tools, redirects, automatic retries or provider fallback. It needs Python and the NVIDIA key. Pi, Node and the OpenAI key are unnecessary for direct NVIDIA inference. The generated answer must have one assistant message, the requested model ID and a consistent usage meter. Some deployments may lack these fields or support only streaming. An incomplete answer earns no coverage. A missing usage meter pauses new calls. The ledger records reasoning as part of output when the provider supplies the breakdown. NVIDIA prices remain unknown.
+
+Inspect the status, elapsed time and usage on one request before increasing the count. The direct API can be idle while an entire reply is generated. A timeout can still incur provider charges. Review findings independently. Cross-provider campaign checks are disabled.
 
 ## Optional OpenAI reviews from the CLI
 
@@ -126,7 +135,7 @@ The checked model list is in lab/engine.py under PACKET_MODELS. Pinned GPT-4o mi
 
 ## Direct OpenAI sweeps and JavaScript evidence
 
-For an explicitly approved OpenAI inventory, add `--direct` to a `sweep run`, `sweep challenge` or `campaign` command. The default remains Pi. This flag applies only to that command. The direct worker uses a single Responses API request, a short functional review prompt, `store: false`, no tools and no automatic retries. It needs the Python environment and key setup above. It can run from a manual installation without a local Pi runtime. It cannot use NVIDIA, a local model or MCP. Model limits and the hosted allowlist are shared with Pi.
+For an explicitly approved OpenAI inventory, add `--direct` to a `sweep run`, `sweep challenge` or `campaign` command. The default remains Pi. This flag applies only to that command. The direct worker uses a single Responses API request, a short functional review prompt, `store: false`, no tools and no automatic retries. It needs the Python environment and key setup above. It can run from a manual installation without a local Pi runtime. The [NVIDIA worker](#nvidia-build-on-macos-and-linux) uses a separate endpoint and key. Direct requests do not use a local model or MCP. Model limits and the hosted allowlist are shared with Pi.
 
 Use a **separate database** for comparisons. Resuming an existing pass with another worker continues pending regions and mixes workers in the model totals. The per-attempt ledger records `metrics.worker` as `direct` for direct requests. A missing meter stops admissions. Rejected, truncated or invalid answers stay incomplete. A direct packet already uses the short prompt, so it has no earlier conversation to compact and never drops source on overflow. The [paired worker and evidence study](../results/harness-study/README.md) includes timing, token counts, detection rates and false flags.
 

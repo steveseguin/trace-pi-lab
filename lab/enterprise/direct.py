@@ -1,4 +1,4 @@
-"""One tool-free OpenAI Responses request. No agent, redirects or implicit retries."""
+"""One tool-free hosted request. No agent, redirects or implicit retries."""
 
 import hashlib
 import http.client
@@ -14,7 +14,7 @@ from lab import engine
 from lab.output import parse
 from lab.v2.index import require
 
-from . import pricing
+from . import nvidia, pricing
 
 
 def request_body(model, effort, prompt, limit):
@@ -120,22 +120,23 @@ def bounded_connection(conn, deadline):
             timer.cancel()
 
 
-def exchange(body, key, deadline, idle, metrics):
+def exchange(body, key, deadline, idle, metrics, *, chat=False):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TimeoutError
+    host = "integrate.api.nvidia.com" if chat else "api.openai.com"
     with bounded_connection(
-        http.client.HTTPSConnection("api.openai.com", timeout=min(remaining, idle)),
+        http.client.HTTPSConnection(host, timeout=min(remaining, idle)),
         deadline,
     ) as conn:
         conn.request(
             "POST",
-            "/v1/responses",
+            "/v1/chat/completions" if chat else "/v1/responses",
             body,
             {
                 "Authorization": "Bearer " + key,
                 "Content-Type": "application/json",
-                "Accept": "text/event-stream",
+                "Accept": "application/json" if chat else "text/event-stream",
             },
         )
         with conn.getresponse() as response:
@@ -149,6 +150,10 @@ def exchange(body, key, deadline, idle, metrics):
                     "status": "failed",
                     "error": str(response.status) + " " + detail,
                 }
+            if chat:
+                raw = response.read(8 * 1024 * 1024 + 1)
+                require(len(raw) <= 8 * 1024 * 1024, "Oversized NVIDIA response")
+                return nvidia.completion(json.loads(raw), json.loads(body)["model"])
             return terminal(response, deadline)
 
 
@@ -161,6 +166,8 @@ def trial(
     model,
     packet_only=False,
     luna_effort=None,
+    nvidia_packet=False,
+    sampling=None,
     observer=None,
 ):
     require(
@@ -169,8 +176,16 @@ def trial(
     )
     start = time.monotonic()
     deadline = start + min(budget.seconds, until - time.time())
-    body = request_body(model, luna_effort, prompt, budget.output)
-    window = engine.OPENAI_WINDOWS[model]
+    if nvidia_packet:
+        require(luna_effort is None, "Choose one provider")
+        body = nvidia.request_body(model, prompt, budget.output, sampling)
+        key = nvidia.key()
+        window = None  # No verified context length for arbitrary catalog profiles.
+    else:
+        require(sampling is None, "Invalid OpenAI sampling settings")
+        body = request_body(model, luna_effort, prompt, budget.output)
+        key = engine.openai_key()
+        window = engine.OPENAI_WINDOWS[model]
     metrics = {
         "worker": "direct",
         "contextWindow": window,
@@ -201,21 +216,22 @@ def trial(
         "cacheWriteTokens": 0,
         "reasoningTokens": 0,
         "budget": asdict(budget),
-        "pricingAsOf": pricing.AS_OF,
         "promptHash": hashlib.sha256(prompt.encode()).hexdigest(),
         "requestHash": hashlib.sha256(body).hexdigest(),
     }
-    key = engine.openai_key()
+    if not nvidia_packet:
+        metrics["pricingAsOf"] = pricing.AS_OF
     reply = None
     try:
-        response = exchange(body, key, deadline, budget.idle, metrics)
+        options = {"chat": True} if nvidia_packet else {}
+        response = exchange(body, key, deadline, budget.idle, metrics, **options)
         if response.get("usage"):
             metrics.update(meter(response["usage"]))
         if response["status"] == "failed":
             status = engine.category(str(response.get("error")))
         elif not metrics["tokens"]:
             status = "unmetered"
-        elif metrics["tokens"] - metrics["outputTokens"] > window:
+        elif window and metrics["tokens"] - metrics["outputTokens"] > window:
             status = "context_limit"
         elif response["status"] == "incomplete":
             status = (

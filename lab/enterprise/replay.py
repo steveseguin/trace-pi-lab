@@ -201,8 +201,8 @@ def run(
     profiles = profiles_for(manifest, configs)
     if direct_worker:
         require(
-            all(p.get("provider") == "openai" for p in profiles),
-            "Direct replay requires OpenAI profiles.",
+            all(p.get("provider") in ("openai", "nvidia") for p in profiles),
+            "Direct replay requires OpenAI or NVIDIA profiles.",
         )
         require(trial is None, "Choose one replay worker.")
         trial = direct.trial

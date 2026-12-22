@@ -417,6 +417,9 @@ def measurements(db, truth, arm, *, usage=False):
                             "provider": profile["provider"],
                             "transport": metrics["status"],
                             "metered": int(metered),
+                            "outputCap": metrics.get("budget", {}).get("output"),
+                            "contextLimitHits": metrics.get("contextLimitHits"),
+                            "compactions": metrics.get("compactions"),
                             **{
                                 k: metrics.get(k) if metered else None
                                 for k in (

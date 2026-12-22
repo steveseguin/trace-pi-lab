@@ -54,7 +54,7 @@ These examples use the default database. If you use another one, put `--db path/
 
 **Blind** uses the standard behavioral packet with surrounding code and available static links. The claim, scanner, reviewer notes, reported priority and target line stay hidden. One answer can cover multiple claims in the same region. Trace can reuse an automated behavioral answer with the same snapshot, model profile and exact prompt hash. Reuse costs zero new calls. Compare the reported cause with each flagged answer before marking it **Same failure** or **Different issue**. A nearby defect alone earns no credit.
 
-**Verify** shows the allegation. **Challenge** uses wider context to try to refute it. Pi starts a fresh session per request. The optional direct worker sends a single OpenAI request. Both run with tools disabled. An informed check never receives another model's conclusion. For a quick triage job, start with verification. For a discovery comparison, collect blind answers first.
+**Verify** shows the allegation. **Challenge** uses wider context to try to refute it. Pi starts a fresh session per request. The optional direct worker sends a single request to the configured OpenAI or [NVIDIA](WORKER-POOL.md#nvidia-build-on-macos-and-linux) endpoint. Both run with tools disabled. An informed check never receives another model's conclusion. For a quick triage job, start with verification. For a discovery comparison, collect blind answers first.
 
 For A/B testing, copy the indexed inventory twice and change only the model profile. Use separate model IDs or ports for different local servers. Each configuration must match the same snapshot and evidence settings. Replace the example filenames with your approved profiles. The first command previews the remaining calls. The second explicitly starts bounded inference.
 
@@ -76,7 +76,7 @@ For a lower-cost second stage, verify the same sample and send only conflicting 
 ./trace leads status --sample 100 --export private/comparison.json
 ```
 
-Hosted calls also require `--allow-hosted`. See [approved OpenAI use](WORKER-POOL.md#optional-openai-reviews-from-the-cli). Confirm that both the code and the imported claims can go to that provider. Give the endpoint a hard spending limit. A missing meter stops further launches. Previously interrupted or invalid calls require `--retry` to be eligible again. This can repeat a billable request. Use `./trace leads show CASE_ID` to inspect the prior receipts first.
+Hosted calls also require `--allow-hosted`. See [approved OpenAI use](WORKER-POOL.md#optional-openai-reviews-from-the-cli) or [NVIDIA setup](WORKER-POOL.md#nvidia-build-on-macos-and-linux). Confirm that both the code and the imported claims can go to that provider. Give the endpoint a hard spending limit. A missing meter stops further launches. Previously interrupted or invalid calls require `--retry` to be eligible again. This can repeat a billable request. Use `./trace leads show CASE_ID` to inspect the prior receipts first.
 
 ## Add file context
 

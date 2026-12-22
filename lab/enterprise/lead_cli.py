@@ -25,7 +25,7 @@ def configure(sub):
         "--direct",
         action="store_true",
         dest="direct_worker",
-        help="use the direct OpenAI worker for all selected profiles",
+        help="use direct OpenAI or NVIDIA requests for all selected profiles",
     )
     run.add_argument(
         "--config",

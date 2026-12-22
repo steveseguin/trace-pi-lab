@@ -1407,7 +1407,7 @@ def configure(sub):
         "--direct",
         action="store_true",
         dest="direct_worker",
-        help="use the tool-free OpenAI worker instead of Pi for this run or challenge",
+        help="use direct tool-free OpenAI or NVIDIA requests for this run or challenge",
     )
     p.add_argument("--live", action="store_true")
     p.add_argument("--allow-hosted", dest="hosted", action="store_true")
