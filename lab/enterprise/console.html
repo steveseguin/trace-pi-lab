@@ -130,20 +130,21 @@
             <h2>Imported reports</h2>
             <div class="flex">
               <button id="lead-example">Example CSV</button>
-              <button id="lead-import" class="primary">Import findings</button>
-              <input id="lead-file" type="file" hidden accept=".csv,.tsv,.md,.markdown,.json,.jsonl,.ndjson,.sarif" />
+              <button id="lead-import" class="primary" disabled>Import findings</button>
+              <input id="lead-file" type="file" hidden disabled accept=".csv,.tsv,.md,.markdown,.json,.jsonl,.ndjson,.sarif" />
             </div>
           </div>
           <div id="lead-help"></div>
           <div id="lead-options" hidden>
             <div class="flex lead-options">
               <label>Report<select id="lead-batch"></select></label>
-              <label>Sample size<input type="number" id="lead-sample" value="0" min="0" max="20000" /></label>
+              <label>Sample size<input type="number" id="lead-sample" value="0" min="0" max="20000" required /></label>
               <button id="lead-plan">Plan a review</button>
               <button id="lead-export">Export cases</button>
             </div>
             <p>Use 0 for the full report or enter a sample size for a repeatable set of mapped cases. Each model receives the same selection.</p>
             <div id="lead-overview"></div>
+            <p id="lead-workload" aria-live="polite"></p>
           </div>
         </article>
         <article id="lead-yield" hidden></article>

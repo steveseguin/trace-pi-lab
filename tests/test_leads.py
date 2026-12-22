@@ -96,6 +96,12 @@ class LeadsTest(unittest.TestCase):
         self.assertNotEqual(chosen, leads.load(self.db, sample=100, seed="different"))
         report = lead_report.report(self.db, offset=1960)
         self.assertEqual((report["counts"]["rows"], len(report["items"])), (3000, 40))
+        self.assertEqual(report["blindRegions"], 1)
+        filtered = lead_report.report(self.db, sample=100, search="no such claim")
+        self.assertEqual(
+            (filtered["blindRegions"], filtered["counts"]["ready"], filtered["total"]),
+            (1, 100, 0),
+        )
         self.assertEqual(
             replay.run(self.db, configs=self.arms, sample=100)["remaining"], 2
         )

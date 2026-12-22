@@ -150,6 +150,15 @@ class OperatorBrowserTest(unittest.TestCase):
         p.click('[data-action="refresh"]')
         expect(p.locator("#run")).to_be_enabled(timeout=9000)
         p.click("#leads-nav")
+        # A direct visit to #leads can finish painting before the pin arrives.
+        held = []
+        p.route("**/summary", lambda route: held.append(route), times=1)
+        p.reload()
+        expect(p.locator("#lead-import")).to_be_visible()
+        expect(p.locator("#lead-import")).to_be_disabled()
+        expect(p.locator("#lead-file")).to_be_disabled()
+        held[0].continue_()
+        expect(p.locator("#lead-import")).to_be_enabled()
         p.set_input_files(
             "#lead-file",
             {
@@ -159,8 +168,19 @@ class OperatorBrowserTest(unittest.TestCase):
             },
         )
         expect(p.locator("#details")).to_contain_text("1 mapped")
+        p.route(
+            "**/leads/import",
+            lambda route: route.fulfill(
+                status=409, json={"error": "Inventory busy. Retry shortly."}
+            ),
+            times=1,
+        )
+        p.get_by_role("button", name="Save report").click()
+        expect(p.locator("#details [role=alert]")).to_contain_text("Inventory busy")
         p.get_by_role("button", name="Save report").click()
         expect(p.locator("#lead-table tbody tr")).to_have_count(2)
+        expect(p.locator("#lead-workload")).to_contain_text("1 call for blind discovery")
+        expect(p.locator("#lead-workload")).to_contain_text("1 call to verify")
         self.assertFalse(self.calls)
         p.click("#lead-plan")
         self.release.set()

@@ -414,6 +414,7 @@ def report(
         **data,
         "counts": dict(counts),
         "unique": len(items),
+        "blindRegions": len({i["blind"] for i in items if "blind" in i}),
         "namedCauses": len(causes),
         "factEvidence": bool(manifest.get("factEvidence")),
         "booleanEvidence": bool(manifest.get("booleanEvidence")),

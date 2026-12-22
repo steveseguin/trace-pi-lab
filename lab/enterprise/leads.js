@@ -5,7 +5,11 @@ const leadLab = (() => {
     generation,
     offset = 0,
     ticket = 0;
-  const sample = () => Number($("lead-sample").value);
+  function sample() {
+    const input = $("lead-sample");
+    if (!input.checkValidity()) throw Error("Enter a whole sample size from 0 to 20,000. Use 0 for all cases.");
+    return input.valueAsNumber;
+  }
   const who = (p) => modelName({ worker: "pi", ...p }) + (p.port ? " · port " + p.port : "");
   const field = (title, element) => {
     const l = node("label", title);
@@ -83,8 +87,34 @@ const leadLab = (() => {
     $("lead-file").value = "";
     if (!f) return;
     if (f.size > 7000000) throw Error("Use ./trace leads import for larger reports up to 24 MB.");
-    const payload = { name: f.name, text: await f.text(), generation };
+    const payload = { name: f.name, generation, text: await f.text() };
     const result = await api("leads/preview", payload);
+    if (current !== "leads" || generation !== payload.generation) return;
+    const message = node("p");
+    message.setAttribute("role", "alert");
+    const save = button(
+      result.existing ? "Open existing report" : "Save report",
+      async () => {
+        save.disabled = true;
+        let saved;
+        try {
+          saved = await api("leads/import", { ...payload, expected: result.batch });
+        } catch (e) {
+          message.textContent = e.message;
+          save.disabled = false;
+          return;
+        }
+        if (generation !== payload.generation) {
+          message.textContent = "Report saved for the previous inventory. Reopen that snapshot to inspect it.";
+          return;
+        }
+        batch = saved.batch;
+        reset();
+        if (save.isConnected) $("dialog").close();
+        await load();
+      },
+      "primary",
+    );
     modal(
       "Preview findings",
       node("b", f.name),
@@ -106,17 +136,8 @@ const leadLab = (() => {
         box("lead-row", node("b", i.path + " · L" + i.first), evidence(i.claim.slice(0, 220))),
       ),
       para("Imports stay in the local database. This step makes no model calls."),
-      button(
-        result.existing ? "Open existing report" : "Save report",
-        async () => {
-          const r = await api("leads/import", { ...payload, expected: result.batch });
-          batch = r.batch;
-          reset();
-          $("dialog").close();
-          await load();
-        },
-        "primary",
-      ),
+      message,
+      save,
     );
   }
   async function load() {
@@ -126,7 +147,9 @@ const leadLab = (() => {
       reset();
       generation = report.generation;
     }
-    $("lead-import").disabled = !generation;
+    $("lead-import").disabled = $("lead-file").disabled = !generation;
+    $("lead-plan").disabled = true;
+    set("lead-workload");
     const params = new URLSearchParams({
       sample: sample(),
       offset,
@@ -161,6 +184,15 @@ const leadLab = (() => {
     set("lead-batch", ...r.batches.map((b) => new Option(b.name + " · " + b.id.slice(0, 8), b.id)));
     $("lead-batch").value = batch;
     const c = r.counts;
+    if (r.blindRegions) {
+      const calls = (n) => fmt(n) + (n === 1 ? " call" : " calls");
+      set(
+        "lead-workload",
+        node("b", "Fresh review per model"),
+        " · " + calls(r.blindRegions) + " for blind discovery or " + calls(c.ready) +
+          " to verify individual claims. Existing answers and batch limits can reduce these totals.",
+      );
+    }
     set(
       "lead-overview",
       chip(fmt(c.rows || 0) + " rows"),
@@ -563,6 +595,7 @@ const leadLab = (() => {
       "Plan a review",
       kv("Report", $("lead-batch").selectedOptions[0].text),
       kv("Selection", n ? "Sample up to " + n + " cases" : "All mapped cases"),
+      $("lead-workload").textContent,
       field("Mode", mode),
       label,
       kv("Local model", profile.model + " · port " + profile.port),
