@@ -58,7 +58,7 @@ class EnterpriseInstallTest(unittest.TestCase):
         (self.kit / "requirements.txt").touch()
         (self.kit / "trace").write_text(
             '#!/bin/sh\necho "$*" >>commands\n'
-            'if [ "$1" = prepare ]; then [ -d "$2" ] && mkdir private && touch private/site.json; fi\n'
+            'if [ "$1" = prepare ]; then [ -d "$2" ] && mkdir -p private && touch private/site.json; fi\n'
         )
         project = self.folder / "work project"
         project.mkdir()
@@ -72,6 +72,37 @@ class EnterpriseInstallTest(unittest.TestCase):
             (self.kit / "commands").read_text().splitlines(),
             [f"prepare {project.resolve()} --port 18001", "serve --direct"],
         )
+        (self.kit / "private/site.json").unlink()
+        output = self.command(*args, "--dashboard-port", "8877", "--all-source")
+        self.assertIn("./trace serve --direct --port 8877", output)
+        self.assertEqual(
+            (self.kit / "commands").read_text().splitlines()[-2:],
+            [
+                f"prepare {project.resolve()} --port 18001 --all-source",
+                "serve --direct --port 8877",
+            ],
+        )
+
+    def test_invalid_dashboard_ports_stop_before_installation(self):
+        for args in (
+            [],
+            ["--port"],
+            ["0"],
+            ["-1"],
+            ["65536"],
+            ["1", "--dashboard-port", "2"],
+        ):
+            with self.subTest(args=args):
+                output = self.command(
+                    self.kit / "setup.sh",
+                    "--direct",
+                    ".",
+                    "--dashboard-port",
+                    *args,
+                    ok=False,
+                )
+                self.assertIn("Usage:", output)
+                self.assertFalse((self.kit / "private").exists())
 
     def test_setup_scopes_draft_without_indexing_or_overwriting(self):
         # Reuse the active test interpreter. Test real prepare against local Git
@@ -115,6 +146,16 @@ class EnterpriseInstallTest(unittest.TestCase):
         draft = config.read_bytes()
         self.assertEqual(json.loads(draft)["repos"]["sender"]["paths"], ["Task.java"])
         self.assertEqual(json.loads(draft)["contractEvidence"], 1)
+        self.assertFalse((self.kit / "private/enterprise/trace.sqlite").exists())
+        doctor = json.loads(
+            self.command(self.kit / "trace", "doctor", "--config", config)
+        )
+        self.assertTrue(doctor["workers"]["direct"]["dependenciesAvailable"])
+        self.assertEqual(
+            doctor["workers"]["pi"]["dependenciesAvailable"], doctor["available"]
+        )
+        self.assertFalse(doctor["endpointChecked"])
+        self.assertFalse(doctor["modelConfigured"])
         self.assertFalse((self.kit / "private/enterprise/trace.sqlite").exists())
         self.assertFalse((self.folder / "private").exists())
         self.assertIn("already exists", self.command(*args, ok=False))

@@ -5,7 +5,7 @@ umask 077
 usage() {
     cat <<'EOF'
 Usage: ./setup.sh --demo [--port DASHBOARD_PORT]
-       ./setup.sh [--manual|--direct] CHECKOUT_OR_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT]
+       ./setup.sh [--manual|--direct] CHECKOUT_OR_PARENT [--all-source] [--contracts] [--repo NAME ...] [--model ID] [--port PORT] [--dashboard-port PORT]
   --demo       Set up two bundled example files and open a local server. No model.
   --direct     Install without Pi, draft the inventory and serve the local dashboard.
   --manual     Install without Pi and draft only. Direct reviews are also available.
@@ -13,7 +13,8 @@ Usage: ./setup.sh --demo [--port DASHBOARD_PORT]
   --contracts  Include recovered Java examples in assisted reviews.
   --repo NAME  Limit to a direct child Git checkout. Repeat for more.
   --model ID   Exact approved model identifier on the loopback service.
-  --port PORT  Model HTTP port (default 8000). Dashboard uses 8732.
+  --port PORT  Model HTTP port (default 8000). In demo mode this sets the dashboard port.
+  --dashboard-port PORT  Dashboard port for --direct (default 8732).
 
 A clone uses pip and may install Pi with npm. A packaged kit installs offline.
 Setup drafts an inventory. Inspect it before indexing. No Codex or model calls.
@@ -43,15 +44,33 @@ esac
 [ -d "$1" ] || { echo 'Expected a Git checkout or a parent directory containing Git checkouts.' >&2; exit 2; }
 root=$(CDPATH= cd -- "$1" && pwd -P)
 shift
+dashboard_port=
+expect_port=no
 for option in "$@"; do
+    shift
+    if [ "$expect_port" = yes ]; then
+        case "$option" in
+            ''|*[!0-9]*|0*|??????*) usage >&2; exit 2 ;;
+        esac
+        [ "$option" -le 65535 ] || { usage >&2; exit 2; }
+        dashboard_port=$option
+        expect_port=no
+        continue
+    fi
     # Also catch the unambiguous abbreviations recognized by argparse.
     case "${option%%=*}" in
+        --dashboard-port)
+            [ "$option" = --dashboard-port ] && [ "$direct" = yes ] && [ -z "$dashboard_port" ] || { usage >&2; exit 2; }
+            expect_port=yes
+            continue ;;
         --conf|--confi|--config)
             echo 'Use ./trace prepare for custom inventory paths. Setup writes private/site.json.' >&2
             exit 2 ;;
         -h|--help) usage; exit 0 ;;
     esac
+    set -- "$@" "$option"
 done
+[ "$expect_port" = no ] || { usage >&2; exit 2; }
 cd "$(dirname "$0")"
 [ -x ./trace ] && [ -f requirements.txt ] || { echo 'Run ./setup.sh from the clone or kit root.' >&2; exit 1; }
 [ ! -e private/site.json ] || {
@@ -72,6 +91,10 @@ echo 'Preparing local inventory from committed Git snapshots. No indexing or mod
 ./trace prepare "$root" "$@"
 if [ "$direct" = yes ]; then
     echo 'Inspect the draft in Setup & Pi before building. No inference starts automatically.'
+    if [ -n "$dashboard_port" ]; then
+        echo "To resume later, run ./trace serve --direct --port $dashboard_port"
+        exec ./trace serve --direct --port "$dashboard_port"
+    fi
     echo 'To resume later, run ./trace serve --direct'
     exec ./trace serve --direct
 fi

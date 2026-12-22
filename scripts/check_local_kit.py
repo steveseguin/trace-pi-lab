@@ -67,7 +67,12 @@ def check(kit):
                 },
             )
             (scratch / "local.json").write_text(json.dumps(cfg))
-            run("doctor", "--config", "local.json")
+            diagnostics = run("doctor", "--config", "local.json")
+            assert diagnostics["workers"]["direct"]["dependenciesAvailable"]
+            assert diagnostics["modelConfigured"] and not diagnostics["endpointChecked"]
+            assert diagnostics["operatorFacts"] == diagnostics["activeFileFacts"] == 1
+            assert not diagnostics["factEvidence"]
+            assert not (scratch / "trial.db").exists()
             run("init", "--config", "local.json")
             run("campaign")
             assert (
@@ -143,6 +148,60 @@ def check(kit):
                 == 130
             )
             assert run("leads", "status")["scores"][0]["profile"]["worker"] == "direct"
+            # Check the actual wire payload. A fact visible in the index is
+            # not automatically authorized for campaigns or Findings Lab.
+            statement = facts["facts"][0]["statement"]
+            claim = "Weight applied without conversion"
+            assert statement not in str(json.loads(server.calls[-1][2])["messages"])
+            assert claim in str(json.loads(server.calls[-1][2])["messages"])
+            cfg["factEvidence"] = 1
+            (scratch / "assisted.json").write_text(json.dumps(cfg))
+            run("init", "--config", "assisted.json")
+            run("campaign")
+            assisted = run("leads", "import", "claims.csv")["batch"]
+            for mode in ("blind", "verify"):
+                args = [
+                    "leads",
+                    "run",
+                    "--direct",
+                    "--mode",
+                    mode,
+                    "--sample",
+                    "25",
+                    "--seed",
+                    "pilot",
+                    "--batch",
+                    assisted,
+                    "--count",
+                    "1",
+                ]
+                if mode == "blind":
+                    server.response = response(
+                        {
+                            "verdict": "clean",
+                            "summary": "Read line 3.",
+                            "line": 3,
+                            "findings": [],
+                        }
+                    )
+                else:
+                    server.response = response(
+                        {
+                            "verdict": "clean",
+                            "checks": [
+                                {"verdict": "clean", "reason": "Guard at line 2"}
+                            ],
+                        }
+                    )
+                before = len(server.calls)
+                assert run(*args)["selection"]["id"] == planned["selection"]["id"]
+                assert len(server.calls) == before
+                assert run(*args, "--live")["batchResult"]["tokens"] == 130
+                body = json.loads(server.calls[-1][2])
+                assert "tools" not in body and not body["stream"]
+                assert statement in str(body["messages"])
+                assert (claim in str(body["messages"])) == (mode == "verify")
+                assert run(*args)["remaining"] == 0
             assert all(
                 "Authorization" not in h
                 and path in ("/v1/models", "/v1/chat/completions")

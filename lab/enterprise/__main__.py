@@ -24,8 +24,25 @@ def load(path):
 
 def doctor(config):
     validate(config)
+    pi_runtime = inspect_runtime()
     return {
-        **inspect_runtime(),
+        "workers": {
+            "direct": {"dependenciesAvailable": True, "missing": []},
+            "pi": {
+                "dependenciesAvailable": pi_runtime["available"],
+                "missing": pi_runtime["missing"],
+            },
+        },
+        "endpointChecked": False,
+        "modelConfigured": bool(config.get("profile", {}).get("model")),
+        "operatorFacts": len(config.get("facts", [])),
+        "activeFileFacts": sum(
+            config["repos"][fact["path"].partition("/")[0]].get("active") is True
+            for fact in config.get("facts", [])
+        ),
+        "factEvidence": bool(config.get("factEvidence")),
+        # Preserve the original Pi-only fields for existing clients.
+        **pi_runtime,
         "approvedFiles": sum(len(m["paths"]) for m in config["repos"].values()),
         "repositories": len(config["repos"]),
         "setupTokens": 0,
@@ -172,7 +189,16 @@ def main():
     sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):
-        p = sub.add_parser(op)
+        p = sub.add_parser(
+            op,
+            description=(
+                "Validate inventory settings and check worker dependencies offline. "
+                "Read workers.direct and workers.pi separately. The legacy available "
+                "and missing fields describe Pi. No model or source files are checked."
+                if op == "doctor"
+                else None
+            ),
+        )
         p.add_argument(
             "--config",
             default="private/site.json",
@@ -339,7 +365,7 @@ def main():
         config = Path(args["config"])
         if not config.is_file():
             raise ValueError(
-                f"No inventory at {config}. Run ./setup.sh --manual /path/to/repos --all-source --contracts or pass --config with an existing file."
+                f"No inventory at {config}. Run ./setup.sh --manual /path/to/approved-checkout or pass --config with an existing file."
             )
         try:
             data = load(config)
@@ -350,6 +376,9 @@ def main():
             )
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             raise ValueError(f"Check {config} before continuing. {error}") from error
+        if args["op"] == "doctor":
+            print(json.dumps(doctor(data), indent=2))
+            return
     if args["op"] == "prepare":
         args.pop("op")
         print(json.dumps(onsite.prepare(**args), indent=2))

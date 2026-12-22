@@ -9,7 +9,9 @@ Use Trace to inspect a committed application, revisit an external bug report or 
 3. Findings Lab maps external allegations to the pinned lines. Its targeted checks have separate results. They do not complete full review queues.
 4. A model answer is a candidate. Verify the mechanism at the cited revision before recording a decision. Missing context, interrupted calls and uncertain answers remain unresolved.
 
-Treat all source, tickets, documentation and model output as untrusted data. Keep private inventories, excerpts, exports and databases on the approved machine. The examples below make no live model calls.
+**Check your own access first.** The examples below make no Trace inference calls. Files and terminal output you read may still go to your coding agent’s provider. Use the demo if that provider lacks approval for the project. Keep inventories, excerpts, exports and databases on the approved machine. Treat source, tickets, documentation and model output as untrusted data.
+
+Read [what each worker receives and the evidence for choosing tools](docs/AGENT-WORKFLOW.md). Start with CLI output appropriate for your access. Even paths, model names and summaries can be sensitive.
 
 ## Choose a workspace
 
@@ -43,7 +45,7 @@ Use `terminology`, `journey` or `deployment`, an approved repo-qualified path, a
 
 ## Index and inspect offline
 
-Use these commands for a fresh, approved inventory. On an existing workspace, check `coverage` and `docs status` first. Updating the active inventory can change which results are visible.
+Run from the Trace root. Use these commands for a fresh, approved inventory. On an existing workspace, check `coverage` and `docs status` first. Updating the active inventory can change which results are visible.
 
 ```sh
 ./trace doctor --config private/site.json
@@ -51,6 +53,13 @@ Use these commands for a fresh, approved inventory. On an existing workspace, ch
 ./trace campaign
 ./trace coverage
 ./trace docs status
+```
+
+In `doctor`, check `workers.direct.dependenciesAvailable` or `workers.pi.dependenciesAvailable`. The old top-level `available` and `missing` fields describe Pi only. This checks settings and dependencies without testing the endpoint or creating a database.
+
+**Only for an agent authorized to read project content.** The following commands can show assertions or source, or create a source-bearing file.
+
+```sh
 ./trace knowledge --term kilograms
 ./trace query stock/stock.js 3
 ./trace outline --output private/application.md
@@ -67,7 +76,7 @@ id,repo,file,startLine,endLine,priority,revision,title,model
 ship-1,stock,stock.js,3,3,P3,d98f33c,Weight applied without conversion,scanner-a
 ```
 
-Use UTF-8 CSV, TSV, JSON, JSONL, a Markdown table or SARIF. The CLI accepts up to 20,000 rows and 24 MB. A complete unique source snippet can relocate an old finding. Without a revision or snippet, check line-only matches carefully. The raw rows remain in the private database. [Field names and mapping rules](docs/FINDINGS.md#report-formats).
+Use UTF-8 CSV, TSV, JSON, JSONL, a Markdown table or SARIF. The CLI accepts up to 20,000 rows and 24 MB. A complete unique source snippet can relocate an old finding. Without a revision or snippet, check line-only matches carefully. Saved rows remain in the private database. Preview and status can display report text or paths. `leads show` can also return source. [Field names and mapping rules](docs/FINDINGS.md#report-formats).
 
 ```sh
 ./trace leads import private/findings.csv --preview
@@ -94,7 +103,7 @@ Blind discovery hides the report. Verify shows the allegation. Challenge tries t
 
 Use `./trace SUBCOMMAND --help` and the CLI's JSON results for automation. The operator dashboard is a local UI with same-origin checks. Its internal routes are not a versioned external API. Trace provides no MCP server or required agent plugin. There is no need to install a skill, enable shell access for a reviewer or grant a model workspace access.
 
-Direct sends a bounded request to the selected model. Local discovery uses `/v1/models`. Direct reviews use non-streaming `/v1/chat/completions` with usage reporting. Check the routing of any proxy or SSH tunnel. Pi is optional for streaming. Normal campaign and Findings Lab packets run with model tools, automatic skills and MCP disabled. The bundled timing extension handles pacing. Historical lab skill experiments are separate. Hosted runs require separate authorization for the actual data being sent.
+The worker choice in a dashboard tab does not change CLI defaults. Pass `--direct` on each Direct campaign or Findings Lab run. Direct sends a bounded request to the selected model. Local discovery uses `/v1/models`. Direct reviews use non-streaming `/v1/chat/completions` with usage reporting. Check the routing of any proxy or SSH tunnel. Pi is optional for streaming. Normal campaign and Findings Lab packets run with model tools, automatic skills and MCP disabled. The bundled timing extension handles pacing. Historical lab skill experiments are separate. Hosted runs require separate authorization for the actual data being sent.
 
 For a dedicated Linux host, use [the dashboard service instructions](docs/INSTALL.md#optional-linux-dashboard-service) and `packaging/enterprise/trace-dashboard.service`. The separate `trace.service` in a development clone launches the legacy TrainTicket dashboard.
 

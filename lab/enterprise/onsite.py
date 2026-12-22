@@ -169,7 +169,7 @@ def prepare(root, config, repo, model, port, all_source=False, contracts=False):
         "files": sum(len(r["paths"]) for r in c["repos"].values()),
         "skippedRepositories": skipped,
         "setupTokens": 0,
-        "next": "Inspect the file list and snapshot assumptions before running onsite.",
+        "next": "Check paths, revisions and active versions before building the index in Setup & Pi or with ./trace init.",
     }
 
 

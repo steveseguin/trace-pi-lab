@@ -4,6 +4,8 @@ Trace reviews committed code for functional bugs. Use a local model to review on
 
 **[Download a kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Install and troubleshoot](docs/INSTALL.md) · [Dashboard](docs/DASHBOARD.md) · [Coding agents](AGENTS.md) · [MIT license](LICENSE)**
 
+**Using Codex, Claude Code or Pi?** Read [what the reviewer sees](docs/AGENT-WORKFLOW.md) before giving an agent access. Trace workers receive selected evidence without inheriting your agent’s tools, plugins, MCP connections or skills. Your coding agent may send terminal output to its own provider.
+
 ## Start on a work computer
 
 You need **Git and native Python 3.12 with venv**. On macOS with Homebrew, run `brew install git python@3.12`. On Ubuntu 24.04, use `sudo apt install git python3.12 python3.12-venv`. The demo and direct worker run without Node, [Pi](https://github.com/earendil-works/pi) or a hosted API key.
@@ -41,7 +43,7 @@ cd trace-enterprise-*/
 
 ### Try the demo
 
-From either installation directory, run `./setup.sh --demo`. It installs the dependencies and starts a local server. Open [http://127.0.0.1:8732/](http://127.0.0.1:8732/) and keep the terminal open.
+From either installation directory, run `./setup.sh --demo` (or `./setup.sh --demo --port 8733` if 8732 is busy). It installs the dependencies and starts a local server. Open the printed address, normally [http://127.0.0.1:8732/](http://127.0.0.1:8732/), and keep the terminal open.
 
 1. Look for the practice banner, two repositories, nine pending assignments and zero model attempts.
 2. Choose **Coverage → Audit coverage**. Check all six queues in **Processing**. This verifies the review plan. Open **Source** to inspect a pending chunk.
@@ -55,7 +57,9 @@ Start with one approved Git checkout that has at least one commit. Replace the e
 ./setup.sh --direct "/path/to/approved-checkout"
 ```
 
-1. Open [Setup & Pi](http://127.0.0.1:8732/#setup) and choose **Inspect approved files**. Check revisions and paths. Remove anything outside your scope from `private/site.json` and reload the page.
+If 8732 is busy, append `--dashboard-port 8733` to the setup command. Here `--port` alone sets the **model server** port. Use the dashboard address printed in your terminal.
+
+1. Open **Setup & Pi** and choose **Inspect approved files**. Check revisions and paths. Remove anything outside your scope from `private/site.json` and reload the page.
 2. Leave **Model ID** blank to work offline. Select **Build index & queues**, then **Coverage → Audit coverage**. Review exclusions and parse failures. **Guide** shows a source-linked application outline even before inference.
 3. To launch a model review, follow [local model setup](#run-local-models-on-mac-or-linux). For an approved chat-only workflow, choose **Manual review** to copy one prompt and save the JSON response.
 
@@ -95,7 +99,7 @@ For a comparison, match the sample size, seed and **Sample v2** ID across runs. 
 
 Open **[Guide](http://127.0.0.1:8732/#guide)** and search for a function. Trace extracts line-linked steps from pinned source during indexing, with zero model calls. Live general reviews can also draft short descriptions within the review’s output budget. Check the citations and record evidence before approving a note.
 
-Choose **Download Markdown** for a private map another agent can read. It includes source steps, possible connections and approved descriptions. [The guide workflow](docs/DASHBOARD.md#review-the-application-guide) covers refreshing old inventories, filling gaps, checking cost and keeping comparisons independent.
+Choose **Download Markdown** for a private map. Share it only with an agent and provider approved for the source. It includes source steps, possible connections and approved descriptions. [The guide workflow](docs/DASHBOARD.md#review-the-application-guide) covers refreshing old inventories, filling gaps, checking cost and keeping comparisons independent.
 
 ### Share results across machines
 
@@ -103,7 +107,7 @@ Use **Models → Share scores → Download scores** and transfer the reviewed fi
 
 ### Run local models on Mac or Linux
 
-**Local open models need no hosted account.** In **Setup & Pi**, enter the server or SSH tunnel port, choose **List models** and select the exact ID. Set the active context window in tokens. Choose **Direct** for non-streaming Chat Completions or **Pi** for streaming. Both require token usage. Direct works with `./install.sh --manual` and needs no Node installation. Use [the B70 and local model guide](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) to compare models on eight generated cases before sharing any project code.
+**Local open models need no hosted account.** In **Setup & Pi**, enter the server or SSH tunnel port, choose **List models** and select the exact ID. Set the active context window in tokens. Configure the server to reject oversized prompts. Trace cannot reliably detect silent truncation. Choose **Direct** for non-streaming Chat Completions or **Pi** for streaming. Both require token usage. Direct works with `./install.sh --manual` and needs no Node installation. Use [the B70 and local model guide](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) to compare models on eight generated cases before sharing any project code.
 
 **Optional Pi on Mac.** Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
 
@@ -153,10 +157,10 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 
 ## Evidence and research
 
-- [Inkling vs Luna on historical Ninja bugs](results/inkling-history/README.md) · [Offline comparison](results/inkling-history/index.html) · 396 calls. With operator notes on normal chunks, Luna found 12 of 14 targets and Inkling found 9. On existing claims, direct Inkling supported 13 of 14 true reports.
+- [Inkling vs Luna on historical Ninja bugs](results/inkling-history/README.md) · [Offline comparison](results/inkling-history/index.html) · 396 calls. With notes, Luna found 12/14 targets and Inkling found 9/14. Each repeated one target on a fix. They raised other flags on 8 and 7 fixes respectively. The first ten notes used earlier results.
 - [NVIDIA Build comparison](results/nvidia-study/README.md) · 15 chat models screened. Inkling 2 Mini found 11 of 12 seeded bugs in a separate full-queue test.
-- [Ninja bug benchmark](results/ninja-history/README.md) · [Offline report](results/ninja-history/index.html) · 432 calls. With short operator descriptions, Luna found 9 of 10 historical bugs, up from 2. The four later cases are reported separately. [Enable operator context](docs/FINDINGS.md#add-file-context).
-- [Pi vs direct API and TypeScript evidence](results/harness-study/README.md) · [Interactive report](results/harness-study/index.html) · 666 metered calls. The direct worker saved 15.9% of summed worker time with identical requests. [Try an opt-in direct sweep](docs/WORKER-POOL.md#direct-openai-sweeps-and-javascript-evidence).
+- [Ninja bug benchmark](results/ninja-history/README.md) · [Offline report](results/ninja-history/index.html) · 432 calls. Operator descriptions informed by earlier outcomes raised Luna from 2/10 to 9/10 on the initial sample. Other flags on fixed versions rose from 1 to 5. [Enable operator context](docs/FINDINGS.md#add-file-context).
+- [Pi vs direct API and TypeScript evidence](results/harness-study/README.md) · [Interactive report](results/harness-study/index.html) · 666 metered calls. On short hosted requests, Direct used 9.3% less worker time than stock Pi and 15.9% less than Pi with identical request bodies. Local speed and accuracy need separate testing. [Try an opt-in direct sweep](docs/WORKER-POOL.md#direct-openai-sweeps-and-javascript-evidence).
 - [Bounded campaigns and second reviews](docs/WORKER-POOL.md#bounded-campaigns-and-second-reviews) · [98-call pilot](results/harness-study/README.md#follow-up-campaign-pilot). Compare workers and give flagged assignments a second look under one shared budget.
 - [Guide A/B comparison across four affordable models](results/guide-study/README.md) · [Interactive report](results/guide-study/index.html) · 336 matched review calls on application code and generated controls.
 
@@ -253,7 +257,7 @@ The runner takes a local lock. For account throttling, add `--spacing 90` to spa
 
 [lab/cases.py](lab/cases.py) defines the public contracts, implementations and hidden reference functions. [lab/engine.py](lab/engine.py) contains the exact prompt components, class-reference map, bounded Pi execution and loop checks. [lab/run.py](lab/run.py) owns matched task order, lifecycle and scoring. Private trial artifacts are in `private/lab/<run>/`. No part of this repo is a production training dataset.
 
-- [Follow-up study plans](docs/FOLLOWUPS.md) include an exhaustive Java checkout benchmark and a controlled comparison of skill delivery.
+- [Historical study plans](docs/FOLLOWUPS.md) cover the Java checkout benchmark and skill delivery. See the [skill trial results](results/README.md#skills-and-citations) for outcomes and limits.
 
 ## License
 

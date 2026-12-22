@@ -22,6 +22,8 @@ Keep the local server on a trusted machine. Its database, browser downloads and 
 
 For a MacBook connected to a Linux host, follow [remote setup](INSTALL.md#viewing-a-linux-server-from-a-macbook). The dashboard and database stay on the server.
 
+In **Setup & Pi**, check the operator fact status and expand **What can the reviewer see?** to inspect the saved settings. Build the index after changing settings. [Read the guide for coding agents](AGENT-WORKFLOW.md) before sharing a prompt or export.
+
 ## 1. Confirm scope and configure Pi
 
 1. In **Setup & Pi**, check the inventory file and repository root. Choose **Inspect approved files** to search the draft file list and check revisions. Edit the JSON file to change approved paths or deployment assumptions. An active repository in a snapshot does not establish which version runs in production.
@@ -112,7 +114,7 @@ Open **Models → Explore the studies → Guide A/B comparison** to compare four
 
 #### Control model usage
 
-During a live general source review, Trace asks Pi for an optional note when a region lacks one and the output limit is at least 1,024 tokens. The review and note share one call and its existing output cap. They may use more tokens together. A malformed optional field is discarded if the review itself is valid. A truncated JSON reply can still leave the review incomplete. Disable **Draft behavior notes** in Processing or pass `--no-docs` to `campaign` or `sweep run` when comparing general prompts or running a model with little output capacity.
+During a live general source review, Trace asks the selected worker for an optional note when a region lacks one and the output limit is at least 1,024 tokens. The review and note share one call and its existing output cap. They may use more tokens together. A malformed optional field is discarded if the review itself is valid. A truncated JSON reply can still leave the review incomplete. Disable **Draft behavior notes** in Processing or pass `--no-docs` to `campaign` or `sweep run` when comparing general prompts or running a model with little output capacity.
 
 **Use approved notes in connected reviews** is off by default. Enabling it or passing `--use-docs` adds the approved description for the exact region to connected source requests. Assumptions and operator decision text stay out of the prompt. Trace preserves the original prompt for audits even after a note is retired. Behavioral reviews, blind comparisons, link reviews and imported-report checks never receive these notes. For controlled A/B runs, leave reuse off and disable collection across all general review arms.
 

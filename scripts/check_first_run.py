@@ -57,7 +57,7 @@ def server(root, *args):
 
 
 def check_guides(kit):
-    for guide in [kit / "SETUP.md", *(kit / "docs").glob("*.md")]:
+    for guide in [kit / "SETUP.md", kit / "AGENTS.md", *(kit / "docs").glob("*.md")]:
         for url in re.findall(r"\]\(([^)]+)\)", guide.read_text()):
             name = url.partition("#")[0]
             if name and ":" not in name and not (guide.parent / name).exists():
@@ -145,6 +145,11 @@ def check(kit):
             expect(page.locator("#next")).to_contain_text("No inventory")
             page.click('nav a[href="#setup"]')
             expect(page.locator("#local-worker")).to_have_value("direct")
+            expect(page.locator("#fact-status")).to_contain_text("Operator facts off")
+            page.get_by_text("What can the reviewer see?").click()
+            expect(
+                page.get_by_text("Neither worker inherits", exact=False)
+            ).to_be_visible()
             page.select_option("#local-worker", "pi")
             page.reload()
             expect(page.locator("#profile-box")).to_be_visible()

@@ -129,11 +129,11 @@ Record a reproduction, counterexample or missing fact under **Independent decisi
 
 ## Run the discovery workers
 
-For a long local campaign, first test one request against the approved endpoint. Inspect the first result and metering. Then set a bounded shift suited to the server. This example allows up to 24 hours. It stops earlier if the inventory changes, the queue empties, a limit is reached or usage is missing.
+For a long local campaign, first test one request against the approved endpoint. Inspect the first result and metering. Then set a bounded shift suited to the server. These examples use Direct. For a streaming server with Pi installed, omit `--direct`. The second example allows up to 24 hours. It stops earlier if the inventory changes, the queue empties, a limit is reached or usage is missing.
 
 ```sh
-./trace campaign --live --count 1 --workers 1 --tokens 64000 --seconds 180
-./trace campaign --live --workers 2 --count 5000 --seconds 86400 \
+./trace campaign --direct --live --count 1 --workers 1 --tokens 64000 --seconds 180
+./trace campaign --direct --live --workers 2 --count 5000 --seconds 86400 \
   --tokens 2000000 --starts-per-minute 8 --max-failures 3 --output-tokens 1600
 ```
 

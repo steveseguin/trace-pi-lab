@@ -4,7 +4,11 @@ For full coverage, use [Processing in the dashboard](DASHBOARD.md#3-run-one-assi
 
 The enterprise runner uses one coordinator for a pinned inventory. It chooses the next start, prepares a bounded evidence packet and launches an isolated, tool-free Pi process for each inference. Workers have separate sessions. Only the coordinator writes the SQLite ledger. Parallelism increases the number of independent reviews in flight. It does not supply additional votes on a finding.
 
+For a first campaign, start with [one local request](#start-a-small-local-review). See [worker access and measured tradeoffs](AGENT-WORKFLOW.md) before adding tools or context. The dashboard worker selector is per tab. CLI campaign and Findings Lab runs default to Pi unless you add `--direct`.
+
 ## First run on a new deployment
+
+The following example uses the separate **targeted investigation** workflow. It requires Pi for live work. Its packets can contain the deployment description and matching assertions even when `factEvidence` is absent.
 
 Use the [installation and inventory guide](INSTALL.md). Establish a private database on local storage, confirm active revisions, and inspect ten representative packets before enabling inference. The default provider uses loopback. A local model server has its own memory, GPU, context and request limits. Measure them separately.
 
@@ -139,7 +143,7 @@ Inspect the status, elapsed time and usage on one request before increasing the 
 
 ## Optional OpenAI reviews from the CLI
 
-On macOS and Linux, the CLI can send a tool-free packet to the OpenAI Responses endpoint with `store` set to `false`. This uses your account quota and transmits source excerpts, paths, revision IDs and deployment context. Use only approved data. The dashboard cannot enable hosted inference.
+On macOS and Linux, the CLI can send a tool-free packet to the OpenAI Responses endpoint with `store` set to `false`. This uses your account quota. Sweep requests include source, paths and assignment metadata. Assisted passes can include related code, operator facts and examples. The top-level deployment description is used in targeted investigations. Do not assume a sweep sends that description or revision IDs. Use only approved data. The dashboard cannot enable hosted inference.
 
 Install Pi with `./install.sh`. Copy a reviewed inventory to `private/approved-openai.json` and replace its `profile` value with the following object. Keep the original inventory and use a separate database for the hosted run.
 

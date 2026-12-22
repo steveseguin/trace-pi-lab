@@ -4,6 +4,8 @@ Trace reviews committed source across one or more Git repositories. You can try 
 
 **Fast path for a work computer.** Get the matching kit below. In the extracted folder, run `./setup.sh --direct "/path/to/approved-checkout"`. Open [Setup & Pi](http://127.0.0.1:8732/#setup) on that computer. You can inspect files, build the index, read the application guide and audit coverage before the model server is available. Only Git and native Python 3.12 with venv are required for this route.
 
+Using a coding agent? Read [what each worker can see](AGENT-WORKFLOW.md). An agent’s terminal output may reach a different provider from the one you configure in Trace.
+
 ## 1. Pick a machine and get Trace
 
 Run `uname -sm`, `git --version` and `python3.12 --version`. Use Python 3.12 with venv. Trace creates its own virtual environment. You do not need to activate it. Keep the installation in a private directory outside the projects you will review. The Trace repository is public. Keep inventories, review databases, credentials and exports out of Git. For a source checkout, use a real Git clone so the installer links are preserved.
@@ -71,7 +73,7 @@ Run from the clone or extracted kit directory. The first command checks prerequi
 ./setup.sh --demo
 ```
 
-Open [http://127.0.0.1:8732/](http://127.0.0.1:8732/). Keep the terminal open. If the port is busy, use `./trace demo --port 8733` and open the URL printed by that command.
+Open [http://127.0.0.1:8732/](http://127.0.0.1:8732/). Keep the terminal open. If the port is busy, use `./setup.sh --demo --port 8733` and open the URL printed by that command.
 
 1. Check for the practice banner, **2 repositories**, **9 assignments** and initially **0 attempts**. The sample includes a Java sender and a JavaScript receiver. No model was contacted.
 2. Select **Coverage → Audit coverage**. After a few seconds, **Processing** should report six passing queues. Zero checked prompt hashes is expected before any review.
@@ -125,25 +127,25 @@ Quote paths that contain spaces, for example `"/work/My projects/orders"`. The c
 ./setup.sh --direct "/work/apps/orders"
 ```
 
-This runs the basic installer, drafts the inventory and starts the dashboard with **Direct** selected. Leave the model blank until the endpoint is available. To specify its loopback port, append `--port 18001` (default 8000). This is separate from the dashboard on 8732. Keep the terminal open. After Ctrl+C, resume with `./trace serve --direct`. Use `./trace serve --direct --port 8733` if the dashboard port is busy.
+This runs the basic installer, drafts the inventory and starts the dashboard with **Direct** as the initial worker. A previously saved choice for that inventory in the same tab takes precedence. Check the selector before launching. Leave the model blank until the endpoint is available. To specify its loopback port, append `--port 18001` (default 8000). To set the dashboard port on first launch, append `--dashboard-port 8733`. Open the address printed by Trace. Keep the terminal open. After Ctrl+C, resume with `./trace serve --direct`. Use `./trace serve --direct --port 8733` if the dashboard port is busy.
 
 **Draft only, without starting a dashboard**
 
 ```sh
-./setup.sh --manual /work/apps --all-source --contracts
+./setup.sh --manual /work/apps/orders
 ```
 
 **Optional streaming Pi worker** — replace MODEL_ID and 8000 with the identifier and port served by your approved endpoint.
 
 ```sh
-./setup.sh /work/apps --all-source --contracts --model MODEL_ID --port 8000
+./setup.sh /work/apps/orders --model MODEL_ID --port 8000
 ```
 
 When supplying the parent, add `--repo orders --repo payments` to select those two checkouts only. These commands install dependencies, test the runtime and draft `private/site.json`. They never send your source to a model. A successful Pi loopback test checks the harness and synthetic usage accounting. It cannot confirm an actual endpoint, its routing or model quality.
 
-**Inspect the inventory before proceeding.** Verify repository names, revision pins, file lists and skipped repositories. Remove unapproved files and data, especially sensitive configurations. Trace uses files committed at HEAD. Changes in your working tree, submodules, symlinks, unsupported names, Markdown and files over 1 MB can be absent. The broader `--all-source` mode includes supported tests, scripts, generated code, dependencies and configuration. The default narrower selection excludes most tests.
+**Inspect the inventory before proceeding.** Verify repository names, revision pins, file lists and skipped repositories. Remove unapproved files and data, especially sensitive configurations. Trace uses files committed at HEAD. Changes in your working tree, submodules, symlinks, unsupported names, Markdown and files over 1 MB can be absent. The broader `--all-source` mode includes supported tests, scripts, generated code, dependencies and configuration. The default narrower selection excludes most tests. Add `--contracts` only if approved Java test examples should inform assisted reviews.
 
-Review deployment assumptions. Active means included in this source snapshot. It does not prove that two services run together. Record known revisions, deployment context and active bindings, or leave unknown bindings as `null`. See the [inventory format](ENTERPRISE-OPERATIONS.md#prepare-an-approved-inventory).
+Review deployment assumptions. Active means included in this source snapshot. It does not prove that two services run together. Record known revisions, deployment context and active bindings, or leave unknown bindings as `null`. The top-level deployment description informs targeted investigations. For connected, behavioral and Findings Lab packets use [approved file facts](FINDINGS.md#add-file-context). Supplemental facts and cross-file retrieval require explicitly active files. With `active: null`, Trace omits those supplements. See the [inventory format](ENTERPRISE-OPERATIONS.md#prepare-an-approved-inventory).
 
 ## 4. Prepare the data and open the dashboard
 
@@ -179,10 +181,10 @@ Optional local checks include `./trace sweep exclusions`, `./trace map --limit 2
 
 For approved hosted inference, follow the [OpenAI CLI guide](WORKER-POOL.md#optional-openai-reviews-from-the-cli). The dashboard accepts local settings only. Keep API keys out of the inventory.
 
-On **Processing**, keep the one-assignment defaults, choose **Review launch settings** and confirm with **Start local review**. Alternatively, run the command below from the second terminal. Add `--direct` for the non-streaming worker. Choose only one coordinator per database. **This sends indexed excerpts to the configured model.**
+On **Processing**, keep the one-assignment defaults, choose **Review launch settings** and confirm with **Start local review**. Alternatively, run the command below from the second terminal. Omit `--direct` for the streaming Pi worker. Choose only one coordinator per database. **This sends indexed excerpts to the configured model.**
 
 ```sh
-./trace campaign --live --workers 1 --count 1 --seconds 180 --tokens 64000
+./trace campaign --direct --live --workers 1 --count 1 --seconds 180 --tokens 64000
 ```
 
 Inspect the queue, assigned target, verdict, elapsed time and metering. A failed, incomplete or uncertain result still needs work. A finding needs independent reproduction before escalation. Inspect missing usage before retrying. Budgets govern admissions, with 64,000 tokens reserved per start. Enforce hard spending limits at your endpoint. Increase parallelism only after confirming model capacity and local memory headroom.
@@ -194,7 +196,7 @@ Inspect the queue, assigned target, verdict, elapsed time and metering. A failed
 ## 6. Resume, update and troubleshoot
 
 - **Next session.** From the same directory run `./trace serve --direct` for Direct or `./trace serve` for Pi. Both load `private/site.json`. If you used a different inventory, supply its path on every restart, for example `./trace serve --direct --config private/site-next.json`. Check the revisions in Setup before rebuilding. The dashboard reopens existing data. Repeat the campaign command to admit more pending work. Never copy site data or reports to the development repository.
-- **New code.** Stop active work. Use `./trace prepare /work/apps --all-source --contracts --config private/site-next.json` with the same repository and model options as before. Restore any approved exclusions, deployment facts and profile changes. Review the new file. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence. For the Linux user service, follow the restart procedure below.
+- **New code.** Stop active work. Use `./trace prepare /work/apps/orders --config private/site-next.json` with the original scope and model options. A new draft does not inherit manual exclusions or context. Compare both inventories locally. Review new paths, restore exclusions and recheck facts, pins and model settings before indexing. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence. For the Linux user service, follow the restart procedure below.
 - **New Trace build.** Stop workers and the server. Retain the original installation and its complete private directory for replay. Install in a fresh directory. Review the inventory and reindex into a fresh database, especially after an analyzer change. Keep databases, prompts, exports and logs within the approved environment.
 - **Adding the application guide to an existing checkout.** Rerun `./install.sh` or `./install.sh --manual` to install the TypeScript parser, then restart Trace. For an existing compatible database, open **Guide → Build index offline** or run `./trace docs build`. This reads the stored snapshot and makes no provider calls. [Check the guide and export Markdown](DASHBOARD.md#review-the-application-guide).
 - **Dashboard reports a missing Python module.** Rerun `./install.sh` (or `./install.sh --manual` for manual review). Earlier installers could count a dependency from another Python environment as installed. Setup now ignores inherited `PYTHONHOME` and `PYTHONPATH` and checks that Flask loads from the virtual environment. This repair keeps your private database.

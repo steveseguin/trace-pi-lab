@@ -777,16 +777,27 @@ function configView() {
     kv("Approved", fmt(c.approvedFiles) + " files in " + fmt(c.repositories) + " repositories"),
   );
   set(
+    "fact-status",
+    c.factEvidence
+      ? "Operator facts enabled · " + fmt(c.activeFileFacts) + " of " +
+        fmt(c.operatorFacts) + " on active files. " +
+        (c.activeFileFacts
+          ? "Matching facts may reach blind reviews."
+          : "Facts require an explicitly active file.")
+      : "Operator facts off for campaigns and Findings Lab." +
+        (c.operatorFacts ? " Targeted investigations can still include matching facts." : ""),
+  );
+  set(
     "runtime",
     chip(
-      c.available ? "Dependencies detected" : "Check required software",
-      c.available ? "good" : "attention",
+      c.available ? "Pi dependencies detected" : "Pi unavailable · Direct works without Pi",
+      c.available ? "good" : "",
     ),
     kv("System", c.platform + " · " + c.architecture),
     kv("Python", c.python),
     kv("Pi version", c.piVersion || "Missing"),
-    kv("Node", c.nodeVersion || "Missing"),
-    ...Object.entries(c.dependencies).map(([key, path]) => kv(key, path || "Missing")),
+    kv("Node version", c.nodeVersion || "Missing"),
+    ...Object.entries(c.dependencies).map(([key, path]) => kv(key + " path", path || "Missing")),
     para(
       c.platform === "macOS"
         ? "On Mac, Pi runs under your account in temporary folders with model tools disabled and no filesystem sandbox. Trace samples CPU and resident memory for each Pi process."
@@ -795,8 +806,8 @@ function configView() {
     para(
       c.available
         ? "The offline test runs Pi against synthetic data and a temporary loopback fixture. It cannot verify the selected model."
-        : (c.missing?.length ? "Pi needs " + c.missing.join(", ") + ". " : "") +
-            "Use Direct for a non-streaming local server. To install Pi, run ./install.sh --check, then ./install.sh and restart this dashboard.",
+        : (c.missing?.length ? "Missing " + c.missing.join(", ") + ". " : "") +
+            "For streaming reviews, run ./install.sh --check, then ./install.sh and restart this dashboard.",
     ),
   );
   destination();

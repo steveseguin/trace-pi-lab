@@ -26,7 +26,7 @@ mkdir -p "$kit/runtime" "$kit/wheels"
 git archive "$rev" AGENTS.md LICENSE NORTH-STAR.md requirements.txt pi_harness.py review_packet.py dashboard/{__init__,reviewer,indexer}.py \
     lab/{__init__,engine,skill,output}.py lab/v2/{__init__,index,review,score}.py lab/enterprise \
     scripts/{model_cases,model_study,swarm_cases,swarm_models,transfer_cases}.py \
-    pi/extensions/pace.ts examples/enterprise docs/{INSTALL,DASHBOARD,FINDINGS,WORK-COMPUTER,P3-AUDIT,WORKER-POOL,ENTERPRISE-TRANSFER,ENTERPRISE-OPERATIONS,TRANSFER-STUDY,ENTERPRISE-IMPROVEMENTS,V2-GOAL,V2-PLAN}.md \
+    pi/extensions/pace.ts examples/enterprise docs/{AGENT-WORKFLOW,INSTALL,DASHBOARD,FINDINGS,WORK-COMPUTER,P3-AUDIT,WORKER-POOL,ENTERPRISE-TRANSFER,ENTERPRISE-OPERATIONS,TRANSFER-STUDY,ENTERPRISE-IMPROVEMENTS,V2-GOAL,V2-PLAN}.md \
     results/{model-study,swarm,passes,expand,guide-study,harness-study,ninja-history,inkling-history}/index.html results/nvidia-study/summary.json packaging/enterprise | tar -xf - -C "$kit"
 mv "$kit/packaging/enterprise/"{install.sh,setup.sh,trace} "$kit/"
 printf '%s\n' "$platform" > "$kit/PLATFORM"

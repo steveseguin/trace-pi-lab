@@ -23,7 +23,7 @@ Inspect the generated `private/site.json` once before indexing. To include only 
 
 - Trace pins local HEAD in each direct child checkout. Uncommitted changes, symlinks, submodules and history are excluded. Use fully available UTF-8 source trees with SHA-1 Git commits. The tool does not fetch dependencies or execute application code.
 - Without `--all-source`, preparation selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
-- Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. Trace withholds conclusions on unknown bindings.
+- Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. A campaign can still accept a model answer when deployment is unknown. Verify runtime bindings before confirming a finding. The deployment description informs targeted investigations. Use [file-level facts](FINDINGS.md#add-file-context) for assisted campaign passes.
 
 ## Use the visual workspace
 
@@ -69,16 +69,16 @@ Connected and behavior prompts use up to 3,500 additional characters for relevan
 
 ### Run all three passes
 
-With an approved loopback model you can run all six queues from one command. Plan first, then start a short live batch. Use the same database and configuration when resuming.
+With an approved loopback model you can run all six queues from one command. Plan first, then start a short live batch. This example uses Direct. Omit `--direct` to use the streaming Pi worker. Use the same database and configuration when resuming.
 
 ```sh
 ./trace campaign
-./trace campaign --live --workers 2 --count 50 --seconds 900 --tokens 500000 --recover-output 12288
+./trace campaign --direct --live --workers 2 --count 50 --seconds 900 --tokens 500000 --recover-output 12288
 ./trace sweep compare
 ./trace sweep compare --links
 ```
 
-Each pass starts a fresh Pi session for each assignment. Connected review follows callers, consumers and adapters. Behavioral review traces concrete inputs and checks controls. General review uses the original prompt. A campaign alternates source and link assignments within each pass while both have work. It fully schedules the connected queues first, followed by behavior and general. A clean answer in one pass never cancels the others. Prior findings stay out of the independent prompts.
+Each assignment uses a fresh Pi session or one Direct request. Connected review follows callers, consumers and adapters. Behavioral review traces concrete inputs and checks controls. General review uses the original prompt. A campaign alternates source and link assignments within each pass while both have work. It fully schedules the connected queues first, followed by behavior and general. A clean answer in one pass never cancels the others. Prior findings stay out of the independent prompts.
 
 Connected and behavioral reviews can add up to 7,000 characters of numbered evidence from the current index, including neighboring lines and possible callers and callees. Cross-file evidence depends on active bindings. Static links can be wrong and missing dependencies remain unknown. Confirm versions before relying on the results.
 
