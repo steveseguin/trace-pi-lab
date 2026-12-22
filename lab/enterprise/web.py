@@ -386,8 +386,15 @@ def serve(db, config, port, *, direct=False):
     except OSError as error:
         if error.errno == errno.EADDRINUSE:
             other = 8733 if port == 8732 else 8732
+            retry = f"--port {other}"
+            if (
+                direct
+                and Path(config) == Path("private/site.json")
+                and Path(db) == Path("private/enterprise/trace.sqlite")
+            ):
+                retry = f"./trace serve --direct {retry}"
             raise ValueError(
-                f"Dashboard port {port} is busy. Stop the other server or retry with --port {other} and open that same port in your browser."
+                f"Dashboard port {port} is busy. Stop the other server or retry with {retry} and open that same port in your browser."
             ) from error
         raise
     print(

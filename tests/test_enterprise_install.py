@@ -64,7 +64,10 @@ class EnterpriseInstallTest(unittest.TestCase):
         project.mkdir()
         args = [self.kit / "setup.sh", "--direct", project, "--port", "18001"]
         self.assertIn("Inspect the draft", self.command(*args))
-        self.assertIn("already exists", self.command(*args, ok=False))
+        self.assertIn(
+            "already exists. Resume with ./trace serve --direct",
+            self.command(*args, ok=False),
+        )
         self.assertEqual(
             (self.kit / "commands").read_text().splitlines(),
             [f"prepare {project.resolve()} --port 18001", "serve --direct"],

@@ -88,6 +88,31 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8732:127.0.0.1:8732 USER@SERVER
 
 Open [Trace on the Mac](http://127.0.0.1:8732/). Leave both sessions open. If the Mac already uses this port, start Trace with `--port 8733`, replace both instances of 8732 in the tunnel command and open port 8733. Trace checks the exact browser address. Use `127.0.0.1` in the URL. Keep the server on loopback. The model endpoint also runs on the review host. The dashboard tunnel does not forward a Mac model to Linux. Close the tunnel with Ctrl+C when finished.
 
+### Optional Linux dashboard service
+
+On a dedicated Linux x86-64 host with systemd, run the dashboard as the same unprivileged account that owns the kit and the checkouts. Anyone on that computer can reach the loopback port. Use a trusted host and keep the port off the public network. This service starts the dashboard only. It never schedules reviews or resumes interrupted workers.
+
+From the installation directory, draft an inventory with `./setup.sh --manual "/work/apps/orders"` if you have not already done so. Stop any foreground Trace dashboard on 8732. Inspect `private/site.json`. Keep the installation at its current path. Run this once as the review user, with the link and unit paths unused.
+
+```sh
+(
+  set -eu
+  mkdir -p "$HOME/.local/opt" "$HOME/.config/systemd/user"
+  ln -sT "$PWD" "$HOME/.local/opt/trace"
+  test ! -e "$HOME/.config/systemd/user/trace-dashboard.service"
+  install -m 600 packaging/enterprise/trace-dashboard.service "$HOME/.config/systemd/user/trace-dashboard.service"
+  systemctl --user daemon-reload
+  systemctl --user enable --now trace-dashboard.service
+  systemctl --user status --no-pager trace-dashboard.service
+)
+```
+
+Use the [SSH tunnel above](#viewing-a-linux-server-from-a-macbook) from the Mac. The default user service starts at login. For startup at boot and operation after logout, an administrator can enable lingering for this account with `loginctl enable-linger USER` on hosts where this is appropriate. Check `loginctl show-user "$USER" -p Linger`. Any model tunnel must also remain available on the Linux host for live work.
+
+- Inspect recent logs with `journalctl --user -u trace-dashboard.service -n 40 --no-pager`. Keep logs private.
+- Pause reviews and let active work finish before stopping. Use `systemctl --user stop trace-dashboard.service` and `systemctl --user start trace-dashboard.service` for maintenance.
+- To retire the service, use `systemctl --user disable --now trace-dashboard.service`. Keep the installation and its private data for replay. For an upgrade, point the link at the approved new installation, review and update the unit file, then reload the user manager before starting.
+
 ## 3. Install and draft the inventory
 
 Pass a single Git checkout or the **parent** of several approved Git repositories. For example, if the checkouts are `/work/apps/orders` and `/work/apps/payments`, pass `/work/apps`. Run one of the following from the installation directory.

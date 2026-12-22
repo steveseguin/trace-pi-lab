@@ -1,0 +1,17 @@
+[Unit]
+Description=Trace local review dashboard
+ConditionPathExists=%h/.local/opt/trace/private/site.json
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/opt/trace
+ExecStart=/usr/bin/env ./trace serve --direct
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

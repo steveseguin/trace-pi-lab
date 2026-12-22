@@ -18,6 +18,8 @@ Open the [local dashboard](http://127.0.0.1:8732/). Expect two repositories and 
 
 **Ready for a real project?** From a fresh kit or the clone, run `./setup.sh --direct "/path/to/approved-checkout"`. Open [Setup & Pi](http://127.0.0.1:8732/#setup) and leave the model blank while offline. Inspect the scope, build the index and audit coverage. No Pi installation or inference is required. Resume with `./trace serve --direct`.
 
+For a dedicated Linux host, the [optional systemd service](docs/INSTALL.md#optional-linux-dashboard-service) keeps the dashboard on loopback. Connect from the Mac over SSH. Reviews still require an explicit launch.
+
 ### Follow a review from code to evidence
 
 - **[Source](http://127.0.0.1:8732/#source)** shows the pinned files and their chunks. Choose a pass, select a chunk and click a claim to jump to the highlighted line. The demo starts with pending chunks.

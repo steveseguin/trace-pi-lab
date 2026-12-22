@@ -59,6 +59,27 @@ jobs:
           .venv/bin/python -m pip install --disable-pip-version-check playwright
           .venv/bin/python -m playwright install --only-shell chromium
           .venv/bin/python scripts/check_first_run.py artifacts/trace-enterprise-*/
+      - name: Verify the optional Linux user service and its loopback boundary
+        if: runner.os == 'Linux'
+        run: |
+          cd artifacts/trace-enterprise-*/
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          sudo systemctl start "user@$(id -u).service"
+          mkdir -p "$HOME/.local/opt" "$HOME/.config/systemd/user" private
+          ln -sT "$PWD" "$HOME/.local/opt/trace"
+          test ! -e "$HOME/.config/systemd/user/trace-dashboard.service"
+          install -m 600 packaging/enterprise/trace-dashboard.service "$HOME/.config/systemd/user/trace-dashboard.service"
+          git init -q "$RUNNER_TEMP/shipping"
+          cp examples/enterprise/dispatch/Dispatch.java "$RUNNER_TEMP/shipping/"
+          git -C "$RUNNER_TEMP/shipping" add Dispatch.java
+          git -C "$RUNNER_TEMP/shipping" -c user.name=Trace -c user.email=fixture@example.invalid commit -qm example
+          ./trace prepare "$RUNNER_TEMP/shipping"
+          systemctl --user daemon-reload
+          trap 'systemctl --user disable --now trace-dashboard.service' EXIT
+          systemctl --user enable --now trace-dashboard.service
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8732/settings | python -c 'import json,sys; p=json.load(sys.stdin); assert p["preferDirect"] and not p["model"]'
+          test "$(ss -ltnH 'sport = :8732' | awk '{print $4}')" = 127.0.0.1:8732
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.invalid' http://127.0.0.1:8732/)" = 403
       - uses: actions/upload-artifact@v4
         with:
           name: trace-kit-${{ matrix.runner }}

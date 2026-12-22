@@ -55,7 +55,11 @@ done
 cd "$(dirname "$0")"
 [ -x ./trace ] && [ -f requirements.txt ] || { echo 'Run ./setup.sh from the clone or kit root.' >&2; exit 1; }
 [ ! -e private/site.json ] || {
-    echo 'An inventory already exists. Open it with ./trace serve --config private/site.json' >&2
+    if [ "$direct" = yes ]; then
+        echo 'An inventory already exists. Resume with ./trace serve --direct' >&2
+    else
+        echo 'An inventory already exists. Open it with ./trace serve --config private/site.json' >&2
+    fi
     echo 'For a new snapshot use ./trace prepare with --config and a new filename.' >&2
     exit 1
 }
