@@ -1,5 +1,10 @@
 # Measurements
 
+## Historical discovery and triage
+
+- [Inkling and Luna on historical Ninja bugs](inkling-history/README.md) · 396 calls across selected excerpts, normal review regions and visible claims. The [interactive comparison](inkling-history/index.html) includes individual meters, paired controls and a CSV download.
+- [Same-file boolean evidence](boolean-context/README.md) · 36 verifications on generated cases, including the failed initial experiment.
+
 ## Trace v2 development
 
 The [Trace v2 pilot](v2-pilot/README.md) is a separate series with eleven hosted assignments and 24 development wire replays. Its repeated cases and incomplete metering are excluded from the earlier study and the locked v2 benchmark.

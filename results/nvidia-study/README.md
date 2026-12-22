@@ -1,5 +1,7 @@
 # NVIDIA Build on macOS
 
+The [historical follow-up](../inkling-history/README.md) tests Inkling against Luna on real Ninja fixes and compares the Pi and direct workers. Use those results when choosing a worker for an imported backlog.
+
 Tested 21 December 2026 in Toronto with Pi 1.10.0. All inputs were generated functional examples. No application checkout or imported report went to NVIDIA.
 
 **Inkling 2 Mini at low effort is the first candidate for an independent project pilot.** It returned the exact failing input and outputs on all four screening bugs and cleared all four controls. It also found 11 of 12 seeded causes through the normal review queue. The small, related examples and early stops limit comparisons. The result gives no estimate of production recall.

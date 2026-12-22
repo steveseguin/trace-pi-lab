@@ -58,7 +58,7 @@ Bring your own local model server. In **Setup & Pi**, enter its exact model ID, 
 
 For occasional second opinions from a larger model on a local server, see [Local spot checks](docs/WORKER-POOL.md#local-spot-checks). Run `./trace spot-check` to inspect the allowance offline. One slot opens per 100 distinct regions reviewed, with a maximum of two spot checks per database per UTC day. Each request carries one claim and up to 15 lines of code.
 
-Use `./trace nvidia-models` to list NVIDIA Build deployments. The [NVIDIA setup guide](docs/WORKER-POOL.md#nvidia-build-on-macos-and-linux) covers Pi on macOS and Linux and a generated benchmark that sends no project files.
+Use `./trace nvidia-models` to list NVIDIA Build deployments. The [NVIDIA setup guide](docs/WORKER-POOL.md#nvidia-build-on-macos-and-linux) covers Pi and the optional direct worker on macOS and Linux, plus a generated benchmark that sends no project files.
 
 For source approved for external review, the [OpenAI CLI guide](docs/WORKER-POOL.md#optional-openai-reviews-from-the-cli) shows how to run one bounded assignment on macOS or Linux. The dashboard stays local.
 
@@ -91,6 +91,7 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 
 ## Evidence and research
 
+- [Inkling vs Luna on historical Ninja bugs](results/inkling-history/README.md) · [Offline comparison](results/inkling-history/index.html) · 396 calls. With operator notes on normal chunks, Luna found 12 of 14 targets and Inkling found 9. On existing claims, direct Inkling supported 13 of 14 true reports.
 - [NVIDIA Build comparison](results/nvidia-study/README.md) · 15 chat models screened. Inkling 2 Mini found 11 of 12 seeded bugs in a separate full-queue test.
 - [Ninja bug benchmark](results/ninja-history/README.md) · [Offline report](results/ninja-history/index.html) · 432 calls. With short operator descriptions, Luna found 9 of 10 historical bugs, up from 2. The four later cases are reported separately. [Enable operator context](docs/FINDINGS.md#add-file-context).
 - [Pi vs direct API and TypeScript evidence](results/harness-study/README.md) · [Interactive report](results/harness-study/index.html) · 666 metered calls. The direct worker saved 15.9% of summed worker time with identical requests. [Try an opt-in direct sweep](docs/WORKER-POOL.md#direct-openai-sweeps-and-javascript-evidence).

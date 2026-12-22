@@ -335,6 +335,32 @@ class OperatorBrowserTest(unittest.TestCase):
         self.assertFalse(self.errors, self.errors)
         self.assertFalse(self.calls)
 
+    def test_inkling_history_drill_down_and_download(self):
+        p, expect = self.page, self.expect
+        p.locator('a[href="#models"]').click()
+        with p.context.expect_page() as opening:
+            p.locator('a[href="studies/inkling-history"]').click()
+        comparison = opening.value
+        expect(comparison.locator("#cards article")).to_have_count(3)
+        expect(comparison.locator("#body tr")).to_have_count(14)
+        comparison.locator('#tasks [data-value="excerpt"]').click()
+        expect(comparison.locator("#cards article")).to_have_count(4)
+        comparison.locator('#tasks [data-value="verify"]').click()
+        comparison.select_option("#cohort", "later")
+        expect(comparison.locator("#body tr")).to_have_count(4)
+        comparison.locator('#side [data-value="rejected"]').click()
+        comparison.locator("#body button").first.click()
+        expect(comparison.locator("dialog")).to_contain_text("After fix")
+        expect(comparison.locator("dialog")).to_contain_text("Total tokens")
+        comparison.keyboard.press("Escape")
+        comparison.set_viewport_size({"width": 375, "height": 780})
+        self.assertTrue(comparison.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        with comparison.expect_download() as download:
+            comparison.locator("#download").click()
+        original = pi.ROOT / "results/inkling-history/calls.csv"
+        self.assertEqual(Path(download.value.path()).read_bytes(), original.read_bytes())
+        self.assertFalse(self.calls)
+
     def test_score_sharing_and_archived_studies(self):
         from contextlib import closing
 
