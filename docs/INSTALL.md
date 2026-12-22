@@ -1,8 +1,8 @@
 # Install Trace and run your first review
 
-Trace reviews committed source across one or more Git repositories. You can try it without Codex, an API key, a model server or access to your work code. **Start with the demo** to check the installation. Use Terminal on macOS or a shell on Linux. Run commands on the machine that holds the code.
+Trace reviews committed code in one or more Git repositories. **Start with the demo** to try it with the included example projects. You can use the demo without a coding agent, an API key or a model server.
 
-**Fast path for a work computer.** Get the matching kit below. In the extracted folder, run `./setup.sh --direct "/path/to/approved-checkout"`. Open [Setup & Pi](http://127.0.0.1:8732/#setup) on that computer. You can inspect files, build the index, read the application guide and audit coverage before the model server is available. Only Git and native Python 3.12 with venv are required for this route.
+**Ready to review a project?** Install Trace from GitHub or extract the matching offline kit. From the Trace directory, run `./setup.sh --direct "/path/to/your-repository"` and open the address printed in the terminal. In **Setup & Pi**, inspect the files and build the index. You can explore the application guide and audit coverage before connecting a model.
 
 Using a coding agent? Read [what each worker can see](AGENT-WORKFLOW.md). An agent’s terminal output may reach a different provider from the one you configure in Trace.
 
@@ -51,17 +51,17 @@ Already inside an extracted kit? Skip to step 2. Otherwise, get the uploaded `.t
 ```sh
 umask 077
 if [ "$(uname -s)" = Darwin ]; then
-  shasum -a 256 -c trace-enterprise-*.tar.gz.sha256
+  shasum -a 256 -c trace-*.tar.gz.sha256
 else
-  sha256sum -c trace-enterprise-*.tar.gz.sha256
+  sha256sum -c trace-*.tar.gz.sha256
 fi
 ```
 
-Continue only after you see `OK`. The archive provides Python wheels, Pi and the guides. It uses no package registry during installation. It contains no model weights or company data.
+Continue only after you see `OK`. The archive provides Python wheels, Pi and the guides. It uses no package registry during installation. It contains no model weights or private project data.
 
 ```sh
-tar -xzf trace-enterprise-*.tar.gz
-cd trace-enterprise-*/
+tar -xzf trace-*.tar.gz
+cd trace-*/
 ```
 
 ## 2. Try the demo
@@ -80,21 +80,21 @@ Open [http://127.0.0.1:8732/](http://127.0.0.1:8732/). Keep the terminal open. I
 3. Open **Manual review** to see a real prompt with the sample source. You can read it without submitting anything. The example sends grams to a receiver that expects kilograms. Planning alone produces no finding.
 4. Stop with Ctrl+C in the terminal. Reopen the example with `./trace demo`. Its database lives under `private/trace-demo/`. The real workspace uses a different database.
 
-### Viewing a Linux server from a MacBook
+### Connect to a remote dashboard
 
-Keep the server terminal running. From a **second Terminal on your Mac**, replace `USER@SERVER` with your approved SSH login. Use the same port on both ends.
+Leave Trace running on the remote host. In a terminal on the computer where you want to use the dashboard, replace `USER@SERVER` with your SSH login. Use the same port at both ends.
 
 ```sh
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8732:127.0.0.1:8732 USER@SERVER
 ```
 
-Open [Trace on the Mac](http://127.0.0.1:8732/). Leave both sessions open. If the Mac already uses this port, start Trace with `--port 8733`, replace both instances of 8732 in the tunnel command and open port 8733. Trace checks the exact browser address. Use `127.0.0.1` in the URL. Keep the server on loopback. The model endpoint also runs on the review host. The dashboard tunnel does not forward a Mac model to Linux. Close the tunnel with Ctrl+C when finished.
+Open [the dashboard](http://127.0.0.1:8732/) in your local browser. If that port is busy, start Trace with `./trace serve --direct --port 8733`, replace both instances of 8732 in the SSH command and open port 8733. Trace checks the exact browser address. Use `127.0.0.1` and keep the dashboard on loopback. The tunnel forwards only the dashboard. The host running Trace must also be able to reach the [model server](WORKER-POOL.md#local-model-servers). Close the tunnel with Ctrl+C when finished.
 
 ### Optional Linux dashboard service
 
 On a dedicated Linux x86-64 host with systemd, run the dashboard as the same unprivileged account that owns the kit and the checkouts. Anyone on that computer can reach the loopback port. Use a trusted host and keep the port off the public network. Use the packaged `trace-dashboard.service` below. The root `trace.service` in a source clone is for the legacy TrainTicket dashboard. The user service starts the dashboard only. It never schedules reviews or resumes interrupted workers.
 
-From the installation directory, draft an inventory with `./setup.sh --manual "/work/apps/orders"` if you have not already done so. Stop any foreground Trace dashboard on 8732. Inspect `private/site.json`. Keep the installation at its current path. Run this once as the review user, with the link and unit paths unused.
+From the installation directory, draft an inventory with `./setup.sh --manual "/path/to/apps/orders"` if you have not already done so. Stop any foreground Trace dashboard on 8732. Inspect `private/site.json`. Keep the installation at its current path. Run this once as the review user, with the link and unit paths unused.
 
 ```sh
 (
@@ -109,7 +109,7 @@ From the installation directory, draft an inventory with `./setup.sh --manual "/
 )
 ```
 
-Use the [SSH tunnel above](#viewing-a-linux-server-from-a-macbook) from the Mac. The default user service starts at login. For startup at boot and operation after logout, an administrator can enable lingering for this account with `loginctl enable-linger USER` on hosts where this is appropriate. Check `loginctl show-user "$USER" -p Linger`. Any model tunnel must also remain available on the Linux host for live work.
+Use the [SSH tunnel above](#connect-to-a-remote-dashboard) to connect from another computer. The default user service starts at login. For startup at boot and operation after logout, an administrator can enable lingering for this account with `loginctl enable-linger USER` on hosts where this is appropriate. Check `loginctl show-user "$USER" -p Linger`. Any model tunnel must also remain available on the Linux host for live work.
 
 - Inspect recent logs with `journalctl --user -u trace-dashboard.service -n 40 --no-pager`. Keep logs private.
 - Pause reviews and let active work finish before stopping. Use `systemctl --user stop trace-dashboard.service` and `systemctl --user start trace-dashboard.service` for maintenance.
@@ -117,14 +117,14 @@ Use the [SSH tunnel above](#viewing-a-linux-server-from-a-macbook) from the Mac.
 
 ## 3. Install and draft the inventory
 
-Pass a single Git checkout or the **parent** of several approved Git repositories. For example, if the checkouts are `/work/apps/orders` and `/work/apps/payments`, pass `/work/apps`. Run one of the following from the installation directory.
+Pass a single Git checkout or the **parent** of several approved Git repositories. For example, if the checkouts are `/path/to/apps/orders` and `/path/to/apps/payments`, pass `/path/to/apps`. Run one of the following from the installation directory.
 
-Quote paths that contain spaces, for example `"/work/My projects/orders"`. The checkout name itself must start with a letter or digit and can contain letters, digits, periods, underscores and hyphens. Each checkout needs at least one commit. To check prerequisites for Pi reviews before installing, use `./install.sh --check`. On Linux this also tries starting Node inside Bubblewrap.
+Quote paths that contain spaces, for example `"/path/to/My projects/orders"`. The checkout name itself must start with a letter or digit and can contain letters, digits, periods, underscores and hyphens. Each checkout needs at least one commit. To check prerequisites for Pi reviews before installing, use `./install.sh --check`. On Linux this also tries starting Node inside Bubblewrap.
 
 **Direct local review or offline preparation** (recommended for the first checkout)
 
 ```sh
-./setup.sh --direct "/work/apps/orders"
+./setup.sh --direct "/path/to/apps/orders"
 ```
 
 This runs the basic installer, drafts the inventory and starts the dashboard with **Direct** as the initial worker. A previously saved choice for that inventory in the same tab takes precedence. Check the selector before launching. Leave the model blank until the endpoint is available. To specify its loopback port, append `--port 18001` (default 8000). To set the dashboard port on first launch, append `--dashboard-port 8733`. Open the address printed by Trace. Keep the terminal open. After Ctrl+C, resume with `./trace serve --direct`. Use `./trace serve --direct --port 8733` if the dashboard port is busy.
@@ -132,20 +132,20 @@ This runs the basic installer, drafts the inventory and starts the dashboard wit
 **Draft only, without starting a dashboard**
 
 ```sh
-./setup.sh --manual /work/apps/orders
+./setup.sh --manual /path/to/apps/orders
 ```
 
 **Optional streaming Pi worker** — replace MODEL_ID and 8000 with the identifier and port served by your approved endpoint.
 
 ```sh
-./setup.sh /work/apps/orders --model MODEL_ID --port 8000
+./setup.sh /path/to/apps/orders --model MODEL_ID --port 8000
 ```
 
 When supplying the parent, add `--repo orders --repo payments` to select those two checkouts only. These commands install dependencies, test the runtime and draft `private/site.json`. They never send your source to a model. A successful Pi loopback test checks the harness and synthetic usage accounting. It cannot confirm an actual endpoint, its routing or model quality.
 
 **Inspect the inventory before proceeding.** Verify repository names, revision pins, file lists and skipped repositories. Remove unapproved files and data, especially sensitive configurations. Trace uses files committed at HEAD. Changes in your working tree, submodules, symlinks, unsupported names, Markdown and files over 1 MB can be absent. The broader `--all-source` mode includes supported tests, scripts, generated code, dependencies and configuration. The default narrower selection excludes most tests. Add `--contracts` only if approved Java test examples should inform assisted reviews.
 
-Review deployment assumptions. Active means included in this source snapshot. It does not prove that two services run together. Record known revisions, deployment context and active bindings, or leave unknown bindings as `null`. The top-level deployment description informs targeted investigations. For connected, behavioral and Findings Lab packets use [approved file facts](FINDINGS.md#add-file-context). Supplemental facts and cross-file retrieval require explicitly active files. With `active: null`, Trace omits those supplements. See the [inventory format](ENTERPRISE-OPERATIONS.md#prepare-an-approved-inventory).
+Review deployment assumptions. Active means included in this source snapshot. It does not prove that two services run together. Record known revisions, deployment context and active bindings, or leave unknown bindings as `null`. The top-level deployment description informs targeted investigations. For connected, behavioral and Findings Lab packets use [approved file facts](FINDINGS.md#add-file-context). Supplemental facts and cross-file retrieval require explicitly active files. With `active: null`, Trace omits those supplements. See the [inventory format](OPERATIONS.md#prepare-an-approved-inventory).
 
 ## 4. Prepare the data and open the dashboard
 
@@ -177,7 +177,7 @@ Optional local checks include `./trace sweep exclusions`, `./trace map --limit 2
 
 ## 5. Run one review and check the outcome
 
-**Automatic mode.** Use a local Chat Completions server that reports token usage. In **Setup & Pi**, enter the **Loopback port**, select **List models** and choose the exact ID. A proxy can forward requests elsewhere, so check routing before sharing source. **Direct** sends a single non-streaming request without credentials and works after `./install.sh --manual`. **Pi** uses streaming and a dummy credential. Run `./install.sh` to install Pi. Choose **Save settings** and **Build index & queues** after changing the model or port. [Test the endpoint on generated examples](WORKER-POOL.md#local-open-models-and-the-b70-lab) before the first review.
+**Automatic mode.** Use a local Chat Completions server that reports token usage. In **Setup & Pi**, enter the **Loopback port**, select **List models** and choose the exact ID. A proxy can forward requests elsewhere, so check routing before sharing source. **Direct** sends a single non-streaming request without credentials and works after `./install.sh --manual`. **Pi** uses streaming and a dummy credential. Run `./install.sh` to install Pi. Choose **Save settings** and **Build index & queues** after changing the model or port. [Test the endpoint on generated examples](WORKER-POOL.md#local-model-servers) before the first review.
 
 For approved hosted inference, follow the [OpenAI CLI guide](WORKER-POOL.md#optional-openai-reviews-from-the-cli). The dashboard accepts local settings only. Keep API keys out of the inventory.
 
@@ -196,7 +196,7 @@ Inspect the queue, assigned target, verdict, elapsed time and metering. A failed
 ## 6. Resume, update and troubleshoot
 
 - **Next session.** From the same directory run `./trace serve --direct` for Direct or `./trace serve` for Pi. Both load `private/site.json`. If you used a different inventory, supply its path on every restart, for example `./trace serve --direct --config private/site-next.json`. Check the revisions in Setup before rebuilding. The dashboard reopens existing data. Repeat the campaign command to admit more pending work. Never copy site data or reports to the development repository.
-- **New code.** Stop active work. Use `./trace prepare /work/apps/orders --config private/site-next.json` with the original scope and model options. A new draft does not inherit manual exclusions or context. Compare both inventories locally. Review new paths, restore exclusions and recheck facts, pins and model settings before indexing. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence. For the Linux user service, follow the restart procedure below.
+- **New code.** Stop active work. Use `./trace prepare /path/to/apps/orders --config private/site-next.json` with the original scope and model options. A new draft does not inherit manual exclusions or context. Compare both inventories locally. Review new paths, restore exclusions and recheck facts, pins and model settings before indexing. Run `./trace refresh --config private/site-next.json`, repeat both audits and the campaign plan, then serve with that same config. Retain previous inventories with their evidence. For the Linux user service, follow the restart procedure below.
 - **New Trace build.** Stop workers and the server. Retain the original installation and its complete private directory for replay. Install in a fresh directory. Review the inventory and reindex into a fresh database, especially after an analyzer change. Keep databases, prompts, exports and logs within the approved environment.
 - **Adding the application guide to an existing checkout.** Rerun `./install.sh` or `./install.sh --manual` to install the TypeScript parser, then restart Trace. For an existing compatible database, open **Guide → Build index offline** or run `./trace docs build`. This reads the stored snapshot and makes no provider calls. [Check the guide and export Markdown](DASHBOARD.md#review-the-application-guide).
 - **Dashboard reports a missing Python module.** Rerun `./install.sh` (or `./install.sh --manual` for manual review). Earlier installers could count a dependency from another Python environment as installed. Setup now ignores inherited `PYTHONHOME` and `PYTHONPATH` and checks that Flask loads from the virtual environment. This repair keeps your private database.
@@ -222,4 +222,4 @@ The user service always opens `private/site.json`. After a review finishes, stop
 
 Verify the displayed revisions and run **Audit coverage**. If a step fails, leave the service stopped until the inventory and active generation agree. A restart with an older default inventory can lead to rebuilding the previous revision.
 
-See [dashboard controls](DASHBOARD.md), [workflows and CLI reference](WORK-COMPUTER.md), [worker limits and cost controls](WORKER-POOL.md) and the [enterprise transfer criteria](ENTERPRISE-TRANSFER.md). Independent enterprise qualification remains inconclusive.
+See [dashboard controls](DASHBOARD.md), [workflows and CLI reference](CLI.md), [worker limits and cost controls](WORKER-POOL.md) and the [evaluation criteria](EVALUATION.md). Performance on new projects remains unverified.

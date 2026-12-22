@@ -41,4 +41,4 @@ Declare **PASS** only when every condition below holds on the locked evaluation.
 
 If the evidence is invalid or insufficient, report **INCONCLUSIVE**. If the evaluation is valid and any quality or efficiency gate fails, report **FAIL**. In either case preserve the results, identify the limiting stage and leave the existing reviewer as default. Revise on development data and use a fresh holdout for a new confirmation. Do not declare success simply because implementation or testing ended.
 
-A PASS establishes the lab goal only. Before claiming production readiness, complete the separately authorized real-project shadow study in the plan. Report that status separately. Never infer enterprise performance from generated line counts.
+A PASS establishes the lab goal only. Before claiming production readiness, complete the separately authorized real-project shadow study in the plan. Report that status separately. Never infer real-world performance from generated line counts.

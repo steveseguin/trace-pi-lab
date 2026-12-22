@@ -1,4 +1,4 @@
-# Trace enterprise improvement roadmap
+# Trace development roadmap
 
 **17 December 2026 · Development proposal · Qualification remains INCONCLUSIVE**
 
@@ -6,9 +6,9 @@ The goal is to give Trace an approved inventory of 100 unfamiliar repositories, 
 
 Optimize for **unique, independently verified, actionable P1/P2 root causes per million total model tokens**. Measure cross-repository discovery separately. Keep precision, false P1 alerts, coverage, setup effort and cost visible even when yield improves.
 
-Start with **benchmark diversity, enterprise knowledge acquisition and counterevidence verification**, in that order. Better testing lets us tell whether an improvement transfers. Better knowledge gives a smaller model the evidence it needs. Verification protects engineers from plausible claims that fail when traced back to legal inputs.
+Start with **benchmark diversity, project knowledge acquisition and counterevidence verification**, in that order. Better testing lets us tell whether an improvement transfers. Better knowledge gives a smaller model the evidence it needs. Verification protects engineers from plausible claims that fail when traced back to legal inputs.
 
-This roadmap adds development objectives to [the enterprise transfer plan](ENTERPRISE-TRANSFER.md), [v2 plan](V2-PLAN.md) and [v2 acceptance criteria](V2-GOAL.md). All existing acceptance criteria remain in force. The additional targets below are proposals to freeze before the corresponding experiments. The [operator guide](ENTERPRISE-OPERATIONS.md) describes what works today.
+This roadmap adds development objectives to [the evaluation plan](EVALUATION.md), [v2 plan](V2-PLAN.md) and [v2 acceptance criteria](V2-GOAL.md). All existing acceptance criteria remain in force. The additional targets below are proposals to freeze before the corresponding experiments. The [operator guide](OPERATIONS.md) describes what works today.
 
 ## Current assessment
 
@@ -25,7 +25,7 @@ This roadmap adds development objectives to [the enterprise transfer plan](ENTER
 | Nemotron reasoning | Encouraging on a small, correlated pilot | High |
 | Model portability | Unqualified | High |
 
-In the [enterprise pilot](../results/enterprise-dev/README.md), Trace started at the relay and recovered the Java producer and JavaScript consumer. The revised reviewer found both faulty paths, cleared the repaired HTTP path and withheld a claim on the repaired event path. These variations share one underlying cause. They establish neither generalization nor an independent precision estimate.
+In the [initial pilot](../results/enterprise-dev/README.md), Trace started at the relay and recovered the Java producer and JavaScript consumer. The revised reviewer found both faulty paths, cleared the repaired HTTP path and withheld a claim on the repaired event path. These variations share one underlying cause. They establish neither generalization nor an independent precision estimate.
 
 ## Ten priorities
 
@@ -44,7 +44,7 @@ Source independently developed systems with different frameworks, ownership boun
 | Manufacturing | Unit conversions, reservations, scheduling |
 | Telecommunications | Usage aggregation, billing periods |
 | Document processing | Versioning, state transitions, retention |
-| Enterprise ERP | Synchronization, reconciliation, ownership |
+| ERP systems | Synchronization, reconciliation, ownership |
 | Accounting | Currency, ledger balancing, reversals |
 | Travel | Reservations, compensation, partial failures |
 
@@ -52,7 +52,7 @@ Count renamed copies, generated variants and multiple symptoms of a root cause o
 
 For historical defects, reconstruct the pre-fix deployment, remove future evidence and establish expected and observed behavior from independent witnesses. Keep constructed defects and historical incidents separate in reports.
 
-### 2. Develop an enterprise knowledge graph
+### 2. Map project knowledge
 
 During initialization, connect repositories, modules, implementations, calls, service contracts, transformations, business entities, rules and customer journeys. Make each relationship inspectable in both directions.
 
@@ -239,7 +239,7 @@ Preregister the denominators, evidence requirements, baseline, treatment of abst
 | --- | --- |
 | 1 | Expand the benchmark and establish independent evaluation safeguards. |
 | 2 | Measure current Nemotron performance and classify failures. |
-| 3 | Improve structural resolution and enterprise knowledge acquisition. |
+| 3 | Improve structural resolution and project knowledge acquisition. |
 | 4 | Implement business invariants and cross-service data-flow tracing. |
 | 5 | Introduce specialized investigators and counterevidence verification. |
 | 6 | Optimize autonomous targeting, persistent memory and token consumption. |
@@ -252,7 +252,7 @@ The decisive demonstration starts from the inventory alone and ends with a repro
 
 ## Appendix — Nemotron usage through 17 December 2026
 
-**4,900,968 reported tokens across 338 recorded attempts** using Nemotron 3.5 Lightning 30B A3B. The latest enterprise work accounts for 15,409 tokens. The preceding Trace v2 pilot accounts for 44,390, giving 59,799 across these two pilots. Both are included in the cumulative figure.
+**4,900,968 reported tokens across 338 recorded attempts** using Nemotron 3.5 Lightning 30B A3B. The initial pilot accounts for 15,409 tokens. The preceding Trace v2 pilot accounts for 44,390, giving 59,799 across these two pilots. Both are included in the cumulative figure.
 
 | Experiment | Recorded attempts | Reported tokens | Record |
 | --- | ---: | ---: | --- |
@@ -269,10 +269,10 @@ The decisive demonstration starts from the inventory alone and ends with a repro
 | Transport diagnostics | 6 | 131,370 | `private/lab/shapes.jsonl` |
 | Standalone smoke test | 6 | 17,942 | `results/scoped-smoke.csv` |
 | Trace v2 pilot | 11 | 44,390 | `results/v2-pilot/measurements.json` |
-| Enterprise pilot | 6 | 15,409 | `results/enterprise-dev/` |
+| Initial pilot | 6 | 15,409 | `results/enterprise-dev/` |
 | **Total** | **338** | **4,900,968** | |
 
-The ten numerical studies contributed 4,691,857 tokens. Their CSV totals agree with the private trial logs. The standalone smoke test, v2 pilot and enterprise pilot bring the subtotal reproducible from the repository's results directory to 4,769,598. Six additional transport diagnostics contributed 131,370 from the local metrics log.
+The ten numerical studies contributed 4,691,857 tokens. Their CSV totals agree with the private trial logs. The standalone smoke test, v2 pilot and initial pilot bring the subtotal reproducible from the repository's results directory to 4,769,598. Six additional transport diagnostics contributed 131,370 from the local metrics log.
 
 These are recorded usage counters, including reported tokens on unsuccessful attempts. Cached and reasoning tokens are not added again. Count each attempt once, even when its metrics appear in multiple logs, SQLite databases, summaries or copies of the checkout. The transport diagnostics and smoke test used the harness default model. The Trace v2 pilot used the pinned Nemotron profile. The local test endpoint's synthetic usage is excluded.
 

@@ -1,4 +1,4 @@
-# Enterprise transfer development evidence
+# Initial deployment study
 
 **Lab decision — INCONCLUSIVE. Site acceptance — unassessed.** No sealed cases or independent grades were available. All measurements here are development work. No target organization data was accessed.
 
@@ -23,7 +23,7 @@ Hypothesis — following a common route or event from a randomly selected method
 
 All six calls were metered, totaling **15,409 tokens**. The original control failed because the model invented an intermediate message missing a key that the producer always sets. The revised prompt asks for a concrete reachable input and evidence on both sides. Multi-service contract hypotheses citing only one participating repository are withheld. The repaired event example still elicited the same unsupported claim. It remains an abstention and a regression case. This conservative filter may withhold real local defects in a method sharing a service contract. It needs validation outside this family.
 
-These are correlated variations of one cause in a familiar fixture, with a developer-authored witness. They provide no independent recall, precision or yield estimate. The new policy is limited to the enterprise development path. A paired multi-family test is still required before promoting it into the locked reviewer.
+These are correlated variations of one cause in a familiar fixture, with a developer-authored witness. They provide no independent recall, precision or yield estimate. The new policy is limited to the development version of the reviewer. A paired multi-family test is still required before promoting it into the locked reviewer.
 
 ## Engineering measurements
 
@@ -64,4 +64,4 @@ The source smoke test requires the existing pinned checkout. The pilot defaults 
 - Independent curators and witnesses must supply untouched lineages, verified pre-fix deployments and negative controls. No independent holdout was opened here.
 - The full structural resolver, conflict analysis, lineage audit, transformation corpus, 300 development pairs, broad component coverage and independent scale workflows remain incomplete.
 - Schedule generation and offline scoring are implemented. End-to-end execution across all five autonomous arms, full calibration of the four model families, independent grading, the 2,800 diagnostic assignments and the autonomous study remain outstanding.
-- No statistical generalization claim, initialization payoff, operator qualification or private rollout recommendation follows from these measurements. See the [acceptance plan](../../docs/ENTERPRISE-TRANSFER.md).
+- No statistical generalization claim, initialization payoff, operator qualification or private rollout recommendation follows from these measurements. See the [acceptance plan](../../docs/EVALUATION.md).

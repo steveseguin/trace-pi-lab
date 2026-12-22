@@ -1,8 +1,8 @@
 # Can test evidence improve Nemotron reviews?
 
-**Promising on a narrow Java subset. Enterprise transfer remains INCONCLUSIVE.** The assisted reviewer found the cause and effect of 11 of 12 generated failures. The same model without the new evidence found eight. Only 12 of 11,712 exported source packets in a separate public-code installation received this evidence. The main limitation is the range of contracts Trace can recover and interpret.
+**Promising on a narrow Java subset. Results on unfamiliar projects remain INCONCLUSIVE.** The assisted reviewer found the cause and effect of 11 of 12 generated failures. The same model without the new evidence found eight. Only 12 of 11,712 exported source packets in a separate public-code installation received this evidence. The main limitation is the range of contracts Trace can recover and interpret.
 
-[North star](../../NORTH-STAR.md) · [Setup and commands](../../docs/WORK-COMPUTER.md#recover-contracts-from-java-tests) · [Study protocol](protocol.md) · [Grading decisions](grades.json) · [All model findings](findings.csv)
+[North star](../../NORTH-STAR.md) · [Setup and commands](../../docs/CLI.md#recover-contracts-from-java-tests) · [Study protocol](protocol.md) · [Grading decisions](grades.json) · [All model findings](findings.csv)
 
 ## What the feature does
 
@@ -27,7 +27,7 @@ A fresh Pi session reviewed the same entry region of each snapshot with and with
 
 The additional evidence cost about 22% more tokens after retries. Total usage for the experiment was 171,586 Nemotron tokens. The assisted reviewer recovered four causes missed by the baseline, but lost the recovery workflow. It quoted the right expected and actual times and attributed the difference to the wrong loop behavior. The actual failure was using remainder instead of a delay cap. That report received no credit. [Review case-level outcomes and resource measurements](summary.json).
 
-A separate internal reviewer graded all 27 claims with shuffled, masked arm identifiers before rejoining the scores. The grader had the target and reference outputs, and model wording could reveal an arm. Multiple claims on one transaction count once. The supplied entry point, small generated sample and deliberately supported arithmetic make this a targeted development comparison. No enterprise precision, autonomous recall or statistically reliable ranking follows from these counts. Zero observed control alerts includes three unresolved controls.
+A separate internal reviewer graded all 27 claims with shuffled, masked arm identifiers before rejoining the scores. The grader had the target and reference outputs, and model wording could reveal an arm. Multiple claims on one transaction count once. The supplied entry point, small generated sample and deliberately supported arithmetic make this a targeted development comparison. No production precision, autonomous recall or statistically reliable ranking follows from these counts. Zero observed control alerts includes three unresolved controls.
 
 ## Public source coverage
 
@@ -53,4 +53,4 @@ From the repository root with the lab environment installed, run these commands.
 .venv/bin/python -m unittest tests.test_contracts tests.test_java_semantics tests.test_assertions tests.test_csv_assertions tests.test_obligation_fixtures
 ```
 
-The public Java inventory used direct child Git checkouts named guava, lang and numbers under private/obligations/repos. Use the revisions in [package.json](package.json) with the [work computer guide](../../docs/WORK-COMPUTER.md). The broader export replay uses [obligation_scale.py](../../scripts/obligation_scale.py) and requires the original pinned public exports. The packaged checks use [obligation_package.py](../../scripts/obligation_package.py). Source trees and local databases are excluded from the archive.
+The public Java inventory used direct child Git checkouts named guava, lang and numbers under private/obligations/repos. Use the revisions in [package.json](package.json) with the [CLI guide](../../docs/CLI.md). The broader export replay uses [obligation_scale.py](../../scripts/obligation_scale.py) and requires the original pinned public exports. The packaged checks use [obligation_package.py](../../scripts/obligation_package.py). Source trees and local databases are excluded from the archive.

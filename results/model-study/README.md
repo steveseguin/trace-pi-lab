@@ -1,6 +1,6 @@
 # Model selection for functional contract review
 
-**Development decision, 17 December 2026.** Use Luna with medium effort as the reference for fast experiments. Keep Nemotron as the production candidate under development. For Qwen, test disabled thinking as a low-latency first pass and retain a second check for missed defects. No production model has qualified. The model ranking remains **INCONCLUSIVE** for autonomous enterprise discovery.
+**Development decision, 17 December 2026.** Use Luna with medium effort as the reference for fast experiments. Keep Nemotron as the production candidate under development. For Qwen, test disabled thinking as a low-latency first pass and retain a second check for missed defects. No production model has qualified. The model ranking remains **INCONCLUSIVE** for autonomous discovery on new projects.
 
 [Open the downloaded dashboard](index.html) · [Numerical summary](summary.json) · [Frozen design](design.json) · [Study guide](../../docs/TRANSFER-STUDY.md)
 
@@ -18,7 +18,7 @@ Each direct comparison contains four generated faulty contracts and their four w
 
 Nemotron's row combines six metered responses from the paced comparison with two metered follow-ups. Its initial block stopped on HTTP 429. The paced block stopped at assignment seven on another 429. The supplement covered only the unmetered and unattempted assignments with the same selection. Both original blocks remain visible. The table excludes interrupted attempts and timing between jobs. It cannot support a formal head-to-head claim. GLM had two 70-second idle stops, one under each profile. No alternative model was substituted.
 
-**Failure details.** Qwen missed both state-mapping defects and the billing defect. Nemotron missed billing, gave an incorrect example for the booking defect and raised two false alarms on valid mappings. The four paired families are related and tiny. The same developer generated the fixtures and checked the scoring logic. Public and generated tasks may be familiar to providers. No confidence or enterprise readiness claim is warranted.
+**Failure details.** Qwen missed both state-mapping defects and the billing defect. Nemotron missed billing, gave an incorrect example for the booking defect and raised two false alarms on valid mappings. The four paired families are related and tiny. The same developer generated the fixtures and checked the scoring logic. Public and generated tasks may be familiar to providers. No confidence or production readiness claim is warranted.
 
 ## Profile selection
 
@@ -43,7 +43,7 @@ For Luna we crossed two prompts with low, medium and high effort. All six profil
 
 Nemotron's initial rule calibration was rate-limited. A separate run fixed the reasoning budget to its direct winner, reproduced the refund example and stopped at the first new rule on another rate limit. No estimate of rule transfer for Nemotron is available. Direct Luna review with the calculation table removed got the same four arithmetic comparison cases correct with 3,004 tokens. Adding calculated observations to a direct prompt has no demonstrated detection benefit here.
 
-The local enterprise reviewer supports conditional numeric evidence for operator-declared paths. The separate prediction experiment uses generated rules and stays in the lab. It has no automatic authority to declare business requirements.
+The local reviewer supports conditional numeric evidence for operator-declared paths. The separate prediction experiment uses generated rules and stays in the lab. It has no automatic authority to declare business requirements.
 
 ## Unhinted starting locations
 

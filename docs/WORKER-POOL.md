@@ -1,8 +1,8 @@
 # Operating parallel Trace reviews
 
-For full coverage, use [Processing in the dashboard](DASHBOARD.md#3-run-one-assignment) or [the campaign CLI](WORK-COMPUTER.md#run-all-three-passes). The first examples below cover separate targeted runs with sampling and memory options. Their results do not advance the six campaign queues. [Bounded campaigns](#bounded-campaigns-and-second-reviews) use those queues directly.
+For full coverage, use [Processing in the dashboard](DASHBOARD.md#3-run-one-assignment) or [the campaign CLI](CLI.md#run-all-three-passes). The first examples below cover separate targeted runs with sampling and memory options. Their results do not advance the six campaign queues. [Bounded campaigns](#bounded-campaigns-and-second-reviews) use those queues directly.
 
-The enterprise runner uses one coordinator for a pinned inventory. It chooses the next start, prepares a bounded evidence packet and launches an isolated, tool-free Pi process for each inference. Workers have separate sessions. Only the coordinator writes the SQLite ledger. Parallelism increases the number of independent reviews in flight. It does not supply additional votes on a finding.
+The targeted review runner uses one coordinator for a pinned inventory. It chooses the next start, prepares a bounded evidence packet and launches an isolated, tool-free Pi process for each inference. Workers have separate sessions. Only the coordinator writes the SQLite ledger. Parallelism increases the number of independent reviews in flight. It does not supply additional votes on a finding.
 
 For a first campaign, start with [one local request](#start-a-small-local-review). See [worker access and measured tradeoffs](AGENT-WORKFLOW.md) before adding tools or context. The dashboard worker selector is per tab. CLI campaign and Findings Lab runs default to Pi unless you add `--direct`.
 
@@ -56,15 +56,15 @@ Pause stops new assignments and lets existing workers finish. Resume clears the 
 
 The default is one worker. The runner accepts 1–32 workers. The estimate of 256 MiB per worker limits concurrency to floor(pool MiB / 256) and defaults to a 2,048 MiB pool. It limits admissions using an estimate. Use a cgroup or service limit for enforcement. Leave headroom for the coordinator, source index, file cache, operating system, and any local model. Trace samples about every 75 ms. macOS measures the native Node process. Linux measures the Bubblewrap process tree. Resident set size (RSS) counts shared pages in full, so adding worker peaks can overstate the memory needed. Linux proportional set size (PSS) divides shared memory across processes. Short peaks and CPU spent after the last sample may be missed. On systems without readable process metrics, values may be partial or missing.
 
-On the development machine, four hosted GPT-6 Luna workers gave the highest rate for short numeric prompts. Two runs of eight starts per level cannot establish sustained production capacity. The separate four-worker enterprise smoke test used 20,350 tokens across four larger prompts. Its individual calls took about 16–30 seconds. Use representative packets from the deployment to measure the local distribution before extrapolating.
+On the development machine, four hosted GPT-6 Luna workers gave the highest rate for short numeric prompts. Two runs of eight starts per level cannot establish sustained production capacity. The separate four-worker integration test used 20,350 tokens across four larger prompts. Its individual calls took about 16–30 seconds. Use representative packets from the deployment to measure the local distribution before extrapolating.
 
 For a new site, run matched short batches with 1, 2, 4 and 8 workers. Repeat in reverse order. Use fresh ledgers for matched comparisons. Record timeouts and idle limits, peak memory, usage, exact counterexamples, control alarms and duplicate causes. Stop increasing concurrency once completed quality-adjusted work plateaus or the provider starts refusing work. Reassess after model, configuration or architecture changes.
 
-## Local open models and the B70 lab
+## Local model servers
 
 Trace can run the discovery queues, Findings Lab comparisons and spot checks entirely on local servers. No hosted credentials or automatic provider fallback are involved. Use the exact ID returned by the server. A model family name cannot identify its quantization, serving settings or revision.
 
-The [B70 lab API examples](https://github.com/steveseguin/b70-optimization-lab#try-the-apis) use port 8001. For a server on the same computer, use 8001 directly. For a remote server, forward its approved port. For example, replace `user@model-host` with your SSH destination and leave this process running.
+For a server on the same host, enter its listening port directly. For a remote server, forward the port over SSH. This example maps remote port 8001 to local port 18001. Replace `user@model-host` and the remote port with your server settings. Leave the tunnel running.
 
 ```sh
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18001:127.0.0.1:8001 user@model-host
@@ -98,7 +98,7 @@ For Qwen, DeepSeek Flash, GLM or Gemma, use the same held-out cases, fixed contr
 
 ## NVIDIA Build on macOS and Linux
 
-Trace supports the [NVIDIA Build catalog](https://build.nvidia.com/models) through Pi and an optional direct worker. For Pi the enterprise CLI generates an isolated configuration for the exact vendor/model ID. No global Pi model file is needed for these packet reviews. The legacy Linux harness still uses its own configuration. The dashboard and local spot checks stay on loopback.
+Trace supports the [NVIDIA Build catalog](https://build.nvidia.com/models) through Pi and an optional direct worker. For Pi the Trace CLI generates an isolated configuration for the exact vendor/model ID. No global Pi model file is needed for these packet reviews. The legacy Linux harness still uses its own configuration. The dashboard and local spot checks stay on loopback.
 
 1. Install Pi with `./install.sh`. Run `./trace nvidia-models` to query the public catalog without an API key, source or inference. Some IDs belong to specialized services and some chat deployments may be unavailable.
 2. Save one `NVIDIA_API_KEY` entry in `~/.secrets` with a private editor. Run `chmod 600 "$HOME/.secrets"`. Trace reads only that entry without executing shell commands. An explicit `TRACE_NVIDIA_KEY_FILE` takes precedence, followed by `~/.config/nvidia/agent.env` when present, then `~/.secrets`. Use a regular file owned by your user. Keep keys out of inventories, commands and Git.
@@ -171,7 +171,7 @@ TRACE_OPENAI_KEY_FILE="$HOME/.secrets" ./trace --db private/hosted.sqlite sweep 
 ./trace --db private/hosted.sqlite sweep audit --pass behavior
 ```
 
-The checked model list is in lab/engine.py under PACKET_MODELS. Pinned GPT-4o mini and GPT-4.1 mini use default effort. GPT-5.4 nano, GPT-5.6 Luna, GPT-6 Luna and GPT-6.1 Terra allow low, medium and high effort. Recheck access at the site. The benchmark used separate concise numeric tasks. Its profile scores do not establish how a model will perform under full enterprise prompts. Retain independent validation and keep candidate findings internal.
+The checked model list is in lab/engine.py under PACKET_MODELS. Pinned GPT-4o mini and GPT-4.1 mini use default effort. GPT-5.4 nano, GPT-5.6 Luna, GPT-6 Luna and GPT-6.1 Terra allow low, medium and high effort. Recheck access at the site. The benchmark used separate concise numeric tasks. Its profile scores do not establish how a model will perform on full review prompts. Retain independent validation and keep candidate findings internal.
 
 ## Direct OpenAI sweeps and JavaScript evidence
 

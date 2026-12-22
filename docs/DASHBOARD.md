@@ -16,11 +16,11 @@ Open [Trace on this computer](http://127.0.0.1:8732/). The page uses JavaScript.
 |---|---|
 | Local dashboard on port 8732 | Configure Pi's local model, index repositories, run six queues and examine coverage and evidence |
 | [Targeted review](http://127.0.0.1:8732/advanced) | Explore a sample or review one change. These runs have separate reports and do not advance campaign coverage. |
-| Optional LAN site at `/enterprise/` | Browse a read-only snapshot of two public Apache projects. The TrainTicket site at `/` has its own queue. Neither view monitors your local enterprise database. |
+| Optional LAN site at `/enterprise/` | Browse a read-only snapshot of two public Apache projects. The TrainTicket site at `/` has its own queue. Neither view monitors your local review database. |
 
 Keep the local server on a trusted machine. Its database, browser downloads and source excerpts can contain proprietary information. Only use a model endpoint whose routing has been approved for that source.
 
-For a MacBook connected to a Linux host, follow [remote setup](INSTALL.md#viewing-a-linux-server-from-a-macbook). The dashboard and database stay on the server.
+To access Trace on another computer, follow [remote setup](INSTALL.md#connect-to-a-remote-dashboard). The dashboard and database stay on the server.
 
 In **Setup & Pi**, check the operator fact status and expand **What can the reviewer see?** to inspect the saved settings. Build the index after changing settings. [Read the guide for coding agents](AGENT-WORKFLOW.md) before sharing a prompt or export.
 
@@ -28,8 +28,8 @@ In **Setup & Pi**, check the operator fact status and expand **What can the revi
 
 1. In **Setup & Pi**, check the inventory file and repository root. Choose **Inspect approved files** to search the draft file list and check revisions. Edit the JSON file to change approved paths or deployment assumptions. An active repository in a snapshot does not establish which version runs in production.
 2. For a non-streaming server, choose **Direct**. It runs without Pi or API credentials. For streaming, choose **Pi** and check **Pi runtime**. Trace expects Pi 1.10.0 and Node 22.19 or newer. **Test Pi offline** checks the Pi transport using a temporary fixture. The choice of worker is remembered in this tab for the current inventory file and appears in the launch confirmation. The `--direct` flag sets the initial choice. Reloading preserves an explicit selection. Switching workers leaves existing results in place. Use separate inventories in separate databases for controlled full sweeps.
-3. Enter the loopback or SSH tunnel port. Choose **List models** to read `/v1/models` without inference, then select a served ID or enter it manually. Reviews use `/v1/chat/completions` and require token usage. Match **Local context window** to the server. When left blank, Pi defaults to 128,000 tokens and Direct has no known limit. Keep credentials out of the inventory. Leave the model blank for offline preparation. [Test a local model](WORKER-POOL.md#local-open-models-and-the-b70-lab) without repository access.
-4. Select **Use supported Java test examples** if the inventory includes approved tests. Trace can add cited examples to connected and behavioral reviews. It never executes the application. Inspect unsupported examples and contradictory expectations using [the contract commands](WORK-COMPUTER.md#recover-contracts-from-java-tests).
+3. Enter the loopback or SSH tunnel port. Choose **List models** to read `/v1/models` without inference, then select a served ID or enter it manually. Reviews use `/v1/chat/completions` and require token usage. Match **Local context window** to the server. When left blank, Pi defaults to 128,000 tokens and Direct has no known limit. Keep credentials out of the inventory. Leave the model blank for offline preparation. [Test a local model](WORKER-POOL.md#local-model-servers) without repository access.
+4. Select **Use supported Java test examples** if the inventory includes approved tests. Trace can add cited examples to connected and behavioral reviews. It never executes the application. Inspect unsupported examples and contradictory expectations using [the contract commands](CLI.md#recover-contracts-from-java-tests).
 5. Choose **Save settings**. This edits the inventory file. **Build index & queues** applies the changed settings to the database. A new model, revision or evidence setting can create a new generation, which is a distinct snapshot with its own review history.
 
 ## 2. Check preprocessing before spending tokens
@@ -189,7 +189,7 @@ Use **Export summary** or run the read-only command below. JSON rates range from
 
 The local **Explore the studies** links open offline snapshots of model settings, worker capacity, repeated passes and connected reviews. The usage shown in these snapshots is historical.
 
-For a comparison, keep source revisions, evidence settings, budgets and completed passes matched. Record the actual model version behind each endpoint. Compare independently verified unique causes, missed defects, false alarms and total tokens. The historical example uses four faulty Java contracts and four valid controls per model with given context. **Detected** counts exact input and output matches on faulty cases. **Controls cleared** counts correct rejections on valid cases. The historical table reports median duration, unlike the current table’s mean. They cannot tell you which model will independently find the most enterprise defects.
+For a comparison, keep source revisions, evidence settings, budgets and completed passes matched. Record the actual model version behind each endpoint. Compare independently verified unique causes, missed defects, false alarms and total tokens. The historical example uses four faulty Java contracts and four valid controls per model with given context. **Detected** counts exact input and output matches on faulty cases. **Controls cleared** counts correct rejections on valid cases. The historical table reports median duration, unlike the current table’s mean. They cannot tell you which model will independently find the most defects in your project.
 
 ### Share results between machines
 
@@ -242,4 +242,4 @@ Run these without inference from a second terminal in the same directory. Wait f
 ./trace sweep findings --pass connected
 ```
 
-For equivalent live commands, offline collection, extra context or counterchecks, see [the six-queue guide](WORK-COMPUTER.md#run-all-three-passes). Use one coordinator per database.
+For equivalent live commands, offline collection, extra context or counterchecks, see [the six-queue guide](CLI.md#run-all-three-passes). Use one coordinator per database.

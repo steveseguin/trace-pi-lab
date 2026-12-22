@@ -40,7 +40,7 @@ jobs:
           cd artifacts
           shasum -a 256 -c *.sha256
           tar -xzf *.tar.gz
-          cd trace-enterprise-*/
+          cd trace-pi-lab-*/
           test "$(cat REVISION)" = "$GITHUB_SHA"
           ./install.sh --manual
           ./trace doctor --config examples/enterprise/inventory.json
@@ -55,14 +55,14 @@ jobs:
           TRACE_TEST_BROWSER: chromium
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/browsers
         run: |
-          .venv/bin/python -m scripts.check_local_kit artifacts/trace-enterprise-*/
+          .venv/bin/python -m scripts.check_local_kit artifacts/trace-pi-lab-*/
           .venv/bin/python -m pip install --disable-pip-version-check playwright
           .venv/bin/python -m playwright install --only-shell chromium
-          .venv/bin/python scripts/check_first_run.py artifacts/trace-enterprise-*/
+          .venv/bin/python scripts/check_first_run.py artifacts/trace-pi-lab-*/
       - name: Verify the optional Linux user service and its loopback boundary
         if: runner.os == 'Linux'
         run: |
-          cd artifacts/trace-enterprise-*/
+          cd artifacts/trace-pi-lab-*/
           export XDG_RUNTIME_DIR="/run/user/$(id -u)"
           sudo systemctl start "user@$(id -u).service"
           mkdir -p "$HOME/.local/opt" "$HOME/.config/systemd/user" private

@@ -40,7 +40,7 @@ def create_app(db=None, index=None, runner=None):
         from .experiments import install
         install(app)
     # Only a separately selected public example can be served on the LAN.
-    # Never forward operator controls or the local enterprise database.
+    # Never forward operator controls or the local review database.
     example = os.environ.get("TRACE_PUBLIC_STUDY")
     if example:
         from lab.enterprise.monitor import pages

@@ -1,6 +1,6 @@
 # Twelve Luna passes and 88 historical regression pairs
 
-**Enterprise transfer remains INCONCLUSIVE.** [Open the interactive results](index.html) or download the HTML file and open it locally. The dashboard separates first attempts from recovery and shows every nearby historical claim used for the internal assessment.
+**Results on unfamiliar projects remain INCONCLUSIVE.** [Open the interactive results](index.html) or download the HTML file and open it locally. The dashboard separates first attempts from recovery and shows every nearby historical claim used for the internal assessment.
 
 Across the two studies, 6,820 attempts covered 6,552 scheduled assignments. Pi returned 6,819 complete usage records for 23,721,872 tokens. With the isolated preflight the measured lower bound is 23,722,592 tokens. The two studies overlapped for part of the run. Together they took 19.6 minutes of wall time.
 
@@ -15,7 +15,7 @@ Use medium effort as the starting point for another controlled Luna trial. Give 
 
 A higher output allowance recovered many truncated reviews. We did not test a fresh 12,288-token allowance on every assignment. Retrying after a failure also gives the model a second chance. The effect of the larger allowance alone remains unknown. Repeating the same inputs still missed 50 targets. Testing context from actual callers, downstream consumers and configuration against new projects would address a different source of failures.
 
-The twelve proposed cross-repository links received 144 reviews across settings, with 104 clean, 39 uncertain and one candidate. The candidate concerns an inclusive maximum timestamp in Calcite converted into a Joda-Time interval. The reachability of this boundary through an actual query remains unverified. The link results do not measure enterprise cross-service recall.
+The twelve proposed cross-repository links received 144 reviews across settings, with 104 clean, 39 uncertain and one candidate. The candidate concerns an inclusive maximum timestamp in Calcite converted into a Joda-Time interval. The reachability of this boundary through an actual query remains unverified. The link results do not measure cross-service recall on new projects.
 
 One provider response had no usage meter. The local median worker used 1.09 CPU seconds per request and the 95th percentile of per-request peak proportional memory was 103.62 MiB. These numbers measure local client overhead only.
 
@@ -72,7 +72,7 @@ Each denominator of 48 repeats the same twelve underlying cases four times. It p
 
 ## How to read the numbers
 
-The study measures end-to-end performance under a constrained output budget. Every assignment ran in a fresh Pi process with one turn and no agent tools. All hosted calls used public or generated code. Protected enterprise source was unavailable. The [protocol](protocol.md) and two plans predate their respective study calls. The retry amendment was made during collection after observing truncated responses. We did not replace failed first attempts or discard inconvenient results.
+The study measures end-to-end performance under a constrained output budget. Every assignment ran in a fresh Pi process with one turn and no agent tools. All hosted calls used public or generated code. Private project source was unavailable. The [protocol](protocol.md) and two plans predate their respective study calls. The retry amendment was made during collection after observing truncated responses. We did not replace failed first attempts or discard inconvenient results.
 
 The [matrix](plan.json) crosses three effort levels, two context sizes and two instruction sets. Each of twelve passes contains all 502 assignments. The runner shuffled assignment order across passes. A pass is a complete configuration over the same inventory. Asking the same model again is a repeated measurement on the same code.
 
@@ -96,7 +96,7 @@ The [historical plan](history-plan.json) contains 88 pairs across 11 projects. E
 
 For these pairs we checked [target descriptions](targets.tsv) against the historical triggers and changes. The internal evaluator compared cited reports within three lines of a change against the target mechanism and effect. This can miss good reports anchored further away. The evaluator had access to the outputs while writing target summaries. The [review ledger](review.json) preserves every nearby report ID and the credited subset. For example, integer overflow on large distances does not reproduce Math57's loss of small fractional distances. The dashboard exposes the nearby findings for manual regrading.
 
-The original Defects4J tests were not executed in this run. The corrected file is a control only for its associated regression, and unrelated flags on it do not establish a false positive. The labels are public and may appear in training data. There is no independent assessment of overall precision, severity or novel discoveries. The paired comparisons in [comparison.json](comparison.json) use exploratory two-sided sign flips grouped by project. They involve only eleven projects and multiple comparisons. They cannot establish model superiority in enterprise deployment.
+The original Defects4J tests were not executed in this run. The corrected file is a control only for its associated regression, and unrelated flags on it do not establish a false positive. The labels are public and may appear in training data. There is no independent assessment of overall precision, severity or novel discoveries. The paired comparisons in [comparison.json](comparison.json) use exploratory two-sided sign flips grouped by project. They involve only eleven projects and multiple comparisons. They cannot establish model superiority in production.
 
 ### Replaying the results
 

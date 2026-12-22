@@ -6,7 +6,7 @@ from pathlib import Path
 from lab.v2.index import require
 from scripts.transfer_cases import design, scenario, witness
 
-HISTORICAL_NEMOTRON = 4900968  # docs/ENTERPRISE-IMPROVEMENTS.md
+HISTORICAL_NEMOTRON = 4900968  # docs/ROADMAP.md
 BLOCKS = (
     "baseline",
     "paced-baseline",

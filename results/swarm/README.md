@@ -1,6 +1,6 @@
 # Parallel review and model comparison
 
-**17 December 2026 · Enterprise qualification remains INCONCLUSIVE.** Start a hosted development pilot with four workers and GPT-6 Luna at high effort. Keep an on-site provider for restricted code. The study sent only generated examples to OpenAI. No enterprise repository, credential or application source is included in the evidence. Production Nemotron has its own throughput and quality limits. The worker setting needs calibration against that endpoint.
+**17 December 2026 · Independent evaluation remains INCONCLUSIVE.** Start a hosted development pilot with four workers and GPT-6 Luna at high effort. Keep an on-site provider for restricted code. The study sent only generated examples to OpenAI. No private repository, credential or application source is included in the evidence. Production Nemotron has its own throughput and quality limits. The worker setting needs calibration against that endpoint.
 
 [Offline dashboard](index.html) · [Worker operations](../../docs/WORKER-POOL.md) · [Summary and grades](summary.json) · [Frozen comparison](plan.json) · [Follow-up design](extension/plan.json)
 
@@ -38,9 +38,9 @@ The Linux host exposed 12 logical CPUs and about 31 GiB RAM. Both sweeps used 1,
 
 Hosted measurements used a fixed eight-case batch and the selected GPT-6 Luna prompt through Pi. The final single-worker block recorded one timeout with no meter. All 64 scheduled calls were attempted. The original runner marked that block incomplete, and the report retains it with separate completion and start counts. Speedup refers to starts. Timing is exploratory. The batches are short, repeated and sensitive to provider latency.
 
-The loopback sweep exercised the enterprise coordinator, a fresh ledger per batch and the same 16 start locations across 100 generated repositories with a simulated 750 ms endpoint. All 128 reviews replayed. At one, two, four and eight workers the measured rates were 46.67, 92.36, 180.15 and 307.99 starts per minute. Eight workers reached 6.60× and 756 MiB peak pool PSS. This isolates local overhead and queue behavior. It says nothing about model intelligence.
+The loopback sweep exercised the review coordinator, a fresh ledger per batch and the same 16 start locations across 100 generated repositories with a simulated 750 ms endpoint. All 128 reviews replayed. At one, two, four and eight workers the measured rates were 46.67, 92.36, 180.15 and 307.99 starts per minute. Eight workers reached 6.60× and 756 MiB peak pool PSS. This isolates local overhead and queue behavior. It says nothing about model intelligence.
 
-A separate [enterprise smoke run](smoke.json) performed four simultaneous hosted reviews of generated sources using the full enterprise prompt and ledger. All four replayed, using 20,350 total reported tokens, with individual times of 16.4–29.7 seconds. The result was two candidates and two uncertain verdicts with zero independently verified causes. The dashboard's smaller prompts are inappropriate for projecting full-site cost or delivery dates.
+A separate [integration test](smoke.json) performed four simultaneous hosted reviews of generated sources using the full review prompt and ledger. All four replayed, using 20,350 total reported tokens, with individual times of 16.4–29.7 seconds. The result was two candidates and two uncertain verdicts with zero independently verified causes. The dashboard's smaller prompts are inappropriate for projecting full-site cost or delivery dates.
 
 Worker PSS shares the memory of common pages proportionally. Worker peaks use 75 ms sampling. Simultaneous pool peaks use 90 ms sampling. CPU is sampled from Pi and its Bubblewrap ancestors via Linux process statistics. Coordinator CPU includes measurement overhead. The raw childCpuSeconds field from Python resource accounting can cover only the outer launcher in this sandbox. The report uses process-tree samples instead. Hardware used for remote inference is excluded.
 
@@ -52,7 +52,7 @@ The new runner keeps SQLite access on one coordinator, reserves the combined bud
 
 ## Reproduction and accounting
 
-The hosted ledger covers 6 probes, 48 calibration calls, 120 primary comparisons, 24 difficulty follow-ups, 64 scaling requests and 4 enterprise integration checks. **266 calls reported at least 267,793 tokens in aggregate.** One timeout has unknown usage. The four enterprise calls have 9,200 tokens included in provider totals but absent from the original component breakdown. Future receipts also collect the separate cache-write field. No bill or model-specific dollar amount was inferred. Local synthetic usage is excluded.
+The hosted ledger covers 6 probes, 48 calibration calls, 120 primary comparisons, 24 difficulty follow-ups, 64 scaling requests and 4 integration checks. **266 calls reported at least 267,793 tokens in aggregate.** One timeout has unknown usage. The four integration calls have 9,200 tokens included in provider totals but absent from the original component breakdown. Future receipts also collect the separate cache-write field. No bill or model-specific dollar amount was inferred. Local synthetic usage is excluded.
 
 The main design is pinned at 999afde. The extension was frozen at e6f2f12. Keep the original directories immutable and use a separate checkout and output locations for new calls. These verification commands use the installed development dependencies and do not send model requests.
 

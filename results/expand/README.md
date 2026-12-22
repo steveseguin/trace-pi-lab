@@ -1,14 +1,14 @@
 # Connected review at scale
 
-**Enterprise transfer remains INCONCLUSIVE.** The connected pass found more of the generated targets than general review. Its advantage on unfamiliar historical files was small, and Nemotron produced too many unsupported alerts to make it an autonomous adjudicator. Keep the six queues for coverage, investigate every claim, and require independent evidence before escalating a finding.
+**Results on unfamiliar projects remain INCONCLUSIVE.** The connected pass found more of the generated targets than general review. Its advantage on unfamiliar historical files was small, and Nemotron produced too many unsupported alerts to make it an autonomous adjudicator. Keep the six queues for coverage, investigate every claim, and require independent evidence before escalating a finding.
 
-[Open the offline explorer](index.html) · [Run the kit](../../docs/WORK-COMPUTER.md#run-all-three-passes) · [Machine-readable scores](summary.json) · [Review all Apache claims](public-findings.csv)
+[Open the offline explorer](index.html) · [Run the kit](../../docs/CLI.md#run-all-three-passes) · [Machine-readable scores](summary.json) · [Review all Apache claims](public-findings.csv)
 
 ## What changed
 
 One command schedules independent general, connected and behavioral passes over every approved region and every proposed external link. Earlier answers stay out of later prompts. The connected and behavioral passes can supply nearby source, possible callers, callees, adapters and test or schema references from pinned files. Coverage survives parse failures. The shared scheduler limits admissions across queues and resumes from SQLite. Optional recovery retries a metered incomplete first attempt once after initial coverage. A separate countercheck questions each reported trigger. A CSV export preserves every claim, per-claim challenge outcome, revision and link destination.
 
-The installed Linux x86-64 kit at commit `59dc73e98718` [ran Pi against a local synthetic streaming endpoint](kit.json). Four calls, eleven on resume, then zero. All 15 uncertain replies remained outstanding, with 15 prompt hashes audited. The [scale run](scale.json) created **423,156 pending assignments** on the existing [113-project index](../whole/large-audit.json), covering 10,715,374 lines in 60,818 files. The final test suite passed 202 tests. Each pass has 122,320 regions and 18,732 proposed links. This measures scheduling. Model inference on that entire inventory and independent enterprise installations remain untested.
+The installed Linux x86-64 kit at commit `59dc73e98718` [ran Pi against a local synthetic streaming endpoint](kit.json). Four calls, eleven on resume, then zero. All 15 uncertain replies remained outstanding, with 15 prompt hashes audited. The [scale run](scale.json) created **423,156 pending assignments** on the existing [113-project index](../whole/large-audit.json), covering 10,715,374 lines in 60,818 files. The final test suite passed 202 tests. Each pass has 122,320 regions and 18,732 proposed links. This measures scheduling. Model inference on that entire inventory and independent installations remain untested.
 
 ## Which model worked better on these integrations?
 
@@ -97,7 +97,7 @@ Luna accounted for 27,142,632 tokens and Nemotron for 792,777. The [input audit]
 
 The offline explorer includes a worker capacity calculator. Its initial rate, token and client memory estimates use the public Apache discovery queues including retries, with no counterchecks. Replace them with local measurements before allocating a budget.
 
-These are provider-reported tokens, including cached tokens and retries. Reasoning tokens are already included in output. Local CPU and proportional memory describe client processes only. The public index used zero model tokens and took about 2.2 seconds on this machine. The work machine's service hardware, throughput and usable context window remain unknown.
+These are provider-reported tokens, including cached tokens and retries. Reasoning tokens are already included in output. Local CPU and proportional memory describe client processes only. The public index used zero model tokens and took about 2.2 seconds on this machine. Hardware, throughput and the usable context window may differ on other servers.
 
 Recompute tables and rebuild the offline dashboard from the committed receipts without calling providers.
 

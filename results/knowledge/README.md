@@ -1,6 +1,6 @@
 # Shared knowledge and functional review on public Java projects
 
-**Enterprise transfer remains INCONCLUSIVE.** The map helps Trace choose connected code. There is no evidence yet of an increase in independently verified defects per token. Keep the basic and focused modes available. A clean model answer cannot safely close a review.
+**Results on unfamiliar projects remain INCONCLUSIVE.** The map helps Trace choose connected code. There is no evidence yet of an increase in independently verified defects per token. Keep the basic and focused modes available. A clean model answer cannot safely close a review.
 
 ## What the installed kit did
 
@@ -66,7 +66,7 @@ The next comparison should reserve fresh project families and include independen
 
 [Usage](usage.json) totals 138,879 reported tokens across 44 attempts and 46 model requests in this study. This includes setup reviews, counterchecks, diagnostic calls and incomplete replies. It excludes the synthetic loopback meter and earlier studies. Live calls used hosted Nemotron 3.5 Lightning 30B A3B on generated examples and public code only. A local basic model can use the same workflow. Its effectiveness at the destination remains unmeasured.
 
-Follow the [installation guide](../../docs/WORK-COMPUTER.md) and inspect the inventory. In the lab checkout use the following commands with the installed kit path in KIT. The study and real pair scripts default to offline model previews. The historical probes download pinned public Java and execute those specific lab probes. Keep that exercise outside the work environment. The graph and review commands do not execute the application.
+Follow the [installation guide](../../docs/CLI.md) and inspect the inventory. In the lab checkout use the following commands with the installed kit path in KIT. The study and real pair scripts default to offline model previews. The historical probes download pinned public Java and execute those specific lab probes. Run those probes in a separate test environment. The graph and review commands do not execute the application.
 
 ```sh
 python -m unittest discover -s tests

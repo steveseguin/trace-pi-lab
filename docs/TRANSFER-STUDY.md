@@ -1,6 +1,6 @@
 # Running a transfer study
 
-This guide supplements [installation and inventory preparation](ENTERPRISE-OPERATIONS.md). The [acceptance plan](ENTERPRISE-TRANSFER.md) and [twelve additional objectives](ENTERPRISE-IMPROVEMENTS.md) remain in effect. Use a fresh database for each independent study arm. Keep older databases with their original kit.
+This guide supplements [installation and inventory preparation](OPERATIONS.md). The [acceptance plan](EVALUATION.md) and [twelve additional objectives](ROADMAP.md) remain in effect. Use a fresh database for each independent study arm. Keep older databases with their original kit.
 
 ## Acquire knowledge locally
 

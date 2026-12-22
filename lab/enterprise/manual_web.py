@@ -146,7 +146,7 @@ PAGE = """<!doctype html>
         <button id="copy">Copy prompt</button>
       </div>
       <div id="target" class="mono"></div>
-      <p>This prompt contains source code. Use a fresh approved chat with tools off and keep the review inside your work environment.</p>
+      <p>This prompt contains source code. Use a new chat approved for this project and turn off tools before pasting.</p>
       <textarea class="mono" id="prompt" rows="10" readonly aria-label="Review prompt" spellcheck="false"></textarea>
     </article>
     <article>

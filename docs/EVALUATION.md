@@ -1,26 +1,26 @@
-# Trace enterprise transfer plan and acceptance criteria
+# Trace evaluation plan and acceptance criteria
 
-**Status — Development kit available. Enterprise qualification remains INCONCLUSIVE.**
-See the [operator guide](ENTERPRISE-OPERATIONS.md) for the implemented commands and current limitations.
+**Status — Development kit available. Independent evaluation remains INCONCLUSIVE.**
+See the [operator guide](OPERATIONS.md) for the implemented commands and current limitations.
 
 ## Acceptance at a glance
 
 | Objective | Minimum evidence |
 | --- | --- |
 | Deploy without the developers | Three independent installations on three unfamiliar systems |
-| Understand a large estate | 100 repositories, 2 million production lines, ≥95% precision and ≥90% recall on active links |
+| Map a large codebase | 100 repositories, 2 million production lines, ≥95% precision and ≥90% recall on active links |
 | Diagnose cross-service failures | ≥32/40 actionable cross-repository hits on the locked benchmark |
 | Discover faults without pointers | Recover ≥50% of known cross-repository P1/P2 causes within the all-in budget |
 | Justify initialization | Outperform the same engine without setup by 5M tokens on ≥80% of unseen systems |
 | Transfer across model families | Primary Nemotron profile plus at least two of three additional profiles qualify |
 | Preserve independence | Separate curators, witnesses, blinded graders and fresh holdouts |
-| Hand off safely | Operator can qualify the private estate without sending data back |
+| Hand off safely | Evaluate private projects without sending data back |
 
 These are headline targets. The detailed gates below govern the decision.
 
 ## 1. Mission
 
-Ship a Pi-based investigator that an enterprise team can install on a large,
+Build a Pi-based reviewer that a team can install on a large,
 unfamiliar, predominantly Java system. After a bounded initialization, a
 DeepSeek, GLM Flash, Nemotron or Qwen model should be able to find consequential
 functional defects across independently deployed repositories, explain a legal

@@ -1,4 +1,4 @@
-"""Check a live four-worker enterprise run entirely on the generated inventory."""
+"""Check a live four-worker review batch entirely on the generated inventory."""
 
 import argparse
 import json

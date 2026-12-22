@@ -1,8 +1,8 @@
 # Deterministic functional checks for Trace
 
-**Enterprise transfer remains INCONCLUSIVE.** The installed scanner found both previously missed defects among public projects without receiving a starting location. The development team knew those examples and designed support for the underlying operations. This is a regression and scale test. It gives no blind estimate of enterprise discovery rates.
+**Results on unfamiliar projects remain INCONCLUSIVE.** The installed scanner found both previously missed defects among public projects without receiving a starting location. The development team knew those examples and designed support for the underlying operations. This is a regression and scale test. It gives no blind estimate of discovery rates on new projects.
 
-The Linux x86-64 kit was built at `17ff538d645eae3fa70ac8b7bca595d6eb42810e`. Its archive SHA-256 is `74a70624a27774c1ef2190dc2c1832929ad5bbf187515de4e7ccda1f3ca4c2cc`. A fresh extraction passed checksum verification, installation, the [two-process loopback check](smoke.json) and [cross-repository CLI controls](packaged-controls.json). The Python suite passed 157 tests on the lab host. See the [work computer guide](../../docs/WORK-COMPUTER.md#check-java-behavior-before-inference).
+The Linux x86-64 kit was built at `17ff538d645eae3fa70ac8b7bca595d6eb42810e`. Its archive SHA-256 is `74a70624a27774c1ef2190dc2c1832929ad5bbf187515de4e7ccda1f3ca4c2cc`. A fresh extraction passed checksum verification, installation, the [two-process loopback check](smoke.json) and [cross-repository CLI controls](packaged-controls.json). The Python suite passed 157 tests on the lab host. See the [CLI guide](../../docs/CLI.md#check-java-behavior-before-inference).
 
 ## No starting hints
 
@@ -28,7 +28,7 @@ The [lab comparison](differential.json) matched the compiled Java result for **7
 
 ## Live Nemotron comparison
 
-[Four hosted reviews](nemotron.json) of public methods used 20,224 reported tokens in total. The same four pinned locations were used in the [previous comparison](../knowledge/README.md). No private enterprise source or premium model was used in this study.
+[Four hosted reviews](nemotron.json) of public methods used 20,224 reported tokens in total. The same four pinned locations were used in the [previous comparison](../knowledge/README.md). No private project source or premium model was used in this study.
 
 | Method | Previous mapped verdict | New deterministic result | New model verdict |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ The new model saw the interpreter's examples. Agreement is not independent confi
 
 ## Reproduction
 
-Run the Python commands in the lab checkout with its dependencies installed. KIT points to the extracted and installed kit. The pair runner downloads and compiles pinned public test fixtures. These lab commands belong outside the enterprise environment. Omit the hosted flag for the default offline model previews.
+Run the Python commands in the lab checkout with its dependencies installed. KIT points to the extracted and installed kit. The pair runner downloads and compiles pinned public test fixtures. Run these commands in a separate test environment. Omit the hosted flag for the default offline model previews.
 
 ```sh
 python -m unittest discover -s tests

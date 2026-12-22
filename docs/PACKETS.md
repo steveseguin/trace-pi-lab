@@ -28,7 +28,7 @@ The first dev02 and confirm01 trials used the simpler [class map](../lab/engine.
 
 ## Try the experimental reviewer
 
-[scoped_review.py](../scoped_review.py) wraps the Java index, [Pi runner](../lab/engine.py), timer, loop stops and one finding schema for an ordinary method. It is a separate CLI. The TrainTicket dashboard uses its original reviewer. The [enterprise workspace](DASHBOARD.md) runs separate review queues. Preview locally first. This example selects the enclosing method and prints metadata only.
+[scoped_review.py](../scoped_review.py) wraps the Java index, [Pi runner](../lab/engine.py), timer, loop stops and one finding schema for an ordinary method. It is a separate CLI. The TrainTicket dashboard uses its original reviewer. The [Trace dashboard](DASHBOARD.md) runs separate review queues. Preview locally first. This example selects the enclosing method and prints metadata only.
 
 ```bash
 .venv/bin/python scoped_review.py fixtures/checkout --target orchestrator/CheckoutWorkflow.java:14

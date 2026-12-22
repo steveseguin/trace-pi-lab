@@ -1,4 +1,4 @@
-"""NVIDIA Build support for explicit, tool-free enterprise packets."""
+"""NVIDIA Build support for explicit, tool-free review packets."""
 
 import http.client
 import json

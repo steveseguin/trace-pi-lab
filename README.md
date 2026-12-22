@@ -6,7 +6,7 @@ Trace reviews committed code for functional bugs. Use a local model to review on
 
 **Using Codex, Claude Code or Pi?** Read [what the reviewer sees](docs/AGENT-WORKFLOW.md) before giving an agent access. Trace workers receive selected evidence without inheriting your agent’s tools, plugins, MCP connections or skills. Your coding agent may send terminal output to its own provider.
 
-## Start on a work computer
+## Quick start
 
 You need **Git and native Python 3.12 with venv**. On macOS with Homebrew, run `brew install git python@3.12`. On Ubuntu 24.04, use `sudo apt install git python3.12 python3.12-venv`. The demo and direct worker run without Node, [Pi](https://github.com/earendil-works/pi) or a hosted API key.
 
@@ -36,8 +36,8 @@ Use a native terminal on Apple silicon. After the checksum prints **OK**, extrac
 
 ```sh
 umask 077
-tar -xzf trace-enterprise-*.tar.gz
-cd trace-enterprise-*/
+tar -xzf trace-*.tar.gz
+cd trace-*/
 ./install.sh --manual --check
 ```
 
@@ -51,10 +51,10 @@ From either installation directory, run `./setup.sh --demo` (or `./setup.sh --de
 
 ### Review a project
 
-Start with one approved Git checkout that has at least one commit. Replace the example path. Trace reads the commit at HEAD and leaves uncommitted changes out of the snapshot.
+Choose a Git repository you can review. It needs at least one commit. Replace the example path below. Trace reads the commit at HEAD and skips uncommitted changes.
 
 ```sh
-./setup.sh --direct "/path/to/approved-checkout"
+./setup.sh --direct "/path/to/your-repository"
 ```
 
 If 8732 is busy, append `--dashboard-port 8733` to the setup command. Here `--port` alone sets the **model server** port. Use the dashboard address printed in your terminal.
@@ -67,11 +67,11 @@ If 8732 is busy, append `--dashboard-port 8733` to the setup command. Here `--po
 
 For several repositories, pass their parent directory and repeat `--repo name` for the projects you want. Add `--all-source` for broader coverage including tests, scripts and configuration, or `--contracts` for supported Java test examples. Inspect the expanded scope before indexing.
 
-For a dedicated Linux host, the [optional systemd service](docs/INSTALL.md#optional-linux-dashboard-service) keeps the dashboard on loopback. Connect from a Mac over SSH. Reviews still require an explicit launch.
+On a Linux server, the [optional systemd service](docs/INSTALL.md#optional-linux-dashboard-service) keeps the dashboard on loopback. [Connect over SSH](docs/INSTALL.md#connect-to-a-remote-dashboard) from another computer. Reviews still require an explicit launch.
 
-### Keep work data private
+### Keep project data private
 
-The default inventory and review database live in `private/site.json` and `private/enterprise/trace.sqlite`. The database contains source text. Keep inventories, reports, exports, provider replies and keys out of commits, issues, screenshots and support requests. Use a trusted machine. Local users on the same host can reach the dashboard.
+The default inventory and review database live in `private/site.json` and `private/enterprise/trace.sqlite`. The database contains source text. Keep inventories, reports, exports, provider replies and keys out of commits, issues, screenshots and support requests. Use a trusted host. Local users on the same host can reach the dashboard.
 
 A local proxy can forward requests off-site. Confirm routing before sending code. Store optional [provider credentials](docs/WORKER-POOL.md) outside the repository. The public project does not need your credentials or private workspace.
 
@@ -107,7 +107,7 @@ Use **Models → Share scores → Download scores** and transfer the reviewed fi
 
 ### Run local models on Mac or Linux
 
-**Local open models need no hosted account.** In **Setup & Pi**, enter the server or SSH tunnel port, choose **List models** and select the exact ID. Set the active context window in tokens. Configure the server to reject oversized prompts. Trace cannot reliably detect silent truncation. Choose **Direct** for non-streaming Chat Completions or **Pi** for streaming. Both require token usage. Direct works with `./install.sh --manual` and needs no Node installation. Use [the B70 and local model guide](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) to compare models on eight generated cases before sharing any project code.
+**Local open models need no hosted account.** In **Setup & Pi**, enter the server or SSH tunnel port, choose **List models** and select the exact ID. Set the active context window in tokens. Configure the server to reject oversized prompts. Trace cannot reliably detect silent truncation. Choose **Direct** for non-streaming Chat Completions or **Pi** for streaming. Both require token usage. Direct works with `./install.sh --manual` and needs no Node installation. Use [the local model guide](docs/WORKER-POOL.md#local-model-servers) to compare models on eight generated cases before sharing any project code.
 
 **Optional Pi on Mac.** Use an Apple silicon or Intel Mac with Node 22.19+ and npm. Trace finds a compatible Node on PATH even if your shell defaults to an older version. Run `./install.sh --check`, then `./install.sh` to install Pi in the checkout and test it against a synthetic local service. Restart `./trace serve` after installation.
 
@@ -130,7 +130,7 @@ For source approved for external review, the [OpenAI CLI guide](docs/WORKER-POOL
 
 ![Trace dashboard showing historical Apache results](docs/trace-dashboard.png)
 
-The example shows a measured Apache study. A new installation starts empty. A candidate needs independent reproduction. The percentage measures answered assignments across six queues. It cannot tell you how many bugs remain. **Independent enterprise qualification is still inconclusive.**
+The example shows a measured Apache study. A new installation starts empty. A candidate needs independent reproduction. The percentage measures answered assignments across six queues. It cannot tell you how many bugs remain. **The results do not establish how many bugs Trace will find in a new project.**
 
 ## Find the right tool
 
@@ -138,7 +138,7 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 | --- | --- |
 | Configure Pi, watch workers, pause or continue | [Local dashboard](docs/DASHBOARD.md) |
 | Inspect one change or a sample | [Targeted review](http://127.0.0.1:8732/advanced) uses separate run history |
-| Understand file selection, review passes and offline exports | [Work computer reference](docs/WORK-COMPUTER.md) |
+| Understand file selection, review passes and offline exports | [CLI reference](docs/CLI.md) |
 | Size a worker pool and compare model settings | [Worker guide](docs/WORKER-POOL.md) and [controlled comparisons](results/model-study/README.md) |
 | Explore the original TrainTicket function map | [Legacy LAN site](PI-REVIEW.md) on port 8080 |
 | Evaluate a large backlog of candidates | [Audit guide](docs/P3-AUDIT.md) |
@@ -165,19 +165,19 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 - [Guide A/B comparison across four affordable models](results/guide-study/README.md) · [Interactive report](results/guide-study/index.html) · 336 matched review calls on application code and generated controls.
 
 
-- [Project north star](NORTH-STAR.md) · [Recover Java contracts and verify examples](docs/WORK-COMPUTER.md#recover-contracts-from-java-tests) · [Nemotron comparison and real-code coverage](results/obligations/README.md)
-- [Connected reviews on two Apache exports, executable Java pairs and historical comparisons](results/expand/README.md) · [Offline explorer](results/expand/index.html) · [Run all six queues](docs/WORK-COMPUTER.md#run-all-three-passes)
+- [Project north star](NORTH-STAR.md) · [Recover Java contracts and verify examples](docs/CLI.md#recover-contracts-from-java-tests) · [Nemotron comparison and real-code coverage](results/obligations/README.md)
+- [Connected reviews on two Apache exports, executable Java pairs and historical comparisons](results/expand/README.md) · [Offline explorer](results/expand/index.html) · [Run all six queues](docs/CLI.md#run-all-three-passes)
 - [Twelve full Luna passes and 88 historical regression pairs](results/passes/README.md) · [Offline comparison dashboard](results/passes/index.html)
-- [Review the whole approved codebase](docs/WORK-COMPUTER.md#review-the-whole-approved-codebase) · [Full-project Luna tests, coverage and reproduced cases](results/whole/README.md)
-- [Check Java behavior without inference](docs/WORK-COMPUTER.md#check-java-behavior-before-inference) · [Compiled Java comparisons, historical controls and limitations](results/probes/README.md)
-- [Map connected services and share cited observations](docs/WORK-COMPUTER.md#inspect-the-map-and-shared-notes) · [Graph measurements and Nemotron comparisons](results/knowledge/README.md)
-- [Work computer quick start](docs/WORK-COMPUTER.md) · [Packaged tests on 113 public projects, Flink, Jackson and historical Java defects](results/real-site/README.md)
+- [Review the whole approved codebase](docs/CLI.md#review-the-whole-approved-codebase) · [Full-project Luna tests, coverage and reproduced cases](results/whole/README.md)
+- [Check Java behavior without inference](docs/CLI.md#check-java-behavior-before-inference) · [Compiled Java comparisons, historical controls and limitations](results/probes/README.md)
+- [Map connected services and share cited observations](docs/CLI.md#inspect-the-map-and-shared-notes) · [Graph measurements and Nemotron comparisons](results/knowledge/README.md)
+- [CLI quick start](docs/CLI.md) · [Packaged tests on 113 public projects, Flink, Jackson and historical Java defects](results/real-site/README.md)
 - [Audit P3 backlogs and missed defects locally](docs/P3-AUDIT.md) · independent sample review, duplicate causes, severity and engineering time
 - [Parallel worker guide](docs/WORKER-POOL.md) · [Model and scaling results](results/swarm/README.md) · [Interactive capacity dashboard](results/swarm/index.html)
 - [Model selection and effort comparisons](results/model-study/README.md) · [Offline model dashboard](results/model-study/index.html)
 - [Transfer study guide](docs/TRANSFER-STUDY.md) · [Scale, historical retrieval and model results](results/transfer/README.md) · INCONCLUSIVE
-- [Enterprise improvement roadmap and Nemotron usage](docs/ENTERPRISE-IMPROVEMENTS.md) · proposed experiments, transfer targets and budget
-- [Enterprise kit and installation](docs/ENTERPRISE-OPERATIONS.md) · [Development results](results/enterprise-dev/README.md) · [Enterprise transfer plan and acceptance criteria](docs/ENTERPRISE-TRANSFER.md) · independent installation, model portability and autonomous discovery
+- [Development roadmap and Nemotron usage](docs/ROADMAP.md) · proposed experiments, transfer targets and budget
+- [Installation and operations](docs/OPERATIONS.md) · [Development results](results/enterprise-dev/README.md) · [Evaluation plan and acceptance criteria](docs/EVALUATION.md) · independent installation, model portability and autonomous discovery
 - [Trace v2 operator guide](docs/V2-OPERATIONS.md) and [development pilot](results/v2-pilot/README.md) · INCONCLUSIVE, no locked evaluation yet
 - [Trace v2 plan](docs/V2-PLAN.md) and [copyable build prompt with acceptance criteria](docs/V2-GOAL.md)
 - [Decision, evidence and recommended pilot](docs/DECISION.md)
@@ -190,7 +190,7 @@ The example shows a measured Apache study. A new installation starts empty. A ca
 
 ## Findings from 17 December 2026
 
-Pi with a compact source map and checklist verified 9 of 12 assigned faults in a separate Java comparison. Vanilla Pi verified 2 of 12. The new approach correctly cleared 8 of 12 clean versions against vanilla’s 10, missing the full deployment rule. The one-call reviewer handled small routed contracts better than the stateful checkout in separate samples. No enterprise-wide improvement has been established.
+Pi with a compact source map and checklist verified 9 of 12 assigned faults in a separate Java comparison. Vanilla Pi verified 2 of 12. The new approach correctly cleared 8 of 12 clean versions against vanilla’s 10, missing the full deployment rule. The one-call reviewer handled small routed contracts better than the stateful checkout in separate samples. The tests did not establish an improvement across projects.
 
 [309 measured assignments](results/README.md#overall-workload) include interrupted trials and diagnostics. [Replay the 75 executable examples](results/README.md#verify-reported-behavior-offline) with a JDK and no API access. See the [decision memo](docs/DECISION.md) for time limits, loop handling and a proposed next pilot.
 
@@ -210,7 +210,7 @@ The suite can also use Chrome in `/Applications`, `~/Applications` or on PATH. S
 
 ### Reproduce the Linux research runs
 
-These instructions are for reproducing the original research. For operator installation use [the work computer guide](docs/INSTALL.md).
+These instructions reproduce the original experiments. To install Trace, follow the [installation guide](docs/INSTALL.md).
 
 Use Python 3.12, JDK 17, Node 22.19 or newer, the Pi CLI, Bubblewrap, ripgrep and fd. This host used Node 22.21.0 and Pi 1.10.0. The launcher uses `/usr/bin/node`, a Pi installation under `~/.local/lib/node_modules/@earendil-works/pi-coding-agent` and `~/.local/bin/fd`. Review those paths in [pi_harness.py](pi_harness.py) before moving machines.
 

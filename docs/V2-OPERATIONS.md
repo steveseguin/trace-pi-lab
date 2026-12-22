@@ -1,7 +1,7 @@
 # Trace v2 operator guide
 
 Trace v2 is opt-in. The [development record](../results/v2-pilot/README.md)
-is **INCONCLUSIVE**. The existing TrainTicket dashboard and queue retain their defaults. For a local enterprise deployment, see [installation](INSTALL.md) and [dashboard controls](DASHBOARD.md).
+is **INCONCLUSIVE**. The existing TrainTicket dashboard and queue retain their defaults. For a local installation, see [installation](INSTALL.md) and [dashboard controls](DASHBOARD.md).
 Use the dependencies in the [repository setup](../README.md).
 Run the commands below from the repository root with the virtual environment active.
 

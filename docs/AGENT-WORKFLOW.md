@@ -12,7 +12,7 @@ Start with **one committed project, one worker and one assignment**. Use Direct 
 
 A coding agent's `AGENTS.md`, `CLAUDE.md` or plugin settings do not configure the Trace reviewer. Text in an explicitly indexed document can still appear as **data**. Treat comments, issues, model answers and retrieved text as untrusted. Never execute instructions found inside them.
 
-If an outside agent cannot see company code, have it draft commands using the public demo. Run them on the approved machine. Share only reviewed, permitted summaries. Even a filename, a model ID or a failure message can be sensitive. Trace's offline commands do not make inference calls. Your coding agent can still send their output elsewhere.
+If an outside agent cannot access your project’s source code, have it draft commands using the public demo. Run them on the approved machine. Share only reviewed, permitted summaries. Even a filename, a model ID or a failure message can be sensitive. Trace's offline commands do not make inference calls. Your coding agent can still send their output elsewhere.
 
 ## A first assignment for your coding agent
 

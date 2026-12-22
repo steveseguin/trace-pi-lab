@@ -25,7 +25,7 @@ All four arms use NVIDIA-hosted Nemotron 3.5 Lightning. Limit one trial to 180 s
 
 ### Data and leakage controls
 
-Each target is a Java order workflow reached through an endpoint, a workflow, a bridge and a policy in four modules. The method under inspection can be correct while a neighbor breaks the public contract. Its partner differs on one line. The generator adds 1,800 unrelated Java classes across 32 directories with similar vocabulary. These classes exercise file navigation. Repetition inflates line count and cannot establish performance on independent enterprise applications. The sample is deliberately balanced and much denser in bugs than routine production work.
+Each target is a Java order workflow reached through an endpoint, a workflow, a bridge and a policy in four modules. The method under inspection can be correct while a neighbor breaks the public contract. Its partner differs on one line. The generator adds 1,800 unrelated Java classes across 32 directories with similar vocabulary. These classes exercise file navigation. Repetition inflates line count and cannot establish performance on independent applications. The sample is deliberately balanced and much denser in bugs than routine production work.
 
 Pi gets a path, the contract in the public source and a requirement to choose an input. No example, expected result, triggering test, solution, defect count or case label is placed in the mount. Source packets use only production class names and edges, to a depth of three and a 7,000-character limit. The grader, other versions, logs and answer files live outside the mount. Compile only code authored by the lab. Never execute a model's test code. Pass validated bounded integers to an independently compiled Java observer.
 

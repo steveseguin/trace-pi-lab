@@ -1,4 +1,4 @@
-"""Local enterprise inventory, investigation and audit CLI."""
+"""Trace CLI for indexing code, reviewing projects and auditing coverage."""
 
 import argparse
 import json
@@ -298,7 +298,7 @@ def main():
             help="limit evidence to the selected operation and structural links",
         )
         p.add_argument(
-            "--compact", action="store_true", help="use the shorter enterprise prompt"
+            "--compact", action="store_true", help="use the shorter review prompt"
         )
         p.add_argument(
             "--challenge",
@@ -365,7 +365,7 @@ def main():
         config = Path(args["config"])
         if not config.is_file():
             raise ValueError(
-                f"No inventory at {config}. Run ./setup.sh --manual /path/to/approved-checkout or pass --config with an existing file."
+                f"No inventory at {config}. Run ./setup.sh --manual /path/to/your-repository or pass --config with an existing file."
             )
         try:
             data = load(config)

@@ -1,18 +1,18 @@
-# Trace enterprise development kit
+# Installing and running Trace
 
-Start with the [installation guide](INSTALL.md) and the [local dashboard](DASHBOARD.md). See the [work computer reference](WORK-COMPUTER.md) for CLI workflows and chat-only review.
+Start with the [installation guide](INSTALL.md) and the [local dashboard](DASHBOARD.md). See the [CLI reference](CLI.md) for CLI workflows and chat-only review.
 
-Use this build for local evaluation of functional regressions. Lab qualification remains **INCONCLUSIVE**. Private site performance is unassessed. See [the acceptance plan](ENTERPRISE-TRANSFER.md) for the evidence still required.
+Use this build for local evaluation of functional regressions. Results on the test projects may not transfer to your code. See [the acceptance plan](EVALUATION.md) for the evidence still required.
 
 ## Install without contacting a provider
 
 Check the [Mac or Linux prerequisites](INSTALL.md) and choose a kit matching the computer. After extraction, run `./setup.sh --demo`. Open the address printed in the terminal to see the shipping example with two files and six queues. The demo inventory stays under `private/trace-demo`. No inference starts. Stop the demo with Ctrl+C.
 
-For a direct local worker, run `./setup.sh --direct "/path/to/approved-checkout"` and open the printed dashboard address. Leave the model blank if offline. For streaming reviews install Pi with `./install.sh`. Trace tests the Pi runtime with a temporary loopback fixture and synthetic token usage. The optional `explore` CLI and **Targeted review** at /advanced keep separate coverage from full campaigns. The CLI and console share `private/enterprise/trace.sqlite` by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before the command name.
+For a direct local worker, run `./setup.sh --direct "/path/to/your-repository"` and open the printed dashboard address. Leave the model blank if offline. For streaming reviews install Pi with `./install.sh`. Trace tests the Pi runtime with a temporary loopback fixture and synthetic token usage. The optional `explore` CLI and **Targeted review** at /advanced keep separate coverage from full campaigns. The CLI and console share `private/enterprise/trace.sqlite` by default. Keep separate databases for development, blinded runs, families, arms and seeds. Supply `--db PATH` before the command name.
 
 ## Prepare an approved inventory
 
-Use `./trace prepare /path/to/approved-checkout` or adapt a private copy of `examples/enterprise/inventory.json`. The JSON must contain a root relative to the configuration file or an absolute directory. Each repository key names a direct subdirectory of that root. Include an exact 40-character lowercase Git commit, a list of approved relative paths, and active as true, false or null. Omit hashes to read the pinned commit using Git. For exported trees supply every SHA-256 in hashes and obtain the source revision from the exporter. Do not include history, future fixes, hidden expectations, incident tags, credentials or unapproved documents. The allowlist is the operator’s responsibility. Use a separate inventory for each deployment environment.
+Use `./trace prepare /path/to/your-repository` or adapt a private copy of `examples/enterprise/inventory.json`. The JSON must contain a root relative to the configuration file or an absolute directory. Each repository key names a direct subdirectory of that root. Include an exact 40-character lowercase Git commit, a list of approved relative paths, and active as true, false or null. Omit hashes to read the pinned commit using Git. For exported trees supply every SHA-256 in hashes and obtain the source revision from the exporter. Do not include history, future fixes, hidden expectations, incident tags, credentials or unapproved documents. The allowlist is the operator’s responsibility. Use a separate inventory for each deployment environment.
 
 Optional repository version and reason fields record operator context. Optional history must contain cutoff equal to the pinned revision and changes mapping every approved path to its nonnegative pre-cutoff change count. The history bucket samples the top quartile with positive counts and falls back to uniform if unavailable. No Git log is inspected. Top-level facts use kind (journey, terminology or deployment), minutes, statement, path including the repository name, and a 1-based line. Assertions are bounded to 20 entries and 120 minutes per inventory. They are operator input, never verified business rules.
 

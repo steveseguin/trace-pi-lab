@@ -287,7 +287,7 @@ def report():
         and smoke["verify"]["replayed"] == len(smoke["calls"]) == 4
         and smoke["status"]["reportedTokens"]
         == sum(m["tokens"] for m in smoke["calls"]),
-        "incomplete enterprise replay",
+        "incomplete integration replay",
     )
     usage[smoke["model"]["model"]] += smoke["calls"]
     return {

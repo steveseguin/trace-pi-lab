@@ -9,7 +9,7 @@ Use the existing alert queue to measure review cost and how often a proposed def
 - Choose the sample size before opening alerts. For 3,000 P3 rows, 360 random rows with 180 confirmations give an exact 95% interval of 1,351–1,649 confirmed **rows**. A smaller pilot of 60 helps estimate effort. At five minutes per reviewer per row, two reviews take 10 person-hours for 60 or 60 person-hours for 360. Run a separately frozen main audit if you tune the process on a pilot.
 - Investigate suspected urgent failures immediately in parallel. Keep targeted escalations separate from the random sample. Keep randomly selected escalations in the sample.
 
-## Run inside the enterprise
+## Run a local audit
 
 The standalone `backlog.py` uses Python 3.12 and only the standard library. From a source checkout use `python3 lab/enterprise/backlog.py`. In the installed offline kit use `./trace backlog`. No model calls, database, source upload or network connection are required.
 
@@ -66,7 +66,7 @@ Compare the printed commitments with the saved originals. The scorer checks the 
 - Divide `confirmedAlertTotal95` endpoints by `populationRows` for the interval on alert precision. The scorer inverts hypergeometric tails for a simple random draw without replacement. It allows unresolved rows to take either outcome. The interval covers sampling uncertainty with correct labels. It does not cover misgrading or biased exports.
 - `refutedAlerts` measures wasted alerts. The share refuted among alerts is different from false positives among known clean cases. `missedStartTotal95` estimates clean decisions with a demonstrable missed failure under the audit procedure. It cannot establish recall without independent ground truth.
 - `observedCauses`, `repeatedCauseRows`, `observedActionableCauses` and `minutesPerObservedActionableCause` describe only the sample. Large duplicate groups are easier to sample than isolated causes. Never multiply the distinct count by the inverse sample fraction. Review `upgradedP1P2Alerts` and `missedP1P2Starts` individually.
-- AUDITED means complete agreement on this draw. It is separate from enterprise qualification. INCONCLUSIVE indicates unresolved rows. A zero count in a small sample cannot establish zero risk.
+- AUDITED means complete agreement on this draw. It is separate from the full evaluation. INCONCLUSIVE indicates unresolved rows. A zero count in a small sample cannot establish zero risk.
 
 ## Decide which model earns more work
 

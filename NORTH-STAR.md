@@ -1,6 +1,6 @@
 # Trace north star
 
-Give a local team an unfamiliar enterprise codebase and an affordable model such as Nemotron. After a bounded setup, Trace should independently discover consequential functional defects across that system, show exactly how to reproduce them, and eventually review every approved source region. The developers of Trace should need no access to that enterprise or its findings.
+Start with an unfamiliar codebase and an affordable model such as Nemotron. After a bounded setup, Trace should independently discover consequential functional defects across that system, show exactly how to reproduce them, and eventually review every approved source region. You should be able to run Trace without sharing your code or findings with its developers.
 
 The defining demonstration is an independent installation across at least 100 repositories and two million production lines. Without a ticket, diff, suspect service, workflow or file hint, the local model discovers a previously documented cross-repository P1 or P2 failure held back by the evaluator. The team can follow the deployed versions, legal input, transformations, broken promise and observable consequence, then independently reproduce it. One example demonstrates the workflow. Qualification requires the full measurements below.
 
@@ -20,6 +20,6 @@ Maximize unique, independently verified high-impact root causes per million tota
 
 Track inventory, attempts, valid responses, unresolved cases, verified defects and independent reproductions separately. No finite run proves the absence of bugs. Show which code and links still lack evidence.
 
-Keep the full [enterprise transfer criteria](docs/ENTERPRISE-TRANSFER.md) and [v2 benchmark](docs/V2-GOAL.md). Key gates include at least 80% actionable cross-repository detection, 50% autonomous discovery of known cross-repository P1/P2 defects without hints, 95% precision, zero false P1 alerts and at least 50% improvement in verified high-impact yield. Require three independent installations and qualification on at least three of the four target model families. Easy local cases cannot compensate for missed integrations.
+Keep the full [evaluation criteria](docs/EVALUATION.md) and [v2 benchmark](docs/V2-GOAL.md). Key gates include at least 80% actionable cross-repository detection, 50% autonomous discovery of known cross-repository P1/P2 defects without hints, 95% precision, zero false P1 alerts and at least 50% improvement in verified high-impact yield. Require three independent installations and qualification on at least three of the four target model families. Easy local cases cannot compensate for missed integrations.
 
 Only a valid independent PASS qualifies the system. Record FAIL when valid evidence misses a gate and INCONCLUSIVE when evidence is insufficient. Keep improving the weakest measured capability.

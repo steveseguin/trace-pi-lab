@@ -2,7 +2,7 @@
 
 **INCONCLUSIVE. Zero locked assignments issued.** The eleven development
 assignments include repeat observations of the same field rename. They
-cannot establish recall, precision, cost improvement or enterprise readiness.
+cannot establish recall, precision, cost improvement or production readiness.
 
 ## What happened
 
@@ -78,4 +78,4 @@ Run the [operator commands](../../docs/V2-OPERATIONS.md) to repeat.
 The clean-clone suite at `b41eda1` passed 79 tests. The simulated 1,120-row
 scoring test checks the arithmetic and rejection rules only. No independent
 ten-family dataset, adjudications or funded confirmation run are present.
-The separately authorized enterprise shadow study has not started.
+The separately authorized shadow study has not started.

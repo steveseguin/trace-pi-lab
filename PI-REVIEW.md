@@ -2,9 +2,9 @@
 
 ## Original TrainTicket dashboard
 
-For enterprise installations, [start here](docs/INSTALL.md). The operator dashboard on port 8732 has its own inventory, settings and six queues. This older site uses a separate TrainTicket checkout and one sequential queue.
+To install Trace, [start here](docs/INSTALL.md). The operator dashboard on port 8732 has its own inventory, settings and six queues. This older site uses a separate TrainTicket checkout and one sequential queue.
 
-On a configured host, **Enterprise** opens a read-only snapshot at [/enterprise/](http://127.0.0.1:8080/enterprise/). It contains public Apache source and historical review records. A host administrator can enable this optional example by setting `TRACE_PUBLIC_STUDY` to the absolute path of a separate SQLite copy of the public study before launching this service. Everyone on that LAN can read the study including its source excerpts. Never point it at a private workspace. The LAN example has no settings or model controls.
+On a configured host, **Apache study** opens a read-only snapshot at [/enterprise/](http://127.0.0.1:8080/enterprise/). It contains public Apache source and historical review records. A host administrator can enable this optional example by setting `TRACE_PUBLIC_STUDY` to the absolute path of a separate SQLite copy of the public study before launching this service. Everyone on that LAN can read the study including its source excerpts. Never point it at a private workspace. The LAN example has no settings or model controls.
 
 Open [Trace on this computer](http://127.0.0.1:8080/). For another machine on a trusted LAN, replace `REVIEW_HOST` in `http://REVIEW_HOST:8080/` with the server name. The server listens on `0.0.0.0:8080` and accepts loopback and private network clients. Everyone who can reach it can browse the indexed source, read reports, and control the same queue. Keep it on a trusted LAN. Starting a review sends selected code to NVIDIA and uses the host account's quota.
 
@@ -61,4 +61,4 @@ The command-line launcher mounts production source directly from `train-ticket-w
 
 To compare another hosted NVIDIA model, add its model ID to the NVIDIA models in `~/.pi/agent/models.json`, then pass `--model vendor/model` to each launcher command. Keep the checkout unchanged across runs.
 
-After the blind review, use the [private scoring guide](private/train-ticket-evaluation.md) to compare the report with 23 source-checked cases across 14 fault types. The guide links to the relevant methods and held-out test cases. Review unmatched findings separately.
+After a blind review, compare the results against independently verified cases. The original study used a private scoring guide with 23 cases across 14 fault types. That guide is excluded from the public repository. Review unmatched findings separately.

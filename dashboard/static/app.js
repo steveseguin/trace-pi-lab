@@ -1162,7 +1162,7 @@ async function init() {
   if (D.publicStudy) {
     const link = document.createElement("a");
     link.href = "/enterprise/";
-    link.textContent = "Enterprise";
+    link.textContent = "Apache study";
     $("nav").append(link);
   }
   if (D.experiments) {

@@ -1,8 +1,8 @@
 # Packaged Trace on public Java code
 
-**Enterprise transfer remains INCONCLUSIVE.** The application ran on public Java source and completed model-backed functional reviews. The trials found no independently verified new Flink defect. One documented defect was identified after a retrieval change. The model also raised a false alert on the corresponding fixed revision.
+**Results on unfamiliar projects remain INCONCLUSIVE.** The application ran on public Java source and completed model-backed functional reviews. The trials found no independently verified new Flink defect. One documented defect was identified after a retrieval change. The model also raised a false alert on the corresponding fixed revision.
 
-[Setup guide](../../docs/WORK-COMPUTER.md) · [Index measurements](index.json) · [Nemotron attempts and usage](nemotron.json) · [Public project pins](../transfer/java-pins.json)
+[Setup guide](../../docs/CLI.md) · [Index measurements](index.json) · [Nemotron attempts and usage](nemotron.json) · [Public project pins](../transfer/java-pins.json)
 
 ## Three separate questions
 
@@ -58,7 +58,7 @@ The final package is intended for evaluation. Incomplete responses and missed de
 
 ## Reproduce
 
-Use the [work computer guide](../../docs/WORK-COMPUTER.md) and keep each run in its own private directory. The first Flink model run used kit dda3b044d2d1. Focused Nemotron runs and the fraction comparison used kit 18597f3f2d14. See the measurements below for the final kit. A live model can produce different answers.
+Use the [CLI guide](../../docs/CLI.md) and keep each run in its own private directory. The first Flink model run used kit dda3b044d2d1. Focused Nemotron runs and the fraction comparison used kit 18597f3f2d14. See the measurements below for the final kit. A live model can produce different answers.
 
 ```sh
 git init checkouts/flink

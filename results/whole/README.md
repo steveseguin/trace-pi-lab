@@ -1,6 +1,6 @@
 # Whole-project Luna study
 
-**Enterprise transfer remains INCONCLUSIVE.** This development study tests whether Trace can put every approved source region in front of a model, track gaps and make findings reproducible. An accepted review requires a response citing a line in the assigned region. It cannot establish which statements the model understood or which runtime paths it exercised.
+**Results on unfamiliar projects remain INCONCLUSIVE.** This development study tests whether Trace can put every approved source region in front of a model, track gaps and make findings reproducible. An accepted review requires a response citing a line in the assigned region. It cannot establish which statements the model understood or which runtime paths it exercised.
 
 ## Measured scope
 
@@ -60,4 +60,4 @@ The caller-only prompts omit the distinguishing implementation, making uncertain
 
 Per metered source review including retries, excluding challenges, the runner sampled local worker processes. Each worker used a median 0.69 CPU seconds in both projects. Median wall time was 5.75 seconds for Exec and 2.88 for the plugin. The 95th percentile of per-request peak proportional memory was 116.56 MiB and 113.45 MiB respectively. See the [Exec](exec-sweep_results.json) and [plugin](second-sweep_results.json) receipts. These figures exclude hosted model compute, local model weights, server context caches and the shared index. Size local concurrency by measuring those separately.
 
-Use the [work computer guide](../../docs/WORK-COMPUTER.md) to inspect exclusions, schedule both queues and track unresolved work. The production model still needs its own blind test on new families, independent labels and installations. Neither broad scheduling nor repeated model agreement qualifies that model.
+Use the [CLI guide](../../docs/CLI.md) to inspect exclusions, schedule both queues and track unresolved work. The production model still needs its own blind test on new families, independent labels and installations. Neither broad scheduling nor repeated model agreement qualifies that model.

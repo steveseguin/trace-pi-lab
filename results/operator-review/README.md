@@ -45,4 +45,4 @@ Run the regressions from a configured checkout with the test dependencies instal
 
 The live worker test uses Pi and a synthetic streaming service on loopback. The browser tests cover settings, launch confirmation, polling, pause, source details, export and recovery from failed requests. The kit test uses a clean home directory, paths with spaces, a new single-repository inventory and a narrow browser viewport.
 
-The single real checkout cannot measure cross-repository recall. These checks establish no model accuracy, enterprise qualification or production cost.
+The single real checkout cannot measure cross-repository recall. These checks establish no model accuracy, production readiness or operating cost.

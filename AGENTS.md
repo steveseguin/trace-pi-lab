@@ -23,7 +23,7 @@ By default `./trace` uses `private/enterprise/trace.sqlite`. To isolate a pilot,
 
 - **Checked-in specifications.** Add individual approved, repository-relative files such as `docs/units.md` or `events.proto` to that repository's `paths` in the inventory. They must exist at its pinned revision. Even `--all-source` skips Markdown during automatic selection. Explicitly selected documents can enter review prompts. Inspect them for sensitive material first.
 - **Wiki, tickets and prior notes.** There is no bulk wiki sync or vector store. Distill stable terminology, journeys or deployment assumptions into cited operator assertions. Keep the source of each assertion in your private handoff. Put suspected bugs in the report below. Avoid leaking a diagnosis or expected answer into a blind test.
-- **External code exports.** A snapshot without Git needs exact per-file SHA-256 values. Follow [the inventory specification](docs/ENTERPRISE-OPERATIONS.md#prepare-an-approved-inventory). Do not invent commits or paths.
+- **External code exports.** A snapshot without Git needs exact per-file SHA-256 values. Follow [the inventory specification](docs/OPERATIONS.md#prepare-an-approved-inventory). Do not invent commits or paths.
 
 Merge this field into the inventory's top-level object. Preserve existing entries. This example refers to the bundled stock application. Adapt it to the actual indexed file.
 
@@ -97,7 +97,7 @@ Use `./trace leads show CASE_ID --batch "$BATCH"` with an `items[].id` from stat
 ./trace leads run --batch "$BATCH" --direct --mode blind --sample 25 --seed pilot
 ```
 
-Blind discovery hides the report. Verify shows the allegation. Challenge tries to refute it. Only a bounded live run sends source for review. A failed call stays incomplete. Only actual disagreement or an uncertain verification qualifies for `--mode challenge --disputed`. Confirm the exact destination and budget with the operator's instructions. Use [the comparison procedure](docs/FINDINGS.md#run-a-controlled-comparison) for two profiles and [local model setup](docs/WORKER-POOL.md#local-open-models-and-the-b70-lab) for the eight generated controls. Record independent evidence and a shared cause ID for duplicates. Compare confirmed causes, false alarms, unknowns, tokens, failed calls and elapsed time separately.
+Blind discovery hides the report. Verify shows the allegation. Challenge tries to refute it. Only a bounded live run sends source for review. A failed call stays incomplete. Only actual disagreement or an uncertain verification qualifies for `--mode challenge --disputed`. Confirm the exact destination and budget with the operator's instructions. Use [the comparison procedure](docs/FINDINGS.md#run-a-controlled-comparison) for two profiles and [local model setup](docs/WORKER-POOL.md#local-model-servers) for the eight generated controls. Record independent evidence and a shared cause ID for duplicates. Compare confirmed causes, false alarms, unknowns, tokens, failed calls and elapsed time separately.
 
 ## Integration boundary
 
@@ -105,6 +105,6 @@ Use `./trace SUBCOMMAND --help` and the CLI's JSON results for automation. The o
 
 The worker choice in a dashboard tab does not change CLI defaults. Pass `--direct` on each Direct campaign or Findings Lab run. Direct sends a bounded request to the selected model. Local discovery uses `/v1/models`. Direct reviews use non-streaming `/v1/chat/completions` with usage reporting. Check the routing of any proxy or SSH tunnel. Pi is optional for streaming. Normal campaign and Findings Lab packets run with model tools, automatic skills and MCP disabled. The bundled timing extension handles pacing. Historical lab skill experiments are separate. Hosted runs require separate authorization for the actual data being sent.
 
-For a dedicated Linux host, use [the dashboard service instructions](docs/INSTALL.md#optional-linux-dashboard-service) and `packaging/enterprise/trace-dashboard.service`. The separate `trace.service` in a development clone launches the legacy TrainTicket dashboard.
+On a Linux server, use [the dashboard service instructions](docs/INSTALL.md#optional-linux-dashboard-service) and `packaging/enterprise/trace-dashboard.service`. The separate `trace.service` in a development clone launches the legacy TrainTicket dashboard.
 
-When handing off, include the database and inventory paths on the work machine, generation, revisions, report batch, exclusions, sample seed, model and worker, open questions and next bounded action. Share aggregate scores only after reviewing [the export](docs/DASHBOARD.md). Keep source-bearing exports private.
+When handing off, include the database and inventory paths on the host running Trace, generation, revisions, report batch, exclusions, sample seed, model and worker, open questions and next bounded action. Share aggregate scores only after reviewing [the export](docs/DASHBOARD.md). Keep source-bearing exports private.

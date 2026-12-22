@@ -1,6 +1,6 @@
 # Transfer development results · 17 December 2026
 
-**INCONCLUSIVE for enterprise transfer.** No pilot configuration produced a correct final bug verdict on either generated fault. Selection exposed one of four historical locations in nearby context. No autonomous discovery has been independently confirmed in these experiments. Keep the development switches optional. No production recommendation follows from these runs.
+**INCONCLUSIVE for transfer to new projects.** No pilot configuration produced a correct final bug verdict on either generated fault. Selection exposed one of four historical locations in nearby context. No autonomous discovery has been independently confirmed in these experiments. Keep the development switches optional. No production recommendation follows from these runs.
 
 Open [the standalone dashboard](index.html) locally to inspect all 26 attempts, or see [the numerical ledger](summary.json). The [study guide](../../docs/TRANSFER-STUDY.md) describes the protocol. The original acceptance targets and the twelve additional engineering targets still apply.
 
@@ -40,7 +40,7 @@ Qwen rejected the reasoning budget parameter. Omitting it restored responses. Bo
 
 The challenge corrected a rebate false alarm but incorrectly cleared a refund. For two returned items, the promise is 80 cents minus one 3-cent fee, or 77 cents. The adapter deducted the fee twice and returned 74. Both the hypothesis and the rebuttal contained arithmetic mistakes. The revised rule leaves both disputed cases uncertain on offline replay. It does not turn either into a verified finding. Original results remain unchanged. The shorter prompt saved 1,733 tokens relative to the paced baseline with no correct positive verdict. There is no demonstrated efficiency win.
 
-Nemotron reported **48,156** tokens in 19 new attempts, with two missing meters. Added to [4,900,968 previously recorded](../../docs/ENTERPRISE-IMPROVEMENTS.md), the cumulative lower bound is **4,949,124**. Qwen reported 17,396 separately. Across all models the pilot recorded 65,552 tokens and five missing meters. Cached and reasoning subtotals are included once. No Luna calls were used. Provider billing totals remain unknown.
+Nemotron reported **48,156** tokens in 19 new attempts, with two missing meters. Added to [4,900,968 previously recorded](../../docs/ROADMAP.md), the cumulative lower bound is **4,949,124**. Qwen reported 17,396 separately. Across all models the pilot recorded 65,552 tokens and five missing meters. Cached and reasoning subtotals are included once. No Luna calls were used. Provider billing totals remain unknown.
 
 ## Reproduction
 
@@ -75,4 +75,4 @@ The packaged kit is built from fc28b640a4e81b30a3067b11e103dae17f5e24a6. The arc
 
 ## Remaining acceptance work
 
-The 2,800 fixed assignments and at least 75 autonomous replicates require independently curated families, witnesses, matched corrected controls, untouched transfer systems and four working model profiles. They have not run. Three unaided installations and an authorized enterprise shadow evaluation also remain open. The development work cannot establish the requested blind discovery rate, portability, initialization payoff, causal precision or production readiness. The most consequential observed failures are sparse historical coverage, incorrect model calculations and incomplete outputs.
+The 2,800 fixed assignments and at least 75 autonomous replicates require independently curated families, witnesses, matched corrected controls, untouched transfer systems and four working model profiles. They have not run. Three unaided installations and an independent shadow evaluation also remain open. The development work cannot establish the requested blind discovery rate, portability, initialization payoff, causal precision or production readiness. The most consequential observed failures are sparse historical coverage, incorrect model calculations and incomplete outputs.

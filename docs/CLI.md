@@ -1,28 +1,28 @@
-# Trace on a work computer
+# Trace CLI reference
 
-For the first deployment, follow [Install Trace](INSTALL.md) and the [dashboard guide](DASHBOARD.md). This reference covers offline installation, CLI workflows and diagnostics. Codex is optional.
+Use this guide to select files, plan reviews and inspect results from a terminal. For setup, see [Install Trace](INSTALL.md). For the browser workflow, see [the dashboard guide](DASHBOARD.md).
 
-Keep the framework development and generated tests outside the enterprise. Bring in the approved kit through the organization's software transfer process. Source, excerpts, replies, databases and reports stay at work. No Astra subscription, premium API key, prior Luna results or training on enterprise code is needed.
+Keep source excerpts, model replies, databases and reports private. If your project has rules about software installation or sending source to a model, check them before you begin.
 
-Choose a kit matching your host. Trace supports native installation paths for macOS and Linux x86-64. It contains the framework and dependencies for Pi and Python. It does not include model weights, a model account or a connection to an enterprise provider. Choose the mode that matches the work computer.
+Choose the installation mode that matches your model access. Offline kits include Python dependencies and the optional Pi runtime. Supply your own model endpoint when you want automated reviews.
 
-| Basic model access | Installation | What runs automatically |
+| Model access | Installation | Available features |
 |---|---|---|
-| Approved local streaming Chat Completions service | `./install.sh` | Inventory, indexing, selection, prompts, parallel Pi calls, checks and reports |
-| Approved local non-streaming Chat Completions service | `./install.sh --manual` | [Direct local campaigns, reports and comparisons](WORKER-POOL.md#local-open-models-and-the-b70-lab) without Pi |
-| Approved chat interface only | `./install.sh --manual` | Inventory, indexing, selection, prompts, response checks and reports. Copy prompts and answers inside the approved work environment |
-| No model access yet | `./install.sh --manual` | Through prompt generation. No inference |
+| Local streaming Chat Completions | `./install.sh` | Pi workers, parallel reviews, verification and reports |
+| Local non-streaming Chat Completions | `./install.sh --manual` | [Direct campaigns, reports and comparisons](WORKER-POOL.md#local-model-servers) without Pi |
+| Chat interface only | `./install.sh --manual` | Copy prompts into an approved chat, then import and validate replies |
+| No model yet | `./install.sh --manual` | Index files, plan coverage, generate prompts and browse the application guide |
 
 All modes need Git and Python 3.12 with venv. Check the [platform prerequisites](INSTALL.md) for Node and worker setup. Mac Pi workers run under your account with tools disabled. Linux Pi workers use Bubblewrap. Both report sampled CPU time and resident memory. Linux also reports proportional memory when available.
 
 ## First run
 
-Follow [Install Trace](INSTALL.md) to choose the correct archive or clone, verify it and try `./setup.sh --demo`. For your own project, run `./setup.sh --direct "/path/to/approved-checkout"`. Leave the model blank to work offline. Resume with `./trace serve --direct`. For a draft only, use `--manual` in place of `--direct`. For streaming Pi, omit both flags and configure the model in the dashboard.
+Follow [Install Trace](INSTALL.md) to choose the correct archive or clone, verify it and try `./setup.sh --demo`. For your own project, run `./setup.sh --direct "/path/to/your-repository"`. Leave the model blank to work offline. Resume with `./trace serve --direct`. For a draft only, use `--manual` in place of `--direct`. For streaming Pi, omit both flags and configure the model in the dashboard.
 
 Inspect the generated `private/site.json` once before indexing. To include only specific checkouts supply repeated `--repo billing --repo ledger` options to prepare. The command only drafts an inventory. A previous configuration is never overwritten.
 
 - Trace pins local HEAD in each direct child checkout. Uncommitted changes, symlinks, submodules and history are excluded. Use fully available UTF-8 source trees with SHA-1 Git commits. The tool does not fetch dependencies or execute application code.
-- Without `--all-source`, preparation selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](ENTERPRISE-OPERATIONS.md).
+- Without `--all-source`, preparation selects Java, JavaScript, Go and Python files up to 1 MB. Filename filters skip common test, output, Maven archetype, top-level docs and third-party paths. Inside src/main/java, output-like package names such as generated are retained. They cannot reliably identify every test, generated file or sensitive value. Remove any unapproved files or repositories. Add approved contract documents or schemas explicitly using the [inventory guide](OPERATIONS.md).
 - Initially active means part of a source snapshot. No actual deployment is inferred. If you know which revisions run together, set their revision pins, deployment description and active flags. Use null for unknown bindings and false for retired versions. A campaign can still accept a model answer when deployment is unknown. Verify runtime bindings before confirming a finding. The deployment description informs targeted investigations. Use [file-level facts](FINDINGS.md#add-file-context) for assisted campaign passes.
 
 ## Use the visual workspace
@@ -171,7 +171,7 @@ The interpreter supports a bounded subset of static int and boolean methods, bra
 
 ## Run the basic model
 
-**Local API.** The server must accept streaming chat completions at `http://127.0.0.1:PORT/v1/chat/completions` and return token usage. The client uses a dummy credential. Confirm the server's data routing is approved at work. There is no automatic hosted fallback.
+**Local API.** The server must accept streaming chat completions at `http://127.0.0.1:PORT/v1/chat/completions` and return token usage. The client uses a dummy credential. Check where the server forwards requests before sending project data. There is no automatic hosted fallback.
 
 ```sh
 ./trace batch --live --workers 2 --tokens 256000 --seconds 900
@@ -198,7 +198,7 @@ Keep related services together. Use new folders and seeds to sample additional s
 ./trace batch --folder private/next --live --workers 2 --tokens 640000 --seconds 1800
 ```
 
-After a revision change, run prepare with `--config private/site-next.json`, carry over any approved scope restrictions and deployment facts, then run onsite with that configuration and a new folder. Unchanged content is reused. Keep the original database with its reports. Use `./trace coverage` and `./trace knowledge` for local inspection. Treat these outputs and every file under private as enterprise data.
+After a revision change, run prepare with `--config private/site-next.json`, carry over any approved scope restrictions and deployment facts, then run onsite with that configuration and a new folder. Unchanged content is reused. Keep the original database with its reports. Use `./trace coverage` and `./trace knowledge` for local inspection. Protect these outputs and the files under `private/` like source code.
 
 For a different team or environment, use a separate installation directory or a separate `--db` before each command along with separate configuration and output paths. The [worker guide](WORKER-POOL.md) covers monitoring, rate limits and more advanced campaigns.
 

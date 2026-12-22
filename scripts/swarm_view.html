@@ -20,7 +20,7 @@ td.good{color:#0c6056;background:#e5f4ef}td.warn{color:#994120;background:#fdf0e
 #forecast{padding:12px 15px;color:#184358;background:#e1edec;margin-top:10px;border-radius:7px}
 #forecast b{margin-left:16px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
-<main><header>TRACE &nbsp; / &nbsp; ENTERPRISE LAB <span>DEVELOPMENT DATA</span></header>
+<main><header>TRACE &nbsp; / &nbsp; WORKER BENCHMARK <span>DEVELOPMENT DATA</span></header>
 <h1>Worker capacity and model trials</h1>
 <p>One isolated Pi process per assignment. The hosted test uses generated contracts. The loopback test uses a 100-repository inventory and a simulated endpoint with a 750 ms delay.</p>
 <nav><h2>Throughput and resource use</h2><div class="row"><button id="hosted">GPT-6 Luna</button><button id="loopback">Local loopback</button></div></nav>
@@ -32,7 +32,7 @@ td.good{color:#0c6056;background:#e5f4ef}td.warn{color:#994120;background:#fdf0e
 <small>One faulty and one valid version per contract. An exact defect needs a legal input with correct expected and observed outputs. A wrong example is a defect claim with an invalid witness. The false alarm rate uses all valid controls.</small>
 <nav><h2>Inspect individual examples</h2><label>Model <select id="detail"></select></label></nav>
 <section><table><thead><tr><th>Case</th><th>Type</th><th>Grade</th><th>Input</th><th>Model expected</th><th>Model observed</th></tr></thead><tbody id="cases"></tbody></table></section>
-<footer>All results describe generated development cases. The lab has no independent enterprise acceptance decision. Full enterprise prompts use more tokens than these small probes. The harder set was added after the first comparison. It has separate results.</footer>
+<footer>All results describe generated development cases. Independent validation is still pending. Full review prompts use more tokens than these small probes. The harder set was added after the first comparison. It has separate results.</footer>
 </main><script>
 const data=STUDY_DATA, q=s=>document.querySelector(s),add=(p,t,v)=>{const e=document.createElement(t);e.textContent=v;p.append(e);return e}
 const num=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2})

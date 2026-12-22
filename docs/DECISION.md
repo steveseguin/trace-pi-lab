@@ -1,6 +1,6 @@
 # Pi review decision
 
-**Keep the dashboard unchanged. Try source packets as an opt-in aid.** On small held-out Java contracts, the compact source map and checklist yielded substantially more correctly localized, reproducible reports. They also failed to clear as many correct versions. Performance on the larger, stateful checkout was poor. There is no verified enterprise-wide improvement.
+**Keep the dashboard unchanged. Try source packets as an opt-in aid.** On small held-out Java contracts, the compact source map and checklist yielded substantially more correctly localized, reproducible reports. They also failed to clear as many correct versions. Performance on the larger, stateful checkout was poor. The results do not establish an improvement across projects.
 
 ## What changed
 
