@@ -221,6 +221,32 @@ class BenchmarkTests(unittest.TestCase):
         self.assertLess(len(neighbors.operator_facts(large, fact["path"])), 1750)
 
 
+class RegionTests(unittest.TestCase):
+    def test_use_the_exact_production_partition_without_appending_helpers(self):
+        body = "".join(f"item {n} ✓\n" for n in range(1, 250))
+        target = {
+            "line": 121,
+            "ranges": [[120, 121], [4, 4]],
+            "source": "item 120 ✓\nitem 121 ✓\n\nitem 4 ✓\n",
+        }
+        region, bounds = study.assigned_region(body, target)
+        self.assertEqual(bounds, [121, 240])
+        self.assertEqual(region, "".join(body.splitlines(keepends=True)[120:240]))
+        self.assertEqual(list(sweep.ranges(region)), [(0, len(region), 1, 120)])
+        with self.assertRaisesRegex(ValueError, "drift"):
+            study.assigned_region(body, dict(target, source="stale"))
+        with self.assertRaisesRegex(ValueError, "line endings"):
+            study.assigned_region(body.replace("✓", "\u2028"), target)
+
+    def test_ambiguous_and_partial_lines_do_not_receive_credit(self):
+        body = "x" * (sweep.CHARS + 1) + "\nnext"
+        target = {"line": 1, "ranges": [[1, 2]], "source": body + "\n"}
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            study.assigned_region(body, target)
+        with self.assertRaisesRegex(ValueError, "cuts through"):
+            study.assigned_region(body, dict(target, line=2))
+
+
 class PublishedHistoryTests(unittest.TestCase):
     def test_offline_report_and_billed_calls(self):
         import csv

@@ -47,9 +47,30 @@ def write(path, data):
         file.write("\n")
 
 
-def prepare(root, output, prior=None, facts=False, holdout=False):
+def assigned_region(body, row):
+    """Keep only the production partition containing the historical citation."""
+    # The Node probes use LF-delimited Git line numbers. Refuse ambiguous
+    # long lines or a different newline interpretation in the sweep.
+    lines = body.removesuffix("\n").split("\n")
+    require(body.splitlines() == lines, "Ambiguous source line endings")
+    excerpt = "\n\n".join("\n".join(lines[a - 1 : b]) for a, b in row["ranges"]) + "\n"
+    require(excerpt == row["source"], "Historical excerpt drift")
+    windows = [r for r in sweep.ranges(body) if r[2] <= row["line"] <= r[3]]
+    require(len(windows) == 1, "Ambiguous or missing target region")
+    lo, hi, first, last = windows[0]
+    region = body[lo:hi]
+    require(
+        region.splitlines() == lines[first - 1 : last], "Region cuts through a line"
+    )
+    return region, [first, last]
+
+
+def prepare(root, output, prior=None, facts=False, holdout=False, regions=False):
     root = root.resolve()
     output = output.resolve()
+    require(
+        not (regions and prior), "Region comparisons only support the historical probes"
+    )
     runner = Path(__file__).with_name("ninja_history.mjs")
     rows = json.loads(
         subprocess.check_output(
@@ -84,17 +105,38 @@ def prepare(root, output, prior=None, facts=False, holdout=False):
         alias = "case-" + digest([r["path"], r["revision"]])[:10]
         ext = ".ts" if r["path"].endswith(".ts") else ".js"
         path = "unit" + ext
+        start = r["ranges"][0][0]
+        if regions:
+            body = (
+                subprocess.check_output(
+                    [
+                        "git",
+                        "--no-replace-objects",
+                        "-C",
+                        root / r["repo"],
+                        "show",
+                        r["revision"] + ":" + r["path"],
+                    ]
+                )
+                .decode()
+                .replace("\r\n", "\n")
+            )
+            r["source"], r["region"] = assigned_region(body, r)
+            start = r["region"][0]
         save(alias, path, r["revision"], r.pop("source").encode())
         ref = digest([alias, r["cause"]])[:12]
         truth[ref] = r
         if facts and r["cause"] in FACTS:
+            fact = FACTS[r["cause"]]
+            if regions:
+                fact = fact.removesuffix(" The excerpt ends at row lookup.")
             statements.append(
                 {
                     "kind": "journey",
                     "path": alias + "/" + path,
                     "line": 1,
                     "minutes": 1,
-                    "statement": FACTS[r["cause"]],
+                    "statement": fact,
                 }
             )
         findings.append(
@@ -102,7 +144,7 @@ def prepare(root, output, prior=None, facts=False, holdout=False):
                 "id": ref,
                 "path": alias + "/" + path,
                 "revision": r["revision"],
-                "line": r["line"] - r["ranges"][0][0] + 1,
+                "line": r["line"] - start + 1,
                 "description": r["claim"],
             }
         )
@@ -409,6 +451,11 @@ def main():
     )
     parser.add_argument("--prior", type=Path)
     parser.add_argument(
+        "--regions",
+        action="store_true",
+        help="index the normal sweep region at each citation instead of a selected excerpt",
+    )
+    parser.add_argument(
         "--facts",
         action="store_true",
         help="include retrospective descriptions on ten pairs",
@@ -423,7 +470,16 @@ def main():
     args = parser.parse_args()
     if args.action == "prepare":
         require(args.repos, "Pass --repos with the directory of Ninja checkouts")
-        print(prepare(args.repos, args.output, args.prior, args.facts, args.holdout))
+        print(
+            prepare(
+                args.repos,
+                args.output,
+                args.prior,
+                args.facts,
+                args.holdout,
+                args.regions,
+            )
+        )
     else:
         path = args.output / "study.sqlite"
         require(path.is_file(), "Study not found")
@@ -433,6 +489,8 @@ def main():
                 require(args.csv, "Choose a new --csv filename")
                 truth = json.loads((args.output / "oracle.json").read_text())
                 arm = "facts" if catalog.pin(db)[1].get("factEvidence") else "source"
+                if any("region" in r for r in truth.values()):
+                    arm = "regions-" + arm
                 rows = measurements(db, truth, arm, usage=args.usage)
                 with args.csv.open("x", newline="") as file:
                     writer = csv.DictWriter(

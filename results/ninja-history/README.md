@@ -90,3 +90,16 @@ Export private, shuffled blind comparisons. In the grades JSON set only `match` 
 .venv/bin/python -m scripts.ninja_benchmark export "$p" --csv "$p/measurements.csv"
 ./trace --db "$p/study.sqlite" serve --config "$p/luna.json"
 ```
+
+### Test a normal review region
+
+For a harder discovery test, prepare a separate database with `--regions`. This option reads the pinned Git revision of each historical fixture, verifies the excerpt used in the Node probe, and copies just the normal sweep partition containing the recorded line. The probe still tests the original behavior. The reviewer sees up to 120 lines and 6,000 characters, with local line numbers. Helper functions outside the partition and the usual unnumbered context are omitted. The private oracle retains the original line ranges. Regions can contain other bugs, so grade the specific trigger and mechanism. This measures discovery near a known failure, with no claim about whole-repository coverage.
+
+```sh
+.venv/bin/python -m scripts.ninja_benchmark prepare private/region-study --repos "$HOME/Code" --regions --facts
+.venv/bin/python -m scripts.ninja_benchmark audit private/region-study
+```
+
+Omit `--facts` to test source alone. Add `--holdout` in another directory for the four later pairs. The optional `--prior` import applies to the original excerpt comparison only. These steps are offline. Check the wider source and local policy before authorizing a hosted run.
+
+The preparer also writes an `inkling.json` profile for Pi. Omit `--direct` for Pi comparisons. Add `--usage` when exporting CSV to include provider, worker, status, metering and the reported token components. An unmetered failure counts as incomplete and has blank usage. Unknown prices stay blank. For totals, count each call ID only once within each file.
