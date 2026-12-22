@@ -174,6 +174,7 @@ const leadLab = (() => {
         $("lead-filter").dispatchEvent(new Event("change"));
       }, "queue-link")] : []),
       ...(r.factEvidence ? [chip("Operator context enabled", "attention")] : []),
+      ...(r.booleanEvidence ? [chip("Boolean context enabled")] : []),
       chip(
         fmt(c.disputed || 0) + (c.disputed === 1 ? " disagreement" : " disagreements"),
         c.disputed ? "attention" : "",

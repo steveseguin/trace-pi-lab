@@ -238,6 +238,10 @@ def render(db, gen, job, *, include_modules=True):
     seen = set(assigned)
     out = []
     context = operator_facts(manifest, path) if anchor[0] == 1 else ""
+    if anchor[0] == 1 and job["hi"] and manifest.get("booleanEvidence"):
+        from . import boolean_evidence
+
+        context += boolean_evidence.render(path, anchor[1], first, last)
     room = MAX_CHARS - len(_HEADER) - len(context)
 
     def include(span, limit=1450):

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab.enterprise import neighbors, sweep
+from lab.enterprise import catalog, neighbors, sweep
 from lab.enterprise.catalog import connect, refresh, rollback
 from tests.test_probes import services
 
@@ -50,6 +50,33 @@ class NeighborsTest(unittest.TestCase):
                 "select * from sweep_jobs where plan=? order by job", (plan,)
             )
         }
+
+    def test_boolean_evidence_for_active_source_only(self):
+        db = self.db
+        source = (
+            "const show = true;\n"
+            + "// context padding\n" * 119
+            + "if (show) showPanel();\n"
+        )
+        gen, jobs = self.project({"repo/view.js": source})
+        self.assertNotIn("const show", neighbors.render(db, gen, jobs["repo/view.js"]))
+        manifest = catalog.pin(db)[1]
+        for invalid in (False, True, 0, 2):
+            with self.assertRaisesRegex(ValueError, "boolean"):
+                catalog.validate(dict(manifest, booleanEvidence=invalid))
+        for active in (True, None):
+            manifest["repos"]["repo"]["active"] = active
+            updated = catalog.refresh(
+                db, self.root, dict(manifest, booleanEvidence=1)
+            )["generation"]
+            self.assertNotEqual(gen, updated)
+            plan = sweep.setup(db, updated, False, "behavior")
+            job = db.execute(
+                "select * from sweep_jobs where plan=? and first=121", (plan,)
+            ).fetchone()
+            result = neighbors.render(db, updated, job)
+            self.assertEqual("1|const show = true" in result, bool(active))
+            self.assertLessEqual(len(result), neighbors.MAX_CHARS)
 
     def test_two_hops_both_directions(self):
         gen, jobs = self.project(services())

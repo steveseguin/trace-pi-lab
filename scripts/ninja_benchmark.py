@@ -416,6 +416,7 @@ def measurements(db, truth, arm, *, usage=False):
                             "worker": profile["worker"],
                             "provider": profile["provider"],
                             "transport": metrics["status"],
+                            "emptyAnswer": int(metrics.get("format") == "empty"),
                             "metered": int(metered),
                             "outputCap": metrics.get("budget", {}).get("output"),
                             "contextLimitHits": metrics.get("contextLimitHits"),

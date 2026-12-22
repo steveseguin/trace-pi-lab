@@ -202,6 +202,7 @@ def validate(config):
             "numericFlows",
             "contractEvidence",
             "moduleEvidence",
+            "booleanEvidence",
         }
         and config.get("repos"),
         "inventory only, no review hints",
@@ -251,6 +252,11 @@ def validate(config):
                 reviewable(p),
                 "unapproved file path",
             )
+    if "booleanEvidence" in config:
+        require(
+            type(config["booleanEvidence"]) is int and config["booleanEvidence"] == 1,
+            "unsupported boolean evidence version",
+        )
     if "moduleEvidence" in config:
         require(type(config["moduleEvidence"]) is int and config["moduleEvidence"] == 1,
                 "unsupported module evidence version")

@@ -91,6 +91,8 @@ def failure_reason(call):
     if call["verdict"] != "incomplete":
         return None
     status = call.get("metrics", {}).get("status")
+    if status == "format" and call["metrics"].get("format") == "empty":
+        return "Empty final answer"
     if status == "ok" and not call.get("metered"):
         return "Usage missing or inconsistent"
     return {
@@ -407,12 +409,14 @@ def report(
                 falseFlagRate=ratio(c["falseFlags"], c["falseFlags"] + c["cleared"]),
             )
         )
+    manifest = pin(db, data["generation"])[1]
     return {
         **data,
         "counts": dict(counts),
         "unique": len(items),
         "namedCauses": len(causes),
-        "factEvidence": bool(pin(db, data["generation"])[1].get("factEvidence")),
+        "factEvidence": bool(manifest.get("factEvidence")),
+        "booleanEvidence": bool(manifest.get("booleanEvidence")),
         "scores": scores,
         "pairs": [dict(a=a, b=b, **pair) for (a, b), pair in pairs.items()],
         "total": len(rows),

@@ -142,3 +142,11 @@ Use **Guide → Download Markdown** or **Source → Download outline** for the s
 ```
 
 The Markdown identifies revisions, file and function locations, grouped calls, routes, topics and possible handoffs. It also includes line-linked pseudocode and [operator-approved behavior notes](DASHBOARD.md#review-the-application-guide). The steps summarize selected branches, calls and returns. Check the actual source for precise execution order and side effects. Files without indexed definitions are listed for direct inspection. Imported reports, review verdicts and unapproved drafts stay out of the document. Keep it private.
+
+## Add same-file boolean evidence
+
+For active JavaScript or TypeScript files, or inline scripts in HTML, try the top-level inventory setting `"booleanEvidence": 1`. Use a separate inventory and reimport the same reports for a comparison. The setting supplies line numbers, names and literal `true` or `false` values of earlier `const` declarations used in the assigned region. It makes no additional inference request. The extra prompt text is capped at 420 characters inside the existing supplementary source budget. Only the assigned region earns coverage.
+
+The parser looks for a single preceding binding in the enclosing syntax tree. It skips unsupported patterns, detected competing bindings, syntax errors, inline scripts with an external source, and files over one million characters. Dynamic execution and runtime wiring still need independent checks. The source context is untrusted and subject to the same hosted-source approval as the rest of the file.
+
+In a [small generated verification comparison](../results/boolean-context/README.md) the scope check changed twelve abstentions into ten correct decisions and two abstentions, adding about 14% more tokens. The examples were designed around the problem. Evaluate the setting on representative cases before enabling it broadly.
