@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -53,7 +54,11 @@ def check(kit):
             assert not (scratch / "trial.db").exists()
             source = kit / "examples/enterprise"
             cfg = json.loads((source / "inventory.json").read_text())
+            guide = (kit / "AGENTS.md").read_text()
+            facts = json.loads(re.findall(r"```json\n(.*?)```", guide, re.DOTALL)[0])
+            report = re.findall(r"```csv\n(.*?)```", guide, re.DOTALL)[0]
             cfg.update(
+                facts,
                 root=str(source),
                 profile={
                     "provider": "local",
@@ -62,7 +67,19 @@ def check(kit):
                 },
             )
             (scratch / "local.json").write_text(json.dumps(cfg))
+            run("doctor", "--config", "local.json")
             run("init", "--config", "local.json")
+            run("campaign")
+            assert (
+                run("knowledge", "--term", "kilograms")["claims"][0]["origin"]
+                == "operator"
+            )
+            assert run("query", "stock/stock.js", "3")["assertions"] == facts["facts"]
+            assert run("outline", "--output", "application.md")["providerCalls"] == 0
+            assert (
+                facts["facts"][0]["statement"]
+                in (scratch / "application.md").read_text()
+            )
             server.response = response(
                 {
                     "verdict": "clean",
@@ -83,10 +100,29 @@ def check(kit):
                 "1",
             )
             assert got["batch"]["tokens"] == 130
-            (scratch / "claims.csv").write_text(
-                "id,file,line,title\n1,stock.js,3,Test claim\n"
+            (scratch / "claims.csv").write_text(report)
+            preview = run("leads", "import", "claims.csv", "--preview")
+            assert preview["mapping"] == {"pinned": 1} and not preview["existing"]
+            batch = preview["batch"]
+            saved = run("leads", "import", "claims.csv", "--expect-batch", batch)
+            assert saved["ready"] == 1 and saved["batch"] == batch
+            item = run("leads", "status", "--batch", batch)["items"][0]
+            run("leads", "show", item["id"], "--batch", batch)
+            run("leads", "status", "--batch", batch, "--export", "cases.json")
+            planned = run(
+                "leads",
+                "run",
+                "--direct",
+                "--mode",
+                "blind",
+                "--sample",
+                "25",
+                "--seed",
+                "pilot",
+                "--batch",
+                batch,
             )
-            assert run("leads", "import", "claims.csv")["ready"] == 1
+            assert planned["batchResult"]["attempted"] == 0 and planned["targets"] == 1
             server.response = response(
                 {
                     "verdict": "clean",

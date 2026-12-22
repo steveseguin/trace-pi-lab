@@ -2,6 +2,8 @@
 
 Keep the regular six queues running for discovery. Use Findings Lab to revisit leads from another scanner or occasionally compare reviewers on the same cases. A backlog selected by one model tells you how others handle that model's reports. To measure bugs the first scanner missed, also audit independently selected code and clean controls. See the [backlog sampling guide](P3-AUDIT.md).
 
+For a scripted import with project context and offline verification, see [Trace for coding agents](../AGENTS.md).
+
 ## Try the import with no inference
 
 1. Start `./setup.sh --demo` or open an indexed workspace with `./trace serve`. Select [Findings Lab](http://127.0.0.1:8732/#leads).
@@ -43,7 +45,7 @@ An **Output cap** means the model ran out of generation space. Try a higher `--o
 
 ## Run a controlled comparison
 
-These examples use the default database. If you use another one, put `--db path/to/review.sqlite` before `leads` in every command. The CLI defaults to the last saved batch for the indexed snapshot. Pin a specific report with `--batch` and the ID printed on import.
+These examples use the default database. If you use another one, put `--db path/to/review.sqlite` before `leads` in every command. The CLI defaults to the last saved batch for the indexed snapshot. Pin a specific report with `--batch` and the ID printed on import. To prevent a stale preview from saving changed rows, pass `--expect-batch ID` on the save command using the full batch ID from `--preview`.
 
 ```sh
 ./trace leads import private/findings.csv --preview

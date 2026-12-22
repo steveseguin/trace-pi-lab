@@ -157,6 +157,34 @@ class EnterpriseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolvable"):
             refresh(self.conn, ROOT, self.m)
 
+    def test_malformed_facts_never_replace_the_current_snapshot(self):
+        fact = {
+            "kind": "journey",
+            "path": "stock/stock.js",
+            "statement": "Stock uses kilograms.",
+            "line": 1,
+            "minutes": 0.5,
+        }
+        validate(dict(self.m, facts=[fact]))
+        for invalid in (
+            None,
+            {},
+            [None],
+            [{}],
+            [dict(fact, statement="  ")],
+            [dict(fact, minutes="5")],
+            [dict(fact, minutes=True)],
+            [dict(fact, line=True)],
+            [dict(fact, line=2.5)],
+            [dict(fact, path="stock/missing.js")],
+            [dict(fact, path=[])],
+            [fact, dict(fact, line=1000)],
+        ):
+            with self.subTest(facts=invalid):
+                with self.assertRaisesRegex(ValueError, "facts"):
+                    refresh(self.conn, ROOT, dict(self.m, facts=invalid))
+                self.assertEqual(pin(self.conn)[0], self.gen)
+
     def test_sampling_and_deployments(self):
         for policy in ("uniform", "targeted"):
             jobs = list(starts(self.conn, self.gen, 128, 10, policy))

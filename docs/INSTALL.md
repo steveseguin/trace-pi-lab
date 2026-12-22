@@ -90,7 +90,7 @@ Open [Trace on the Mac](http://127.0.0.1:8732/). Leave both sessions open. If th
 
 ### Optional Linux dashboard service
 
-On a dedicated Linux x86-64 host with systemd, run the dashboard as the same unprivileged account that owns the kit and the checkouts. Anyone on that computer can reach the loopback port. Use a trusted host and keep the port off the public network. This service starts the dashboard only. It never schedules reviews or resumes interrupted workers.
+On a dedicated Linux x86-64 host with systemd, run the dashboard as the same unprivileged account that owns the kit and the checkouts. Anyone on that computer can reach the loopback port. Use a trusted host and keep the port off the public network. Use the packaged `trace-dashboard.service` below. The root `trace.service` in a source clone is for the legacy TrainTicket dashboard. The user service starts the dashboard only. It never schedules reviews or resumes interrupted workers.
 
 From the installation directory, draft an inventory with `./setup.sh --manual "/work/apps/orders"` if you have not already done so. Stop any foreground Trace dashboard on 8732. Inspect `private/site.json`. Keep the installation at its current path. Run this once as the review user, with the link and unit paths unused.
 

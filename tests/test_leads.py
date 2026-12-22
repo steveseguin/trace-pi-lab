@@ -77,6 +77,31 @@ class LeadsTest(unittest.TestCase):
             "seconds": 0.5,
         }, answer
 
+    def test_import_requires_a_matching_preview_when_requested(self):
+        import argparse
+
+        from lab.enterprise import lead_cli
+
+        parser = argparse.ArgumentParser()
+        lead_cli.configure(parser.add_subparsers())
+        report = self.folder / "claims.json"
+
+        def run(*flags):
+            args = parser.parse_args(["leads", "import", str(report), *flags])
+            return lead_cli.apply(self.db, **vars(args))
+
+        report.write_text(json.dumps([ROW]))
+        batch = run("--preview")["batch"]
+        report.write_text(json.dumps([dict(ROW, line=2)]))
+        with self.assertRaisesRegex(ValueError, "report changed"):
+            run("--expect-batch", batch)
+        self.assertEqual(
+            self.db.execute("select count(*) from lead_batches").fetchone()[0], 0
+        )
+        report.write_text(json.dumps([ROW]))
+        self.assertFalse(run("--expect-batch", batch)["existing"])
+        self.assertTrue(run("--expect-batch", batch)["existing"])
+
     def test_large_repeated_report_and_sample(self):
         rows = [
             dict(ROW, id=str(n), description=f"Case {n % 2000}") for n in range(3000)

@@ -14,7 +14,14 @@ def configure(sub):
     )
     add = actions.add_parser("import", help="map a report against the indexed snapshot")
     add.add_argument("path", type=Path)
-    add.add_argument("--preview", action="store_true")
+    commit = add.add_mutually_exclusive_group()
+    commit.add_argument("--preview", action="store_true")
+    commit.add_argument(
+        "--expect-batch",
+        dest="expected",
+        metavar="ID",
+        help="save only if the mapped report matches the batch ID from --preview",
+    )
     run = actions.add_parser(
         "run",
         help="preview queued work, reuse existing answers or start a bounded review",

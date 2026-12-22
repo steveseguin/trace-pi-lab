@@ -267,25 +267,37 @@ def validate(config):
         )
     validate_flows(config)
     questions = config.get("facts", [])
+    require(isinstance(questions, list), "facts must be a list of operator assertions")
     if "factEvidence" in config:
         require(
             type(config["factEvidence"]) is int and config["factEvidence"] == 1
-            and isinstance(questions, list) and questions,
+            and questions,
             "factEvidence requires version 1 and a non-empty facts list",
         )
-    require(
-        len(questions) <= 20 and sum(f["minutes"] for f in questions) <= 120,
-        "assistance limit",
-    )
-    for f in questions:
+    require(len(questions) <= 20, "assistance limit of 20 operator assertions")
+    minutes = 0
+    for position, f in enumerate(questions, 1):
         require(
-            set(f) == {"kind", "minutes", "statement", "path", "line"}
+            isinstance(f, dict)
+            and set(f) == {"kind", "minutes", "statement", "path", "line"}
             and f["kind"] in ("terminology", "journey", "deployment")
+            and type(f["minutes"]) in (int, float)
             and 0 <= f["minutes"] <= 120
             and isinstance(f["statement"], str)
-            and len(f["statement"]) <= 500,
-            "invalid assertion",
+            and f["statement"].strip()
+            and len(f["statement"]) <= 500
+            and isinstance(f["path"], str)
+            and type(f["line"]) is int
+            and f["line"] >= 1,
+            f"invalid assertion at facts entry {position}. Check kind, minutes, statement, path and 1-based line.",
         )
+        repo, _, relative = f["path"].partition("/")
+        require(
+            relative in config["repos"].get(repo, {}).get("paths", ()),
+            f"unresolvable assertion at facts entry {position}. Use an approved repo/file path.",
+        )
+        minutes += f["minutes"]
+    require(minutes <= 120, "assistance limit of 120 minutes")
 
 
 def recover_varargs(tree, source):
@@ -526,12 +538,15 @@ def refresh(conn, root, config):
                 metrics["lines"] += lines
     with conn:
         conn.executemany("insert or ignore into files values(?,?,?,?,?)", entries)
-        for fact in manifest.get("facts", []):
+        for position, fact in enumerate(manifest.get("facts", []), 1):
             row = conn.execute(
                 "select lines from files join blobs using(blob) where gen=? and path=?",
                 (gen, fact["path"]),
             ).fetchone()
-            require(row and 1 <= fact["line"] <= row[0], "unresolvable assertion")
+            require(
+                row and 1 <= fact["line"] <= row[0],
+                f"unresolvable assertion at facts entry {position}. Check the line in the pinned file.",
+            )
         metrics["seconds"] = time.monotonic() - t
         conn.execute(
             "insert or ignore into builds values(?,?,?)",

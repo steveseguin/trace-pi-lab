@@ -4,6 +4,8 @@ Review a collection of Git repositories for functional bugs with a local model o
 
 **[Install in six steps](docs/INSTALL.md) · [Use the dashboard](docs/DASHBOARD.md) · [Download the latest kit](https://github.com/steveseguin/trace-pi-lab/releases/latest) · [Project goals](NORTH-STAR.md)**
 
+**Working with a coding agent?** Share [the agent guide](AGENTS.md) for CLI setup, approved project context, guarded report imports and private handoffs.
+
 ## Start on a work computer
 
 **On macOS or Linux**, start with Git and Python 3.12 with venv. On a Mac with Homebrew you can install both with `brew install git python@3.12`. The demo needs no model, credentials, Node, Java or Codex. See the [platform checklist](docs/INSTALL.md) for offline kits and remote access.
