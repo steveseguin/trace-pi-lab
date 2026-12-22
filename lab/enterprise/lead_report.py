@@ -7,6 +7,7 @@ from itertools import combinations
 from lab.v2.index import require
 
 from . import leads, pricing, sweep
+from .catalog import pin
 
 
 def grade(
@@ -51,13 +52,13 @@ def grade(
             },
             "Only a blind flag on this region can be matched.",
         )
-        data = dict(
-            status=status,
-            note=note.strip(),
-            cause=cause.strip(),
-            severity=severity,
-            matches=matches,
-        )
+        data = {
+            "status": status,
+            "note": note.strip(),
+            "cause": cause.strip(),
+            "severity": severity,
+            "matches": matches,
+        }
         db.execute(
             "insert into lead_grades(issue,version,grade) values(?,?,?)",
             (issue, version + 1, json.dumps(data)),
@@ -144,7 +145,7 @@ def report(
     kind="all",
     search="",
     offset=0,
-    full=False
+    full=False,
 ):
     data = leads.load(db, batch, sample, seed)
     items = data.pop("items")
@@ -193,6 +194,8 @@ def report(
     counts = Counter()
     rows = []
     causes = set()
+    attempted_causes = defaultdict(set)
+    matched_causes = defaultdict(set)
     require(
         kind
         in (
@@ -229,6 +232,10 @@ def report(
             stats["seen"] += 1
             if resolved:
                 stats[status] += 1
+            if status == "confirmed" and g.get("cause"):
+                attempted_causes[key].add(g["cause"])
+                if value is True:
+                    matched_causes[key].add(g["cause"])
             stats["awaitingMatch"] += int(label(calls[key], g) == "check match")
             if value is None:
                 stats["unresolved"] += 1
@@ -257,7 +264,9 @@ def report(
                             else (
                                 "neither"
                                 if answers[a] == answers[b]
-                                else "aOnly" if answers[a] == right else "bOnly"
+                                else "aOnly"
+                                if answers[a] == right
+                                else "bOnly"
                             )
                         )
                     ] += 1
@@ -299,16 +308,33 @@ def report(
                 status=status,
                 disputed="disputed" in flags,
                 labels=labels,
-                **({"grade": g, "occurrences": occurrences} if full else {})
+                **({"grade": g, "occurrences": occurrences} if full else {}),
             )
         )
     scores = []
     for key in keys:
         c = totals[key]
+        # Repeated reports, retries and overlapping tasks can add cost but
+        # cannot increase the number of independent causes recovered.
+        found = len(matched_causes[key])
+        metered = c["attempts"] and not (c["reused"] or c["unmetered"])
+        priced = metered and c["priced"] == c["attempts"]
+        profile = json.loads(key[1])
+        profile.setdefault("worker", "pi")
         scores.append(
             dict(
                 mode=key[0],
-                profile=json.loads(key[1]),
+                profile=profile,
+                confirmedCauses=len(attempted_causes[key]),
+                matchedCauses=found,
+                causesPerMillionTokens=(
+                    ratio(found * 1_000_000, c["tokens"])
+                    if metered and attempted_causes[key]
+                    else None
+                ),
+                estimatedUsdPerCause=(
+                    c["nanoUsd"] / 1e9 / found if priced and found else None
+                ),
                 **{
                     n: c[n]
                     for n in (
@@ -335,7 +361,7 @@ def report(
                 },
                 estimatedUsd=c["nanoUsd"] / 1e9 if c["priced"] else None,
                 hitRate=ratio(c["hits"], c["confirmed"]),
-                falseFlagRate=ratio(c["falseFlags"], c["falseFlags"] + c["cleared"])
+                falseFlagRate=ratio(c["falseFlags"], c["falseFlags"] + c["cleared"]),
             )
         )
     return {
@@ -343,6 +369,7 @@ def report(
         "counts": dict(counts),
         "unique": len(items),
         "namedCauses": len(causes),
+        "factEvidence": bool(pin(db, data["generation"])[1].get("factEvidence")),
         "scores": scores,
         "pairs": [dict(a=a, b=b, **pair) for (a, b), pair in pairs.items()],
         "total": len(rows),

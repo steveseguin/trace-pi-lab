@@ -1,0 +1,193 @@
+arm,model,mode,case,status,answer,call,tokens,nanoUsd,seconds
+facts,mini41,blind,zero,rejected,no flag,1,670,365200,1.357
+facts,mini,blind,zero,rejected,different,2,686,146550,1.662
+facts,luna,blind,zero,rejected,no flag,3,823,176300,2.239
+facts,terra,blind,zero,rejected,uncertain,4,705,1173000,1.993
+facts,mini41,verify,zero,rejected,refuted,5,356,220400,1.191
+facts,mini,verify,zero,rejected,uncertain,6,364,87450,1.475
+facts,luna,verify,zero,rejected,refuted,7,460,114000,1.349
+facts,terra,verify,zero,rejected,refuted,8,398,830000,1.874
+facts,mini41,blind,scale,rejected,no flag,9,1778,837200,1.492
+facts,mini,blind,scale,rejected,no flag,10,1701,190950,0.853
+facts,luna,blind,scale,rejected,different,11,2477,611425,5.692
+facts,terra,blind,scale,rejected,different,12,2243,4944250,7.89
+facts,mini41,verify,scale,rejected,uncertain,13,1498,749200,1.787
+facts,mini,verify,scale,rejected,uncertain,14,1427,151950,1.207
+facts,luna,verify,scale,rejected,refuted,15,1658,314425,2.311
+facts,terra,verify,scale,rejected,refuted,16,1509,2399250,2.178
+facts,mini41,blind,position,confirmed,no flag,17,770,353600,0.866
+facts,mini,blind,position,confirmed,uncertain,18,776,136200,0.934
+facts,luna,blind,position,confirmed,same,19,1072,243600,2.543
+facts,terra,blind,position,confirmed,same,20,902,1586000,2.666
+facts,mini41,verify,position,confirmed,uncertain,21,655,508000,2.88
+facts,mini,verify,position,confirmed,uncertain,22,518,108300,1.243
+facts,luna,verify,position,confirmed,supported,23,655,147900,1.647
+facts,terra,verify,position,confirmed,supported,24,579,1099000,2.093
+facts,mini41,blind,relay,confirmed,no flag,25,1199,622400,1.658
+facts,mini,blind,relay,confirmed,uncertain,26,1131,192600,1.375
+facts,luna,blind,relay,confirmed,no flag,27,1600,395300,3.577
+facts,terra,blind,relay,confirmed,uncertain,28,1275,2328000,3.512
+facts,mini41,verify,relay,confirmed,uncertain,29,862,445600,1.479
+facts,mini,verify,relay,confirmed,uncertain,30,855,162900,1.179
+facts,luna,verify,relay,confirmed,supported,31,1099,238700,2.371
+facts,terra,verify,relay,confirmed,supported,32,947,1627000,3.132
+facts,mini41,blind,zero,confirmed,no flag,33,629,314000,0.997
+facts,mini,blind,zero,confirmed,no flag,34,606,103950,0.834
+facts,luna,blind,zero,confirmed,same,35,957,248100,2.628
+facts,terra,blind,zero,confirmed,uncertain,36,736,1376000,2.442
+facts,mini41,verify,zero,confirmed,uncertain,37,388,286000,1.896
+facts,mini,verify,zero,confirmed,uncertain,38,330,72450,1.431
+facts,luna,verify,zero,confirmed,supported,39,531,154300,2.124
+facts,terra,verify,zero,confirmed,uncertain,40,473,1253000,3.092
+facts,mini41,blind,schedule,confirmed,no flag,41,1114,583600,2.063
+facts,mini,blind,schedule,confirmed,uncertain,42,1033,170250,1.03
+facts,luna,blind,schedule,confirmed,same,43,1581,391300,4.001
+facts,terra,blind,schedule,confirmed,same,44,1416,3088000,5.631
+facts,mini41,verify,schedule,confirmed,uncertain,45,775,412000,1.469
+facts,mini,verify,schedule,confirmed,uncertain,46,727,125700,0.941
+facts,luna,verify,schedule,confirmed,supported,47,1011,229900,2.481
+facts,terra,verify,schedule,confirmed,supported,48,929,1889000,3.347
+facts,mini41,blind,channels,rejected,no flag,49,1138,590800,2.304
+facts,mini,blind,channels,rejected,incomplete,50,1111,205350,2.498
+facts,luna,blind,channels,rejected,different,51,1859,519900,5.77
+facts,terra,blind,channels,rejected,different,52,1656,4184000,8.903
+facts,mini41,verify,channels,rejected,uncertain,53,840,465600,1.57
+facts,mini,verify,channels,rejected,uncertain,54,803,152400,1.175
+facts,luna,verify,channels,rejected,refuted,55,1274,344600,4.661
+facts,terra,verify,channels,rejected,refuted,56,875,1451000,2.398
+facts,mini41,blind,schedule,rejected,different,57,1263,768000,2.726
+facts,mini,blind,schedule,rejected,different,58,1117,200400,1.235
+facts,luna,blind,schedule,rejected,no flag,59,1510,363800,4.511
+facts,terra,blind,schedule,rejected,uncertain,60,1404,3108000,4.605
+facts,mini41,verify,schedule,rejected,uncertain,61,858,490800,2.157
+facts,mini,verify,schedule,rejected,uncertain,62,777,135450,0.837
+facts,luna,verify,schedule,rejected,refuted,63,1107,259900,2.976
+facts,terra,verify,schedule,rejected,supported,64,1145,2789000,5.256
+facts,mini41,blind,pause,rejected,different,65,1662,873600,2.384
+facts,mini,blind,pause,rejected,different,66,1563,191400,1.279
+facts,luna,blind,pause,rejected,different,67,2243,563800,4.961
+facts,terra,blind,pause,rejected,different,68,2147,5158000,8.792
+facts,mini41,verify,pause,rejected,supported,69,1342,726400,2.275
+facts,mini,verify,pause,rejected,uncertain,70,1245,137400,1.136
+facts,luna,verify,pause,rejected,refuted,71,1474,293300,2.263
+facts,terra,verify,pause,rejected,refuted,72,1426,2693000,3.332
+facts,mini41,blind,destination,rejected,no flag,73,1125,576000,2.895
+facts,mini,blind,destination,rejected,different,74,1235,282000,1.851
+facts,luna,blind,destination,rejected,different,75,1879,531900,6.242
+facts,terra,blind,destination,rejected,different,76,1803,4939000,11.297
+facts,mini41,verify,destination,rejected,uncertain,77,855,505200,1.98
+facts,mini,verify,destination,rejected,uncertain,78,801,157050,1.414
+facts,luna,verify,destination,rejected,refuted,79,1034,229800,2.516
+facts,terra,verify,destination,rejected,refuted,80,926,1758000,3.376
+facts,mini41,blind,return,rejected,no flag,1,670,365200,1.357
+facts,mini,blind,return,rejected,different,2,686,146550,1.662
+facts,luna,blind,return,rejected,no flag,3,823,176300,2.239
+facts,terra,blind,return,rejected,uncertain,4,705,1173000,1.993
+facts,mini41,verify,return,rejected,uncertain,81,443,357200,1.932
+facts,mini,verify,return,rejected,uncertain,82,341,72750,0.921
+facts,luna,verify,return,rejected,refuted,83,453,109700,1.332
+facts,terra,verify,return,rejected,refuted,84,393,797000,1.825
+facts,mini41,blind,viewers,rejected,different,85,1264,919600,7.261
+facts,mini,blind,viewers,rejected,different,86,989,179850,1.359
+facts,luna,blind,viewers,rejected,different,87,1305,285300,2.843
+facts,terra,blind,viewers,rejected,different,88,1211,2383000,3.87
+facts,mini41,verify,viewers,rejected,uncertain,89,738,427200,2.18
+facts,mini,verify,viewers,rejected,uncertain,90,673,121200,0.904
+facts,luna,verify,viewers,rejected,refuted,91,882,190200,2.173
+facts,terra,verify,viewers,rejected,refuted,92,738,1182000,1.938
+facts,mini41,blind,relay,rejected,no flag,93,1371,716400,1.79
+facts,mini,blind,relay,rejected,different,94,1354,258450,1.553
+facts,luna,blind,relay,rejected,no flag,95,1536,306675,2.799
+facts,terra,blind,relay,rejected,no flag,96,1378,2276750,2.574
+facts,mini41,verify,relay,rejected,uncertain,97,1051,566800,1.846
+facts,mini,verify,relay,rejected,uncertain,98,1033,201750,1.538
+facts,luna,verify,relay,rejected,refuted,99,1119,188300,1.356
+facts,terra,verify,relay,rejected,refuted,100,1045,1513000,1.984
+facts,mini41,blind,dial,confirmed,no flag,101,891,464400,1.294
+facts,mini,blind,dial,confirmed,different,102,922,192750,2.109
+facts,luna,blind,dial,confirmed,same,103,1152,256000,2.607
+facts,terra,blind,dial,confirmed,uncertain,104,1130,2450000,4.802
+facts,mini41,verify,dial,confirmed,uncertain,105,637,406000,1.786
+facts,mini,verify,dial,confirmed,uncertain,106,581,118650,1.263
+facts,luna,verify,dial,confirmed,supported,107,781,186500,2.12
+facts,terra,verify,dial,confirmed,supported,108,744,1680000,3.448
+facts,mini41,blind,identity,rejected,no flag,109,971,507200,1.759
+facts,mini,blind,identity,rejected,uncertain,110,915,156600,1.019
+facts,luna,blind,identity,rejected,no flag,111,1349,326100,3.985
+facts,terra,blind,identity,rejected,uncertain,112,1008,1556000,2.577
+facts,mini41,verify,identity,rejected,uncertain,113,785,558800,2.626
+facts,mini,verify,identity,rejected,uncertain,114,651,129150,1.304
+facts,luna,verify,identity,rejected,refuted,115,1057,296500,3.973
+facts,terra,verify,identity,rejected,uncertain,116,778,1570000,3.287
+facts,mini41,blind,identity,confirmed,no flag,117,1011,549600,1.77
+facts,mini,blind,identity,confirmed,uncertain,118,928,156300,0.889
+facts,luna,blind,identity,confirmed,same,119,1385,336900,4.729
+facts,terra,blind,identity,confirmed,uncertain,120,1050,1694000,2.442
+facts,mini41,verify,identity,confirmed,uncertain,121,725,441200,2.061
+facts,mini,verify,identity,confirmed,uncertain,122,644,116850,0.967
+facts,luna,verify,identity,confirmed,uncertain,123,849,185300,2.039
+facts,terra,verify,identity,confirmed,uncertain,124,809,1653000,3.269
+facts,mini41,blind,pause,confirmed,no flag,125,1490,692000,1.789
+facts,mini,blind,pause,confirmed,uncertain,126,1465,244500,1.187
+facts,luna,blind,pause,confirmed,same,127,2005,474050,4.59
+facts,terra,blind,pause,confirmed,same,128,1920,4315500,6.245
+facts,mini41,verify,pause,confirmed,uncertain,129,1214,615200,1.909
+facts,mini,verify,pause,confirmed,uncertain,130,1179,209700,1.25
+facts,luna,verify,pause,confirmed,supported,131,1411,291050,2.351
+facts,terra,verify,pause,confirmed,supported,132,1253,2120500,2.312
+facts,mini41,blind,channels,confirmed,no flag,133,828,416400,1.256
+facts,mini,blind,channels,confirmed,different,134,849,168750,1.26
+facts,luna,blind,channels,confirmed,same,135,1325,360100,3.997
+facts,terra,blind,channels,confirmed,uncertain,136,915,1551000,2.412
+facts,mini41,verify,channels,confirmed,uncertain,137,570,354000,1.56
+facts,mini,verify,channels,confirmed,uncertain,138,535,111750,1.294
+facts,luna,verify,channels,confirmed,supported,139,786,207400,2.623
+facts,terra,verify,channels,confirmed,uncertain,140,710,1694000,3.896
+facts,mini41,blind,position,rejected,no flag,141,859,408400,1.096
+facts,mini,blind,position,rejected,different,142,906,181350,1.564
+facts,luna,blind,position,rejected,no flag,143,961,158900,1.42
+facts,terra,blind,position,rejected,uncertain,144,1094,2254000,4.194
+facts,mini41,verify,position,rejected,uncertain,145,747,567600,2.828
+facts,mini,verify,position,rejected,uncertain,146,603,126450,1.138
+facts,luna,verify,position,rejected,refuted,147,690,136200,1.383
+facts,terra,verify,position,rejected,refuted,148,635,1087000,1.947
+facts,mini41,blind,viewers,confirmed,same,149,906,603600,2.692
+facts,mini,blind,viewers,confirmed,incomplete,150,790,156750,1.43
+facts,luna,blind,viewers,confirmed,same,151,1164,300400,3.275
+facts,terra,blind,viewers,confirmed,same,152,1051,2439000,4.643
+facts,mini41,verify,viewers,confirmed,uncertain,153,506,310400,1.562
+facts,mini,verify,viewers,confirmed,uncertain,154,480,100800,1.263
+facts,luna,verify,viewers,confirmed,uncertain,155,949,308500,3.856
+facts,terra,verify,viewers,confirmed,supported,156,598,1330000,2.651
+facts,mini41,blind,scale,confirmed,no flag,157,1795,842800,1.716
+facts,mini,blind,scale,confirmed,different,158,1784,232650,1.425
+facts,luna,blind,scale,confirmed,same,159,2166,449175,3.85
+facts,terra,blind,scale,confirmed,same,160,2156,4441750,5.832
+facts,mini41,verify,scale,confirmed,uncertain,161,1476,692400,1.347
+facts,mini,verify,scale,confirmed,uncertain,162,1447,155850,1.264
+facts,luna,verify,scale,confirmed,supported,163,1700,328675,2.295
+facts,terra,verify,scale,confirmed,supported,164,1582,2696750,2.745
+facts,mini41,blind,dial,rejected,no flag,165,1301,664400,1.848
+facts,mini,blind,dial,rejected,no flag,166,1219,199950,0.885
+facts,luna,blind,dial,rejected,no flag,167,1732,423425,3.992
+facts,terra,blind,dial,rejected,different,168,1458,2864250,3.903
+facts,mini41,verify,dial,rejected,uncertain,169,1046,614000,2.026
+facts,mini,verify,dial,rejected,uncertain,170,1003,204450,1.619
+facts,luna,verify,dial,rejected,refuted,171,1291,292700,3.066
+facts,terra,verify,dial,rejected,refuted,172,1043,1687000,2.63
+facts,mini41,blind,destination,confirmed,no flag,173,1051,571600,2.201
+facts,mini,blind,destination,confirmed,no flag,174,960,159750,1.165
+facts,luna,blind,destination,confirmed,same,175,1547,403900,4.601
+facts,terra,blind,destination,confirmed,same,176,1378,3194000,6.745
+facts,mini41,verify,destination,confirmed,uncertain,177,756,460800,1.914
+facts,mini,verify,destination,confirmed,uncertain,178,667,119400,1.057
+facts,luna,verify,destination,confirmed,supported,179,874,187800,1.876
+facts,terra,verify,destination,confirmed,supported,180,937,2193000,5.115
+facts,mini41,blind,return,confirmed,no flag,33,629,314000,0.997
+facts,mini,blind,return,confirmed,no flag,34,606,103950,0.834
+facts,luna,blind,return,confirmed,different,35,957,248100,2.628
+facts,terra,blind,return,confirmed,uncertain,36,736,1376000,2.442
+facts,mini41,verify,return,confirmed,uncertain,181,366,248400,1.301
+facts,mini,verify,return,confirmed,uncertain,182,342,78750,1.157
+facts,luna,verify,return,confirmed,uncertain,183,690,233000,3.029
+facts,terra,verify,return,confirmed,uncertain,184,436,1060000,2.818

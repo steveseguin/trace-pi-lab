@@ -1,0 +1,205 @@
+"""Historical comparisons must keep delivery, grades and spending separate."""
+
+import json
+import unittest
+from unittest.mock import patch
+
+from lab import engine
+from lab.enterprise import catalog, direct, lead_report, leads, neighbors, replay, sweep
+from scripts import ninja_benchmark as study
+from tests.test_leads import ROOT, ROW
+
+
+class BenchmarkTests(unittest.TestCase):
+    def setUp(self):
+        self.db = catalog.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.config = json.loads((ROOT / "inventory.json").read_text())
+        self.config["profile"] = {
+            "provider": "openai",
+            "model": "gpt-6-luna",
+            "effort": "low",
+        }
+        self.gen = catalog.refresh(self.db, ROOT, self.config)["generation"]
+        self.prompts = []
+        self.batch = leads.ingest(
+            self.db,
+            name="test.json",
+            text=json.dumps([ROW, dict(ROW, description="second report", id="2")]),
+        )["batch"]
+        for row in lead_report.report(self.db)["items"]:
+            lead_report.grade(
+                self.db,
+                batch=self.batch,
+                issue=row["id"],
+                version=0,
+                cause="one",
+                status="confirmed",
+                note="Independently reproduced",
+            )
+
+    def trial(self, work, prompt, deadline, budget, **opts):
+        self.prompts.append(prompt)
+        return {
+            "status": "ok",
+            "estimatedNanoUsd": 14000,
+            "pricingAsOf": "test",
+            "tokens": 100,
+            "worker": "direct",
+            "turns": 1,
+            "httpResponses": 1,
+            "seconds": 0.5,
+        }, {
+            "verdict": "bug",
+            "line": 3,
+            "summary": "Unit mismatch",
+            "findings": [
+                {
+                    "line": 3,
+                    "title": "wrong units",
+                    "expected": "one",
+                    "actual": "1000",
+                    "impact": "stock",
+                    "trigger": "ship",
+                    "priority": "P2",
+                }
+            ],
+        }
+
+    def test_workers_distinct_and_dollar_yield_deduplicates(self):
+        with (
+            patch.object(engine, "openai_key", return_value="fixture"),
+            patch.object(direct, "trial", self.trial),
+        ):
+            for _ in range(2):
+                replay.run(self.db, live=True, hosted=True, direct_worker=True)
+        self.assertEqual(len(self.prompts), 1)
+        self.assertNotIn(ROW["description"], self.prompts[0])
+        self.assertEqual(replay.run(self.db)["remaining"], 1)
+        grades = [dict(r, match="same") for _, _, r in study.masked(self.db).values()]
+        self.assertEqual(len(grades), 2)
+        self.assertNotIn("gpt", json.dumps(grades))
+        with self.assertRaises(ValueError):
+            study.bind(self.db, grades[:1])
+        study.bind(self.db, grades)
+        study.bind(self.db, grades)
+        row = lead_report.report(self.db)["scores"][0]
+        self.assertEqual(row["profile"]["worker"], "direct")
+        self.assertEqual(
+            (row["confirmed"], row["hits"], row["matchedCauses"]), (2, 2, 1)
+        )
+        self.assertEqual(row["causesPerMillionTokens"], 10000)
+        self.assertAlmostEqual(row["estimatedUsdPerCause"], 0.000014)
+        with self.db:
+            self.db.execute("update lead_calls set reused=1")
+        row = lead_report.report(self.db)["scores"][0]
+        self.assertEqual(row["matchedCauses"], 1)
+        self.assertIsNone(row["estimatedUsdPerCause"])
+        self.assertIsNone(row["causesPerMillionTokens"])
+
+    def test_prior_honors_worker_and_approval(self):
+        plan = sweep.setup(self.db, self.gen, False, "behavior")
+        job = next(
+            j
+            for j in sweep.tasks(self.db, plan, 10, False)
+            if j["path"] == "stock/stock.js"
+        )
+        sweep.save(
+            self.db,
+            job,
+            sweep.render(self.db, self.gen, job),
+            {
+                "verdict": "clean",
+                "metered": True,
+                "metrics": {"worker": "direct", "tokens": 123},
+            },
+            begin=True,
+        )
+        self.assertEqual(replay.run(self.db, reuse_only=True)["reused"], 0)
+        self.assertEqual(
+            replay.run(self.db, reuse_only=True, direct_worker=True)["reused"], 1
+        )
+        with self.assertRaisesRegex(ValueError, "allow-hosted"):
+            replay.run(self.db, direct_worker=True, mode="verify", live=True)
+        cfg = dict(self.config, profile={"provider": "local", "model": "fixture"})
+        with self.assertRaisesRegex(ValueError, "OpenAI"):
+            replay.run(self.db, configs=[cfg], direct_worker=True)
+
+    def test_context_requires_opt_in_and_only_uses_the_assigned_file(self):
+        fact = {
+            "kind": "journey",
+            "path": "stock/stock.js",
+            "line": 3,
+            "statement": "Stock uses kg.",
+            "minutes": 2,
+        }
+        other = dict(
+            fact, path="dispatch/Dispatch.java", statement="Private unrelated condition"
+        )
+        cfg = dict(self.config, facts=[other, fact])
+        for enabled in (False, True):
+            if enabled:
+                cfg["factEvidence"] = 1
+            gen = catalog.refresh(self.db, ROOT, cfg)["generation"]
+            plan = sweep.setup(self.db, gen, False, "behavior")
+            job = next(
+                j
+                for j in sweep.tasks(self.db, plan, 10, False)
+                if j["path"] == fact["path"]
+            )
+            prompt = sweep.render(self.db, gen, job)
+            self.assertEqual(fact["statement"] in prompt, enabled)
+            self.assertNotIn(other["statement"], prompt)
+            self.assertNotIn('"minutes":', prompt)
+        with self.assertRaises(ValueError):
+            catalog.validate(dict(cfg, factEvidence=True))
+        large = dict(cfg, facts=[dict(fact, statement="A" * 500)] * 20)
+        self.assertLess(len(neighbors.operator_facts(large, fact["path"])), 1750)
+
+
+class PublishedHistoryTests(unittest.TestCase):
+    def test_offline_report_and_billed_calls(self):
+        import csv
+        from pathlib import Path
+
+        base = Path(__file__).resolve().parents[1] / "results/ninja-history"
+        expected = []
+        calls = {}
+        hits = {}
+        for name in ("source", "facts", "fresh", "assisted"):
+            with (base / (name + ".csv")).open() as file:
+                for row in csv.DictReader(file):
+                    row["call"] = name + "-" + row["call"]
+                    for field in ("tokens", "nanoUsd"):
+                        row[field] = int(row[field])
+                    row["seconds"] = float(row["seconds"])
+                    expected.append(list(row.values()))
+                    charge = tuple(
+                        row[f] for f in ("tokens", "nanoUsd", "mode", "model")
+                    )
+                    self.assertEqual(calls.setdefault(row["call"], charge), charge)
+                    if row["case"].startswith("archive") or row["case"] in (
+                        "return",
+                        "zero",
+                    ):
+                        continue
+                    if row["status"] == "confirmed" and row["mode"] == "blind":
+                        hits.setdefault((name, row["model"]), []).append(
+                            row["answer"] == "same"
+                        )
+        embedded = (
+            (base / "index.html")
+            .read_text()
+            .split("const data=", 1)[1]
+            .split(";\n", 1)[0]
+        )
+        self.assertEqual(json.loads(embedded), expected)
+        self.assertEqual(len(calls), 432)
+        self.assertEqual(sum(c[0] for c in calls.values()), 449455)
+        self.assertEqual(sum(c[1] for c in calls.values()), 348842400)
+        for model, totals in (("luna", [2, 9, 0, 4]), ("terra", [2, 6, 0, 2])):
+            answers = [
+                hits[name, model] for name in ("source", "facts", "fresh", "assisted")
+            ]
+            self.assertEqual(list(map(len, answers)), [10, 10, 4, 4])
+            self.assertEqual(list(map(sum, answers)), totals)

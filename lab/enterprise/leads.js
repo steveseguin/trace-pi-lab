@@ -6,7 +6,7 @@ const leadLab = (() => {
     offset = 0,
     ticket = 0;
   const sample = () => Number($("lead-sample").value);
-  const who = (p) => modelName(p) + (p.port ? " · port " + p.port : "");
+  const who = (p) => modelName({ worker: "pi", ...p }) + (p.port ? " · port " + p.port : "");
   const field = (title, element) => {
     const l = node("label", title);
     l.append(element);
@@ -138,6 +138,7 @@ const leadLab = (() => {
     if (currentTicket !== ticket || current !== "leads") return;
     $("lead-options").hidden = $("lead-cases").hidden = !r.batch;
     $("lead-metrics").hidden = !r.scores?.length;
+    $("lead-yield").hidden = !r.scores?.some((s) => s.confirmedCauses);
     if (!r.batch) {
       set(
         "lead-help",
@@ -168,6 +169,7 @@ const leadLab = (() => {
       chip(fmt(c.unmapped || 0) + " unmapped", c.unmapped ? "attention" : ""),
       chip(fmt(c.confirmed || 0) + " confirmed", "good"),
       chip(fmt(c.rejected || 0) + " rejected"),
+      ...(r.factEvidence ? [chip("Operator context enabled", "attention")] : []),
       chip(
         fmt(c.disputed || 0) + (c.disputed === 1 ? " disagreement" : " disagreements"),
         c.disputed ? "attention" : "",
@@ -235,10 +237,23 @@ const leadLab = (() => {
   }
   function metrics(r) {
     const rate = (a, b) => fraction(a || 0, (a || 0) + (b || 0));
+    if (!$("lead-yield").hidden) {
+      const results = table(
+        ["Reviewer", "Mode", "Causes matched", "Per 1M tokens", "USD / cause", "Needs matching"],
+        r.scores.map((s) => [
+          who(s.profile), cap(s.mode), fraction(s.matchedCauses, s.confirmedCauses),
+          s.causesPerMillionTokens == null ? "—" : s.causesPerMillionTokens.toFixed(1),
+          money(s.estimatedUsdPerCause), fmt(s.awaitingMatch),
+        ]),
+      );
+      set("lead-yield", box("spread", node("h2", "Cost per confirmed cause"),
+        button("Full comparison ↓", () => $("lead-metrics").scrollIntoView(), "queue-link")), results,
+        para("Each named cause counts once per reviewer and mode. Blind measures discovery. Verify and challenge show the claim. Rates include all attempts in the sample and stay blank for reused or unmetered work. Costs are estimates."));
+    }
     const parts = [
       node("h2", "Model comparison"),
       para(
-        "Blind reviews see the source region alone. Match each flag to the reported cause before scoring. Verify and challenge reviews see the claim. Hits include all confirmed cases attempted, even abstentions. False flags use decisive answers on independently rejected cases.",
+        "Blind reviews see the source and enabled context. Match each flag to the reported cause before scoring. Verify and challenge reviews also see the claim. Hits include all confirmed cases attempted, even abstentions. False flags use decisive answers on independently rejected cases.",
       ),
       table(
         [

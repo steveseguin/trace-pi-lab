@@ -1,0 +1,233 @@
+arm,model,mode,case,status,answer,call,tokens,nanoUsd,seconds
+source,mini41,blind,dial,confirmed,no flag,1,788,388400,1.455
+source,mini,blind,dial,confirmed,no flag,2,757,127050,1.048
+source,luna,blind,dial,confirmed,no flag,3,862,140600,1.437
+source,terra,blind,dial,confirmed,uncertain,4,848,1336000,2.603
+source,mini41,verify,dial,confirmed,uncertain,5,600,435600,3.275
+source,mini,verify,dial,confirmed,uncertain,6,500,103350,1.272
+source,luna,verify,dial,confirmed,uncertain,7,687,169100,3.71
+source,terra,verify,dial,confirmed,uncertain,8,571,1111000,2.239
+source,mini41,blind,pause,rejected,no flag,9,1507,701200,1.463
+source,mini,blind,pause,rejected,uncertain,10,1471,241350,0.848
+source,luna,blind,pause,rejected,no flag,11,1990,460925,4.424
+source,terra,blind,pause,rejected,uncertain,12,1735,3334250,5.289
+source,mini41,verify,pause,rejected,uncertain,13,1304,741200,2.879
+source,mini,verify,pause,rejected,uncertain,14,1182,204750,1.347
+source,luna,verify,pause,rejected,refuted,15,1202,180925,1.85
+source,terra,verify,pause,rejected,refuted,16,1345,2524250,3.145
+source,mini41,blind,identity,rejected,no flag,17,921,511200,2.178
+source,mini,blind,identity,rejected,no flag,18,828,135900,1.033
+source,luna,blind,identity,rejected,no flag,19,1087,223100,2.319
+source,terra,blind,identity,rejected,uncertain,20,895,1271000,2.049
+source,mini41,verify,identity,rejected,uncertain,21,630,394800,1.593
+source,mini,verify,identity,rejected,uncertain,22,579,117450,1.365
+source,luna,verify,identity,rejected,uncertain,23,673,132500,2.011
+source,terra,verify,identity,rejected,uncertain,24,624,1080000,2.139
+source,mini41,blind,relay,confirmed,no flag,25,1135,596800,1.596
+source,mini,blind,relay,confirmed,no flag,26,1043,168600,0.99
+source,luna,blind,relay,confirmed,no flag,27,1308,248000,2.63
+source,terra,blind,relay,confirmed,uncertain,28,1167,1775000,2.462
+source,mini41,verify,relay,confirmed,uncertain,29,795,415200,1.106
+source,mini,verify,relay,confirmed,uncertain,30,781,147300,1.184
+source,luna,verify,relay,confirmed,supported,31,1057,243300,3.496
+source,terra,verify,relay,confirmed,uncertain,32,840,1348000,2.127
+source,mini41,blind,archive1,confirmed,no flag,33,1058,526400,1.487
+source,mini,blind,archive1,confirmed,no flag,34,999,162000,0.847
+source,luna,blind,archive1,confirmed,different,35,1756,489600,5.995
+source,terra,blind,archive1,confirmed,different,36,1381,3021000,6.035
+source,mini41,verify,archive1,confirmed,uncertain,37,822,435600,1.315
+source,mini,verify,archive1,confirmed,uncertain,38,828,166950,1.477
+source,luna,verify,archive1,confirmed,supported,39,1072,243200,2.851
+source,terra,verify,archive1,confirmed,uncertain,40,1047,2307000,4.593
+source,mini41,blind,archive5,rejected,no flag,33,1058,526400,1.487
+source,mini,blind,archive5,rejected,no flag,34,999,162000,0.847
+source,luna,blind,archive5,rejected,different,35,1756,489600,5.995
+source,terra,blind,archive5,rejected,same,36,1381,3021000,6.035
+source,mini41,verify,archive5,rejected,uncertain,41,1071,787200,3.479
+source,mini,verify,archive5,rejected,uncertain,42,845,159600,1.349
+source,luna,verify,archive5,rejected,supported,43,1076,229600,2.365
+source,terra,verify,archive5,rejected,refuted,44,953,1681000,2.665
+source,mini41,blind,zero,confirmed,no flag,45,639,330000,1.099
+source,mini,blind,zero,confirmed,no flag,46,606,103950,0.768
+source,luna,blind,zero,confirmed,same,47,989,264100,3.454
+source,terra,blind,zero,confirmed,uncertain,48,718,1286000,2.617
+source,mini41,verify,zero,confirmed,uncertain,49,388,286000,1.603
+source,mini,verify,zero,confirmed,uncertain,50,343,80250,1.154
+source,luna,verify,zero,confirmed,supported,51,667,222300,2.786
+source,terra,verify,zero,confirmed,supported,52,433,1053000,2.567
+source,mini41,blind,position,rejected,no flag,53,868,509200,2.078
+source,mini,blind,position,rejected,different,54,843,175950,3.096
+source,luna,blind,position,rejected,no flag,55,978,196200,2.124
+source,terra,blind,position,rejected,uncertain,56,924,1692000,3.205
+source,mini41,verify,position,rejected,uncertain,57,634,473200,2.649
+source,mini,verify,position,rejected,uncertain,58,534,117450,1.293
+source,luna,verify,position,rejected,refuted,59,620,130000,2.296
+source,terra,verify,position,rejected,refuted,60,551,955000,1.69
+source,mini41,blind,zero,rejected,no flag,61,673,370000,1.648
+source,mini,blind,zero,rejected,different,62,680,142950,1.591
+source,luna,blind,zero,rejected,uncertain,63,916,222800,2.595
+source,terra,blind,zero,rejected,uncertain,64,702,1158000,2.065
+source,mini41,verify,zero,rejected,refuted,65,366,236400,1.27
+source,mini,verify,zero,rejected,uncertain,66,343,74850,0.976
+source,luna,verify,zero,rejected,refuted,67,429,98500,1.395
+source,terra,verify,zero,rejected,refuted,68,369,685000,2.15
+source,mini41,blind,viewers,rejected,no flag,69,911,437600,1.008
+source,mini,blind,viewers,rejected,uncertain,70,899,156900,1.186
+source,luna,blind,viewers,rejected,no flag,71,1451,385900,4.698
+source,terra,blind,viewers,rejected,uncertain,72,1062,1914000,3.178
+source,mini41,verify,viewers,rejected,uncertain,73,774,567600,3.126
+source,mini,verify,viewers,rejected,uncertain,74,689,161850,1.847
+source,luna,verify,viewers,rejected,uncertain,75,828,190800,2.198
+source,terra,verify,viewers,rejected,refuted,76,694,1238000,2.211
+source,mini41,blind,schedule,confirmed,no flag,77,1007,489200,1.431
+source,mini,blind,schedule,confirmed,no flag,78,973,163050,1.154
+source,luna,blind,schedule,confirmed,no flag,79,1404,328400,3.561
+source,terra,blind,schedule,confirmed,uncertain,80,1206,2294000,4.753
+source,mini41,verify,schedule,confirmed,uncertain,81,762,468000,2.202
+source,mini,verify,schedule,confirmed,uncertain,82,684,128700,1.207
+source,luna,verify,schedule,confirmed,uncertain,83,970,235000,2.861
+source,terra,verify,schedule,confirmed,uncertain,84,862,1810000,3.249
+source,mini41,blind,archive2,confirmed,no flag,33,1058,526400,1.487
+source,mini,blind,archive2,confirmed,no flag,34,999,162000,0.847
+source,luna,blind,archive2,confirmed,different,35,1756,489600,5.995
+source,terra,blind,archive2,confirmed,different,36,1381,3021000,6.035
+source,mini41,verify,archive2,confirmed,uncertain,85,893,530000,2.885
+source,mini,verify,archive2,confirmed,uncertain,86,794,139350,0.934
+source,luna,verify,archive2,confirmed,supported,87,1055,228300,2.208
+source,terra,verify,archive2,confirmed,supported,88,928,1648000,2.609
+source,mini41,blind,position,confirmed,no flag,89,704,334400,1.08
+source,mini,blind,position,confirmed,no flag,90,692,118200,0.837
+source,luna,blind,position,confirmed,no flag,91,952,212400,2.205
+source,terra,blind,position,confirmed,uncertain,92,765,1189000,1.951
+source,mini41,verify,position,confirmed,uncertain,93,535,402400,2.373
+source,mini,verify,position,confirmed,uncertain,94,431,88500,1.032
+source,luna,verify,position,confirmed,uncertain,95,583,140700,1.704
+source,terra,verify,position,confirmed,uncertain,96,487,927000,1.886
+source,mini41,blind,destination,rejected,no flag,97,1103,629600,2.507
+source,mini,blind,destination,rejected,uncertain,98,987,166500,0.647
+source,luna,blind,destination,rejected,different,99,2140,692000,9.094
+source,terra,blind,destination,rejected,different,100,1767,5055000,13.152
+source,mini41,verify,destination,rejected,uncertain,101,832,557200,3.54
+source,mini,verify,destination,rejected,uncertain,102,701,130350,1.137
+source,luna,verify,destination,rejected,refuted,103,1010,247400,3.042
+source,terra,verify,destination,rejected,refuted,104,813,1489000,2.669
+source,mini41,blind,channels,rejected,no flag,105,1038,510000,1.254
+source,mini,blind,channels,rejected,uncertain,106,996,166050,0.913
+source,luna,blind,channels,rejected,no flag,107,1378,305800,3.431
+source,terra,blind,channels,rejected,uncertain,108,1141,1873000,3.503
+source,mini41,verify,channels,rejected,uncertain,109,791,466400,1.488
+source,mini,verify,channels,rejected,uncertain,110,724,134700,1.228
+source,luna,verify,channels,rejected,uncertain,111,1257,362500,4.283
+source,terra,verify,channels,rejected,refuted,112,873,1705000,3.275
+source,mini41,blind,schedule,rejected,no flag,113,1141,649600,2.415
+source,mini,blind,schedule,rejected,no flag,114,1016,168600,0.805
+source,luna,blind,schedule,rejected,no flag,115,1732,474400,5.715
+source,terra,blind,schedule,rejected,uncertain,116,1271,2439000,4.326
+source,mini41,verify,schedule,rejected,uncertain,117,793,463600,1.787
+source,mini,verify,schedule,rejected,uncertain,118,735,139050,1.339
+source,luna,verify,schedule,rejected,refuted,119,963,213500,2.045
+source,terra,verify,schedule,rejected,supported,120,1025,2445000,4.751
+source,mini41,blind,return,rejected,no flag,61,673,370000,1.648
+source,mini,blind,return,rejected,different,62,680,142950,1.591
+source,luna,blind,return,rejected,uncertain,63,916,222800,2.595
+source,terra,blind,return,rejected,uncertain,64,702,1158000,2.065
+source,mini41,verify,return,rejected,uncertain,121,410,304400,1.814
+source,mini,verify,return,rejected,uncertain,122,343,73950,0.971
+source,luna,verify,return,rejected,refuted,123,457,111700,1.294
+source,terra,verify,return,rejected,refuted,124,386,762000,1.849
+source,mini41,blind,relay,rejected,no flag,125,1263,620400,1.493
+source,mini,blind,relay,rejected,no flag,126,1194,191250,0.901
+source,luna,blind,relay,rejected,no flag,127,1649,387175,4.111
+source,terra,blind,relay,rejected,uncertain,128,1329,2271750,3.313
+source,mini41,verify,relay,rejected,uncertain,129,966,507600,1.326
+source,mini,verify,relay,rejected,uncertain,130,960,186750,1.546
+source,luna,verify,relay,rejected,refuted,131,1078,193400,1.673
+source,terra,verify,relay,rejected,refuted,132,994,1514000,2.161
+source,mini41,blind,scale,rejected,no flag,133,1640,701600,0.773
+source,mini,blind,scale,rejected,no flag,134,1628,255900,0.957
+source,luna,blind,scale,rejected,no flag,135,2201,500050,4.443
+source,terra,blind,scale,rejected,different,136,2095,4470500,6.509
+source,mini41,verify,scale,rejected,uncertain,137,1412,696800,1.579
+source,mini,verify,scale,rejected,uncertain,138,1392,249300,1.6
+source,luna,verify,scale,rejected,refuted,139,1561,292550,2.032
+source,terra,verify,scale,rejected,refuted,140,1422,2230500,1.997
+source,mini41,blind,identity,confirmed,no flag,141,908,468800,1.536
+source,mini,blind,identity,confirmed,no flag,142,848,139800,0.918
+source,luna,blind,identity,confirmed,different,143,1307,325900,3.426
+source,terra,blind,identity,confirmed,uncertain,144,935,1399000,1.985
+source,mini41,verify,identity,confirmed,uncertain,145,645,397200,1.741
+source,mini,verify,identity,confirmed,uncertain,146,581,110550,1.09
+source,luna,verify,identity,confirmed,uncertain,147,1039,308300,3.766
+source,terra,verify,identity,confirmed,uncertain,148,658,1178000,2.112
+source,mini41,blind,pause,confirmed,no flag,149,1450,703600,1.71
+source,mini,blind,pause,confirmed,different,150,1445,260850,1.686
+source,luna,blind,pause,confirmed,same,151,2262,626175,6.379
+source,terra,blind,pause,confirmed,same,152,1708,3491750,4.843
+source,mini41,verify,pause,confirmed,uncertain,153,1147,583600,2.103
+source,mini,verify,pause,confirmed,uncertain,154,1109,196050,2.093
+source,luna,verify,pause,confirmed,supported,155,1375,296675,2.902
+source,terra,verify,pause,confirmed,supported,156,1235,2266750,2.967
+source,mini41,blind,channels,confirmed,no flag,157,788,431600,1.803
+source,mini,blind,channels,confirmed,uncertain,158,741,133650,0.917
+source,luna,blind,channels,confirmed,no flag,159,964,206000,2.101
+source,terra,blind,channels,confirmed,uncertain,160,847,1475000,2.644
+source,mini41,verify,channels,confirmed,uncertain,161,513,342000,1.397
+source,mini,verify,channels,confirmed,uncertain,162,445,87450,0.964
+source,luna,verify,channels,confirmed,supported,163,882,281800,3.863
+source,terra,verify,channels,confirmed,uncertain,164,536,1088000,2.474
+source,mini41,blind,dial,rejected,no flag,165,1226,633200,2.128
+source,mini,blind,dial,rejected,uncertain,166,1150,191850,0.849
+source,luna,blind,dial,rejected,no flag,167,1441,305675,2.655
+source,terra,blind,dial,rejected,different,168,1530,3501750,6.573
+source,mini41,verify,dial,rejected,uncertain,169,940,533200,2.048
+source,mini,verify,dial,rejected,uncertain,170,869,157350,1.12
+source,luna,verify,dial,rejected,refuted,171,997,175300,1.641
+source,terra,verify,dial,rejected,uncertain,172,1039,1963000,3.874
+source,mini41,blind,viewers,confirmed,different,173,962,776000,3.777
+source,mini,blind,viewers,confirmed,different,174,725,148800,1.687
+source,luna,blind,viewers,confirmed,no flag,175,1011,251500,3.208
+source,terra,blind,viewers,confirmed,uncertain,176,799,1455000,2.544
+source,mini41,verify,viewers,confirmed,uncertain,177,476,345200,2.183
+source,mini,verify,viewers,confirmed,uncertain,178,427,100050,1.401
+source,luna,verify,viewers,confirmed,supported,179,614,168600,2.755
+source,terra,verify,viewers,confirmed,uncertain,180,637,1801000,4.063
+source,mini41,blind,scale,confirmed,no flag,181,1751,857600,1.888
+source,mini,blind,scale,confirmed,no flag,182,1647,259200,0.806
+source,luna,blind,scale,confirmed,same,183,2244,514800,5.061
+source,terra,blind,scale,confirmed,same,184,2246,5158000,8.628
+source,mini41,verify,scale,confirmed,uncertain,185,1469,766400,2.176
+source,mini,verify,scale,confirmed,uncertain,186,1382,235200,1.193
+source,luna,verify,scale,confirmed,supported,187,1660,335300,2.492
+source,terra,verify,scale,confirmed,supported,188,1630,3203000,4.462
+source,mini41,blind,archive4,confirmed,no flag,189,764,430400,1.743
+source,mini,blind,archive4,confirmed,no flag,190,687,115200,0.767
+source,luna,blind,archive4,confirmed,no flag,191,833,152900,1.681
+source,terra,blind,archive4,confirmed,same,192,901,1869000,3.442
+source,mini41,verify,archive4,confirmed,supported,193,605,458000,2.009
+source,mini,verify,archive4,confirmed,uncertain,194,498,107550,1.399
+source,luna,verify,archive4,confirmed,supported,195,676,168400,2.052
+source,terra,verify,archive4,confirmed,supported,196,576,1184000,2.332
+source,mini41,blind,destination,confirmed,no flag,197,941,484400,1.629
+source,mini,blind,destination,confirmed,uncertain,198,884,147450,1.002
+source,luna,blind,destination,confirmed,no flag,199,1395,357500,6.009
+source,terra,blind,destination,confirmed,different,200,1423,3715000,8.671
+source,mini41,verify,destination,confirmed,uncertain,201,641,365600,1.51
+source,mini,verify,destination,confirmed,uncertain,202,609,117900,1.506
+source,luna,verify,destination,confirmed,supported,203,890,225400,2.509
+source,terra,verify,destination,confirmed,supported,204,773,1669000,3.146
+source,mini41,blind,archive3,confirmed,no flag,205,1441,762400,2.527
+source,mini,blind,archive3,confirmed,no flag,206,1313,209100,1.075
+source,luna,blind,archive3,confirmed,same,207,1708,372050,4.984
+source,terra,blind,archive3,confirmed,same,208,1742,3890500,6.079
+source,mini41,verify,archive3,confirmed,supported,209,1128,589200,1.632
+source,mini,verify,archive3,confirmed,uncertain,210,1108,208950,1.958
+source,luna,verify,archive3,confirmed,supported,211,1233,211700,1.861
+source,terra,verify,archive3,confirmed,supported,212,1189,1897000,2.929
+source,mini41,blind,return,confirmed,no flag,45,639,330000,1.099
+source,mini,blind,return,confirmed,no flag,46,606,103950,0.768
+source,luna,blind,return,confirmed,different,47,989,264100,3.454
+source,terra,blind,return,confirmed,uncertain,48,718,1286000,2.617
+source,mini41,verify,return,confirmed,uncertain,213,388,283600,1.578
+source,mini,verify,return,confirmed,uncertain,214,334,73950,1.092
+source,luna,verify,return,confirmed,uncertain,215,554,165000,2.109
+source,terra,verify,return,confirmed,uncertain,216,450,1130000,2.728

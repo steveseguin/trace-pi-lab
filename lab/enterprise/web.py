@@ -15,11 +15,11 @@ from . import (
     doc_index,
     doc_notes,
     guide,
-    leads,
     lead_report,
+    leads,
     manual_web,
-    source_map,
     score_exchange,
+    source_map,
 )
 from .catalog import connect, pin
 from .monitor import pages, reader
@@ -62,7 +62,7 @@ def app_for(db, config, port):
 
     @app.get("/studies/<name>")
     def study(name):
-        if name not in {"model-study", "swarm", "passes", "expand", "guide-study", "harness-study"}:
+        if name not in {"model-study", "swarm", "passes", "expand", "guide-study", "harness-study", "ninja-history"}:
             abort(404)
         report = Path(__file__).resolve().parents[2] / "results" / name / "index.html"
         return (
@@ -111,6 +111,7 @@ def app_for(db, config, port):
     @app.get("/outline")
     def outline_download():
         from flask import Response
+
         from . import outline
 
         gen = request.args.get("generation")

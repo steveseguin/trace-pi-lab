@@ -1,0 +1,17 @@
+arm,model,mode,case,status,answer,call,tokens,nanoUsd,seconds
+source,luna,blind,jitter,rejected,uncertain,1,1315,359500,4.399
+source,terra,blind,jitter,rejected,uncertain,2,1139,2715000,6.724
+source,luna,blind,choice,rejected,no flag,3,1846,426050,4.23
+source,terra,blind,choice,rejected,uncertain,4,1548,2770500,4.411
+source,luna,blind,choice,confirmed,no flag,5,1820,438550,4.478
+source,terra,blind,choice,confirmed,uncertain,6,1442,2495500,2.881
+source,luna,blind,pending,rejected,no flag,7,968,176000,1.67
+source,terra,blind,pending,rejected,uncertain,8,910,1470000,2.745
+source,luna,blind,callback,rejected,no flag,9,1043,211500,2.192
+source,terra,blind,callback,rejected,uncertain,10,937,1585000,3.46
+source,luna,blind,pending,confirmed,different,11,1402,408600,5.132
+source,terra,blind,pending,confirmed,uncertain,12,869,1421000,2.29
+source,luna,blind,callback,confirmed,no flag,13,992,195200,2.006
+source,terra,blind,callback,confirmed,uncertain,14,924,1612000,2.775
+source,luna,blind,jitter,confirmed,no flag,15,1424,428000,5.775
+source,terra,blind,jitter,confirmed,uncertain,16,953,1925000,3.725

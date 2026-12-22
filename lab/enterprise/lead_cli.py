@@ -1,10 +1,11 @@
-"""Import external functional findings, run bounded Pi comparisons and grade evidence."""
+"""Import external functional findings, compare reviewers and grade evidence."""
 
 import json
 from pathlib import Path
 
-from . import leads, lead_report, replay, sweep
 from lab.v2.index import require
+
+from . import lead_report, leads, replay, sweep
 
 
 def configure(sub):
@@ -15,10 +16,17 @@ def configure(sub):
     add.add_argument("path", type=Path)
     add.add_argument("--preview", action="store_true")
     run = actions.add_parser(
-        "run", help="preview queued work, reuse existing answers or explicitly start Pi"
+        "run",
+        help="preview queued work, reuse existing answers or start a bounded review",
     )
     sweep.guard_options(run)
     run.add_argument("--mode", choices=leads.MODES, default="blind")
+    run.add_argument(
+        "--direct",
+        action="store_true",
+        dest="direct_worker",
+        help="use the direct OpenAI worker for all selected profiles",
+    )
     run.add_argument(
         "--config",
         dest="configs",

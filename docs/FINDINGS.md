@@ -48,7 +48,7 @@ These examples use the default database. If you use another one, put `--db path/
 
 **Blind** uses the standard behavioral packet with surrounding code and available static links. The claim, scanner, reviewer notes, reported priority and target line stay hidden. One answer can cover multiple claims in the same region. Trace can reuse an automated behavioral answer with the same snapshot, model profile and exact prompt hash. Reuse costs zero new calls. Compare the reported cause with each flagged answer before marking it **Same failure** or **Different issue**. A nearby defect alone earns no credit.
 
-**Verify** shows the allegation. **Challenge** uses wider context to try to refute it. Each request has a fresh Pi session and disabled tools. An informed check never receives another model's conclusion. For a quick triage job, start with verification. For a discovery comparison, collect blind answers first.
+**Verify** shows the allegation. **Challenge** uses wider context to try to refute it. Pi starts a fresh session per request. The optional direct worker sends a single OpenAI request. Both run with tools disabled. An informed check never receives another model's conclusion. For a quick triage job, start with verification. For a discovery comparison, collect blind answers first.
 
 For A/B testing, copy the indexed inventory twice and change only the model profile. Use separate model IDs or ports for different local servers. Each configuration must match the same snapshot and evidence settings. Replace the example filenames with your approved profiles. The first command previews the remaining calls. The second explicitly starts bounded inference.
 
@@ -72,7 +72,41 @@ For a lower-cost second stage, verify the same sample and send only conflicting 
 
 Hosted calls also require `--allow-hosted`. See [approved OpenAI use](WORKER-POOL.md#optional-openai-reviews-from-the-cli). Confirm that both the code and the imported claims can go to that provider. Give the endpoint a hard spending limit. A missing meter stops further launches. Previously interrupted or invalid calls require `--retry` to be eligible again. This can repeat a billable request. Use `./trace leads show CASE_ID` to inspect the prior receipts first.
 
+## Add file context
+
+The [Ninja benchmark](../results/ninja-history/index.html) tested a common failure mode. A review can follow the branches correctly and still miss the bug because it lacks the protocol or the intended behavior. In a pinned inventory you can explicitly enable selected operator facts for model review.
+
+Add these fields beside `repos` and `profile`. Update the path and line for your approved source.
+
+```json
+{
+  "factEvidence": 1,
+  "facts": [
+    {
+      "kind": "journey",
+      "path": "stock/stock.js",
+      "line": 2,
+      "minutes": 1,
+      "statement": "The warehouse reports stock in kilograms. Shipment events carry a weight in grams."
+    }
+  ]
+}
+```
+
+Use one of `journey`, `deployment` or `terminology`. Each statement is limited to 500 characters. The inventory allows up to 20 assertions and 120 minutes of operator assistance. A valid line ties the fact to the indexed file. The reviewer receives the kind and statement without the anchor or time. Only assertions for the assigned active file are eligible. They share 1,500 serialized characters within the existing supplementary source budget.
+
+**Review the statements before enabling hosted work.** Enabling this setting sends the eligible facts with connected and behavioral packets and Findings Lab reviews, including blind reviews. Leave out tickets, outcomes, suspected lines and fixes. Use the same description on working and failing versions. An assertion can be wrong. Verify it against the deployed application. Existing inventories retain their previous behavior unless the flag is present.
+
+Changing these settings creates a new inventory. Initialize it, then import the report for that inventory. Keep separate databases for comparisons. Reuse is limited to identical prompts from the same worker and profile. The following command previews a direct review on an approved, indexed OpenAI inventory with a saved report. The paid version also requires `--live --allow-hosted` and the [owner-only key setup](WORKER-POOL.md#optional-openai-reviews-from-the-cli).
+
+```sh
+./trace --db private/direct.sqlite leads run --direct --mode blind --sample 25 \
+  --workers 2 --count 25 --seconds 300 --tokens 256000 --output-tokens 1800
+```
+
 ## Interpret the evidence
+
+**Cost per confirmed cause** appears once reviewed claims have independent confirmation and a cause ID. Assign one shared ID to duplicate reports of the same mechanism. Each reviewer earns credit once per named cause and mode. A correct verification can support a lead while blind discovery missed it. The denominator includes all new attempts in the selected sample, including retries, controls and unresolved cases. Mixed reuse or missing meters suppress efficiency figures. A missing price or zero recovered causes also hides cost per cause. Operator time is excluded. Search and decision filters affect the visible case list only.
 
 Record a reproduction, counterexample or missing fact under **Independent decision**. The decision and cause matches have a version history. A majority vote never closes a case. Use the original revision, supported inputs and production contract. A P3 can be real. Assign the actual severity separately.
 

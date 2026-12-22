@@ -1,4 +1,4 @@
-"""Bounded Pi replay. Blind tasks share a source packet, informed tasks check one claim."""
+"""Bounded replay. Blind tasks share a source packet, informed tasks check one claim."""
 
 import json
 import time
@@ -7,7 +7,7 @@ from itertools import islice
 from lab import engine
 from lab.v2.index import digest, require
 
-from . import challenge, leads, neighbors, sweep
+from . import challenge, direct, leads, neighbors, sweep
 from .catalog import VERSION, pin, validate, validate_local_model
 from .runner import coordinator
 
@@ -46,7 +46,9 @@ class Replay:
 
     def render(self, db, gen, job):
         if self.mode == "blind":
-            return sweep.render(db, gen, job, attempt=1)
+            # Replay job numbers are synthetic. Never retrieve a saved suffix
+            # belonging to an unrelated sweep job with the same number.
+            return sweep.render(db, gen, job, fresh=True)
         if self.mode == "challenge":
             return challenge.render(db, gen, job)
         region = (
@@ -101,17 +103,23 @@ class Replay:
                 require(updated.rowcount == 1, "Missing replay receipt.")
 
 
-def prior(db, manifest, profile, job):
+def prior(db, manifest, profile, job, worker="pi"):
     # A regular, independently completed behavioral pass may answer a blind task.
     gen = digest([VERSION, dict(manifest, profile=profile)])
     plan = sweep.plan_id(gen, False, "behavior")
-    return db.execute(
+    row = db.execute(
         """select r.prompt,r.result from sweep_jobs j join sweep_results r
       on j.plan=r.plan and j.job=r.job and j.tries=r.attempt
       where j.plan=? and j.path=? and j.lo=? and j.hi=? and j.state in ('bug','clean','uncertain')
       and json_extract(r.result,'$.manual') is not 1 and json_extract(r.result,'$.metered')=1""",
         (plan, job["path"], job["lo"], job["hi"]),
     ).fetchone()
+    if (
+        row
+        and json.loads(row["result"]).get("metrics", {}).get("worker", "pi") == worker
+    ):
+        return row
+    return None
 
 
 def escalations(db, scope):
@@ -125,6 +133,31 @@ def escalations(db, scope):
             (scope,),
         )
     }
+
+
+def assignment(item, mode, plan, number, arm, label, tries):
+    """Rebuild the same delivery packet for offline prompt audits."""
+    lo, hi, first, last = item["region"]
+    task = leads.task(item, mode)
+    job = {
+        "path": item["path"],
+        "lo": lo,
+        "hi": hi,
+        "first": first,
+        "last": last,
+        "plan": plan,
+        "job": number,
+        "tries": tries,
+        "refs": [],
+        "arm": arm,
+        "profile": label,
+        "task": task,
+    }
+    if mode != "blind":
+        job["claims"] = json.dumps(
+            {"findings": [{k: item[k] for k in ("first", "last", "claim")}]}
+        )
+    return job
 
 
 @coordinator
@@ -150,6 +183,7 @@ def run(
     starts_per_minute=0,
     max_failures=3,
     trial=None,
+    direct_worker=False,
 ):
     require(
         mode in leads.MODES and (not disputed or mode == "challenge"),
@@ -165,6 +199,14 @@ def run(
     if observer:
         observer.check(db, gen)
     profiles = profiles_for(manifest, configs)
+    if direct_worker:
+        require(
+            all(p.get("provider") == "openai" for p in profiles),
+            "Direct replay requires OpenAI profiles.",
+        )
+        require(trial is None, "Choose one replay worker.")
+        trial = direct.trial
+    worker = "direct" if direct_worker else "pi"
     cohort = leads.load(db, batch, sample, seed)
     scope = cohort["scope"]
     require(cohort["batch"], "Import a report first.")
@@ -191,39 +233,27 @@ def run(
         if task in seen:
             continue
         seen.add(task)
-        lo, hi, first, last = item["region"]
         for arm, profile in enumerate(profiles):
-            label = json.dumps(profile, sort_keys=True)
+            # Preserve existing Pi keys. A direct answer is a separate arm
+            # even if the provider, model, effort and prompt are identical.
+            label = json.dumps(
+                dict(profile, worker=worker) if direct_worker else profile,
+                sort_keys=True,
+            )
             tries, state = history.get((task, label), (0, None))
             if tries and not (retry and state in ("interrupted", "incomplete")):
                 continue
-            job = dict(
-                path=item["path"],
-                lo=lo,
-                hi=hi,
-                first=first,
-                last=last,
-                plan=plan,
-                job=len(queue) + 1,
-                tries=tries,
-                refs=[],
-                arm=arm,
-                profile=label,
-                task=task,
-            )
-            if mode != "blind":
-                job["claims"] = json.dumps(
-                    {"findings": [{k: item[k] for k in ("first", "last", "claim")}]}
-                )
+            job = assignment(item, mode, plan, len(queue) + 1, arm, label, tries)
             queue.append(job)
-    details = dict(
-        batch=cohort["batch"],
-        mode=mode,
-        profiles=profiles,
-        targets=len(seen),
-        remaining=len(queue),
-        reused=0,
-    )
+    details = {
+        "batch": cohort["batch"],
+        "mode": mode,
+        "profiles": profiles,
+        "worker": worker,
+        "targets": len(seen),
+        "remaining": len(queue),
+        "reused": 0,
+    }
     if not (live or reuse_only) or not queue:
         return {
             **details,
@@ -237,7 +267,7 @@ def run(
     if mode == "blind":
         fresh = []
         for job in queue:
-            old = prior(db, manifest, profiles[job["arm"]], job)
+            old = prior(db, manifest, profiles[job["arm"]], job, worker)
             if old:
                 prompt = pipeline.render(db, gen, job)
                 if digest(prompt) == old["prompt"]:

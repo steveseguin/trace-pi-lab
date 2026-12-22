@@ -196,6 +196,7 @@ def validate(config):
             "profile",
             "root",
             "facts",
+            "factEvidence",
             "numericFlows",
             "contractEvidence",
             "moduleEvidence",
@@ -258,6 +259,12 @@ def validate(config):
         )
     validate_flows(config)
     questions = config.get("facts", [])
+    if "factEvidence" in config:
+        require(
+            type(config["factEvidence"]) is int and config["factEvidence"] == 1
+            and isinstance(questions, list) and questions,
+            "factEvidence requires version 1 and a non-empty facts list",
+        )
     require(
         len(questions) <= 20 and sum(f["minutes"] for f in questions) <= 120,
         "assistance limit",
@@ -267,6 +274,7 @@ def validate(config):
             set(f) == {"kind", "minutes", "statement", "path", "line"}
             and f["kind"] in ("terminology", "journey", "deployment")
             and 0 <= f["minutes"] <= 120
+            and isinstance(f["statement"], str)
             and len(f["statement"]) <= 500,
             "invalid assertion",
         )

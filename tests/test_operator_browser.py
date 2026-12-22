@@ -401,6 +401,30 @@ class OperatorBrowserTest(unittest.TestCase):
         self.assertFalse(self.calls)
         self.assertFalse(self.errors)
 
+    def test_historical_ninja_comparison(self):
+        p, expect = self.page, self.expect
+        p.click('nav a[href="#models"]')
+        with p.expect_popup() as popup:
+            p.get_by_role("link", name="Ninja bug benchmark").click()
+        report = popup.value
+        expect(report.locator("#matrix tbody tr")).to_have_count(10)
+        expect(report.locator("#scores tbody tr").nth(1)).to_contain_text("9 / 10")
+        report.select_option("#panel", "original")
+        report.select_option("#mode", "verify")
+        report.select_option("#detail", "rejected")
+        expect(report.locator("#matrix tbody tr")).to_have_count(13)
+        report.select_option("#panel", "later")
+        expect(report.locator("#mode")).to_be_disabled()
+        expect(report.locator("#scores tbody tr").nth(1)).to_contain_text("4 / 4")
+        report.set_viewport_size({"width": 375, "height": 780})
+        self.assertEqual(
+            report.evaluate("document.documentElement.scrollWidth-innerWidth"), 0
+        )
+        with report.expect_download() as download:
+            report.click("#download")
+        self.assertEqual(len(download.value.path().read_text().splitlines()), 457)
+        self.assertFalse(self.calls)
+
     def test_guide_comparison_report(self):
         p, expect = self.page, self.expect
         p.click('nav a[href="#models"]')
