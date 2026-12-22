@@ -238,6 +238,16 @@ class LeadsTest(unittest.TestCase):
                 self.add(bad)
         self.assertEqual(len(leads.load(self.db)["batches"]), 1)
 
+    def test_tsv_keeps_empty_fields_and_ignores_trailing_blank_rows(self):
+        for extra in ("\n\t\t\t\n", "\r\n  \r\n", "\n\t\t\t\t\n\n"):
+            with self.subTest(extra=extra):
+                text = "\ufeff\t\t\t\r\nfile\tline\ttitle\tmodel\r\nstock.js\t3\tunits\t" + extra
+                rows = leads.parse("report.tsv", text)
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["model"], "")
+        with self.assertRaisesRegex(ValueError, "columns"):
+            leads.parse("report.tsv", "file\tline\ttitle\nstock.js\t3\n")
+
     def test_local_formats(self):
         sarif = {
             "runs": [

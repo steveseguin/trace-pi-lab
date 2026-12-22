@@ -61,8 +61,15 @@ def parse(name, text):
         "Use a nonempty UTF-8 report up to 24 MB.",
     )
     ext = name.lower().split(".")[-1]
-    # Trailing tabs in a TSV are fields, even when the last value is empty.
-    text = text.lstrip("\ufeff").strip("\r\n" if ext == "tsv" else None)
+    text = text.lstrip("\ufeff")
+    if ext == "tsv":
+        # Stop at the newline after the last nonblank record. Preserve tabs
+        # on that record, since they represent empty optional cells.
+        text = text.lstrip()
+        end = text.find("\n", len(text.rstrip()))
+        text = (text if end < 0 else text[:end]).strip("\r\n")
+    else:
+        text = text.strip()
     try:
         if ext in ("jsonl", "ndjson"):
             rows = [json.loads(line) for line in text.splitlines() if line.strip()]
