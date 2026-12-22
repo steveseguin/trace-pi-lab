@@ -125,6 +125,70 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "OpenAI"):
             replay.run(self.db, configs=[cfg], direct_worker=True)
 
+    def test_export_keeps_worker_provider_and_unknown_cost(self):
+        def trial(*args, **kwargs):
+            metrics, answer = self.trial(*args, **kwargs)
+            metrics.pop("worker")
+            return metrics, answer
+
+        profile = dict(zip(("provider", "model", "effort"), study.PROFILES["inkling"]))
+        with (
+            patch.object(engine, "openai_key", return_value="fixture"),
+            patch.object(study.nvidia, "key", return_value="fixture"),
+            patch.object(direct, "trial", self.trial),
+        ):
+            replay.run(self.db, live=True, hosted=True, direct_worker=True)
+            replay.run(
+                self.db,
+                live=True,
+                hosted=True,
+                trial=trial,
+                tokens=2 * sweep.RESERVE,
+                count=2,
+                configs=[self.config, dict(self.config, profile=profile)],
+            )
+        study.bind(
+            self.db,
+            [dict(r, match="same") for _, _, r in study.masked(self.db).values()],
+        )
+        rows = study.measurements(self.db, {}, "source", usage=True)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(len({r["call"] for r in rows}), 3)
+        self.assertEqual(
+            {(r["model"], r["worker"], r["nanoUsd"]) for r in rows},
+            {
+                ("luna", "direct", 14000),
+                ("luna-pi", "pi", 14000),
+                ("inkling-pi", "pi", None),
+            },
+        )
+        audit = study.audit(self.db)
+        self.assertEqual((audit["priced"], audit["tokens"]), (2, 300))
+        self.assertIsNone(audit["nanoUsd"])
+        self.assertNotIn(ROW["id"], json.dumps(rows))
+
+    def test_unmetered_failure_has_no_credit_or_invented_zero_price(self):
+        def missing(*args, **kwargs):
+            metrics, answer = self.trial(*args, **kwargs)
+            metrics.pop("worker")
+            return dict(metrics, tokens=0), answer
+
+        with patch.object(engine, "openai_key", return_value="fixture"):
+            replay.run(self.db, live=True, hosted=True, trial=missing)
+        audit = study.audit(self.db)
+        self.assertEqual(audit["unmetered"], 1)
+        self.assertIsNone(audit["tokens"])
+        for r in study.measurements(self.db, {}, "source", usage=True):
+            self.assertEqual((r["answer"], r["metered"]), ("incomplete", 0))
+            self.assertIsNone(r["nanoUsd"])
+            self.assertIsNone(r["tokens"])
+        with self.db:
+            self.db.execute(
+                "update lead_calls set result=json_set(result,'$.verdict','clean')"
+            )
+        with self.assertRaisesRegex(ValueError, "Unmetered"):
+            study.audit(self.db)
+
     def test_context_requires_opt_in_and_only_uses_the_assigned_file(self):
         fact = {
             "kind": "journey",

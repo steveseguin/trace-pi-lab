@@ -9,14 +9,15 @@ import subprocess
 from contextlib import closing
 from pathlib import Path
 
-from lab.enterprise import catalog, lead_report, leads, replay, sweep
+from lab.enterprise import catalog, lead_report, leads, nvidia, pricing, replay, sweep
 from lab.v2.index import digest, require
 
 PROFILES = {
-    "luna": ("gpt-6-luna", "low"),
-    "mini": ("gpt-4o-mini-2024-07-18", "default"),
-    "mini41": ("gpt-4.1-mini-2025-04-14", "default"),
-    "terra": ("gpt-6.1-terra", "low"),
+    "luna": ("openai", "gpt-6-luna", "low"),
+    "mini": ("openai", "gpt-4o-mini-2024-07-18", "default"),
+    "mini41": ("openai", "gpt-4.1-mini-2025-04-14", "default"),
+    "terra": ("openai", "gpt-6.1-terra", "low"),
+    "inkling": ("nvidia", nvidia.INKLING[0], "low"),
 }
 
 # Written after the unassisted trial. Reuse the same description on both
@@ -142,12 +143,12 @@ def prepare(root, output, prior=None, facts=False, holdout=False):
     write(output / "oracle.json", truth)
     write(output / "findings.json", findings)
     configs = {}
-    for label, (model, effort) in PROFILES.items():
+    for label, (provider, model, effort) in PROFILES.items():
         config = {
             "root": str(output),
             "repos": repos,
             "deployment": "Isolated historical excerpts",
-            "profile": {"provider": "openai", "model": model, "effort": effort},
+            "profile": {"provider": provider, "model": model, "effort": effort},
         }
         if facts:
             config.update(factEvidence=1, facts=statements)
@@ -208,29 +209,40 @@ def audit(db):
                     "Claim leaked into blind review",
                 )
             expected[job["task"]] = (mode, digest(prompt))
-    count = tokens = nano = 0
+    count = tokens = nano = priced = unmetered = 0
     for row in db.execute("select * from lead_calls where scope=?", (cohort["scope"],)):
         require(expected[row["task"]] == (row["mode"], row["prompt"]), "Prompt drift")
         result = json.loads(row["result"])
+        require(not row["reused"] and row["attempt"] == 1, "Unexpected retry or reuse")
         require(
-            result["metered"] and not row["reused"] and row["attempt"] == 1,
-            "Unexpected retry, reuse or incomplete accounting",
+            result.get("metered") is True
+            or (result.get("metered") is False and result["verdict"] == "incomplete"),
+            "Unmetered answers cannot be scored",
         )
         metrics = result["metrics"]
+        profile = json.loads(row["profile"])
         require(
-            metrics.get("worker", "pi")
-            == json.loads(row["profile"]).get("worker", "pi"),
+            metrics.get("worker", "pi") == profile.get("worker", "pi"),
             "Worker mismatch",
         )
         count += 1
+        if not result["metered"]:
+            unmetered += 1
+            continue
         tokens += metrics["tokens"]
-        nano += metrics["estimatedNanoUsd"]
+        price = pricing.recorded(profile, metrics)
+        if price is not None:
+            nano += price
+            priced += 1
     return {
         "reports": len(cohort["items"]),
         "packets": len(expected),
         "audited": count,
-        "tokens": tokens,
-        "nanoUsd": nano,
+        "tokens": None if unmetered else tokens,
+        "measuredTokens": tokens,
+        "unmetered": unmetered,
+        "priced": priced,
+        "nanoUsd": nano if priced == count else None,
     }
 
 
@@ -301,7 +313,7 @@ def bind(db, decisions):
     return {"matches": sum(len(v) for v in by_issue.values()), "flags": len(rows)}
 
 
-def measurements(db, truth, arm):
+def measurements(db, truth, arm, *, usage=False):
     """Only opaque identifiers, decisions and meters leave the workspace."""
     audit(db)
     panel = leads.load(db)
@@ -328,15 +340,22 @@ def measurements(db, truth, arm):
         for score, outcome in zip(report["scores"], i["labels"], strict=True):
             require(outcome and outcome != "check match", "Missing answer or match")
             profile = score["profile"]
-            require(profile["worker"] == "direct", "Expected direct reviews")
-            model = next(
-                k
-                for k, v in PROFILES.items()
-                if v == (profile["model"], profile["effort"])
-            )
+            # Findings Lab normalizes implicit Pi profiles for display. Use the
+            # original serialized label to look up their immutable receipt.
+            label = dict(profile)
+            if label["worker"] == "pi":
+                label.pop("worker")
+            else:
+                require(label["worker"] == "direct", "Unknown review worker")
+            key = profile["provider"], profile["model"], profile.get("effort")
+            name = next((k for k, v in PROFILES.items() if v == key), None)
+            require(name is not None, "Unknown historical review profile")
+            model = name + ("-pi" if profile["worker"] == "pi" else "")
             task = leads.task(source[i["id"]], score["mode"])
-            row = calls[task, json.dumps(profile, sort_keys=True)]
-            metrics = json.loads(row["result"])["metrics"]
+            row = calls[task, json.dumps(label, sort_keys=True)]
+            result = json.loads(row["result"])
+            metrics = result["metrics"]
+            metered = result["metered"]
             number = recorded.setdefault(row["id"], len(recorded) + 1)
             rows.append(
                 {
@@ -347,9 +366,29 @@ def measurements(db, truth, arm):
                     "status": i["status"],
                     "answer": outcome,
                     "call": number,
-                    "tokens": metrics["tokens"],
-                    "nanoUsd": metrics["estimatedNanoUsd"],
+                    "tokens": metrics["tokens"] if metered else None,
+                    "nanoUsd": pricing.recorded(profile, metrics) if metered else None,
                     "seconds": metrics["seconds"],
+                    **(
+                        {
+                            "worker": profile["worker"],
+                            "provider": profile["provider"],
+                            "transport": metrics["status"],
+                            "metered": int(metered),
+                            **{
+                                k: metrics.get(k) if metered else None
+                                for k in (
+                                    "inputTokens",
+                                    "cached",
+                                    "cacheWriteTokens",
+                                    "outputTokens",
+                                    "reasoningTokens",
+                                )
+                            },
+                        }
+                        if usage
+                        else {}
+                    ),
                 }
             )
     require(
@@ -376,6 +415,11 @@ def main():
     )
     parser.add_argument("--grades", type=Path)
     parser.add_argument("--csv", type=Path)
+    parser.add_argument(
+        "--usage",
+        action="store_true",
+        help="include worker and detailed token meters in the CSV",
+    )
     args = parser.parse_args()
     if args.action == "prepare":
         require(args.repos, "Pass --repos with the directory of Ninja checkouts")
@@ -389,7 +433,7 @@ def main():
                 require(args.csv, "Choose a new --csv filename")
                 truth = json.loads((args.output / "oracle.json").read_text())
                 arm = "facts" if catalog.pin(db)[1].get("factEvidence") else "source"
-                rows = measurements(db, truth, arm)
+                rows = measurements(db, truth, arm, usage=args.usage)
                 with args.csv.open("x", newline="") as file:
                     writer = csv.DictWriter(
                         file, fieldnames=rows[0].keys(), lineterminator="\n"
