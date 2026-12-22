@@ -249,7 +249,7 @@ def _stream(pipe, events):
 
 def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill=False,
           packet_only=False, observer=None, local_port=None, sampling=None, luna_effort=None,
-          context_window=None, fixed_system=False):
+          context_window=None, fixed_system=False, nvidia_packet=False):
     """Run Pi under one deadline. Only a rejected input may get a smaller envelope."""
     start = time.monotonic()
     deadline = min(start + budget.seconds, start + until - time.time())
@@ -260,12 +260,15 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
     ):
         raise ValueError("Invalid context window")
 
+    if nvidia_packet and (not packet_only or mount_skill or local_port is not None
+                          or luna_effort is not None):
+        raise ValueError("NVIDIA packets require a dedicated hosted review")
     if fixed_system and (luna_effort is None or not packet_only or not budget.interval_ms):
         raise ValueError("The fixed prompt comparison needs a metered OpenAI packet")
 
     def run(recovery):
         return _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
-                    observer, local_port, sampling, luna_effort, context_window, recovery, fixed_system)
+                    observer, local_port, sampling, luna_effort, context_window, recovery, fixed_system, nvidia_packet)
 
     first, reply = run(False)
     if fixed_system or not (packet_only and first["status"] == "context_limit"
@@ -293,11 +296,11 @@ def trial(work, prompt, until, budget=Budget(), *, model=pi.DEFAULT, mount_skill
 
 
 def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
-         observer, local_port, sampling, luna_effort, context_window, recovery, fixed_system):
+         observer, local_port, sampling, luna_effort, context_window, recovery, fixed_system, nvidia_packet):
     start = time.monotonic()
     if DARWIN:
-        if not packet_only or mount_skill or (local_port is None and luna_effort is None):
-            raise ValueError("macOS requires a tool-free local or OpenAI packet review")
+        if not packet_only or mount_skill or (local_port is None and luna_effort is None and not nvidia_packet):
+            raise ValueError("macOS requires a tool-free packet with an explicit provider")
         from lab.enterprise import mac_worker
 
         folder = mac_worker.agent_dir(work)
@@ -322,6 +325,12 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
             "models": [{"id": model, "reasoning": reasoning, "maxTokens": budget.output,
                         "samplingParams": options}],
         }
+        conf.write_text(json.dumps({"providers": {provider_id: provider}}))
+    elif nvidia_packet:
+        from lab.enterprise import nvidia
+
+        provider_id = "nvidia"
+        provider = nvidia.provider(model)
         conf.write_text(json.dumps({"providers": {provider_id: provider}}))
     elif local_port is None:
         pi.prepare(folder, model)
@@ -349,9 +358,11 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
     system = SHORT_SYSTEM if compact_packet or fixed_system else None
     if luna_effort is not None:
         pass
+    elif nvidia_packet and sampling is None:
+        selected["samplingParams"] = nvidia.sampling(model)
     elif sampling is not None:
         if (not packet_only or local_port is not None or
-                set(sampling) - {"temperature", "reasoning_effort", "reasoning_budget", "chat_template_kwargs"}):
+                set(sampling) - {"temperature", "top_p", "reasoning_effort", "reasoning_budget", "chat_template_kwargs"}):
             raise ValueError("Unsupported packet sampling settings")
         selected["samplingParams"] = sampling
     elif not budget.thinking:
@@ -382,10 +393,12 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
     from lab.enterprise.resources import WorkerMeter
 
     if DARWIN:
-        credential = openai_key() if luna_effort is not None else "trace-local-no-credential"
+        credential = (openai_key() if luna_effort is not None else
+                      nvidia.key() if nvidia_packet else "trace-local-no-credential")
         proc = mac_worker.launch(
             control, folder, model, prompt, budget.interval_ms, credential,
             openai_effort=luna_effort, system=system, fixed_system=fixed_system,
+            nvidia_packet=nvidia_packet,
         )
     else:
         cmd = pi.command(folder, model, "review", sources=work / "src")
@@ -415,7 +428,8 @@ def _run(work, prompt, deadline, budget, model, mount_skill, packet_only,
         if luna_effort is not None:
             credential = env["OPENAI_API_KEY"] = openai_key()
         else:
-            credential = pi.load_key() if local_port is None else "trace-local-no-credential"
+            credential = (nvidia.key() if nvidia_packet else
+                          pi.load_key() if local_port is None else "trace-local-no-credential")
             env["NVIDIA_API_KEY"] = credential
         if budget.interval_ms:
             env["TRACE_REQUEST_INTERVAL_MS"] = str(budget.interval_ms)

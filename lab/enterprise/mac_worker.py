@@ -22,7 +22,7 @@ def agent_dir(work):
     return Path(tempfile.mkdtemp(dir=work)).resolve()
 
 
-def launch(control, folder, model, prompt, interval_ms, credential, *, openai_effort=None, system=None, fixed_system=False):
+def launch(control, folder, model, prompt, interval_ms, credential, *, openai_effort=None, system=None, fixed_system=False, nvidia_packet=False):
     node = mac_node(os.environ.get("PATH", ""))
     cli = pi.PI / "dist/bundle/cli.js"
     if not cli.is_file():
@@ -55,7 +55,7 @@ def launch(control, folder, model, prompt, interval_ms, credential, *, openai_ef
         "--no-themes",
         "--no-tools",
         "--provider",
-        PROVIDER if openai_effort is None else "trace-luna",
+        "nvidia" if nvidia_packet else PROVIDER if openai_effort is None else "trace-luna",
         "--model",
         model,
         "--print",

@@ -158,6 +158,7 @@ def main():
     triage.configure(sub)
     campaign.configure(sub)
     spot.configure(sub)
+    sub.add_parser("nvidia-models", help="list the public NVIDIA catalog without inference")
     sweep.configure(sub)
     backlog.configure(sub.add_parser("backlog", help=backlog.__doc__))
     for op in ("init", "refresh", "doctor", "serve"):
@@ -278,6 +279,11 @@ def main():
     sub.add_parser("verify").add_argument("--bundle", type=load, required=True)
     args = vars(parser.parse_args())
     db = args.pop("db")
+    if args["op"] == "nvidia-models":
+        from . import nvidia
+
+        print(json.dumps(nvidia.models(), indent=2))
+        return
     if args["op"] == "scores":
         from . import score_exchange
 

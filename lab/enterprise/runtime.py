@@ -56,8 +56,8 @@ def require_worker(provider, trial):
     if trial is not engine.trial:
         return  # Injected transports do not use the installed Pi worker.
     require(
-        not engine.DARWIN or provider in ("local", "openai"),
-        "macOS supports local Pi models and explicitly approved OpenAI packet reviews.",
+        provider in ("local", "openai", "nvidia"),
+        "Unknown packet provider.",
     )
     runtime = inspect_runtime()
     if not runtime["available"]:
@@ -65,5 +65,9 @@ def require_worker(provider, trial):
             f"Live review needs {', '.join(runtime['missing'])}. Run ./install.sh --check "
             "and ./install.sh, or use manual review."
         )
+    if provider == "nvidia":
+        from . import nvidia
+
+        nvidia.key()
     if provider == "openai":
         engine.openai_key()  # Reject a missing or unusable file before reserving work.

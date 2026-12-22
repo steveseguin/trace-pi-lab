@@ -144,6 +144,27 @@ class CompactionTest(unittest.TestCase):
         self.assertNotIn("private-marker", str(result))
         return result
 
+    def test_hosted_nvidia_packet_on_synthetic_endpoint(self):
+        from lab.enterprise import nvidia
+
+        model = nvidia.INKLING[0]
+        self.profile = {"provider": "nvidia", "model": model}
+        with (
+            patch.object(pi, "API", f"http://127.0.0.1:{self.server.server_port}/v1"),
+            patch.object(nvidia, "key", return_value="loopback-fixture-only"),
+            patch.object(engine, "openai_key", side_effect=AssertionError),
+        ):
+            result = self.packet("ok")
+        self.assertTrue(result["metered"])
+        self.assertEqual(result["metrics"]["tokens"], 130)
+        request, = self.server.requests
+        self.assertEqual(request["model"], model)
+        self.assertEqual(request["max_tokens"], 1024)
+        self.assertEqual(request["reasoning_effort"], "low")
+        self.assertTrue(request["stream_options"]["include_usage"])
+        self.assertFalse(request.get("tools"))
+        self.assertNotIn("loopback-fixture-only", json.dumps(request))
+
     def test_rejected_packet_recovers_with_original_source(self):
         result = self.packet("packet")
         first, second = self.server.requests

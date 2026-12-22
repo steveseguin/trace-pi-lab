@@ -1051,7 +1051,7 @@ dialog::backdrop {
   margin: 16px 0;
 }
 
-.attempts td:first-child, .attempts td:nth-child(2) {
+.nvidia-results td:first-child, .attempts td:first-child, .attempts td:nth-child(2) {
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -1061,10 +1061,10 @@ dialog::backdrop {
   margin-top: 4px;
 }
 @media (max-width: 650px) {
-  :is(#scores, .attempts) table, :is(#scores, .attempts) tbody, :is(#scores, .attempts) tr {
+  :is(#scores, .attempts, .nvidia-results) table, :is(#scores, .attempts, .nvidia-results) tbody, :is(#scores, .attempts, .nvidia-results) tr {
     display: block;
   }
-  :is(#scores, .attempts) thead {
+  :is(#scores, .attempts, .nvidia-results) thead {
     width: 1px;
     left: 0;
     position: absolute;
@@ -1072,21 +1072,21 @@ dialog::backdrop {
     height: 1px;
     overflow: hidden;
   }
-  :is(#scores, .attempts) td {
+  :is(#scores, .attempts, .nvidia-results) td {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     padding: 7px 0;
     text-align: right;
   }
-  :is(#scores, .attempts) td:first-child {
+  :is(#scores, .attempts, .nvidia-results) td:first-child {
     text-align: left;
     white-space: normal;
     overflow-wrap: anywhere;
     padding-top: 16px;
     border-bottom: 1px solid var(--line);
   }
-  :is(#scores, .attempts) td[data-label]::before {
+  :is(#scores, .attempts, .nvidia-results) td[data-label]::before {
     content: attr(data-label);
     color: var(--muted);
   }

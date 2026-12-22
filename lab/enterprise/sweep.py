@@ -555,7 +555,10 @@ def call(trial, profile, prompt, job, deadline, validator=validate, output_token
     elif profile["provider"] == "openai":
         options = {"luna_effort": profile["effort"]}
     else:
-        options = {}
+        from . import nvidia
+
+        require(profile["provider"] == "nvidia", "Unknown provider")
+        options = nvidia.options(model, profile.get("effort"))
     if isinstance(job, dict) and job.get("doc_only"):
         options["observer"] = doc_notes.DraftOutput()
     with tempfile.TemporaryDirectory() as tmp:
@@ -724,6 +727,11 @@ def validate_profile(profile, hosted):
         "configure a model and use --live",
     )
     require(provider == "local" or hosted, "hosted inference requires --allow-hosted")
+    if provider == "nvidia":
+        from . import nvidia
+
+        require(set(profile) <= {"provider", "model", "effort"}, "Unsupported NVIDIA profile field")
+        nvidia.options(profile["model"], profile.get("effort"))
     if provider == "local":
         port = profile.get("port", 8000)
         require(type(port) is int and 0 < port < 65536, "invalid local port")

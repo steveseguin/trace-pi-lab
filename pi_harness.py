@@ -99,13 +99,16 @@ def edit_key():
     print("NVIDIA key configured. Testing Pi without sending source code.")
 
 
-def load_key():
+def load_key(path=None):
     # Parse just the requested entry. Never execute the file or print its contents.
     try:
-        info = SECRET.stat()
-        if info.st_uid != os.getuid() or info.st_mode & 0o077:
-            raise SystemExit("The secret file must be user-owned with mode 600.")
-        lines = SECRET.read_text().splitlines()
+        fd = os.open(path or SECRET, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                    or info.st_mode & 0o077 or info.st_size > 65536):
+                raise SystemExit("The secret file must be user-owned with mode 600.")
+            lines = stream.read(65537).decode().splitlines()
     except (OSError, UnicodeError):
         raise SystemExit("NVIDIA key is not configured.") from None
     entries = [line.strip() for line in lines if KEY_LINE.match(line)]
@@ -128,7 +131,7 @@ def compaction_settings(window):
 
 def context_error(message):
     """Recognize explicit input overflows without retaining the provider body."""
-    if re.search(r"rate limit|too many requests|insufficient.quota", message, re.I):
+    if re.search(r"rate limit|too many requests|insufficient.quota", message, re.IGNORECASE):
         return False
     return bool(re.search(
         r"context[_ ](?:length|window)[_ ]exceeded|context window exceeds limit|"
@@ -136,7 +139,7 @@ def context_error(message):
         r"(?:prompt|input) (?:is )?too long|prompt exceeds max length|"
         r"input token count.*exceeds the maximum|exceeds the maximum allowed input length|"
         r"reduce the length of the messages|greater than the context length|exceeded model token limit",
-        message, re.I,
+        message, re.IGNORECASE,
     ))
 
 

@@ -263,6 +263,35 @@ function renderArchive() {
       node("code", ref.source),
     ),
   );
+  if (ref.nvidia) {
+    const results = (rows) => {
+      const headings = ["Model", "Calls", "Exact bugs", "Clean", "False flags", "Tokens", "Median", "Failures"];
+      const block = table(headings, rows.map((r) => [
+        r.model,
+        fmt(r.attempts),
+        r.faultVotes ? r.exact + " / " + r.faultVotes : "—",
+        r.controlVotes ? r.cleared + " / " + r.controlVotes : "—",
+        r.controlVotes ? fmt(r.falseAlarms) : "—",
+        r.unmetered === r.attempts ? "Unknown" : fmt(r.tokens) + (r.unmetered ? " *" : ""),
+        fmt(r.medianSeconds) + " s",
+        Object.entries(r.failures).map(([key, n]) => fmt(n) + " × " + key).join(", ") || "—",
+      ]));
+      block.classList.add("nvidia-results");
+      for (const cell of block.querySelectorAll("td:not(:first-child)"))
+        cell.dataset.label = headings[cell.cellIndex];
+      return block;
+    };
+    $("archive").append(study(
+      "NVIDIA Build · 15 chat models on generated bugs",
+      para("Inkling 2 Mini found all four bugs and cleared all four controls. In a separate run through the full review queue, it found 11 of 12 seeded bugs, cleared 11 working files and abstained on one. One extra claim on a faulty file was unsupported."),
+      para("Four faulty and four working cases per model. Exact credit requires the failing input and both outputs. Fractions cover decisive answers only. Missing usage or two incomplete answers stopped that model early. A star marks partial tokens. Median time includes failures."),
+      results(ref.nvidia.screen.models),
+      node("h3", "Follow-up with thinking disabled by request"),
+      results(ref.nvidia.thinkingOff.models),
+      para("One short screening run per setting. These results measure this endpoint and token budget. Confirm on independent examples before changing your review model."),
+      node("code", "results/nvidia-study/summary.json"),
+    ));
+  }
 }
 
 function scoreRows() {

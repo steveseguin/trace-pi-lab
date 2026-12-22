@@ -56,9 +56,45 @@ On the development machine, four hosted GPT-6 Luna workers gave the highest rate
 
 For a new site, run matched short batches with 1, 2, 4 and 8 workers. Repeat in reverse order. Use fresh ledgers for matched comparisons. Record timeouts and idle limits, peak memory, usage, exact counterexamples, control alarms and duplicate causes. Stop increasing concurrency once completed quality-adjusted work plateaus or the provider starts refusing work. Reassess after model, configuration or architecture changes.
 
+## NVIDIA Build on macOS and Linux
+
+Trace supports the [NVIDIA Build catalog](https://build.nvidia.com/models) through Pi. The enterprise CLI generates an isolated configuration for the exact vendor/model ID. No global Pi model file is needed for these packet reviews. The legacy Linux harness still uses its own configuration. The dashboard and local spot checks stay on loopback.
+
+1. Install Pi with `./install.sh`. Run `./trace nvidia-models` to query the public catalog without an API key, source or inference. Some IDs belong to specialized services and some chat deployments may be unavailable.
+2. Save one `NVIDIA_API_KEY` entry in `~/.secrets` with a private editor. Run `chmod 600 "$HOME/.secrets"`. Trace reads only that entry without executing shell commands. An explicit `TRACE_NVIDIA_KEY_FILE` takes precedence, followed by `~/.config/nvidia/agent.env` when present, then `~/.secrets`. Use a regular file owned by your user. Keep keys out of inventories, commands and Git.
+3. From a source checkout, preview the synthetic screen. Add `--live` to send only generated examples to NVIDIA. The default tests Inkling 2 Mini on up to eight requests. Review the account terms and quota before enabling inference.
+
+```sh
+.venv/bin/python -m scripts.nvidia_study
+.venv/bin/python -m scripts.nvidia_study --live --output private/inkling-run
+.venv/bin/python -m scripts.nvidia_study --report private/inkling-run
+```
+
+Repeat `--model vendor/id` to choose several supported profiles. Use `--all` for the 15-model screen (up to 120 calls) or `--no-thinking` for a separate three-model comparison (up to 24 calls). Use a fresh output directory each time. In **Models → Historical studies → NVIDIA Build** inspect the recorded trial separately from your project scores. A missing usage meter does not imply zero cost.
+
+### Run one approved hosted review
+
+Only use source approved for external processing. The CLI sends the review prompt, including source excerpts, paths and any enabled context, to `https://integrate.api.nvidia.com/v1/chat/completions`. It does not fall back to a different provider. Make a separate copy of the inventory in the same directory to preserve relative paths and replace the entire profile with this object.
+
+```json
+{"provider":"nvidia","model":"thinkingmachines/inkling-2-mini","effort":"low"}
+```
+
+Inkling accepts low, medium or high effort here. Trace defaults to low for Inkling. For other NVIDIA models omit `effort`. Use the exact ID from the catalog. The [Inkling reference](https://build.nvidia.com/thinkingmachines/inkling-2-mini/apireference) describes the reasoning hint and streaming usage. A high effort setting can consume the output budget before the answer arrives.
+
+```sh
+./trace --db private/nvidia.sqlite init --config private/nvidia.json
+./trace --db private/nvidia.sqlite campaign --pass connected
+./trace --db private/nvidia.sqlite campaign --pass connected --live --allow-hosted \
+  --workers 1 --count 1 --seconds 90 --tokens 64000 --output-tokens 3072
+./trace --db private/nvidia.sqlite scores
+```
+
+Use the Pi worker. The OpenAI-only `--direct` option does not apply here. Check incomplete replies, the provider status and token usage before increasing the count. Review findings independently before relying on them.
+
 ## Optional OpenAI reviews from the CLI
 
-On macOS and Linux, the CLI can send a tool-free packet to the OpenAI Responses endpoint with `store` set to `false`. This uses your account quota and transmits source excerpts, paths, revision IDs and deployment context. Use only approved data. The dashboard cannot enable hosted inference. The separate NVIDIA integration requires Linux.
+On macOS and Linux, the CLI can send a tool-free packet to the OpenAI Responses endpoint with `store` set to `false`. This uses your account quota and transmits source excerpts, paths, revision IDs and deployment context. Use only approved data. The dashboard cannot enable hosted inference.
 
 Install Pi with `./install.sh`. Copy a reviewed inventory to `private/approved-openai.json` and replace its `profile` value with the following object. Keep the original inventory and use a separate database for the hosted run.
 

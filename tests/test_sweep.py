@@ -32,7 +32,7 @@ class SweepTests(unittest.TestCase):
         self.prompts = []
 
     def project(self, src=None, hosted=False):
-        c = export(self.root, src or services(), "model")
+        c = export(self.root, src or services(), "test/model")
         if not hosted:
             c["profile"] = {"provider": "local", "port": 8000, "model": "basic"}
         gen = refresh(self.db, self.root, c)["generation"]

@@ -9,6 +9,7 @@ import json
 import sqlite3
 from collections import Counter
 from contextlib import contextmanager
+from pathlib import Path
 
 from lab.v2.index import require
 
@@ -94,6 +95,11 @@ REFERENCE = {
         },
     ],
 }
+
+# Historical controls stay separate from operator decisions and shared scores.
+NVIDIA_STUDY = Path(__file__).resolve().parents[2] / "results/nvidia-study/summary.json"
+if NVIDIA_STUDY.is_file():
+    REFERENCE["nvidia"] = json.loads(NVIDIA_STUDY.read_text())
 
 
 @contextmanager

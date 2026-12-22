@@ -347,7 +347,7 @@ def execute(
     provider = profile.get("provider", "local")
     allowed = (
         {"model", "provider", "effort"}
-        if provider == "openai"
+        if provider in ("openai", "nvidia")
         else {"model", "provider", "port"}
     )
     if provider == "local":
@@ -363,6 +363,10 @@ def execute(
     if live and not remote:
         validate_local_model(model)
     options = {}
+    if provider == "nvidia" and live:
+        from . import nvidia
+
+        options.update(nvidia.options(model, profile.get("effort")))
     if not remote and "contextWindow" in profile:
         options["context_window"] = profile["contextWindow"]
     if provider == "openai":
@@ -430,7 +434,7 @@ def execute(
         "model": model,
         "port": port,
     }
-    if provider == "openai":
+    if "effort" in profile:
         params["effort"] = profile["effort"]
     if workers != 1 or starts_per_minute or pool_mib != 2048:
         params.update(

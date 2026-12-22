@@ -50,13 +50,15 @@ class MacWorkerTest(unittest.TestCase):
         db = catalog.connect(":memory:")
         self.addCleanup(db.close)
         self.enterContext(patch.object(pi, "PI", self.work / "missing"))
-        for provider, message in [("local", "Pi 1.10.0"), ("nvidia", "local Pi")]:
-            config["profile"]["provider"] = provider
+        for provider in ("local", "nvidia"):
+            config["profile"] = {"provider": provider, "model": pi.DEFAULT}
             catalog.refresh(db, root, config)
             for run in (campaign.apply, runner.execute):
-                with self.subTest(run=run.__name__, provider=provider):
-                    with self.assertRaisesRegex(ValueError, message):
-                        run(db, live=True, hosted=True, count=1)
+                with (
+                    self.subTest(run=run.__name__, provider=provider),
+                    self.assertRaisesRegex(ValueError, "Pi 1.10.0"),
+                ):
+                    run(db, live=True, hosted=True, count=1)
             self.assertEqual(campaign.apply(db)["states"], {"pending": 9})
             self.assertEqual(db.execute("select count(*) from runs").fetchone()[0], 0)
 
@@ -191,9 +193,11 @@ class MacWorkerTest(unittest.TestCase):
                 engine.openai_key()
             link = self.work / "linked"
             link.symlink_to(secret)
-            with patch.dict(os.environ, TRACE_OPENAI_KEY_FILE=str(link)):
-                with self.assertRaisesRegex(ValueError, "TRACE_OPENAI_KEY_FILE"):
-                    engine.openai_key()
+            with (
+                patch.dict(os.environ, TRACE_OPENAI_KEY_FILE=str(link)),
+                self.assertRaisesRegex(ValueError, "TRACE_OPENAI_KEY_FILE"),
+            ):
+                engine.openai_key()
 
     @unittest.skipUnless(
         (pi.PI / "dist/bundle/cli.js").is_file() and shutil.which("node"),
